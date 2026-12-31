@@ -1,6 +1,12 @@
 # Jerusalem landmark research
 
-[Historical facts](historical-facts/) cover the Old City and nearby sites visible in the viewer. Each record describes one phase in a landmark’s history. Construction, dedication, destruction and rebuilding may have separate entries.
+[Historical facts](historical-facts/) cover the Old City and surrounding areas, including sites beyond the current viewer. Each record describes one phase in a landmark’s history. Construction, dedication, destruction and rebuilding may have separate entries.
+
+## Scope and evidence
+
+The collection includes archaeological interpretations, architectural details and documented changes in use as well as building campaigns. Several records can describe different features of the same structure. A start year may mark the beginning of a reign or the earliest plausible date for a feature. Avoid treating every entry as a new building or an exact date.
+
+Many records draw on a single Wikipedia article. Use its bibliography to check the underlying evidence before presenting a disputed date as settled. Sources also include excavation reports, museum catalogues, religious institutions and architectural surveys. Image links include file pages, plans, photographs and illustrated pages in PDFs. A later photograph can identify a site without documenting its appearance during an earlier phase.
 
 ## Reading a record
 
@@ -9,7 +15,7 @@
 - `sources` gives one-based positions in [sources.json](sources.json).
 - `links` gives one-based positions in [image-links.json](image-links.json). For example, image reference 1 resolves to `imageLinks[0]` in JavaScript.
 
-Images may show models, later alterations or present-day remains. Check the date, credit and license on the linked page before reuse.
+Check the date, credit and license on the linked page before reuse.
 
 ## Adding research
 

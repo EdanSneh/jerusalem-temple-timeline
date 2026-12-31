@@ -1,5 +1,140 @@
 [
   {
+    "startYear": -100,
+    "endYear": -1,
+    "information": "Jerome Murphy-O’Connor dates small healing baths in caves east of the Bethesda pools to the first century BCE. One of these baths was associated with Fortuna.",
+    "sources": [
+      123
+    ],
+    "links": [
+      141
+    ]
+  },
+  {
+    "startYear": -100,
+    "endYear": -1,
+    "information": "The Tomb of the Prophets on the Mount of Olives dates to the first century BCE. Two concentric corridors gave access to 38 spaces for burials.",
+    "sources": [
+      73
+    ],
+    "links": [
+      168,
+      68
+    ]
+  },
+  {
+    "startYear": -100,
+    "endYear": 70,
+    "information": "A ten-line Greek inscription credits Theodotos, a priest and synagogue leader, with building a Jerusalem synagogue for reading and teaching Torah. Letter forms place it before 70 CE.",
+    "sources": [
+      141
+    ],
+    "links": [
+      169
+    ]
+  },
+  {
+    "startYear": -100,
+    "endYear": 70,
+    "information": "The synagogue complex commemorated by Theodotos included rooms for travellers and installations for water. Its inscription documents accommodation for pilgrims from outside Jerusalem.",
+    "sources": [
+      141
+    ],
+    "links": [
+      169
+    ]
+  },
+  {
+    "startYear": -90,
+    "endYear": -45,
+    "information": "A fourteen-metre-thick mass of stones in yellow mortar beneath Wilson’s Arch predates the bridge. Its width suggests it may have belonged to Jerusalem’s Hasmonean fortifications.",
+    "sources": [
+      142
+    ],
+    "links": [
+      170
+    ]
+  },
+  {
+    "startYear": -63,
+    "endYear": 324,
+    "information": "The flat top of the Monolith of Silwan reflects quarrying during the Roman era. Workers removed the original pyramid in blocks. The interval marks the period of attribution.",
+    "sources": [
+      117
+    ],
+    "links": [
+      2
+    ]
+  },
+  {
+    "startYear": -63,
+    "endYear": 636,
+    "information": "Quarrying in the Roman or Byzantine period removed the upper part of a third Silwan monolith. Its lower chamber later served as a household cistern.",
+    "sources": [
+      118
+    ],
+    "links": [
+      1
+    ]
+  },
+  {
+    "startYear": -63,
+    "endYear": -63,
+    "information": "Supporters of Aristobulus broke the bridge across the Tyropoeon Valley after Pompey’s forces entered the Upper City. This cut the direct approach to the Temple from the royal palace.",
+    "sources": [
+      143,
+      131
+    ],
+    "links": [
+      151
+    ]
+  },
+  {
+    "startYear": -63,
+    "endYear": -63,
+    "information": "Pompey’s engineers filled the defensive ditch north of the Temple and built two siege banks. Towers and rams brought from Tyre helped them attack the enclosure.",
+    "sources": [
+      143
+    ],
+    "links": [
+      151
+    ]
+  },
+  {
+    "startYear": -63,
+    "endYear": -63,
+    "information": "After three months the collapse of a Baris tower opened the Temple precinct to Pompey’s troops. Pompey entered the inner sanctuary and ordered the rites resumed the next day.",
+    "sources": [
+      143
+    ],
+    "links": [
+      171
+    ]
+  },
+  {
+    "startYear": -50,
+    "endYear": 70,
+    "information": "A refuse terrace accumulated outside the inhabited city southeast of the Temple Mount. The deposit extended some 400 metres along the Kidron slope and included broken ovens, plaster and animal bones.",
+    "sources": [
+      136
+    ],
+    "links": [
+      172
+    ]
+  },
+  {
+    "startYear": -50,
+    "endYear": -1,
+    "information": "Excavators west of the Temple Mount traced a possible dam through about 100 metres of later construction. Two stacked drains crossed the masonry beneath heavy stone covers.",
+    "sources": [
+      144
+    ],
+    "links": [
+      173,
+      174
+    ]
+  },
+  {
     "startYear": -37,
     "endYear": -4,
     "information": "Herod the Great built three defensive towers on Jerusalem’s western edge at the site of the present Tower of David citadel. The range gives his reign. The museum identifies the surviving Herodian base as part of Phasael’s Tower.",
@@ -10,6 +145,201 @@
     "links": [
       4,
       5
+    ]
+  },
+  {
+    "startYear": -37,
+    "endYear": -4,
+    "information": "The open Struthion Pool beneath the Antonia scarp is often attributed to Herod. Mortar parallels and earlier coins leave open the possibility that it was already there.",
+    "sources": [
+      135
+    ],
+    "links": [
+      175
+    ]
+  },
+  {
+    "startYear": -37,
+    "endYear": -4,
+    "information": "The Palatial Mansion in the Upper City occupied about 600 square metres on a slope. Herodian builders put living spaces above a basement with stores and water installations.",
+    "sources": [
+      145,
+      146
+    ],
+    "links": [
+      176,
+      177
+    ]
+  },
+  {
+    "startYear": -37,
+    "endYear": 70,
+    "information": "Visitors entered the Upper City’s Palatial Mansion across a mosaic rosette. A reception room with elaborate stucco stood on one side, a room with painted walls on the other.",
+    "sources": [
+      146,
+      145
+    ],
+    "links": [
+      178
+    ]
+  },
+  {
+    "startYear": -37,
+    "endYear": 70,
+    "information": "Four ritual baths served the Palatial Mansion. Two were downstairs near a vaulted storeroom, including one with twin entrances off a mosaic porch.",
+    "sources": [
+      146
+    ],
+    "links": [
+      179
+    ]
+  },
+  {
+    "startYear": -37,
+    "endYear": 70,
+    "information": "In the southern residence of the Herodian Quarter, perforated stone basins provided a place to wash feet before entering ritual baths.",
+    "sources": [
+      146
+    ],
+    "links": [
+      180
+    ]
+  },
+  {
+    "startYear": -37,
+    "endYear": -4,
+    "information": "Herod’s Wadi el-Byiar aqueduct fed the reservoir system serving Jerusalem. Its tunnel collected groundwater along its route in addition to carrying water from springs.",
+    "sources": [
+      139
+    ],
+    "links": [
+      164
+    ]
+  },
+  {
+    "startYear": -37,
+    "endYear": -4,
+    "information": "An older reconstruction dates the connection between Mamilla Pool and Hezekiah’s Pool inside the city to Herod’s reign. Other researchers assign the outer reservoir to the Byzantine period.",
+    "sources": [
+      147,
+      148
+    ],
+    "links": [
+      181,
+      182
+    ]
+  },
+  {
+    "startYear": -37,
+    "endYear": -4,
+    "information": "Ancient sources credit Herod with building a theatre in Jerusalem. Its location remains uncertain. A proposed timber structure could help explain the absence of identified masonry.",
+    "sources": [
+      136
+    ],
+    "links": [
+      8
+    ]
+  },
+  {
+    "startYear": -37,
+    "endYear": -4,
+    "information": "In one reconstruction the Second Wall enclosed a new district near the Antonia Fortress around the beginning of Herod’s reign, though a wall may have preceded it. Its precise course through the northern part of Jerusalem remains debated.",
+    "sources": [
+      136,
+      130,
+      149
+    ],
+    "links": [
+      8
+    ]
+  },
+  {
+    "startYear": -37,
+    "endYear": -37,
+    "information": "Herod and his Roman allies laid out a siege camp north of the Temple. Engineers enclosed the city with a line of towers and earthworks before the assault on Antigonus.",
+    "sources": [
+      149
+    ],
+    "links": [
+      183
+    ]
+  },
+  {
+    "startYear": -37,
+    "endYear": -37,
+    "information": "The outer Temple porticoes burned as Herod’s troops gained the outer court. Antigonus withdrew to the Baris while defenders continued holding the inner court.",
+    "sources": [
+      149
+    ],
+    "links": [
+      183,
+      151
+    ]
+  },
+  {
+    "startYear": -37,
+    "endYear": -4,
+    "information": "A covered channel cut into the bedrock at Sultan’s Pool was lined with plaster. Its Roman workmanship has prompted a tentative attribution to Herod’s reign.",
+    "sources": [
+      86
+    ],
+    "links": [
+      80
+    ]
+  },
+  {
+    "startYear": -35,
+    "endYear": -35,
+    "information": "Herod replaced the Hasmonean Baris with the Antonia Fortress, named for Mark Antony. Ehud Netzer places this disputed building date around 35 BCE.",
+    "sources": [
+      150
+    ],
+    "links": [
+      161
+    ]
+  },
+  {
+    "startYear": -25,
+    "endYear": -4,
+    "information": "Herod raised a palace on a platform along the western city wall, in what is now the Armenian Quarter. The retaining walls supported a terrace about 305 metres long.",
+    "sources": [
+      151
+    ],
+    "links": [
+      184
+    ]
+  },
+  {
+    "startYear": -25,
+    "endYear": -4,
+    "information": "Herod’s palace combined two residential wings named after Caesar and Agrippa. Colonnades framed gardens with pools and bronze fountains between the buildings.",
+    "sources": [
+      151
+    ],
+    "links": [
+      184
+    ]
+  },
+  {
+    "startYear": -25,
+    "endYear": -4,
+    "information": "A culvert drained Herod’s western palace through the city wall toward the Hinnom Valley. Its outlet survives outside the defences.",
+    "sources": [
+      151
+    ],
+    "links": [
+      185
+    ]
+  },
+  {
+    "startYear": -22,
+    "endYear": 20,
+    "information": "Builders cut a north drain through earlier masonry beneath Wilson’s Arch and waterproofed it with plaster. Radiocarbon models place this work near construction of the first bridge.",
+    "sources": [
+      142
+    ],
+    "links": [
+      170
     ]
   },
   {
@@ -36,6 +366,157 @@
     "links": [
       7,
       8
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": -4,
+    "information": "Josephus describes a golden eagle installed by Herod above the great gate of Jerusalem’s Temple during his rebuilding programme.",
+    "sources": [
+      128
+    ],
+    "links": [
+      186
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": 63,
+    "information": "A bypass near the Temple Mount diverted part of the main drainage channel. Ritmeyer distinguishes this Herodian alteration from the earlier conduit.",
+    "sources": [
+      134
+    ],
+    "links": [
+      159
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": 20,
+    "information": "Radiocarbon dates from mortar place the first phase of Wilson’s Arch between 20 BCE and 20 CE. It carried the western approach to the Temple Mount across the valley.",
+    "sources": [
+      142,
+      152
+    ],
+    "links": [
+      187
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": 63,
+    "information": "Herodian engineers extended the Temple Mount southward behind a retaining wall about 281 metres long. The foundations supporting the Royal Stoa rose higher on the Kidron side than on the Tyropoeon side.",
+    "sources": [
+      153,
+      154
+    ],
+    "links": [
+      188
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": 63,
+    "information": "The southern Double Gate opened onto a vestibule and vaulted ascent to the Temple platform. Its eastern opening preserves a Herodian lintel and an arch that relieved the load above it.",
+    "sources": [
+      155
+    ],
+    "links": [
+      189
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": 63,
+    "information": "The Herodian eastern entrance through the Temple Mount’s south wall led into a covered ramp. A western door jamb survives in the later Triple Gate.",
+    "sources": [
+      155,
+      153
+    ],
+    "links": [
+      190
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": 63,
+    "information": "Four ranks of columns divided the Royal Stoa into three aisles. High windows lit its taller central hall. The building belonged to Herod’s expansion programme, though completion may have come after his death.",
+    "sources": [
+      154,
+      128
+    ],
+    "links": [
+      191,
+      192
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": -20,
+    "information": "Netzer suggests the Antonia Fortress was adapted around 20 BCE to meet the enlarged Temple Mount at its northwest corner.",
+    "sources": [
+      150
+    ],
+    "links": [
+      193
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": -4,
+    "information": "Quarrymen are thought to have extracted stone for Herod’s Temple Mount retaining walls from the workings now called Zedekiah’s Cave beneath the Old City.",
+    "sources": [
+      156,
+      157
+    ],
+    "links": [
+      194
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": 63,
+    "information": "The enormous Western Stone north of Wilson’s Arch presents a single face 13.55 metres long and 3.3 metres high. The interval represents the broader Herodian construction programme.",
+    "sources": [
+      158,
+      159
+    ],
+    "links": [
+      195
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": 63,
+    "information": "Herod’s engineers quarried away the high northwest corner of the Temple Mount. On the low southern side they used vaults and compacted fill to create a continuous level surface.",
+    "sources": [
+      131
+    ],
+    "links": [
+      196,
+      8
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": 63,
+    "information": "Herodian masons finished blocks on the Western Wall with finely cut perimeter margins. Seven courses of this early masonry remain visible above the modern prayer plaza.",
+    "sources": [
+      157
+    ],
+    "links": [
+      7
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": 63,
+    "information": "The upper part of the Herodian Western Wall also formed the outer wall of a double colonnade. Pilasters broke up the long face above the heavier retaining courses.",
+    "sources": [
+      157
+    ],
+    "links": [
+      7
     ]
   }
 ]

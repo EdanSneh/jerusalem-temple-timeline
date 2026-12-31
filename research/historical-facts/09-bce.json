@@ -10,5 +10,73 @@
       1,
       2
     ]
+  },
+  {
+    "startYear": -900,
+    "endYear": -801,
+    "information": "By the ninth century BCE at the latest, a man-made moat separated the Ophel from the northern end of the City of David. The range marks the latest proposed century for the cutting.",
+    "sources": [
+      116
+    ],
+    "links": [
+      134
+    ]
+  },
+  {
+    "startYear": -900,
+    "endYear": -601,
+    "information": "The Monolith of Silwan was cut from the cliff during the kingdom of Judah. A single burial bench lay inside a square monument crowned with an Egyptian cornice and pyramid. The date range is approximate.",
+    "sources": [
+      117
+    ],
+    "links": [
+      2
+    ]
+  },
+  {
+    "startYear": -900,
+    "endYear": -601,
+    "information": "Seven Silwan tombs have pitched ceilings cut into the rock. Most accommodated just one or two people, in contrast to the extended family caves of later Jerusalem.",
+    "sources": [
+      118
+    ],
+    "links": [
+      1
+    ]
+  },
+  {
+    "startYear": -900,
+    "endYear": -601,
+    "information": "A second group of Silwan burial caves had level ceilings and as many as three squared chambers. Some combine a broad flat-ceilinged room with features of the gabled tombs.",
+    "sources": [
+      118
+    ],
+    "links": [
+      1
+    ]
+  },
+  {
+    "startYear": -825,
+    "endYear": -800,
+    "information": "The Gihon Spring Tower enclosed the spring cave behind boulder walls seven metres thick. Material beneath its northeast corner dates as late as the end of the ninth century BCE, raising questions about an earlier date for the whole tower.",
+    "sources": [
+      119,
+      109
+    ],
+    "links": [
+      123
+    ]
+  },
+  {
+    "startYear": -810,
+    "endYear": -790,
+    "information": "The Siloam Dam, built around 800 BCE, held back both storm runoff from the Tyropoeon Valley and water diverted from the Gihon Spring. Organic material in its mortar helped date the reservoir.",
+    "sources": [
+      120,
+      121
+    ],
+    "links": [
+      135
+    ]
   }
 ]

@@ -45,7 +45,7 @@ def main():
               "links": check_registry("image-links.json", args.base)}
     files = sorted((DATA / "historical-facts").glob("*.json"))
     check(files, DATA, "no century files")
-    count = 0
+    facts = set()
     for path in files:
         previous = None
         for index, row in enumerate(read_list(path), 1):
@@ -68,9 +68,12 @@ def main():
                 check(isinstance(refs, list) and refs and all(
                     type(ref) is int and 1 <= ref <= limit for ref in refs
                 ) and len(set(refs)) == len(refs), where, f"invalid {key} references")
-            count += 1
-    print(f"{count} facts across {len(files)} centuries, "
-          f"{limits['sources']} sources, {limits['links']} images")
+            check(35 not in row["sources"], where, "retired source 35 (see research/README.md)")
+            text = " ".join(row["information"].casefold().split())
+            check(text not in facts, where, "duplicate information")
+            facts.add(text)
+    print(f"{len(facts)} facts across {len(files)} centuries, "
+          f"{limits['sources']} source slots, {limits['links']} image references")
 
 
 if __name__ == "__main__":

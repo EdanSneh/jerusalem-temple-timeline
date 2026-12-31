@@ -1,5 +1,82 @@
 [
   {
+    "startYear": 301,
+    "endYear": 400,
+    "information": "A community of monks settled within the Jerusalem citadel as Christianity gained imperial favour in the fourth century.",
+    "sources": [
+      138
+    ],
+    "links": [
+      227
+    ]
+  },
+  {
+    "startYear": 301,
+    "endYear": 500,
+    "information": "Greek inscriptions suggest that Christians from abroad reused the Tomb of the Prophets for burials during the fourth and fifth centuries.",
+    "sources": [
+      73
+    ],
+    "links": [
+      68
+    ]
+  },
+  {
+    "startYear": 301,
+    "endYear": 400,
+    "information": "A fourth-century Byzantine basilica stood at Gethsemane. Its foundations survive beneath the later Church of All Nations.",
+    "sources": [
+      65
+    ],
+    "links": [
+      48
+    ]
+  },
+  {
+    "startYear": 301,
+    "endYear": 800,
+    "information": "A Hebrew text adapting a verse of Isaiah was carved into the Western Wall near Robinson’s Arch. Proposed dates range from late antiquity into the medieval period, commonly the fourth to eighth centuries.",
+    "sources": [
+      168
+    ],
+    "links": [
+      240
+    ]
+  },
+  {
+    "startYear": 318,
+    "endYear": 318,
+    "information": "Around 318 Eusebius reported builders reusing masonry from the ruined Jerusalem Temple for theatres and pagan shrines. He also described visitors viewing the ruins from the Mount of Olives.",
+    "sources": [
+      131
+    ],
+    "links": [
+      151
+    ]
+  },
+  {
+    "startYear": 324,
+    "endYear": 636,
+    "information": "Byzantine pottery and two crosses engraved in the main chamber indicate continued use of the Nicanor burial caves on Mount Scopus. The range indicates the archaeological period.",
+    "sources": [
+      165
+    ],
+    "links": [
+      225
+    ]
+  },
+  {
+    "startYear": 325,
+    "endYear": 333,
+    "information": "Constantine commissioned the Eleona basilica over a teaching cave on the Mount of Olives. The Bordeaux pilgrim records the church by about 333. The modern Pater Noster church stands nearby.",
+    "sources": [
+      62
+    ],
+    "links": [
+      241
+    ]
+  },
+  {
     "startYear": 326,
     "endYear": 335,
     "information": "Constantine commissioned the first Church of the Holy Sepulchre. An atrium led to a basilica and an open courtyard beside the tomb. The complex was inaugurated in 335. The images show a model of the Byzantine complex.",
@@ -10,6 +87,53 @@
     "links": [
       12,
       13
+    ]
+  },
+  {
+    "startYear": 326,
+    "endYear": 326,
+    "information": "Constantine ordered the Roman sanctuary on the Holy Sepulchre site taken down around 326. After workmen removed the fill, Bishop Macarius identified the exposed tomb as the burial place of Jesus.",
+    "sources": [
+      176
+    ],
+    "links": [
+      242
+    ]
+  },
+  {
+    "startYear": 333,
+    "endYear": 334,
+    "information": "The Bordeaux pilgrim recorded two statues identified as Hadrian and a pierced stone on the Temple Mount. The account describes annual Jewish mourning at the stone.",
+    "sources": [
+      131,
+      177
+    ],
+    "links": [
+      151
+    ]
+  },
+  {
+    "startYear": 363,
+    "endYear": 363,
+    "information": "Emperor Julian authorised a new Jerusalem Temple. Christian sources report preparations to clear the site before the attempt failed. Accounts differ on what stopped work.",
+    "sources": [
+      131,
+      177
+    ],
+    "links": [
+      151
+    ]
+  },
+  {
+    "startYear": 384,
+    "endYear": 390,
+    "information": "Roman patron Poimenia financed the Imbomon at the summit of the Mount of Olives. Circular porticoes surrounded an open centre at the traditional place of the Ascension.",
+    "sources": [
+      63
+    ],
+    "links": [
+      243,
+      62
     ]
   }
 ]

@@ -1,5 +1,183 @@
 [
   {
+    "startYear": 1101,
+    "endYear": 1187,
+    "information": "Crusaders built an octagonal Ascension shrine within a larger octagonal enclosure on the Mount of Olives. Its marble columns and arches survive.",
+    "sources": [
+      63,
+      206
+    ],
+    "links": [
+      62
+    ]
+  },
+  {
+    "startYear": 1101,
+    "endYear": 1187,
+    "information": "Crusaders built a small chapel over the earlier Gethsemane ruins. Its foundations lie beneath the modern Church of All Nations.",
+    "sources": [
+      65
+    ],
+    "links": [
+      48
+    ]
+  },
+  {
+    "startYear": 1101,
+    "endYear": 1187,
+    "information": "The Crusader Abbey of Our Lady of Mount Zion built a church on the remains of a Byzantine basilica near today’s Dormition Abbey.",
+    "sources": [
+      207
+    ],
+    "links": [
+      42
+    ]
+  },
+  {
+    "startYear": 1101,
+    "endYear": 1133,
+    "information": "Early twelfth-century work at Damascus Gate created a fortified approach. An east-facing outer gate connected to the Roman portal through an enclosed courtyard with a right-angle turn.",
+    "sources": [
+      175
+    ],
+    "links": [
+      287
+    ]
+  },
+  {
+    "startYear": 1101,
+    "endYear": 1187,
+    "information": "Crusaders erected a large burial hall at Akeldama in the Hinnom Valley. Its roof covered older burial caves at one end and a deep trench at the other.",
+    "sources": [
+      208
+    ],
+    "links": [
+      213
+    ]
+  },
+  {
+    "startYear": 1102,
+    "endYear": 1102,
+    "information": "Crusaders reopened the Golden Gate, restoring access from the Mount of Olives side of the city.",
+    "sources": [
+      181
+    ],
+    "links": [
+      250
+    ]
+  },
+  {
+    "startYear": 1102,
+    "endYear": 1102,
+    "information": "Crusaders rebuilt the chapel commemorating Peter’s repentance and gave it the name Saint Peter in Gallicantu.",
+    "sources": [
+      74
+    ],
+    "links": [
+      69
+    ]
+  },
+  {
+    "startYear": 1104,
+    "endYear": 1119,
+    "information": "The Crusader rulers of Jerusalem adapted Al-Aqsa Mosque as a royal palace before sharing the building with the Knights Templar.",
+    "sources": [
+      187,
+      131
+    ],
+    "links": [
+      20
+    ]
+  },
+  {
+    "startYear": 1104,
+    "endYear": 1104,
+    "information": "A Benedictine convent already stood at the future site of Saint Anne’s Church when Baldwin I sent his wife Arda there around 1104.",
+    "sources": [
+      209
+    ],
+    "links": [
+      288
+    ]
+  },
+  {
+    "startYear": 1106,
+    "endYear": 1106,
+    "information": "Crusaders built a small oratory in the ruins of the Byzantine Eleona church on the Mount of Olives, now the Pater Noster site.",
+    "sources": [
+      62
+    ],
+    "links": [
+      241
+    ]
+  },
+  {
+    "startYear": 1113,
+    "endYear": 1113,
+    "information": "Pope Paschal II recognised the Hospitallers as an independent religious order under Gerard, securing the position of the community running the Muristan hospital.",
+    "sources": [
+      196
+    ],
+    "links": [
+      262
+    ]
+  },
+  {
+    "startYear": 1113,
+    "endYear": 1160,
+    "information": "Under Gerard’s successor Raymond du Puy, the Hospitallers expanded the Muristan infirmary. The dates bracket papal recognition and a pilgrim’s account of the enlarged hospital.",
+    "sources": [
+      196
+    ],
+    "links": [
+      262
+    ]
+  },
+  {
+    "startYear": 1118,
+    "endYear": 1131,
+    "information": "Crusaders used the chambers beneath the southeast of the Temple Mount for horses under Baldwin II, giving rise to the name Solomon’s Stables.",
+    "sources": [
+      189
+    ],
+    "links": [
+      258
+    ]
+  },
+  {
+    "startYear": 1119,
+    "endYear": 1119,
+    "information": "The Knights Templar established their headquarters beside the king’s quarters in the former Al-Aqsa prayer hall.",
+    "sources": [
+      187
+    ],
+    "links": [
+      20
+    ]
+  },
+  {
+    "startYear": 1119,
+    "endYear": 1187,
+    "information": "The Templars used part of today’s Islamic Museum as an annex to their headquarters in Al-Aqsa. The range brackets their occupation of the site.",
+    "sources": [
+      210
+    ],
+    "links": [
+      289
+    ]
+  },
+  {
+    "startYear": 1126,
+    "endYear": 1126,
+    "information": "A German pilgrim couple founded the hospice of Saint Mary of the Germans for travellers from the Holy Roman Empire.",
+    "sources": [
+      211
+    ],
+    "links": [
+      290
+    ]
+  },
+  {
     "startYear": 1130,
     "endYear": 1149,
     "information": "Crusader builders extended the Church of the Holy Sepulchre east from the rotunda, incorporating the raised chapel of Calvary. The main work probably began sometime in the 1130s. The church was inaugurated in 1149.",
@@ -9,6 +187,17 @@
     ],
     "links": [
       22
+    ]
+  },
+  {
+    "startYear": 1130,
+    "endYear": 1150,
+    "information": "Crusaders searching for the traditional site of the True Cross exposed a Roman floor below the Holy Sepulchre. They adapted the space as Saint Helena’s Chapel and widened their digging tunnel into a staircase.",
+    "sources": [
+      212
+    ],
+    "links": [
+      291
     ]
   },
   {
@@ -25,6 +214,396 @@
     ]
   },
   {
+    "startYear": 1131,
+    "endYear": 1143,
+    "information": "Baldwin II and Fulk of Anjou were buried in the Chapel of Adam at the Holy Sepulchre, continuing its use as a royal burial place.",
+    "sources": [
+      176,
+      205
+    ],
+    "links": [
+      286
+    ]
+  },
+  {
+    "startYear": 1143,
+    "endYear": 1143,
+    "information": "Pope Celestine II took the hospital of Saint Mary of the Germans under his protection while preserving oversight by the Order of Saint John.",
+    "sources": [
+      211
+    ],
+    "links": [
+      292
+    ]
+  },
+  {
+    "startYear": 1149,
+    "endYear": 1149,
+    "information": "Around 1149, the Holy Sepulchre’s high altar received a stone front decorated with geometric inlays of glass and marble. The decorated face resurfaced during work in 2022.",
+    "sources": [
+      176
+    ],
+    "links": [
+      293
+    ]
+  },
+  {
+    "startYear": 1152,
+    "endYear": 1152,
+    "information": "Bishop Svend of Viborg financed a full church at the Pater Noster site on the Mount of Olives. He was buried inside the building.",
+    "sources": [
+      62
+    ],
+    "links": [
+      61
+    ]
+  },
+  {
+    "startYear": 1160,
+    "endYear": 1160,
+    "information": "Around 1160, John of Würzburg reported that the Muristan hospital served up to 2,000 patients. Separate wards accommodated people with different illnesses.",
+    "sources": [
+      196,
+      213
+    ],
+    "links": [
+      262
+    ]
+  },
+  {
+    "startYear": 1161,
+    "endYear": 1161,
+    "information": "Queen Melisende was buried in a chapel on the eastern side of the stairs descending to Mary’s Tomb. The chapel later took the names of Joachim and Anne.",
+    "sources": [
+      61,
+      214
+    ],
+    "links": [
+      294
+    ]
+  },
+  {
+    "startYear": 1162,
+    "endYear": 1162,
+    "information": "John of Würzburg described the Armenian Cathedral of Saint James as complete by 1162. Some scholars therefore place construction in Queen Melisende’s reign.",
+    "sources": [
+      215
+    ],
+    "links": [
+      295
+    ]
+  },
+  {
+    "startYear": 1167,
+    "endYear": 1167,
+    "information": "One account places the reopening of the Western Wall to Jewish prayer around 1167 during the Crusader kingdom.",
+    "sources": [
+      157
+    ],
+    "links": [
+      296
+    ]
+  },
+  {
+    "startYear": 1168,
+    "endYear": 1174,
+    "information": "Nur al-Din commissioned an intricate wood and ivory pulpit for Al-Aqsa while Jerusalem remained in Crusader hands. Its construction took about six years.",
+    "sources": [
+      187,
+      216
+    ],
+    "links": [
+      297
+    ]
+  },
+  {
+    "startYear": 1168,
+    "endYear": 1174,
+    "information": "Craftsmen in Aleppo assembled Al-Aqsa’s pulpit from about 6,500 interlocking pieces. Wooden pins held the structure together without metal nails or glue.",
+    "sources": [
+      216
+    ],
+    "links": [
+      298
+    ]
+  },
+  {
+    "startYear": 1168,
+    "endYear": 1174,
+    "information": "The makers of Al-Aqsa’s medieval pulpit carved six-pointed stars into its paired door panels and continued the geometric patterns up the wooden stair rails.",
+    "sources": [
+      216
+    ],
+    "links": [
+      299
+    ]
+  },
+  {
+    "startYear": 1180,
+    "endYear": 1230,
+    "information": "The Cenacle’s carved capitals have prompted competing dates for the Mount Zion hall. Some scholars favour the years before 1187 and others the return of Frederick II in 1229.",
+    "sources": [
+      76
+    ],
+    "links": [
+      300
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1187,
+    "information": "Saladin ordered the removal of the marble casing that Crusaders had placed over the exposed rock inside the Dome of the Rock.",
+    "sources": [
+      192
+    ],
+    "links": [
+      284
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1187,
+    "information": "After restoring Al-Aqsa to Muslim worship, Saladin placed Nur al-Din’s pulpit beside the prayer niche in November.",
+    "sources": [
+      187,
+      216
+    ],
+    "links": [
+      297
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1187,
+    "information": "After retaking Jerusalem, Saladin had the Golden Gate in the eastern wall blocked again.",
+    "sources": [
+      181
+    ],
+    "links": [
+      250
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1219,
+    "information": "The Ayyubids enlarged the northwestern stronghold known as Tancred’s Tower after Saladin recovered Jerusalem. The range ends with the dismantling of the city walls.",
+    "sources": [
+      130
+    ],
+    "links": [
+      270
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1192,
+    "information": "Under Saladin, two Muslim families assumed distinct duties at the Holy Sepulchre. The Joudeh family held the key while the Nuseibeh family managed the door.",
+    "sources": [
+      176
+    ],
+    "links": [
+      301
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1193,
+    "information": "Saladin established a hospital beside the older Hospitaller institution in the Muristan before his death in 1193.",
+    "sources": [
+      196
+    ],
+    "links": [
+      302
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1193,
+    "information": "After retaking Jerusalem, Saladin established the Salahiyya Sufi lodge on the site of the Latin patriarch’s palace. The complex included a school and a dining room for travellers.",
+    "sources": [
+      217
+    ],
+    "links": [
+      303
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1187,
+    "information": "Saladin issued a decree protecting Jerusalem’s Armenian community after the conquest. The Armenian monastery preserves the document among its treasures.",
+    "sources": [
+      218
+    ],
+    "links": [
+      304
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1187,
+    "information": "Saladin’s siege badly damaged the Crusader church at the Pater Noster site. By 1345 the abandoned structure was in ruins.",
+    "sources": [
+      62
+    ],
+    "links": [
+      61
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1187,
+    "information": "Saladin’s forces damaged the Ascension church on the Mount of Olives. The Christian community left the ruined monastery for Acre.",
+    "sources": [
+      63
+    ],
+    "links": [
+      62
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1187,
+    "information": "Saladin dismantled the upper church at Mary’s Tomb and reused its masonry to repair Jerusalem’s defences. The crypt survived.",
+    "sources": [
+      61
+    ],
+    "links": [
+      209
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1187,
+    "information": "After Saladin took Jerusalem, the chapel of Saint Peter in Gallicantu fell into disrepair. The present church dates to a much later rebuilding.",
+    "sources": [
+      74
+    ],
+    "links": [
+      69
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1250,
+    "information": "The Dome of Solomon near the Gate of Darkness is often assigned to an Ayyubid rebuilding on an earlier site. Its octagonal form resembles the nearby Dome of the Ascension.",
+    "sources": [
+      219
+    ],
+    "links": [
+      305
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1187,
+    "information": "Fighting during Saladin’s conquest damaged the complex of Saint Mary of the Germans in Jerusalem.",
+    "sources": [
+      211
+    ],
+    "links": [
+      290
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1250,
+    "information": "After the Crusader kingdom lost Saint Anne’s Church, pilgrims seeking the biblical Sheep Pool were directed across the street to Birket Israel. The range gives the Ayyubid period.",
+    "sources": [
+      173
+    ],
+    "links": [
+      306
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1250,
+    "information": "The Women’s Mosque occupied a long hall at the southwestern edge of the Haram. The illustrated sanctuary guide attributes it to the Ayyubid period.",
+    "sources": [
+      220
+    ],
+    "links": [
+      307
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1250,
+    "information": "The Moroccan Mosque near the Mughrabi Gate served followers of the Maliki school of law. Its exact foundation date during the Ayyubid period remains uncertain.",
+    "sources": [
+      221
+    ],
+    "links": [
+      308
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1187,
+    "information": "After the surrender of Jerusalem, Saladin permitted ten Hospitallers to remain at the Muristan to care for wounded patients until they could travel.",
+    "sources": [
+      196
+    ],
+    "links": [
+      262
+    ]
+  },
+  {
+    "startYear": 1187,
+    "endYear": 1193,
+    "information": "Saladin’s new hospital in the Muristan initially operated under the direction of Yaqub ibn Siqlab, a local Melkite Christian physician.",
+    "sources": [
+      196
+    ],
+    "links": [
+      262
+    ]
+  },
+  {
+    "startYear": 1188,
+    "endYear": 1188,
+    "information": "An endowment registered in October placed the Mount of Olives Ascension site under two sheikhs. The chapel became a mosque while Christian pilgrims retained access.",
+    "sources": [
+      63
+    ],
+    "links": [
+      62
+    ]
+  },
+  {
+    "startYear": 1190,
+    "endYear": 1191,
+    "information": "A later inscription inside the Dome of the Rock dates Saladin’s restoration to 586 AH, corresponding to 1190–1191.",
+    "sources": [
+      192
+    ],
+    "links": [
+      309
+    ]
+  },
+  {
+    "startYear": 1191,
+    "endYear": 1191,
+    "information": "An inscription at the Dome of Joseph names Saladin and credits an emir with supervising a defensive ditch. The date refers to the inscription.",
+    "sources": [
+      222
+    ],
+    "links": [
+      310
+    ]
+  },
+  {
+    "startYear": 1191,
+    "endYear": 1191,
+    "information": "The Khutniyya school rose against the southern wall of the Al-Aqsa prayer hall during Saladin’s reign. It took its name from a teacher who worked there.",
+    "sources": [
+      223
+    ],
+    "links": [
+      311
+    ]
+  },
+  {
     "startYear": 1192,
     "endYear": 1193,
     "information": "After taking Jerusalem in 1187, Saladin converted the Church of Saint Anne into the Salahiyya madrasa for the study of Shafi‘i law. The inscription by the entrance dates the endowment to AH 588 (1192–1193).",
@@ -35,6 +614,107 @@
     "links": [
       24,
       23
+    ]
+  },
+  {
+    "startYear": 1193,
+    "endYear": 1193,
+    "information": "Al-Adil, Saladin’s brother, commissioned public latrines reached by a dedicated passage from the Haram’s Ablution Gate.",
+    "sources": [
+      201
+    ],
+    "links": [
+      312
+    ]
+  },
+  {
+    "startYear": 1193,
+    "endYear": 1193,
+    "information": "Saladin’s son al-Afdal endowed the Mughrabi Quarter beside the Western Wall to house North African pilgrims and scholars.",
+    "sources": [
+      224
+    ],
+    "links": [
+      313
+    ]
+  },
+  {
+    "startYear": 1193,
+    "endYear": 1193,
+    "information": "The foundation of the Mosque of Omar opposite the Holy Sepulchre is commonly attributed to al-Afdal in 1193. It commemorates a tradition about Caliph Umar’s prayer outside the church.",
+    "sources": [
+      225
+    ],
+    "links": [
+      314
+    ]
+  },
+  {
+    "startYear": 1193,
+    "endYear": 1193,
+    "information": "Al-Adil commissioned the circular ablution basin known as al-Kas in the courtyard between the Dome of the Rock and Al-Aqsa’s prayer hall.",
+    "sources": [
+      226
+    ],
+    "links": [
+      315
+    ]
+  },
+  {
+    "startYear": 1194,
+    "endYear": 1194,
+    "information": "After the Ayyubid conquest, the building later known as the Moroccan Mosque on the Haram was restored around 1194. Its hall now forms part of the Islamic Museum.",
+    "sources": [
+      210,
+      227
+    ],
+    "links": [
+      289
+    ]
+  },
+  {
+    "startYear": 1199,
+    "endYear": 1199,
+    "information": "A now-lost wooden screen inside the Dome of the Rock once bore the name of one of Saladin’s sons and a date corresponding to 1199.",
+    "sources": [
+      192
+    ],
+    "links": [
+      316
+    ]
+  },
+  {
+    "startYear": 1199,
+    "endYear": 1200,
+    "information": "Ayyubid builders replaced the paving and renewed the ceiling of the Dome of the Chain.",
+    "sources": [
+      197
+    ],
+    "links": [
+      265
+    ]
+  },
+  {
+    "startYear": 1200,
+    "endYear": 1201,
+    "information": "Jerusalem’s Ayyubid governor reused Crusader stonework to rebuild the Dome of the Ascension on the Haram. Its inscription records a renewed religious endowment.",
+    "sources": [
+      228
+    ],
+    "links": [
+      317
+    ]
+  },
+  {
+    "startYear": 1200,
+    "endYear": 1200,
+    "information": "The Ayyubids renovated the Chain Gate around the start of the thirteenth century. A smaller opening in its double door admitted individuals when the main doors were shut.",
+    "sources": [
+      229,
+      230
+    ],
+    "links": [
+      318
     ]
   }
 ]

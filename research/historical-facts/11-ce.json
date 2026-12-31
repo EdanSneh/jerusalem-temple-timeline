@@ -1,5 +1,150 @@
 [
   {
+    "startYear": 1001,
+    "endYear": 1099,
+    "information": "A square stronghold about 35 metres across probably rose at Jerusalem’s northwest corner in the Fatimid period. Crusaders later called it Tancred’s Tower.",
+    "sources": [
+      130
+    ],
+    "links": [
+      270
+    ]
+  },
+  {
+    "startYear": 1001,
+    "endYear": 1193,
+    "information": "The date of the Triple Gate’s closure is disputed. One account places it in the eleventh century, while another credits Saladin after 1187.",
+    "sources": [
+      190,
+      155
+    ],
+    "links": [
+      190
+    ]
+  },
+  {
+    "startYear": 1005,
+    "endYear": 1009,
+    "information": "In the early eleventh century, al-Hakim’s campaign against Christian institutions in Jerusalem destroyed the pilgrim hostel in the Muristan.",
+    "sources": [
+      196,
+      202
+    ],
+    "links": [
+      262
+    ]
+  },
+  {
+    "startYear": 1009,
+    "endYear": 1009,
+    "information": "The Fatimid caliph al-Hakim ordered the demolition of the Holy Sepulchre. Workers destroyed the tomb shrine and cut away much of the rock around the burial bench.",
+    "sources": [
+      176
+    ],
+    "links": [
+      271
+    ]
+  },
+  {
+    "startYear": 1009,
+    "endYear": 1009,
+    "information": "Al-Hakim’s demolition campaign destroyed the upper church over the traditional Tomb of Mary at Gethsemane.",
+    "sources": [
+      61
+    ],
+    "links": [
+      209
+    ]
+  },
+  {
+    "startYear": 1010,
+    "endYear": 1010,
+    "information": "Al-Hakim ordered the destruction of the Byzantine shrine to Peter’s repentance on the site of Saint Peter in Gallicantu.",
+    "sources": [
+      74
+    ],
+    "links": [
+      69
+    ]
+  },
+  {
+    "startYear": 1015,
+    "endYear": 1015,
+    "information": "An earthquake brought down the upper part of the Dome of the Rock.",
+    "sources": [
+      192
+    ],
+    "links": [
+      18
+    ]
+  },
+  {
+    "startYear": 1020,
+    "endYear": 1020,
+    "information": "The preacher al-Wasiti recorded a Muslim burial ground at Mamilla and described the religious merits of burial in Jerusalem.",
+    "sources": [
+      85
+    ],
+    "links": [
+      79
+    ]
+  },
+  {
+    "startYear": 1022,
+    "endYear": 1023,
+    "information": "The Fatimid caliph al-Zahir had the collapsed dome of the Dome of the Rock reconstructed. An interior mosaic records the restoration.",
+    "sources": [
+      192
+    ],
+    "links": [
+      272
+    ]
+  },
+  {
+    "startYear": 1023,
+    "endYear": 1023,
+    "information": "Merchants from Amalfi and Salerno obtained permission from the Fatimid caliph to rebuild the Muristan hospice, monastery and chapel.",
+    "sources": [
+      196
+    ],
+    "links": [
+      262
+    ]
+  },
+  {
+    "startYear": 1027,
+    "endYear": 1028,
+    "information": "A second Fatimid campaign repaired mosaics on the drum supporting the Dome of the Rock.",
+    "sources": [
+      192
+    ],
+    "links": [
+      273
+    ]
+  },
+  {
+    "startYear": 1027,
+    "endYear": 1028,
+    "information": "Negotiations between the Fatimid and Byzantine courts secured al-Zahir’s permission to rebuild and redecorate the Church of the Holy Sepulchre.",
+    "sources": [
+      176
+    ],
+    "links": [
+      238
+    ]
+  },
+  {
+    "startYear": 1030,
+    "endYear": 1030,
+    "information": "Fatimid builders erected the southeastern arcade of the Dome of the Rock platform around 1030, resting its arches on two marble columns and two piers.",
+    "sources": [
+      200
+    ],
+    "links": [
+      268
+    ]
+  },
+  {
     "startYear": 1033,
     "endYear": 1035,
     "information": "An earthquake destroyed much of the Al-Aqsa prayer hall in 1033. The Fatimid caliph al-Zahir rebuilt it around 1035.",
@@ -13,6 +158,72 @@
     ]
   },
   {
+    "startYear": 1033,
+    "endYear": 1033,
+    "information": "After an earthquake in 1033, builders used timber beams to strengthen the Dome of the Rock.",
+    "sources": [
+      192
+    ],
+    "links": [
+      274
+    ]
+  },
+  {
+    "startYear": 1033,
+    "endYear": 1099,
+    "information": "The Fatimids rebuilt the vaults now known as Solomon’s Stables after the earthquake of 1033. The dates bracket the earthquake and the Crusader conquest.",
+    "sources": [
+      189
+    ],
+    "links": [
+      258
+    ]
+  },
+  {
+    "startYear": 1033,
+    "endYear": 1033,
+    "information": "An earthquake destroyed much of the city wall that Empress Eudocia had built in late antiquity.",
+    "sources": [
+      130
+    ],
+    "links": [
+      275
+    ]
+  },
+  {
+    "startYear": 1033,
+    "endYear": 1099,
+    "information": "The Fatimids shortened Jerusalem’s southern defensive perimeter after the 1033 earthquake. Mount Zion and the City of David now lay outside the walls.",
+    "sources": [
+      130
+    ],
+    "links": [
+      276
+    ]
+  },
+  {
+    "startYear": 1034,
+    "endYear": 1036,
+    "information": "Al-Zahir’s Fatimid reconstruction reduced Al-Aqsa’s prayer hall from fifteen aisles to seven. A mosaic of plant forms framed its central arch.",
+    "sources": [
+      187
+    ],
+    "links": [
+      264
+    ]
+  },
+  {
+    "startYear": 1034,
+    "endYear": 1034,
+    "information": "The Fatimid caliph al-Zahir is credited with rebuilding the Single Gate east of the Triple Gate in the Haram’s southern wall.",
+    "sources": [
+      190
+    ],
+    "links": [
+      277
+    ]
+  },
+  {
     "startYear": 1042,
     "endYear": 1048,
     "information": "Byzantine emperor Constantine IX Monomachos sponsored a reconstruction of the Church of the Holy Sepulchre around 1042–1048. The rebuilt rotunda later became the western end of the Crusader church.",
@@ -22,6 +233,227 @@
     ],
     "links": [
       21
+    ]
+  },
+  {
+    "startYear": 1047,
+    "endYear": 1047,
+    "information": "Nasir Khusraw reported 280 carved marble columns at Al-Aqsa. He described stone arches above the columns and lead in the joints.",
+    "sources": [
+      187
+    ],
+    "links": [
+      264
+    ]
+  },
+  {
+    "startYear": 1065,
+    "endYear": 1065,
+    "information": "The Fatimid caliph al-Mustansir commissioned the façade of Al-Aqsa Mosque, extending work on the building decades beyond al-Zahir’s rebuilding campaign.",
+    "sources": [
+      187
+    ],
+    "links": [
+      20
+    ]
+  },
+  {
+    "startYear": 1075,
+    "endYear": 1075,
+    "information": "The Dome of the Rock underwent another Fatimid renovation around 1075, long after al-Zahir’s earthquake repairs.",
+    "sources": [
+      199
+    ],
+    "links": [
+      18
+    ]
+  },
+  {
+    "startYear": 1080,
+    "endYear": 1080,
+    "information": "A second hospital for pilgrims opened east of the older Muristan hospital, separated from it by a narrow lane.",
+    "sources": [
+      196
+    ],
+    "links": [
+      278
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1187,
+    "information": "After the First Crusade, Augustinian clergy converted the Dome of the Rock into a church called the Templum Domini. The dates bracket the first period of Crusader rule.",
+    "sources": [
+      192
+    ],
+    "links": [
+      18
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1099,
+    "information": "Crusaders turned the Dome of the Chain into a chapel commemorating James the Less, whom they associated with a fall from the Temple.",
+    "sources": [
+      197
+    ],
+    "links": [
+      265
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1099,
+    "information": "The Fatimids reinforced Jerusalem’s walls before the First Crusade’s siege. Tancred’s forces breached the defence at the northwestern corner.",
+    "sources": [
+      130
+    ],
+    "links": [
+      270
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1099,
+    "information": "The Tower of David citadel held out even after the Crusaders entered Jerusalem. The garrison surrendered in return for safe passage.",
+    "sources": [
+      138
+    ],
+    "links": [
+      279
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1149,
+    "information": "Crusader builders added a Romanesque bell tower to the Church of the Holy Sepulchre during the renovation completed under Queen Melisende.",
+    "sources": [
+      176
+    ],
+    "links": [
+      280
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1099,
+    "information": "By the First Crusade, the Muristan had separate hospitals for women and men. Agnes ran the women’s hospital and Brother Gerard oversaw the men’s.",
+    "sources": [
+      196
+    ],
+    "links": [
+      262
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1187,
+    "information": "The surviving church of Saint Mark’s Monastery is attributed to the Crusader period. The dates bracket the first Latin kingdom in Jerusalem.",
+    "sources": [
+      203
+    ],
+    "links": [
+      281
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1130,
+    "information": "By 1130, Benedictines had rebuilt the church at Mary’s Tomb and enclosed their monastery. A new southern stairway descended to the Byzantine crypt.",
+    "sources": [
+      61
+    ],
+    "links": [
+      282
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1138,
+    "information": "Crusaders built the small Church of the Paralytic on the embankment separating the two Bethesda pools, reusing the ruins of an earlier church.",
+    "sources": [
+      123
+    ],
+    "links": [
+      141
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1099,
+    "information": "The Crusader siege destroyed the synagogue behind Warren’s Gate. Its passage was subsequently sealed and converted into a reservoir known as Cistern 30.",
+    "sources": [
+      188
+    ],
+    "links": [
+      257
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1187,
+    "information": "Crusaders enlarged the entrance to the cave beneath the Dome of the Rock and cut steps into the stone. They called the chamber the Holy of Holies.",
+    "sources": [
+      193
+    ],
+    "links": [
+      283
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1187,
+    "information": "One theory attributes the vertical shaft through the ceiling of the Well of Souls to Crusader work. An alternative interpretation dates it to an ancient tomb.",
+    "sources": [
+      193
+    ],
+    "links": [
+      266
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1187,
+    "information": "The Crusaders enclosed the sacred rock with an iron railing to stop visitors from removing pieces as relics.",
+    "sources": [
+      199
+    ],
+    "links": [
+      284
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1187,
+    "information": "Crusader work on a market street and hall beside Chain Gate Street predated Khan al-Sultan. Mamluk builders later incorporated both structures into the inn.",
+    "sources": [
+      204
+    ],
+    "links": [
+      285
+    ]
+  },
+  {
+    "startYear": 1099,
+    "endYear": 1099,
+    "information": "After taking Jerusalem, Godfrey of Bouillon freed Brother Gerard and supported the reopening of the Muristan hospital for men under his direction.",
+    "sources": [
+      196
+    ],
+    "links": [
+      262
+    ]
+  },
+  {
+    "startYear": 1100,
+    "endYear": 1118,
+    "information": "The tombs of Godfrey of Bouillon and his brother Baldwin I occupied the foot of Calvary in the Church of the Holy Sepulchre. The dates mark their deaths.",
+    "sources": [
+      176,
+      205
+    ],
+    "links": [
+      286
     ]
   }
 ]

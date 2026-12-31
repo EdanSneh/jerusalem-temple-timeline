@@ -1,5 +1,508 @@
 [
   {
+    "startYear": 1,
+    "endYear": 70,
+    "information": "The Nicanor Gate linked the Court of Women with the Court of Israel in the first-century Temple. Josephus counts it among ten entrances to the inner courts.",
+    "sources": [
+      128
+    ],
+    "links": [
+      186
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 70,
+    "information": "The Court of the Gentiles served as a marketplace for pilgrims in the late Second Temple period. Vendors sold sacrificial animals, and money changers exchanged currency there.",
+    "sources": [
+      128
+    ],
+    "links": [
+      6
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 70,
+    "information": "Broad southern stairs with shallow risers and uneven tread depths slowed the ascent to the Temple Mount. More of the approach to the Double Gate survives than the stairs to the Triple Gate.",
+    "sources": [
+      153
+    ],
+    "links": [
+      197
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 70,
+    "information": "At the Royal Stoa’s southwest corner a trumpeter signalled the Sabbath and festivals across Jerusalem. An inscribed coping stone fell to the street below.",
+    "sources": [
+      154,
+      160
+    ],
+    "links": [
+      198
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 70,
+    "information": "A courtyard, kitchen and ritual bath shared the ground floor of the Burnt House. Clay ovens sunk into earth floors suggest part of the building served as a workshop.",
+    "sources": [
+      161
+    ],
+    "links": [
+      199
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 100,
+    "information": "The Kidron Valley monument known as Absalom’s Tomb belongs to the first century CE. Workers carved its lower block from bedrock and assembled a circular drum and curved conical roof above it.",
+    "sources": [
+      162
+    ],
+    "links": [
+      200
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 100,
+    "information": "The south entrance of Absalom’s Tomb sits high above ground. An internal stair descends into a square burial room with arched recesses on two sides.",
+    "sources": [
+      162
+    ],
+    "links": [
+      201
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 100,
+    "information": "The so-called Tomb of Zechariah combines Ionic columns with a pyramid carved from one rock. Sculptors finished its western face much more thoroughly than the other sides. Some scholars date it to the first century CE.",
+    "sources": [
+      163
+    ],
+    "links": [
+      202,
+      203
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 100,
+    "information": "The Tombs of the Kings are usually associated with Queen Helena of Adiabene’s family. Jean-Baptiste Humbert proposes Agrippa I as the original patron of this first-century complex.",
+    "sources": [
+      81
+    ],
+    "links": [
+      75
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 100,
+    "information": "A monumental stair beside channels and cisterns descends to the sunken courtyard at the Tombs of the Kings. A carved grape cluster marks the middle of the entrance frieze.",
+    "sources": [
+      81
+    ],
+    "links": [
+      204,
+      205
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 100,
+    "information": "The Tombs of the Kings combined two burial traditions in eight chambers. Narrow shafts cut into the walls stood alongside Roman-style arched burial recesses.",
+    "sources": [
+      81
+    ],
+    "links": [
+      206
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 100,
+    "information": "Builders converted a quarry into the forecourt of the Tombs of the Sanhedrin. The first-century complex contains 63 burial spaces. The identity of those interred remains unknown.",
+    "sources": [
+      164
+    ],
+    "links": [
+      207,
+      208
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 100,
+    "information": "Bellarmino Bagatti interpreted the site of Mary’s Tomb in Gethsemane as a three-chambered cemetery of the first century CE. The proposed date remains uncertain.",
+    "sources": [
+      61
+    ],
+    "links": [
+      209
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 70,
+    "information": "Accounts of the royal family of Adiabene place residences of Queen Helena and Monobaz in the lower City of David. Identifications of individual buildings are uncertain.",
+    "sources": [
+      136
+    ],
+    "links": [
+      126
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 70,
+    "information": "An inscription on an ossuary from Mount Scopus supports the tradition that Nicanor of Alexandria provided bronze doors for the Jerusalem Temple.",
+    "sources": [
+      165
+    ],
+    "links": [
+      210,
+      186
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 70,
+    "information": "Warning tablets along the Second Temple’s inner barrier barred non-Jews from passing farther. Traces of red paint on one fragment show how its letters were made visible.",
+    "sources": [
+      166
+    ],
+    "links": [
+      211,
+      212
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 70,
+    "information": "In the late Second Temple period, families cut burial chambers into the steep limestone above the meeting of the Hinnom and Kidron valleys at Akeldama.",
+    "sources": [
+      167
+    ],
+    "links": [
+      213
+    ]
+  },
+  {
+    "startYear": 1,
+    "endYear": 100,
+    "information": "The Tomb of the Shroud at Akeldama preserves rare evidence for burial in a textile wrapping in first-century Jerusalem.",
+    "sources": [
+      167
+    ],
+    "links": [
+      214
+    ]
+  },
+  {
+    "startYear": 6,
+    "endYear": 66,
+    "information": "With the institution of direct Roman government in Judaea, Herod’s palace became the governors’ residence during visits to Jerusalem.",
+    "sources": [
+      151
+    ],
+    "links": [
+      184
+    ]
+  },
+  {
+    "startYear": 17,
+    "endYear": 50,
+    "information": "West of Wilson’s Arch a public banqueting suite flanked a fountain with two reception rooms. A coin in the paving bed puts the earliest possible construction in 17 CE.",
+    "sources": [
+      144
+    ],
+    "links": [
+      215
+    ]
+  },
+  {
+    "startYear": 17,
+    "endYear": 50,
+    "information": "To build the banqueting complex west of Wilson’s Arch, engineers lowered an earlier wall and diverted an upper drain into a deeper one through a vertical shaft.",
+    "sources": [
+      144
+    ],
+    "links": [
+      174,
+      216
+    ]
+  },
+  {
+    "startYear": 17,
+    "endYear": 50,
+    "information": "The fountain hall west of Wilson’s Arch had closely fitted limestone slabs. A low rail and channel apparently kept the water from spreading across the floor.",
+    "sources": [
+      144
+    ],
+    "links": [
+      216,
+      215
+    ]
+  },
+  {
+    "startYear": 18,
+    "endYear": 70,
+    "information": "Coins from 17–18 CE suggest Robinson’s Arch and adjoining Western Wall masonry were finished after Herod’s death. The arch carried a staircase 17 metres above the valley street.",
+    "sources": [
+      168
+    ],
+    "links": [
+      217,
+      218
+    ]
+  },
+  {
+    "startYear": 18,
+    "endYear": 70,
+    "information": "Smaller arches continued the staircase from Robinson’s Arch across the slope. Recovered gate fragments suggest a five-metre-wide entry at its summit.",
+    "sources": [
+      168
+    ],
+    "links": [
+      218,
+      219
+    ]
+  },
+  {
+    "startYear": 18,
+    "endYear": 70,
+    "information": "Four openings in the pier supporting Robinson’s Arch probably housed shops beside the street. Small relieving arches above the lintels diverted the weight of the staircase.",
+    "sources": [
+      168
+    ],
+    "links": [
+      219
+    ]
+  },
+  {
+    "startYear": 26,
+    "endYear": 36,
+    "information": "Pontius Pilate is credited with a 39-kilometre conduit from Arrub to the reservoirs serving Jerusalem. Paying for the work from the Temple treasury provoked opposition.",
+    "sources": [
+      139
+    ],
+    "links": [
+      220
+    ]
+  },
+  {
+    "startYear": 30,
+    "endYear": 70,
+    "information": "A coin of 30–31 CE beneath the paving gives an earliest date for the monumental street from Siloam to the Temple Mount. Its course climbed some 600 metres in pairs of steps separated by landings.",
+    "sources": [
+      169
+    ],
+    "links": [
+      221,
+      222
+    ]
+  },
+  {
+    "startYear": 30,
+    "endYear": 60,
+    "information": "Under the Roman governors, builders approximately doubled the width of the bridge at Wilson’s Arch. Its deck accommodated both a road and a water conduit.",
+    "sources": [
+      142,
+      152
+    ],
+    "links": [
+      170,
+      223
+    ]
+  },
+  {
+    "startYear": 30,
+    "endYear": 70,
+    "information": "Shops at the foot of the Western Wall served the stepped street from Siloam. At the southwest corner pedestrians could turn toward the Huldah Gates or climb to the Royal Stoa.",
+    "sources": [
+      136,
+      169
+    ],
+    "links": [
+      222
+    ]
+  },
+  {
+    "startYear": 30,
+    "endYear": 70,
+    "information": "The street below the Western Wall ran north toward a square close to the Antonia Fortress. Prepared paving stones suggest work on the road was still unfinished when the city fell.",
+    "sources": [
+      136
+    ],
+    "links": [
+      221,
+      161
+    ]
+  },
+  {
+    "startYear": 30,
+    "endYear": 31,
+    "information": "The entrance to Jason’s Tomb was blocked around 30–31 CE. Coins show the complex remained accessible well beyond the Hasmonean era.",
+    "sources": [
+      140
+    ],
+    "links": [
+      166
+    ]
+  },
+  {
+    "startYear": 35,
+    "endYear": 70,
+    "information": "Renovations west of Wilson’s Arch shut down the banquet fountain and divided the public hall into three rooms. Vaults covered the rooms during or soon after the conversion.",
+    "sources": [
+      144
+    ],
+    "links": [
+      224
+    ]
+  },
+  {
+    "startYear": 35,
+    "endYear": 70,
+    "information": "In the western banquet room near Wilson’s Arch, workers removed the floor and constructed a stepped plastered pool, probably a ritual bath. It connected to two older vaulted passages.",
+    "sources": [
+      144
+    ],
+    "links": [
+      224
+    ]
+  },
+  {
+    "startYear": 35,
+    "endYear": 70,
+    "information": "Builders repaired the paving by the old fountain near Wilson’s Arch with salvaged architectural stone. Reused coping fragments suggest that other monumental buildings had already been dismantled.",
+    "sources": [
+      144
+    ],
+    "links": [
+      216,
+      224
+    ]
+  },
+  {
+    "startYear": 40,
+    "endYear": 60,
+    "information": "A rectangular courtyard on Mount Scopus linked the two Nicanor burial caves around the middle of the first century. The larger cave contained four halls with stone fittings at the doorways.",
+    "sources": [
+      165
+    ],
+    "links": [
+      225,
+      210
+    ]
+  },
+  {
+    "startYear": 41,
+    "endYear": 44,
+    "information": "Agrippa I’s northern wall project brought the Bethesda baths within the expanded boundaries of Jerusalem.",
+    "sources": [
+      123
+    ],
+    "links": [
+      152
+    ]
+  },
+  {
+    "startYear": 41,
+    "endYear": 44,
+    "information": "Agrippa I began foundations for Jerusalem’s Third Wall. Josephus says the king halted the project for fear that Claudius would see the fortification as a challenge.",
+    "sources": [
+      136,
+      130
+    ],
+    "links": [
+      8
+    ]
+  },
+  {
+    "startYear": 41,
+    "endYear": 70,
+    "information": "Kloner and Zissu suggest the Tomb of Simeon the Just received bones relocated when the Third Wall enclosed older burial grounds. The chamber lacks the narrow niches typical of many contemporary tombs.",
+    "sources": [
+      170
+    ],
+    "links": [
+      226
+    ]
+  },
+  {
+    "startYear": 66,
+    "endYear": 66,
+    "information": "Jewish rebels set fire to the former royal palace on the Western Hill at the outbreak of the revolt. Parts of the defensive towers survived.",
+    "sources": [
+      151
+    ],
+    "links": [
+      184
+    ]
+  },
+  {
+    "startYear": 66,
+    "endYear": 73,
+    "information": "The first revolt against Rome disrupted Jerusalem’s long-distance water system. The aqueduct bringing water from Arrub to Solomon’s Pools was destroyed during the war.",
+    "sources": [
+      139
+    ],
+    "links": [
+      220
+    ]
+  },
+  {
+    "startYear": 66,
+    "endYear": 70,
+    "information": "The rebels completed the Third Wall in haste after the outbreak of war with Rome. The final defences were less imposing than Agrippa’s original scheme.",
+    "sources": [
+      130,
+      136
+    ],
+    "links": [
+      8
+    ]
+  },
+  {
+    "startYear": 66,
+    "endYear": 66,
+    "information": "After taking money from the Temple treasury, the Roman governor Gessius Florus ordered troops to sack the Upper Agora during protests in Jerusalem.",
+    "sources": [
+      136
+    ],
+    "links": [
+      8
+    ]
+  },
+  {
+    "startYear": 66,
+    "endYear": 66,
+    "information": "Roman forces under Cestius Gallus burned Bezetha, Jerusalem’s northern suburb, before withdrawing from the city.",
+    "sources": [
+      136
+    ],
+    "links": [
+      8
+    ]
+  },
+  {
+    "startYear": 69,
+    "endYear": 70,
+    "information": "Fighting among the factions defending Jerusalem destroyed food stores before the Roman siege, reducing the provisions available inside the walls.",
+    "sources": [
+      136
+    ],
+    "links": [
+      8
+    ]
+  },
+  {
     "startYear": 70,
     "endYear": 70,
     "information": "Roman troops under Titus destroyed the Second Temple during the siege of Jerusalem. The model in the photograph shows the complex before the siege.",
@@ -9,6 +512,245 @@
     ],
     "links": [
       6
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "The Lower Pool of Siloam went out of service with the Roman conquest. Coins left on its north terrace include one from the fourth year of the revolt, just before the pool was buried.",
+    "sources": [
+      121
+    ],
+    "links": [
+      135
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "Robinson’s Arch fell during the Roman siege. One theory credits the defenders with cutting off this approach to the Temple platform, though Roman demolition is also possible.",
+    "sources": [
+      168
+    ],
+    "links": [
+      217
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "Roman troops burned the Royal Stoa during the sack of Jerusalem. Part of the former basilica’s footprint now lies beneath Al-Aqsa.",
+    "sources": [
+      154
+    ],
+    "links": [
+      191
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "The Antonia Fortress became one of the defenders’ last strongholds during the Roman siege of Jerusalem.",
+    "sources": [
+      150
+    ],
+    "links": [
+      161
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "Roman troops retained the western citadel towers after taking Jerusalem and used the area for barracks. The Tenth Legion established its camp on the Western Hill.",
+    "sources": [
+      138,
+      151,
+      171
+    ],
+    "links": [
+      227,
+      185
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "Fire brought down the roof at the Palatial Mansion in the Upper City. Charred beams landed on the mosaic paving near its reception hall.",
+    "sources": [
+      146
+    ],
+    "links": [
+      176,
+      178
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "Fire engulfed the Burnt House in September during the Roman capture of the Upper City. An inscribed weight found in the ruins connects the house with the priestly Katros family.",
+    "sources": [
+      161
+    ],
+    "links": [
+      228,
+      229
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "Titus established a Roman camp on Mount Scopus before Passover. The first attacks focused on the northern defences, where steep valleys offered less protection.",
+    "sources": [
+      136
+    ],
+    "links": [
+      8
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "The Romans broke through Jerusalem’s Third and Second Walls in spring, opening the northern quarters before attacking the Temple enclosure.",
+    "sources": [
+      136,
+      130
+    ],
+    "links": [
+      8
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "John of Gischala’s defenders dug beneath Roman siege ramps at the Antonia and burned the supporting timbers. The earthworks collapsed, forcing the attackers to rebuild.",
+    "sources": [
+      172
+    ],
+    "links": [
+      230
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "According to Josephus the Roman army isolated Jerusalem with a barrier roughly seven kilometres long and thirteen forts, closing the routes by which people and provisions could pass.",
+    "sources": [
+      172
+    ],
+    "links": [
+      230
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "Once the Antonia fell, Titus ordered its foundations removed to clear a passage for Roman troops toward the Temple enclosure.",
+    "sources": [
+      172
+    ],
+    "links": [
+      161
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "Defenders set the northwest Temple portico alight to cut the link with the Antonia. Roman forces burned the neighbouring portico two days later.",
+    "sources": [
+      172
+    ],
+    "links": [
+      231
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "Jerusalem’s defenders reportedly raised a tower above the southwest corner of the Temple where priests had signalled the Sabbath. The height gave them a position overlooking the Roman troops.",
+    "sources": [
+      131
+    ],
+    "links": [
+      232
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "The Roman assault on the Lower City burned the civic archives and council chamber. Fire spread through the Ophel toward the palace of Helena of Adiabene.",
+    "sources": [
+      172
+    ],
+    "links": [
+      233
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "A mansion in the Givati excavations collapsed onto its vaulted cellars. Concealed openings in the basement walls suggest attempts to escape. Excavators tentatively associate the building with Adiabene royalty.",
+    "sources": [
+      172
+    ],
+    "links": [
+      134
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "Jerusalem’s Upper City resisted after the Temple fell. Roman engineers spent eighteen days preparing the final siege works, with ramps on the northwest and northeast.",
+    "sources": [
+      172
+    ],
+    "links": [
+      230
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "Roman soldiers apparently broke paving slabs over Jerusalem’s drains while searching for survivors. Accounts of the siege describe defenders using these underground passages as places of refuge.",
+    "sources": [
+      172
+    ],
+    "links": [
+      159,
+      221
+    ]
+  },
+  {
+    "startYear": 70,
+    "endYear": 70,
+    "information": "The upper courses of the Western Wall appear to have been dismantled in sequence after the Roman victory. Heavy ashlars fell onto the paved street west of the enclosure.",
+    "sources": [
+      172
+    ],
+    "links": [
+      234
+    ]
+  },
+  {
+    "startYear": 79,
+    "endYear": 81,
+    "information": "A piece of parapet from Robinson’s Arch became a Roman milestone bearing the names of Vespasian and Titus. Ronny Reich dates its reuse to Titus’s reign.",
+    "sources": [
+      172
+    ],
+    "links": [
+      217
+    ]
+  },
+  {
+    "startYear": 95,
+    "endYear": 135,
+    "information": "Mortar dates the construction of an unfinished auditorium beneath Wilson’s Arch to about 95–135 CE. The Bar Kokhba revolt or Hadrian’s death may explain why work stopped.",
+    "sources": [
+      142,
+      152
+    ],
+    "links": [
+      170
     ]
   }
 ]

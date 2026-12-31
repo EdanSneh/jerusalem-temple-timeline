@@ -1,5 +1,207 @@
 [
   {
+    "startYear": 1401,
+    "endYear": 1500,
+    "information": "During the fifteenth century, the former Church of Saint Anne housed the prestigious Salahiyya college. Its students included the Jerusalem historian Mujir al-Din.",
+    "sources": [
+      209
+    ],
+    "links": [
+      359
+    ]
+  },
+  {
+    "startYear": 1401,
+    "endYear": 1500,
+    "information": "By the fifteenth century, Mujir al-Din described Khan al-Sultan as a market, documenting a commercial use alongside its role as a travellers’ inn.",
+    "sources": [
+      249
+    ],
+    "links": [
+      285
+    ]
+  },
+  {
+    "startYear": 1401,
+    "endYear": 1500,
+    "information": "Mujir al-Din counted Chain Gate Street among Jerusalem’s major markets and described groups of shops organised by the kinds of goods they sold.",
+    "sources": [
+      249
+    ],
+    "links": [
+      356
+    ]
+  },
+  {
+    "startYear": 1412,
+    "endYear": 1421,
+    "information": "During Sultan al-Muayyad Shaykh’s reign, the official Abd al-Basit endowed the Basitiyya school east of the Gate of Darkness.",
+    "sources": [
+      261
+    ],
+    "links": [
+      360
+    ]
+  },
+  {
+    "startYear": 1417,
+    "endYear": 1418,
+    "information": "Accounts place the construction of the Salahiyya lodge’s minaret north of the Holy Sepulchre around 1417–1418.",
+    "sources": [
+      217,
+      225
+    ],
+    "links": [
+      303
+    ]
+  },
+  {
+    "startYear": 1429,
+    "endYear": 1429,
+    "information": "According to the pilgrim Felix Fabri, Sultan Barsbay converted the lower chamber of David’s Tomb into a mosque, taking over part of the Franciscan complex.",
+    "sources": [
+      77
+    ],
+    "links": [
+      71
+    ]
+  },
+  {
+    "startYear": 1436,
+    "endYear": 1437,
+    "information": "Isfahan Shah Khatun endowed the Uthmaniyya madrasa on the western edge of the Haram with income from ten Anatolian villages. Jerusalem was still under Mamluk rule.",
+    "sources": [
+      262
+    ],
+    "links": [
+      361
+    ]
+  },
+  {
+    "startYear": 1436,
+    "endYear": 1437,
+    "information": "The Uthmaniyya inscription commemorates its founder’s death and credits Khawaja Jami with completing the school later in the same Islamic year. The founder was buried there.",
+    "sources": [
+      262
+    ],
+    "links": [
+      362
+    ]
+  },
+  {
+    "startYear": 1447,
+    "endYear": 1447,
+    "information": "The western side of the Dome of the Rock’s dome needed rebuilding after severe damage in 1447. Lightning is one possible explanation.",
+    "sources": [
+      192
+    ],
+    "links": [
+      18
+    ]
+  },
+  {
+    "startYear": 1455,
+    "endYear": 1455,
+    "information": "Sultan Inal commissioned the original drinking fountain at the site later occupied by the Fountain of Qaytbay.",
+    "sources": [
+      263,
+      33
+    ],
+    "links": [
+      30
+    ]
+  },
+  {
+    "startYear": 1457,
+    "endYear": 1457,
+    "information": "An earthquake probably brought down the medieval hospital in the Muristan. Portions of the ruined complex later accommodated stables and market stalls.",
+    "sources": [
+      213
+    ],
+    "links": [
+      302
+    ]
+  },
+  {
+    "startYear": 1458,
+    "endYear": 1465,
+    "information": "The Mosque of Omar’s fifteen-metre minaret stood by 1465. One proposed construction window places it after the earthquake of 1458.",
+    "sources": [
+      225
+    ],
+    "links": [
+      314
+    ]
+  },
+  {
+    "startYear": 1465,
+    "endYear": 1465,
+    "information": "Sultan Khushqadam began building a school on the site where Qaytbay later commissioned the Ashrafiyya madrasa.",
+    "sources": [
+      264,
+      32
+    ],
+    "links": [
+      363
+    ]
+  },
+  {
+    "startYear": 1471,
+    "endYear": 1472,
+    "information": "The Syriac Orthodox patriarch purchased Saint Mark’s Monastery from the Coptic Orthodox Church as pilgrimage from Tur Abdin increased.",
+    "sources": [
+      203
+    ],
+    "links": [
+      281
+    ]
+  },
+  {
+    "startYear": 1472,
+    "endYear": 1473,
+    "information": "Jerusalem’s governor Nasir al-Din al-Nashashibi supervised the three-arched southwestern entrance to the Dome of the Rock platform during Qaytbay’s reign.",
+    "sources": [
+      200,
+      265
+    ],
+    "links": [
+      268
+    ]
+  },
+  {
+    "startYear": 1472,
+    "endYear": 1473,
+    "information": "Qaytbay’s broad stairway up to the southwestern arcade of the Dome of the Rock replaced a narrow vaulted passage nicknamed the Lane of Kissing.",
+    "sources": [
+      265
+    ],
+    "links": [
+      268
+    ]
+  },
+  {
+    "startYear": 1472,
+    "endYear": 1473,
+    "information": "The southwestern arcade’s southern pier leaned against the Grammarians’ Dome. Its unsupported northern pier had to be wider to resist sideways thrust.",
+    "sources": [
+      265
+    ],
+    "links": [
+      268
+    ]
+  },
+  {
+    "startYear": 1474,
+    "endYear": 1475,
+    "information": "An attack destroyed the Ramban Synagogue in 1474. The Jewish community rebuilt it the following year.",
+    "sources": [
+      239
+    ],
+    "links": [
+      326
+    ]
+  },
+  {
     "startYear": 1475,
     "endYear": 1482,
     "information": "In 1475 Mamluk sultan Qaytbay ordered the demolition and rebuilding of the Ashrafiyya madrasa. The replacement, dated 1482, extends over the western wall of the Haram al-Sharif.",
@@ -11,6 +213,51 @@
     ]
   },
   {
+    "startYear": 1478,
+    "endYear": 1478,
+    "information": "Qaytbay assigned a quarter of the income from the village of Mulabbis to support two foundations, Jerusalem’s Ashrafiyya madrasa and a mosque in Gaza.",
+    "sources": [
+      264
+    ],
+    "links": [
+      363
+    ]
+  },
+  {
+    "startYear": 1480,
+    "endYear": 1482,
+    "information": "For the new Ashrafiyya madrasa, Qaytbay brought craftsmen from Cairo. A Coptic architect is believed to have led the team.",
+    "sources": [
+      264,
+      32
+    ],
+    "links": [
+      364
+    ]
+  },
+  {
+    "startYear": 1480,
+    "endYear": 1482,
+    "information": "The Ashrafiyya madrasa’s entrance combined a fan vault of alternating red and white stone with glazed tiles set into the carved half-dome over the door.",
+    "sources": [
+      32
+    ],
+    "links": [
+      364
+    ]
+  },
+  {
+    "startYear": 1481,
+    "endYear": 1481,
+    "information": "Meshullam of Volterra described a Jewish mourning route that linked Mount Zion with the Mount of Olives by way of the Kidron Valley.",
+    "sources": [
+      266
+    ],
+    "links": [
+      365
+    ]
+  },
+  {
     "startYear": 1482,
     "endYear": 1482,
     "information": "Mamluk sultan Qaytbay rebuilt an earlier fountain as an extension of the Ashrafiyya madrasa. The Fountain of Qaytbay bears a 1482 foundation inscription and has a carved dome above alternating courses of red and yellow stone.",
@@ -19,6 +266,51 @@
     ],
     "links": [
       30
+    ]
+  },
+  {
+    "startYear": 1482,
+    "endYear": 1482,
+    "information": "Masons at the Fountain of Qaytbay used small pyramidal supports to turn its square base into an octagon and then a twelve-sided drum beneath the dome.",
+    "sources": [
+      33,
+      267
+    ],
+    "links": [
+      30
+    ]
+  },
+  {
+    "startYear": 1488,
+    "endYear": 1488,
+    "information": "Obadiah of Bertinoro described the Jewish Quarter synagogue in 1488 without identifying it with Nachmanides, an important clue in the debate over its origins.",
+    "sources": [
+      239
+    ],
+    "links": [
+      326
+    ]
+  },
+  {
+    "startYear": 1495,
+    "endYear": 1495,
+    "information": "Mujir al-Din’s description of Jerusalem identified the Armenian monastery by the name of its church, Saint James, shortly before Ottoman rule.",
+    "sources": [
+      218
+    ],
+    "links": [
+      366
+    ]
+  },
+  {
+    "startYear": 1496,
+    "endYear": 1496,
+    "information": "An earthquake destroyed much of the Ashrafiyya madrasa’s upper floor, only fourteen years after Qaytbay’s rebuilding.",
+    "sources": [
+      264
+    ],
+    "links": [
+      363
     ]
   }
 ]

@@ -1,5 +1,61 @@
 [
   {
+    "startYear": 701,
+    "endYear": 750,
+    "information": "Umayyad masons are credited with four courses of smaller dressed blocks above the massive ancient stones of the Western Wall.",
+    "sources": [
+      157,
+      194
+    ],
+    "links": [
+      7
+    ]
+  },
+  {
+    "startYear": 701,
+    "endYear": 733,
+    "information": "Early eighth-century builders levelled ground along the south and southwest sides of the Haram for a group of four or five monumental Umayyad buildings. Archaeologists think construction may have stopped before completion.",
+    "sources": [
+      195
+    ],
+    "links": [
+      261
+    ]
+  },
+  {
+    "startYear": 701,
+    "endYear": 733,
+    "information": "The Umayyad complex below the Haram opened west onto the Eastern Cardo. Restored gateways and a bridge linked its internal streets to the elevated sanctuary.",
+    "sources": [
+      195
+    ],
+    "links": [
+      261
+    ]
+  },
+  {
+    "startYear": 701,
+    "endYear": 733,
+    "information": "Builders of the Umayyad complex below the southern wall reused blocks and carved architectural elements from older monuments. Some may have come from dismantled churches.",
+    "sources": [
+      195
+    ],
+    "links": [
+      261
+    ]
+  },
+  {
+    "startYear": 708,
+    "endYear": 711,
+    "information": "Letters preserved in the Aphrodito papyri describe Egyptian craftsmen and labourers sent to build Al-Aqsa. Their assignments lasted six months to a year.",
+    "sources": [
+      187
+    ],
+    "links": [
+      20
+    ]
+  },
+  {
     "startYear": 709,
     "endYear": 715,
     "information": "Under the Umayyad caliph al-Walid I, builders carried out a major phase of work on the Al-Aqsa prayer hall at the southern end of the enclosure. The photograph shows the later building.",
@@ -12,6 +68,39 @@
     ]
   },
   {
+    "startYear": 713,
+    "endYear": 714,
+    "information": "Earthquakes damaged the east side of the Umayyad Al-Aqsa Mosque. Accounts say that al-Walid ordered repairs financed with gold from the Dome of the Rock.",
+    "sources": [
+      187
+    ],
+    "links": [
+      20
+    ]
+  },
+  {
+    "startYear": 746,
+    "endYear": 746,
+    "information": "A major earthquake damaged the Church of the Holy Sepulchre while the early basilica still stood.",
+    "sources": [
+      176
+    ],
+    "links": [
+      242
+    ]
+  },
+  {
+    "startYear": 746,
+    "endYear": 746,
+    "information": "An earthquake destroyed the Byzantine basilica at Gethsemane beneath today’s Church of All Nations.",
+    "sources": [
+      65
+    ],
+    "links": [
+      48
+    ]
+  },
+  {
     "startYear": 759,
     "endYear": 775,
     "information": "After an earthquake damaged Al-Aqsa, the Abbasid caliphs al-Mansur and al-Mahdi sponsored successive rebuilding campaigns around 759 and 775. Al-Mahdi’s hall had a raised central aisle and seven aisles on each side. The photograph shows the later mosque.",
@@ -21,6 +110,17 @@
     ],
     "links": [
       20
+    ]
+  },
+  {
+    "startYear": 800,
+    "endYear": 800,
+    "information": "An account of the Muristan credits Charlemagne with expanding the pilgrim hostel and adding a library around 800.",
+    "sources": [
+      196
+    ],
+    "links": [
+      262
     ]
   }
 ]
