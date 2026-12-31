@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { shrineTerrace } from '../data/jerusalem-2026.js';
 import { ashlarTexture, pavedSurface, pavingTexture } from '../core/stone-textures.js';
-import { pointsFrom } from './site-plan.js';
+import { pointsFrom, qibliSite } from './site-plan.js';
 import { createRockShrine } from './rock-shrine.js';
 
 export function createLaterTempleMount(builder) {
@@ -65,8 +65,8 @@ export function createLaterTempleMount(builder) {
 
   // The later Qibli prayer hall has a gray dome and north-facing arcaded porch.
   const qibli = new THREE.Group();
-  qibli.position.set(-28.6, 0, 174.2);
-  qibli.rotation.y = 0.17;
+  qibli.position.set(qibliSite.x, 0, qibliSite.z);
+  qibli.rotation.y = qibliSite.heading;
   group.add(qibli);
   flushParts();
   use(qibli);

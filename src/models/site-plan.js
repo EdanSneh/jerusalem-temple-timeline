@@ -9,6 +9,12 @@ export function pointsFrom(flat) {
 }
 
 export const templeMountOutline = pointsFrom(compoundOutline);
+export const templeMountDeckY = 0.057;
+
+// Keep the different-period reconstructions on the same sites.
+export const rockShrineSite = { x: -56, z: -33 };
+export const qibliSite = { x: -28.6, z: 174.2, heading: 0.17 };
+
 export function inside(x, z, outline) {
   let hits = 0;
   for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {

@@ -1,19 +1,13 @@
 import * as THREE from 'three';
-import { siteAxis as shrineZ } from '../core/background.js';
-import { isOnTempleMount } from './site-plan.js';
+import { qibliSite, rockShrineSite, templeMountDeckY } from './site-plan.js';
 
-const shrineX = -56;
-const mosqueX = -28.6;
-const mosqueNorth = 133;
-const mosqueSouth = 197;
-const mosqueZ = (mosqueNorth + mosqueSouth) / 2;
-const mosqueWidth = 66;
-export { shrineX, mosqueX, mosqueZ };
+const { x: shrineX, z: shrineZ } = rockShrineSite;
 
 export function createDome(builder, createPeople) {
-  const { use, material, random, slab, box, pave, part, column, cylinder, boxBetween, solid, flushParts,
+  const { use, material, random, slab, box, part, column, cylinder, boxBetween, solid, flushParts,
     unitBox, fragment, head, marble, mosaicGold, scaffoldWood } = builder;
   const group = new THREE.Group();
+  group.name = 'Umayyad Temple Mount buildings';
   use(group);
   // The Umayyad shrine: a low octagon and ambulatory roof around a circular drum.
   const paleMarble = material(0xefe3cb);
@@ -33,14 +27,16 @@ export function createDome(builder, createPeople) {
   archShape.closePath();
   const archGeometry = new THREE.ShapeGeometry(archShape, 12);
   const sections = [];
-  function buildLayer(bottom, top, start, finish, normal) {
+  function buildLayer(parent, bottom, top, start, finish, normal) {
     const layer = new THREE.Group();
-    group.add(layer);
+    parent.add(layer);
     sections.push({ layer, bottom, top, start, finish, normal });
     use(layer);
   }
   function buildInPlace({ layer, bottom, top, start, finish, normal = new THREE.Vector3(0, -1, 0) }) {
-    const plane = new THREE.Plane(normal, top);
+    layer.updateWorldMatrix(true, false);
+    const frame = layer.matrixWorld.clone();
+    const plane = new THREE.Plane();
     const materials = new Map();
     layer.traverse(mesh => {
       if (!mesh.isMesh) return;
@@ -58,7 +54,8 @@ export function createDome(builder, createPeople) {
       finish,
       reveal(progress) {
         layer.visible = progress > 0;
-        plane.constant = THREE.MathUtils.lerp(bottom, top, progress);
+        // The renderer clips in world space. Keep the reveal aligned to the building.
+        plane.set(normal, THREE.MathUtils.lerp(bottom, top, progress)).applyMatrix4(frame);
       },
     };
   }
@@ -69,46 +66,22 @@ export function createDome(builder, createPeople) {
     });
   }
 
-  // Work paths and worn patches lie on top of the shared esplanade.
-  const slabWidth = 8.6;
-  const slabDepth = 6.4;
-  function layStone(x, z) {
-    const workApron = x > -43 && x < 8 && z > -25 && z < 13;
-    const mosqueFootprint = Math.abs(x - mosqueX) < mosqueWidth / 2 && z > mosqueNorth && z < mosqueSouth;
-    if (workApron || mosqueFootprint) return false;
-    for (const dx of [-slabWidth / 2, slabWidth / 2]) {
-      for (const dz of [-slabDepth / 2, slabDepth / 2]) {
-        if (!isOnTempleMount(x + dx, z + dz)) return false;
-      }
-    }
-    const atShrine = Math.hypot(x - shrineX, z - shrineZ) < 47;
-    const onPath = Math.abs(z - shrineZ) < 12 || Math.abs(x - shrineX) < 9;
-    const weathering = Math.sin(x * 0.28 + z * 0.19) * Math.cos(z * 0.31 - x * 0.08);
-    return atShrine || onPath || weathering > -0.24;
-  }
-  pave(-127, 122, -196, 215, 0.085, {
-    width: slabWidth,
-    depth: slabDepth,
-    gap: 0.26,
-    surface: material(0xc6b193),
-    keep: layStone,
-    tint: (x, z) => 0.78 + 0.22 * (Math.sin(x * 0.58 + z * 0.71) + 1) / 2,
-  });
+  // Keep the construction materials on the shared esplanade.
   for (let i = 0; i < 22; i++) {
     const x = -21 + random() * 20;
     const z = -18 + random() * 12;
-    box(i % 3 ? marble : scaffoldWood, x, 0.47, z, 1.2 + random() * 2.8, 0.75, 0.7, random());
+    box(i % 3 ? marble : scaffoldWood, x, templeMountDeckY + 0.37, z, 1.2 + random() * 2.8, 0.75, 0.7, random());
   }
   flushParts();
 
-  buildLayer(0, 5.1, 0.63, 1.42);
+  buildLayer(group, 0, 5.1, 0.63, 1.42);
   for (let step = 0; step < 4; step++) {
     slab(octagon(31.4 - step * 0.75), (step + 1) * 0.55, 0.56, step % 2 ? marble : paleMarble);
   }
   part(fragment, centerStone, shrineX, 2.2, shrineZ, 13.5, 3.5, 10.2, 0.2);
   flushParts();
 
-  buildLayer(2.2, 15.45, 1.44, 3.16);
+  buildLayer(group, 2.2, 15.45, 1.44, 3.16);
   const outline = octagon(29);
   outline.forEach((a, i) => {
     const b = outline[(i + 1) % 8];
@@ -167,9 +140,9 @@ export function createDome(builder, createPeople) {
   flushParts();
 
   // The ambulatory roof spans the finished walls and inner supports.
-  buildLayer(11.95, 16.2, 3.18, 4.09);
+  buildLayer(group, 11.95, 16.2, 3.18, 4.09);
   solid(new THREE.CylinderGeometry(12.2, 29.15, 4.1, 8), ambulatoryRoof, shrineX, 14.05, shrineZ, Math.PI / 8);
-  buildLayer(15.16, 23.93, 3.94, 5.17);
+  buildLayer(group, 15.16, 23.93, 3.94, 5.17);
   solid(new THREE.CylinderGeometry(11.25, 11.25, 8.4, 64), mosaicGreen, shrineX, 19.45, shrineZ);
   cylinder(mosaicGold, shrineX, 16.57, shrineZ, 22.75, 0.53);
   cylinder(paleMarble, shrineX, 23.06, shrineZ, 23.05, 0.45);
@@ -184,7 +157,7 @@ export function createDome(builder, createPeople) {
   flushParts();
 
   // The frame rises from the completed drum before it receives its covering.
-  buildLayer(23.8, 36.55, 5.18, 6.45);
+  buildLayer(group, 23.8, 36.55, 5.18, 6.45);
   const domeProfile = Array.from({ length: 24 }, (_, i) => {
     const angle = i / 23 * Math.PI / 2;
     return new THREE.Vector2(11.72 * Math.cos(angle), 12.6 * Math.sin(angle));
@@ -196,7 +169,7 @@ export function createDome(builder, createPeople) {
     solid(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line), 20, 0.055, 4, false),
       roofSeam, shrineX, 23.84, shrineZ);
   }
-  buildLayer(23.8, 38.8, 6.06, 7.92);
+  buildLayer(group, 23.8, 38.8, 6.06, 7.92);
   solid(new THREE.LatheGeometry(domeProfile, 80), bronzeRoof, shrineX, 23.84, shrineZ);
   cylinder(roofSeam, shrineX, 36.56, shrineZ, 1.2, 0.56);
   cylinder(roofSeam, shrineX, 37.35, shrineZ, 0.22, 1.42);
@@ -237,7 +210,13 @@ export function createDome(builder, createPeople) {
   box(scaffoldWood, -34.95, 4.22, -5, 2.8, 0.23, 1.55);
   flushParts();
   scaffolds.position.set(2.6, 0, 0.8);
-  const mosqueCrew = createAqsa(builder, createPeople, buildLayer);
+  const aqsa = new THREE.Group();
+  aqsa.name = 'Umayyad Al-Aqsa';
+  aqsa.position.set(qibliSite.x, templeMountDeckY - 0.01, qibliSite.z);
+  aqsa.rotation.y = qibliSite.heading;
+  group.add(aqsa);
+  const mosqueCrew = createAqsa(builder, createPeople, buildLayer.bind(null, aqsa));
+  aqsa.add(mosqueCrew.group);
   const buildLayers = sections.map(buildInPlace);
   const scaffold = buildInPlace({ layer: scaffolds, bottom: 0.14, top: 15, start: 1.13, finish: 2.26 });
 
@@ -263,7 +242,7 @@ export function createDome(builder, createPeople) {
     stop: [-36.4, 4.33, -8.1 - i * 2.65],
     delay: i * 0.15,
   })), false);
-  group.add(builders.group, scaffoldCrew.group, mosqueCrew.group);
+  group.add(builders.group, scaffoldCrew.group);
 
   function reset() {
     for (const layer of buildLayers) layer.reveal(1);
@@ -279,6 +258,9 @@ export function createDome(builder, createPeople) {
 
 function createAqsa(builder, createPeople, buildLayer) {
   const { material, box, column, part, solid, cylinder, flushParts, limestone, ashlar, scaffoldWood } = builder;
+  const mosqueNorth = -32;
+  const mosqueSouth = 32;
+  const mosqueWidth = 66;
   const length = mosqueSouth - mosqueNorth;
   const floor = 0.66;
   const eaves = 8.6;
@@ -292,14 +274,14 @@ function createAqsa(builder, createPeople, buildLayer) {
 
   // A broad columned prayer hall at the southern edge of the platform.
   buildLayer(0, floor, 8.1, 8.92);
-  box(ashlar, mosqueX, floor / 2, mosqueZ, mosqueWidth + 0.6, floor, length);
-  box(limestone, mosqueX, 0.18, mosqueNorth - 1.3, mosqueWidth + 1, 0.36, 2.65);
-  box(paleStone, mosqueX, 0.49, mosqueNorth - 0.67, mosqueWidth + 0.8, 0.34, 1.34);
+  box(ashlar, 0, floor / 2, 0, mosqueWidth + 0.6, floor, length);
+  box(limestone, 0, 0.18, mosqueNorth - 1.3, mosqueWidth + 1, 0.36, 2.65);
+  box(paleStone, 0, 0.49, mosqueNorth - 0.67, mosqueWidth + 0.8, 0.34, 1.34);
   flushParts();
 
   buildLayer(floor, 15.05, 8.95, 11.18);
   const wallHeight = eaves - floor;
-  for (const x of [mosqueX - mosqueWidth / 2, mosqueX + mosqueWidth / 2]) {
+  for (const x of [-mosqueWidth / 2, mosqueWidth / 2]) {
     for (let row = 0; row < 6; row++) {
       const blocks = row % 2 ? 11 : 12;
       const span = length / blocks;
@@ -308,9 +290,9 @@ function createAqsa(builder, createPeople, buildLayer) {
           0.93, wallHeight / 6 - 0.026, span - 0.043, 0, 0.86 + ((i * 7 + row * 11) % 13) / 90);
       }
     }
-    box(paleStone, x, eaves - 0.12, mosqueZ, 1.24, 0.27, length + 0.25);
+    box(paleStone, x, eaves - 0.12, 0, 1.24, 0.27, length + 0.25);
   }
-  box(limestone, mosqueX, floor + wallHeight / 2, mosqueSouth - 0.56, mosqueWidth, wallHeight, 1.13);
+  box(limestone, 0, floor + wallHeight / 2, mosqueSouth - 0.56, mosqueWidth, wallHeight, 1.13);
   const bays = [[-33, -26.5], [-26.5, -20.25], [-20.25, -14], [-14, -7.6],
     [-7.6, 7.6], [7.6, 14], [14, 20.25], [20.25, 26.5], [26.5, 33]];
   for (const [left, right] of bays) {
@@ -328,20 +310,20 @@ function createAqsa(builder, createPeople, buildLayer) {
     arch.lineTo(left, wallHeight);
     arch.closePath();
     solid(new THREE.ExtrudeGeometry(arch, { depth: 1.35, bevelEnabled: false, curveSegments: 12 }),
-      paleStone, mosqueX, floor, mosqueNorth);
+      paleStone, 0, floor, mosqueNorth);
   }
   for (const x of [-26.5, -20.25, -14, -7.6, 7.6, 14, 20.25, 26.5]) {
     const height = Math.abs(x) === naveHalfWidth ? naveEaves - floor : eaves - floor + 0.55;
     for (let z = mosqueNorth + 6.5; z < mosqueSouth - 3; z += 7.6) {
-      column(mosqueX + x, floor, z, height, 1.05);
+      column(x, floor, z, height, 1.05);
     }
   }
   // A taller central nave with a clerestory and stone gables.
   for (const side of [-1, 1]) {
-    box(limestone, mosqueX + side * naveHalfWidth, eaves + 0.28, mosqueZ, 0.95, 0.65, length);
-    box(paleStone, mosqueX + side * naveHalfWidth, naveEaves - 0.25, mosqueZ, 1.08, 0.53, length);
+    box(limestone, side * naveHalfWidth, eaves + 0.28, 0, 0.95, 0.65, length);
+    box(paleStone, side * naveHalfWidth, naveEaves - 0.25, 0, 1.08, 0.53, length);
     for (let z = mosqueNorth + 3.6; z < mosqueSouth; z += 5.4) {
-      box(limestone, mosqueX + side * naveHalfWidth, 10.26, z, 0.95, 2.55, 3.85);
+      box(limestone, side * naveHalfWidth, 10.26, z, 0.95, 2.55, 3.85);
     }
   }
   const gable = new THREE.Shape();
@@ -352,7 +334,7 @@ function createAqsa(builder, createPeople, buildLayer) {
   gable.lineTo(-naveHalfWidth, naveEaves - eaves);
   gable.closePath();
   const gableGeometry = new THREE.ExtrudeGeometry(gable, { depth: 1.1, bevelEnabled: false });
-  for (const z of [mosqueNorth, mosqueSouth - 1.1]) solid(gableGeometry, paleStone, mosqueX, eaves, z);
+  for (const z of [mosqueNorth, mosqueSouth - 1.1]) solid(gableGeometry, paleStone, 0, eaves, z);
   flushParts();
 
   // The timber frame is seated on the finished supports before roofing starts.
@@ -368,9 +350,9 @@ function createAqsa(builder, createPeople, buildLayer) {
     const naveRafter = slopedPiece(naveHalfWidth, naveRise, 0.29, 0.38, side);
     const aisleRafter = slopedPiece(roofRun, aisleRise, 0.22, 0.33, side);
     for (let z = mosqueNorth + 2; z < mosqueSouth; z += 3.8) {
-      part(naveRafter, scaffoldWood, mosqueX + side * naveHalfWidth / 2, naveEaves + naveRise / 2, z, 1, 1, 1);
-      part(aisleRafter, scaffoldWood, mosqueX + side * (naveHalfWidth + roofRun / 2), eaves + aisleRise / 2, z, 1, 1, 1);
-      if (side === 1) box(scaffoldWood, mosqueX, naveEaves, z, naveHalfWidth * 2 + 0.5, 0.29, 0.36);
+      part(naveRafter, scaffoldWood, side * naveHalfWidth / 2, naveEaves + naveRise / 2, z, 1, 1, 1);
+      part(aisleRafter, scaffoldWood, side * (naveHalfWidth + roofRun / 2), eaves + aisleRise / 2, z, 1, 1, 1);
+      if (side === 1) box(scaffoldWood, 0, naveEaves, z, naveHalfWidth * 2 + 0.5, 0.29, 0.36);
     }
   }
   flushParts();
@@ -382,42 +364,42 @@ function createAqsa(builder, createPeople, buildLayer) {
     const aisleSheet = slopedPiece(roofRun, aisleRise, 0.23, length + 1, side);
     const naveSeam = slopedPiece(naveHalfWidth + 0.48, naveRise + 0.195, 0.065, 0.09, side);
     const aisleSeam = slopedPiece(roofRun, aisleRise, 0.065, 0.09, side);
-    const naveX = mosqueX + side * (naveHalfWidth + 0.48) / 2;
-    const aisleX = mosqueX + side * (naveHalfWidth + roofRun / 2);
+    const naveX = side * (naveHalfWidth + 0.48) / 2;
+    const aisleX = side * (naveHalfWidth + roofRun / 2);
     const naveY = naveEaves + naveRise * 0.5 + 0.25;
     const aisleY = eaves + aisleRise * 0.5 + 0.23;
-    part(naveSheet, aisleRoof, naveX, naveY, mosqueZ, 1, 1, 1);
-    part(aisleSheet, aisleRoof, aisleX, aisleY, mosqueZ, 1, 1, 1);
+    part(naveSheet, aisleRoof, naveX, naveY, 0, 1, 1, 1);
+    part(aisleSheet, aisleRoof, aisleX, aisleY, 0, 1, 1, 1);
     for (let z = mosqueNorth; z <= mosqueSouth; z += 2.1) {
       part(naveSeam, seam, naveX, naveY + 0.1, z, 1, 1, 1);
       part(aisleSeam, seam, aisleX, aisleY + 0.1, z, 1, 1, 1);
     }
   }
-  box(seam, mosqueX, naveEaves + naveRise + 0.41, mosqueZ, 0.26, 0.2, length + 1);
+  box(seam, 0, naveEaves + naveRise + 0.41, 0, 0.26, 0.2, length + 1);
   flushParts();
 
   // A restrained dome above the southern end of the nave is interpretive.
   buildLayer(12.9, 23.25, 13.02, 14.72);
   const domeZ = mosqueSouth - 11;
-  solid(new THREE.CylinderGeometry(6.15, 6.15, 3.8, 8), paleStone, mosqueX, 14.8, domeZ, Math.PI / 8);
-  cylinder(seam, mosqueX, 16.72, domeZ, 12.42, 0.32);
+  solid(new THREE.CylinderGeometry(6.15, 6.15, 3.8, 8), paleStone, 0, 14.8, domeZ, Math.PI / 8);
+  cylinder(seam, 0, 16.72, domeZ, 12.42, 0.32);
   const profile = Array.from({ length: 20 }, (_, i) => {
     const angle = i / 19 * Math.PI / 2;
     return new THREE.Vector2(6.07 * Math.cos(angle), 5.38 * Math.sin(angle));
   });
-  solid(new THREE.LatheGeometry(profile, 40), domeRoof, mosqueX, 16.86, domeZ);
-  cylinder(seam, mosqueX, 22.56, domeZ, 0.34, 0.91);
+  solid(new THREE.LatheGeometry(profile, 40), domeRoof, 0, 16.86, domeZ);
+  cylinder(seam, 0, 22.56, domeZ, 0.34, 0.91);
   flushParts();
 
   return createPeople(Array.from({ length: 24 }, (_, i) => {
     const side = i < 12 ? -1 : 1;
     const rank = Math.floor((i % 12) / 4);
     const file = i % 4;
-    const x = mosqueX + side * (9.5 + file * 5.45 + rank * 1.15);
+    const x = side * (9.5 + file * 5.45 + rank * 1.15);
     const z = mosqueNorth - 3.1 - rank * 3;
     return {
-      start: [x + side * (7 + rank * 2.6), 0.175, z - 17 - file * 2.15],
-      stop: [x, 0.175, z],
+      start: [x + side * (7 + rank * 2.6), 0.01, z - 17 - file * 2.15],
+      stop: [x, 0.01, z],
       delay: (i % 8) * 0.047,
       cargo: i % 3 ? 'stone' : 'timber',
     };

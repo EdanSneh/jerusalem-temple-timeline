@@ -1,5 +1,5 @@
-import { siteAxis as shrineZ } from '../core/background.js';
-import { shrineX, mosqueX, mosqueZ } from '../models/umayyad-mount.js';
+import { qibliSite, rockShrineSite } from '../models/site-plan.js';
+
 export { createDome } from '../models/umayyad-mount.js';
 
 export const domeStage = {
@@ -10,11 +10,11 @@ export const domeStage = {
 };
 export const domeViews = {
   shrine:    { title: 'The shrine', position: [54, 52, 63], focus: [-54, 17, -30], fov: 39 },
-  mosque:    { title: 'Al-Aqsa Mosque', position: [54, 57, 100], focus: [mosqueX, 9, mosqueZ - 4], fov: 39 },
+  mosque:    { title: 'Al-Aqsa Mosque', position: [73, 70, 88], focus: [qibliSite.x, 9, qibliSite.z - 4], fov: 39 },
   crew:      { title: 'Work crews', position: [23, 22, 45], focus: [-34, 10, -10], fov: 44 },
 };
 export const domeLabels = [
-  ['Dome of the Rock', [shrineX, 40, shrineZ], 'dome', ['mount', 'shrine']],
-  ['Al-Aqsa Mosque', [mosqueX, 25, mosqueZ], 'dome', ['mount', 'mosque']],
+  ['Dome of the Rock', [rockShrineSite.x, 40, rockShrineSite.z], 'dome', ['mount', 'shrine']],
+  ['Al-Aqsa Mosque', [qibliSite.x, 25, qibliSite.z], 'dome', ['mount', 'mosque']],
   ['Umayyad work crews', [-22, 9, 1], 'dome', ['shrine', 'crew']],
 ];

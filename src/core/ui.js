@@ -79,6 +79,7 @@ export function createViewerUI({ events, views, labelSpecs, onEvent, onView, onR
   }
 
   function showEvent(name, phase = events[name]) {
+    document.body.dataset.event = name;
     mapCredit.hidden = !events[name].layers.includes('lateMount');
     showHeading(phase);
     selectTick(eventNames.indexOf(name));
