@@ -17,3 +17,5 @@ Images may show models, later alterations or present-day remains. Check the date
 2. File each record once, by the century of its start year. For example, 20 BCE to 63 CE belongs in `01-bce.json`, 1900 in `19-ce.json` and 1901 in `20-ce.json`. Create a file when a century gets its first record.
 3. Keep each array sorted by ascending `startYear`. To combine centuries, sort all records numerically by start year.
 4. From the repository root, run `python3 scripts/check-research.py` before committing. Use `--base origin/main` to compare a branch with the published reference lists. The check validates structure and reference numbers offline.
+
+Source 35 is retired. The former Enjoy Jerusalem PDF redirects to a hosting suspension notice. Use the replacement references in the sixteenth-century records.
