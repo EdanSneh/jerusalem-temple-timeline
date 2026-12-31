@@ -12,6 +12,10 @@ Explore three reconstructions of the same site in an interactive Three.js viewer
 
 Open `index.html` in a WebGL 2 browser. An internet connection is needed to load the pinned Three.js release from jsDelivr. Drag to orbit, scroll or pinch to zoom, or use the named views. Click a historical stage to play its transition. The skip button and the operating system’s reduced-motion setting both bypass the animation.
 
+## Online deployment
+
+The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one URL. GitHub Actions replaces the site when a pull request from a branch in this repository opens, reopens, or receives a push. A push to `main` publishes that version to the same URL.
+
 ## How it works
 
 - **Shared site.** One coordinate system puts the common platform and terrain beneath all three stages. A procedural ridge-and-valley mesh, terraces, and repeated tree meshes suggest the landscape around Jerusalem.

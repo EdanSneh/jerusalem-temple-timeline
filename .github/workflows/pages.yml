@@ -1,0 +1,57 @@
+name: Publish viewer to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  # An ineligible fork event must not cancel an in-progress deployment.
+  group: ${{ (github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name == github.repository) && 'github-pages' || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    # A collaborator's branch can update the shared site. Skip forks.
+    if: >-
+      (github.event_name == 'pull_request_target' &&
+       github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name != 'pull_request_target' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch the viewer as a static file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_REF: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          mkdir _site
+          # Read one file at the triggering commit. The runner never executes PR code.
+          gh api --method GET -H 'Accept: application/vnd.github.raw+json' \
+            "repos/${GITHUB_REPOSITORY}/contents/index.html" \
+            -f "ref=${SITE_REF}" > _site/index.html
+          test -s _site/index.html
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: _site
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy to the shared URL
+        id: publish
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
