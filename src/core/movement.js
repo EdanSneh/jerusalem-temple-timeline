@@ -8,7 +8,7 @@ export function moveCamera(controls, keys, seconds) {
   const yaw = controls.getAzimuthalAngle();
   const sin = Math.sin(yaw);
   const cos = Math.cos(yaw);
-  const speed = Math.min(300, controls.getDistance() * 0.55);
+  const speed = Math.min(360, controls.getDistance() * 0.66);
   const delta = new Vector3(right * cos - forward * sin, 0, -right * sin - forward * cos);
   delta.setLength(speed * seconds);
   controls.object.position.add(delta);

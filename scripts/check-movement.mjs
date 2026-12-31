@@ -18,13 +18,14 @@ function travel(keys, frames = 1, x = 0, z = 80) {
 function check(actual, x, z) {
   assert.ok(actual.distanceTo(new Vector3(x, 0, z)) < 1e-8);
 }
-check(travel('W'), 0, -55);
-check(travel('S'), 0, 55);
-check(travel('D'), 55, 0);
-check(travel('A'), -55, 0);
-check(travel('W', 60, 80, 0), -55, 0);
-check(travel('D', 30, 80, 0), 0, -55);
+check(travel('W'), 0, -66);
+check(travel('S'), 0, 66);
+check(travel('D'), 66, 0);
+check(travel('A'), -66, 0);
+check(travel('W', 60, 80, 0), -66, 0);
+check(travel('D', 30, 80, 0), 0, -66);
 check(travel('WASD'), 0, 0);
-check(travel('WD', 120), 55 / Math.SQRT2, -55 / Math.SQRT2);
+check(travel('W', 60, 0, 1000), 0, -360);
+check(travel('WD', 120), 66 / Math.SQRT2, -66 / Math.SQRT2);
 assert.ok(travel('W', 1, 0, 10).length() < travel('W').length());
 console.log('WASD direction, speed, diagonal travel and orbit framing passed');
