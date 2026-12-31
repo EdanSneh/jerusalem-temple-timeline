@@ -1,3 +1,4 @@
+import { placements } from '../data/landmark-years.js';
 import * as THREE from 'three';
 
 export function addTerrainTiles(parent, reference, columns, rows, detail) {
@@ -79,6 +80,15 @@ export function addTerrainTiles(parent, reference, columns, rows, detail) {
       const east = Math.min(x + tileSize, columns);
       const center = Math.floor((z + south) / 2) * rowLength + Math.floor((x + east) / 2);
       const anchor = [positions.getX(center), positions.getY(center), positions.getZ(center)];
+      // Preserve the reference triangles beneath landmarks at every zoom.
+      const westEdge = x, northEdge = z;
+      const covered = placements.some(({ x, z, span }) =>
+        x + span >= positions.getX(westEdge) && x - span <= positions.getX(east) &&
+        z + span >= positions.getZ(northEdge * rowLength) && z - span <= positions.getZ(south * rowLength));
+      if (covered) {
+        parent.add(makeTile(x, east, z, south, 1));
+        continue;
+      }
       detail.add(parent, anchor, [[530, makeTile(x, east, z, south, 1)],
         [1150, makeTile(x, east, z, south, 2)], [Infinity, makeTile(x, east, z, south, 4)]]);
     }

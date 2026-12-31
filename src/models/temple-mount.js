@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { ashlarTexture, masonryTexture, pavedSurface, pavingTexture } from '../core/stone-textures.js';
-import { cityHeight, templeMountDeckY, templeMountOutline } from './site-plan.js';
+import { templeMountDeckY, templeMountOutline } from './site-plan.js';
+import { bench } from './ground.js';
 import { createWesternWall, westernFace } from './western-wall.js';
 
 export function createTempleMount(builder, detail) {
@@ -34,7 +35,8 @@ export function createTempleMount(builder, detail) {
     const dz = (b[1] - a[1]) / length;
     const outward = (t, o) => [a[0] + t * dx + dz * o * winding, a[1] + t * dz - dx * o * winding];
     const [mx, mz] = outward(length / 2, 4);
-    const startY = Math.max(-34, cityHeight(mx, mz) - 2);
+    const base = bench(mx, mz, Math.abs(dx)*length+8, Math.abs(dz)*length+8, -20);
+    const startY = Math.min(-2, base.bottom);
     const key = `${Math.floor(mx / 130)},${Math.floor(mz / 130)}`;
     if (!perimeter.has(key)) perimeter.set(key, { anchor: [mx, 0, mz], walls: [new THREE.Group(), new THREE.Group()] });
     const { walls } = perimeter.get(key);

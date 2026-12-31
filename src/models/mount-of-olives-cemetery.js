@@ -1,3 +1,4 @@
+import { bench } from './ground.js';
 import { Group } from 'three';
 import { terrainHeight } from '../core/background.js';
 
@@ -43,12 +44,14 @@ export function createCemetery(builder, detail) {
           for (let i = 0; i < 7; i++) {
             const sz = cz - 5.25 + i * 1.55;
             const sx = cx + (i % 2) * 2.55;
-            const sy = terrainHeight(sx, sz);
-            box(stone[(row + i) % 3], sx, sy + 0.27, sz, 2.28, 0.76, 0.97, 0.06);
+            const grave = bench(sx, sz, 2.54, 1.19);
+            const sy = grave.top;
+            box(stone[(row + i) % 3], sx, grave.center + 0.32, sz, 2.28, grave.height + 0.64, 0.97, 0.06);
             box(tone, sx, sy + 0.69, sz, 2.46, 0.13, 1.04, 0.06);
           }
         } else {
-          box(tone, cx + 0.9, cy + 0.34, cz, 4.1, 0.72, 10.35);
+          const rowPad = bench(cx + 0.9, cz, 4.1, 10.35);
+          box(tone, cx + 0.9, rowPad.center + 0.36, cz, 4.1, rowPad.height + 0.72, 10.35);
         }
       }
     }

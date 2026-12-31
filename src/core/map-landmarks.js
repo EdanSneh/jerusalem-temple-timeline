@@ -1,12 +1,11 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { terrainHeight } from './background.js';
-import { cityHeight, inside, isOnTempleMount, pointsFrom } from '../models/site-plan.js';
-import { shrineTerrace } from '../data/jerusalem-2026.js';
+import { grade, footprint } from '../models/ground.js';
+import { masonryTexture } from './stone-textures.js';
+import { fitStudy } from './foundations.js';
 import { calendar } from './calendar.js';
 
-const terrace = pointsFrom(shrineTerrace);
 const folder = new URL('../models/catalog/', import.meta.url);
 const loader = new GLTFLoader();
 const labels = {
@@ -44,11 +43,23 @@ function native(id, year) {
   return false;
 }
 
-function ground(site, year) {
+// The clock rests on the gate, and the earlier temple on its contemporary platform.
+function positionStudy(site, group, next) {
   const { x, z } = site;
-  if (site.id === 'jaffa-clock') return cityHeight(x, z) + 6;
-  if (year >= -20 && isOnTempleMount(x, z)) return year >= 1301 && inside(x, z, terrace) ? 3.14 : 0.09;
-  return year >= 1886 && !isOnTempleMount(x, z) ? cityHeight(x, z) : terrainHeight(x, z);
+  let y = group.userData.baseY;
+  const parent = { 'jaffa-clock': 'jaffa-gate', 'second-temple': 'temple-mount' }[site.id];
+  let support;
+  if (parent) {
+    support = [...next.values()].find((model) => model.name === parent);
+    if (support) {
+      support.updateMatrixWorld(true);
+      const ray = new THREE.Raycaster(new THREE.Vector3(x, 500, z), new THREE.Vector3(0, -1, 0));
+      const hit = ray.intersectObject(support)[0];
+      if (hit) y = Math.max(y, hit.point.y - 0.015);
+    }
+  }
+  group.position.set(x, y, z);
+  return support;
 }
 
 // Merge the small mesh parts once per scene, preserving UVs and material groups.
@@ -69,8 +80,9 @@ function batch(root) {
   return group;
 }
 
-export async function createMapLandmarks(scene) {
-  const { models } = await (await fetch(new URL('index.json', folder))).json();
+export async function createMapLandmarks(scene, assets) {
+  const stone = new THREE.MeshStandardMaterial({ color: 0xb9a787, map: assets ? null : masonryTexture() });
+  const { models } = assets ?? (await (await fetch(new URL('index.json', folder))).json());
   const sites = calendar(models);
   const root = new THREE.Group();
   scene.add(root);
@@ -78,34 +90,36 @@ export async function createMapLandmarks(scene) {
   const mounted = new Map();
   function load(site) {
     if (!cache.has(site.id)) {
-      const asset = loader
-        .loadAsync(new URL(site.id + '.glb', folder).href)
+      const asset = (assets ? assets.load(site.id) : loader.loadAsync(new URL(site.id + '.glb', folder).href))
         .then((file) => {
           const size = new THREE.Box3().setFromObject(file.scene).getSize(new THREE.Vector3());
           const scale = site.span / Math.max(size.x, size.z);
           const variants = new Map();
-          return (name) => {
-            if (!variants.has(name)) {
-              const group = batch(file.scenes.find((s) => s.name === name));
-              const bounds = new THREE.Box3().setFromObject(group);
-              const center = bounds.getCenter(new THREE.Vector3());
-              const outer = new THREE.Group();
-              group.position.set(-center.x, -bounds.min.y, -center.z);
-              outer.add(group);
-              outer.name = site.id;
-              outer.scale.setScalar(scale);
-              // The broad citadel footprint otherwise stretches its towers above the skyline.
-              if (site.id === 'tower-of-david') outer.scale.y = Math.min(scale, 32 / size.y);
-              outer.userData.height = (bounds.max.y - bounds.min.y) * outer.scale.y;
-              if (
-                ['west-portico', 'western-arcade', 'western-wall', 'cotton-market', 'chain-street'].includes(
-                  site.id,
-                )
-              )
-                outer.rotation.y = Math.PI / 2;
-              variants.set(name, outer);
+          return (name, year) => {
+            // Only cache a new mesh when a supporting surface can change here.
+            const nearMount = Math.abs(site.x) <= 300 + site.span && Math.abs(site.z) <= 300 + site.span;
+            const epoch = (nearMount ? [-20, 1301, 1886, 1967, 2026] : [1886, 2026]).findLast(
+              (y) => year >= y,
+            );
+            const key = name + ':' + epoch;
+            if (!variants.has(key)) {
+              const source = file.scenes.find((s) => s.name === name);
+              const scaleY = site.id === 'tower-of-david' ? Math.min(scale, 32 / size.y) : scale;
+              const { model, ...info } = fitStudy(
+                source,
+                site,
+                models[site.id].form,
+                year,
+                scale,
+                scaleY,
+                stone,
+              );
+              const group = batch(model);
+              group.name = site.id;
+              group.userData = { ...info, name };
+              variants.set(key, group);
             }
-            return variants.get(name);
+            return variants.get(key);
           };
         })
         .catch((error) => {
@@ -128,7 +142,7 @@ export async function createMapLandmarks(scene) {
         if (!prior) continue;
         const get = await load(site);
         if (cancelled()) return;
-        departures.push({ site, group: get(prior) });
+        departures.push({ site, group: get(prior, year) });
       }
     }
     let cursor = 0;
@@ -136,7 +150,7 @@ export async function createMapLandmarks(scene) {
       while (cursor < visible.length && !cancelled()) {
         const site = visible[cursor++];
         const get = await load(site);
-        if (!cancelled()) next.set(site, get(site.at(year)));
+        if (!cancelled()) next.set(site, get(site.at(year), year));
       }
     }
     await Promise.all(Array.from({ length: 8 }, worker));
@@ -144,15 +158,20 @@ export async function createMapLandmarks(scene) {
     return () => {
       root.clear();
       const targets = [];
+      for (const [site, group] of next) group.position.set(site.x, group.userData.baseY, site.z);
       for (const [site, group] of next) {
-        group.position.set(site.x, ground(site, year), site.z);
+        const support = positionStudy(site, group, next);
         root.add(group);
         const depth = group.userData.height;
-        if (play ? site.steps.some((step) => step.year === year) : mounted.get(site) !== group)
-          targets.push({ group, depth });
+        if (
+          play
+            ? site.steps.some((step) => step.year === year)
+            : mounted.get(site)?.userData.name !== group.userData.name
+        )
+          targets.push({ group, depth, support });
       }
       for (const { site, group } of departures) {
-        group.position.set(site.x, ground(site, year), site.z);
+        positionStudy(site, group, next);
         targets.push({ group, depth: group.userData.height, removeFrom: root });
       }
       mounted.clear();
@@ -163,13 +182,18 @@ export async function createMapLandmarks(scene) {
   function view(site, year) {
     const { x, z, span } = site;
     const h = mounted.get(site)?.userData.height ?? (site.id === 'jaffa-clock' ? 24 : span * 0.6);
-    const distance = Math.max(span, h, 15) * 2;
-    const y = ground(site, year) + h * 0.42;
+    const distance = Math.max(span, h, 15) * 2.35;
+    const y =
+      (mounted.get(site)?.position.y ?? grade(footprint(x, z, span, span), year).high) +
+      h * 0.27 -
+      span * 0.07;
     if (['jaffa-clock', 'jaffa-gate'].includes(site.id))
       return { title: title(site.id), position: [x - 36, y + 30, z - 44], focus: [x, y, z], fov: 39 };
+    const side = ['orson-hyde', 'givati', 'tomb-of-mary'].includes(site.id) ? -1 : 1;
+    const approach = site.id === 'acra' ? -distance : distance;
     return {
       title: title(site.id),
-      position: [x + distance * 0.55, y + distance * 0.72, z + distance],
+      position: [x + side * distance * 0.55, y + distance * 0.72, z + approach],
       focus: [x, y, z],
       fov: 40,
     };

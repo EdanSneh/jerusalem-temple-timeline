@@ -1,3 +1,4 @@
+import { bench } from './ground.js';
 import * as THREE from 'three';
 import { terrainHeight } from '../core/background.js';
 import { masonryTexture, pavedSurface, pavingTexture } from '../core/stone-textures.js';
@@ -35,7 +36,8 @@ export function createOldCity(builder, detail) {
       const model = new THREE.Group();
       use(model);
       buildings.forEach(({ x, z, top, width, depth, height, tint }, i) => {
-        box(ashlar, x, top - 3.7, z, width, 7.4, depth, 0, tint);
+        const bottom = Math.min(top - 0.35, bench(x, z, width, depth, 1886).bottom);
+        box(ashlar, x, (top+bottom)/2, z, width, top-bottom, depth, 0, tint);
         box(level === 0 ? coursedStone : limestone, x, top + height / 2, z, width, height, depth, 0, tint);
         box(brightStone, x, top + height + 0.32, z, width + 0.52, 0.62, depth + 0.52, 0, tint);
         if (i % 4 === 0) {
@@ -96,11 +98,11 @@ export function createOldCity(builder, detail) {
     const z = 25;
     const y = THREE.MathUtils.lerp(quarterHeight(-347, z) + 0.8, -0.56, i / 13);
     if (i > 5) {
-      const ground = Math.min(prayerY, terrainHeight(x, z));
+      const ground = Math.min(prayerY, bench(x, z, 13.9, 6.1, 1886).bottom);
       box(ashlar, x, (ground + y - 11.1) / 2, z, 13.9, y - 11.1 - ground, 6.1);
       solid(bridgeGeometry, limestone, x, y - 11.45, z - 3.05);
     } else {
-      const bottom = quarterHeight(x, z) - 1.5;
+      const bottom = Math.min(y - 1.5, bench(x, z, 13.9, 5.9, 1886).bottom);
       box(ashlar, x, (bottom + y) / 2, z, 13.9, y - bottom, 5.9);
     }
     box(flagstone, x, y + 0.11, z, 13.8, 0.25, 6.35);

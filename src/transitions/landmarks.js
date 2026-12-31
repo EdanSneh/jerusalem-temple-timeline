@@ -1,11 +1,14 @@
 import { ease } from '../core/motion.js';
 
 export function createLandmarkTransition(targets) {
-  const buildings = targets.map(({ group, depth, removeFrom }, index) => ({
-    group, depth, removeFrom, rest: group.position.clone(), delay: index % 8 * 0.044,
-  }));
+  // Carry roof-mounted structures with their moving support on long jumps.
+  const byGroup = new Map(targets.map((target, index) => [target.group, { ...target, index }]));
+  const buildings = targets.map(({ group, support, removeFrom }) => {
+    const { depth, index } = byGroup.get(support) ?? byGroup.get(group);
+    return { group, depth, removeFrom, rest: group.position.clone(), delay: (index % 8) * 0.044 };
+  });
   return {
-    duration: 1.82 + Math.max(...buildings.map(building => building.delay)),
+    duration: 1.82 + Math.max(...buildings.map((building) => building.delay)),
     animate(time) {
       for (const { group, depth, rest, delay, removeFrom } of buildings) {
         if (removeFrom && group.parent !== removeFrom) removeFrom.add(group);
@@ -15,7 +18,7 @@ export function createLandmarkTransition(targets) {
         const jitter = Math.min(0.33, depth * 0.034) * shaking;
         group.position.set(
           rest.x + Math.sin(age * 49) * jitter,
-          rest.y - depth * (1 - rise) + Math.sin(age * 37) * jitter * 0.56,
+          rest.y - depth * (1 - rise) - Math.abs(Math.sin(age * 37)) * jitter * 0.56,
           rest.z + Math.sin(age * 42) * jitter * 0.54,
         );
       }

@@ -62,7 +62,9 @@ export function createWesternWall(builder) {
   const angle = -Math.atan2(b[1] - a[1], b[0] - a[0]);
   const face = (t, offset = 0) => t < north.length ? north.point(t, offset) : south.point(t - north.length, offset);
   for (const run of runs) {
-    boxBetween(mortar, run.point(0, 0.22), run.point(run.length, 0.22), -8.1, 23.1, 0.39);
+    const a = run.point(0, 0.22), b = run.point(run.length, 0.22);
+    const base = Math.min(prayerY - 1, terrainHeight(...a) - 2, terrainHeight(...b) - 2);
+    boxBetween(mortar, a, b, (base + 3.45) / 2, 3.45 - base, 0.39);
   }
 
   let bottom = prayerY + 0.05;

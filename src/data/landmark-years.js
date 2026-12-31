@@ -117,7 +117,7 @@ hurva -431 265 28 1720:earlier 1721:- 1864 1977:memorial-arch 2006:- 2010
 husayni-residence -318 -1483 27 1865
 iron-gate -191 -106 14 1354
 isardiyya -35 -304 17 1369
-israel-pool 56 -295 48 130 1936:-
+israel-pool 56 -309 48 130 1936:-
 israelite-tower -339 174 13 -800 -586:-
 italian-hospital -849 -835 61 1912
 jaffa-clock -802 131 7 1908
@@ -248,7 +248,7 @@ southwest-arcade -83 33 15 1472
 spirits -46 -80 8 1517
 stepped-stone 5 467 38 -1200
 stern-house -1008 184 22 1898
-struthion -149 -258 24 -167
+struthion -149 -274 24 -167
 sultan-sabil -824 147 8 1900
 sultans-pool -900 811 106 -37
 summer-pulpit -53 33 6 1335

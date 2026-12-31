@@ -135,12 +135,14 @@ export async function buildViewer(stage) {
   const herodianFrame = createHerodianFrame();
   herodianFrame.add(temple.group, destruction.group, temple.enclosures, destruction.romans.group);
   scene.add(platform, herodianFrame, dome.group, effects.group);
+  const map = await createMapLandmarks(scene);
   addLandscape(scene, builder, detail, [
     cemeterySite,
     ...churchClearings,
     ...ascensionClearings,
     scopusSite,
     cityClearing,
+    ...map.sites.map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
   ]);
   const oldCity = createOldCity(builder, detail);
   const laterTempleMount = createLaterTempleMount(builder);
@@ -171,7 +173,6 @@ export async function buildViewer(stage) {
     scopusTower: scopus,
   };
   scene.add(section, ...Object.values(layers));
-  const map = await createMapLandmarks(scene);
   const introductions = {
     burialCaves: [{ group: burialCaves, depth: 5 }],
     hurva: [{ group: hurva, depth: 31 }],
@@ -289,6 +290,7 @@ export async function buildViewer(stage) {
     temple.enclosures.visible = stageName === 'temple';
   }
 
+  let cityBuildings;
   function prepareCityscape() {
     if (cityBuild) return cityBuild;
     // Keep unfinished geometry and its detail levels out of the active scene.
@@ -309,6 +311,7 @@ export async function buildViewer(stage) {
               for (const level of levels) detail.add(...level);
               layers.cityFabric = group;
               presentCity = present;
+              cityBuildings = result.value.buildings;
               scene.add(group);
               resolve();
               return;
@@ -572,7 +575,7 @@ export async function buildViewer(stage) {
         targets.push({ group: year >= 1301 ? laterTempleMount.qibli : dome.aqsa, depth: 22 });
       if (year >= -20 && (play ? year === -20 : previous < -20)) targets.push({ group: platform, depth: 27 });
       if (layers.cityFabric?.visible && (play ? year === 1886 : !oldLayers.has('cityFabric')))
-        targets.push({ group: layers.cityFabric, depth: 18 });
+        targets.push({ group: cityBuildings, depth: 18 });
       if (
         play &&
         !targets.length &&

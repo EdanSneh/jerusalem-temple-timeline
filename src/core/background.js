@@ -11,7 +11,14 @@ export const churchSites = {
   mary: { x: 453, z: -126, width: 25, length: 32, bench: 42 },
   nations: { x: 353, z: -169, width: 29, length: 52, bench: -25 },
 };
-const churchTerraces = Object.values(churchSites);
+// Locally grade the coarse hillside grid around flat basins and the citadel.
+// Heights use the existing valley/ridge at each center, in viewer coordinates.
+const terraces = [
+  ...Object.values(churchSites).map(site => ({ ...site, circular: true })),
+  { x: -133, z: 823, width: 46, length: 56, bench: -17 },
+  { x: -900, z: 811, width: 43, length: 106, bench: 1 },
+  { x: -113, z: 332, width: 52, length: 42, bench: -22 },
+];
 const kidron = z => 270 + Math.sin(z * 0.0024) * 48 + z * 0.055;
 
 export const sharedViews = {
@@ -54,14 +61,16 @@ function elevation(x, z) {
     + 4.5 * Math.cos(x * 0.034 + z * 0.039) * Math.sin(z * 0.021);
   const ridge = mountBedrock(x, z);
   let ground = THREE.MathUtils.lerp(ridge, -38 + hills - valleys + texture, blend);
-  for (const { x: cx, z: cz, length, bench } of churchTerraces) {
-    const distance = Math.hypot(x - cx, z - cz);
-    const terrace = 1 - THREE.MathUtils.smoothstep(distance, length / 2 + 9, length / 2 + 31);
+  for (const { x: cx, z: cz, width, length, bench, circular } of terraces) {
+    if (Math.abs(x-cx) > length/2+60 || Math.abs(z-cz) > length/2+60) continue;
+    const distance = circular ? Math.hypot(x-cx,z-cz) - length/2
+      : Math.max(Math.abs(x-cx)-width/2, Math.abs(z-cz)-length/2);
+    const terrace = 1 - THREE.MathUtils.smoothstep(distance, 9, circular ? 31 : 56);
     ground = THREE.MathUtils.lerp(ground, bench, terrace);
   }
   return ground;
 }
-const terrain = { width: 5400, depth: 5300, columns: 235, rows: 232 };
+export const terrain = { width: 5400, depth: 5300, columns: 235, rows: 232 };
 
 export function terrainHeight(x, z) {
   const dx = terrain.width / terrain.columns;
