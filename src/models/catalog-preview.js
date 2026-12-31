@@ -62,33 +62,55 @@ new ResizeObserver(() => {
 }).observe(canvas);
 el('reset').onclick = frame;
 function dispose(asset) {
+  const maps = new Set();
   for (const root of asset.scenes)
     root.traverse((o) => {
       if (o.isMesh) {
+        if (o.material.map) maps.add(o.material.map);
         o.geometry.dispose();
         o.material.dispose();
       }
     });
+  for (const map of maps) {
+    map.dispose();
+    map.image?.close?.();
+  }
+}
+const centuries = new Map();
+async function fact(ref) {
+  const [century, index] = ref.split(':');
+  if (!centuries.has(century))
+    centuries.set(century, json('./research/historical-facts/' + century + '.json'));
+  return (await centuries.get(century))[index - 1];
 }
 async function show() {
   const request = ++generation;
-  const [key, stage] = location.hash.slice(1).split('/');
+  const [key, stage, eventRef] = location.hash.slice(1).split('/');
   const id = Object.hasOwn(models, key) ? key : 'dome-of-the-rock';
   const model = models[id];
   site.value = id;
   phase.replaceChildren(...Object.keys(model.scenes).map((s) => new Option(title(s), s)));
   if (Object.hasOwn(model.scenes, stage)) phase.value = stage;
-  const name = phase.value;
+  el('removed').hidden = true;
   const url = folder + id + '.glb';
   el('download').href = url;
   el('status').textContent = 'Loading…';
   el('facts').replaceChildren();
   el('loss').replaceChildren();
+  const event = model.losses?.find((l) => l.fact === eventRef && ['before', 'after'].includes(stage));
   for (const l of model.losses ?? []) {
     const p = document.createElement('p');
     const date = l.destructionYearRange?.map(year).join(' – ') ?? year(l.destructionYear);
     p.textContent =
       date + ' · ' + l.scope + (l.qualification ? ' (' + l.qualification + ')' : '') + ' · ' + l.fact;
+    for (const action of ['before', 'after']) {
+      const value = action + '/' + l.fact;
+      phase.add(new Option(title(action) + ' · ' + date + ' · ' + l.scope, value));
+      const link = document.createElement('a');
+      link.textContent = title(action);
+      link.href = '#' + id + '/' + value;
+      p.append(action === 'before' ? document.createElement('br') : ' · ', link);
+    }
     el('loss').append(p);
   }
   if (model.losses) el('loss').prepend('Recorded losses across all scenes');
@@ -102,35 +124,36 @@ async function show() {
     file = null;
   }
   try {
-    const asset = await loader.loadAsync(url);
-    if (request !== generation) {
-      dispose(asset);
-      return;
-    }
-    file = asset;
-    current = file.scenes.find((s) => s.name === name);
-    scene.add(current);
-    frame();
-    const refs = model.scenes[name];
-    const centuries = new Map();
-    const rows = await Promise.all(
-      refs.map(async (ref) => {
-        const [century, index] = ref.split(':');
-        if (!centuries.has(century))
-          centuries.set(century, json('./research/historical-facts/' + century + '.json'));
-        const row = (await centuries.get(century))[index - 1];
-        const card = document.createElement('article'),
-          heading = document.createElement('small');
-        heading.textContent =
-          year(row.startYear) +
-          (row.startYear === row.endYear ? '' : ' – ' + year(row.endYear)) +
-          ' · ' +
-          ref;
-        card.append(heading, row.information);
-        return card;
-      }),
-    );
+    if (event) phase.value = stage + '/' + eventRef;
+    const refs = event ? [eventRef] : model.scenes[phase.value];
+    const records = await Promise.all(refs.map(fact));
     if (request !== generation) return;
+    if (event && records[0].is_destruction !== true)
+      throw Error('This record has no removal or replacement.');
+    const name = event ? event[stage] : phase.value;
+    if (name === null) {
+      el('removed').textContent = title(id) + ' · Removed';
+      el('removed').hidden = false;
+    } else {
+      const asset = await loader.loadAsync(url);
+      if (request !== generation) {
+        dispose(asset);
+        return;
+      }
+      file = asset;
+      current = file.scenes.find((s) => s.name === name);
+      scene.add(current);
+      frame();
+    }
+    const rows = records.map((row, i) => {
+      const ref = refs[i];
+      const card = document.createElement('article'),
+        heading = document.createElement('small');
+      heading.textContent =
+        year(row.startYear) + (row.startYear === row.endYear ? '' : ' – ' + year(row.endYear)) + ' · ' + ref;
+      card.append(heading, row.information);
+      return card;
+    });
     el('facts').replaceChildren(...rows);
     el('status').textContent = rows.length + ' linked record' + (rows.length === 1 ? '' : 's');
   } catch (error) {

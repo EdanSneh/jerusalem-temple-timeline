@@ -2,11 +2,7 @@
   {
     "startYear": 1201,
     "endYear": 1300,
-    "destructionYearRange": [
-      1201,
-      1300
-    ],
-    "destructionScope": "structure",
+    "is_destruction": true,
     "information": "The medieval abbey church on Mount Zion was destroyed in the thirteenth century. The monastic community relocated to Sicily.",
     "sources": [
       207
@@ -130,8 +126,7 @@
   {
     "startYear": 1219,
     "endYear": 1219,
-    "destructionYear": 1219,
-    "destructionScope": "wall sections",
+    "is_destruction": true,
     "information": "Al-Muazzam Isa reversed his fortification policy and dismantled much of Jerusalem’s wall to deny Crusader armies a defensible base.",
     "sources": [
       130
@@ -143,11 +138,7 @@
   {
     "startYear": 1219,
     "endYear": 1220,
-    "destructionYearRange": [
-      1219,
-      1220
-    ],
-    "destructionScope": "outer defences",
+    "is_destruction": true,
     "information": "Al-Muazzam Isa dismantled the outer defensive works at Damascus Gate as part of his campaign to disable the city walls.",
     "sources": [
       175
@@ -192,8 +183,7 @@
   {
     "startYear": 1239,
     "endYear": 1239,
-    "destructionYear": 1239,
-    "destructionScope": "citadel",
+    "is_destruction": true,
     "information": "An-Nasir Dawud of Karak attacked the Crusader garrison at the Tower of David and dismantled the citadel.",
     "sources": [
       138,
@@ -206,8 +196,7 @@
   {
     "startYear": 1239,
     "endYear": 1239,
-    "destructionYear": 1239,
-    "destructionScope": "outer gatehouse",
+    "is_destruction": true,
     "information": "An-Nasir Dawud demolished the rebuilt outer gatehouse at Damascus Gate during his assault on Jerusalem.",
     "sources": [
       175
@@ -263,8 +252,7 @@
   {
     "startYear": 1244,
     "endYear": 1244,
-    "destructionYear": 1244,
-    "destructionScope": "structure",
+    "is_destruction": true,
     "information": "The conquest of Jerusalem left both the church and hospital of Saint Mary of the Germans in ruins.",
     "sources": [
       211
@@ -355,8 +343,7 @@
   {
     "startYear": 1260,
     "endYear": 1260,
-    "destructionYear": 1260,
-    "destructionScope": "fortifications",
+    "is_destruction": true,
     "information": "The Mamluks destroyed the Tower of David fortifications during their consolidation of control in the region.",
     "sources": [
       138

@@ -438,9 +438,7 @@
   {
     "startYear": 66,
     "endYear": 66,
-    "destructionYear": 66,
-    "destructionScope": "palace fire",
-    "destructionQualification": "extent uncertain",
+    "is_destruction": true,
     "information": "Jewish rebels set fire to the former royal palace on the Western Hill at the outbreak of the revolt. Parts of the defensive towers survived.",
     "sources": [
       151
@@ -452,11 +450,7 @@
   {
     "startYear": 66,
     "endYear": 73,
-    "destructionYearRange": [
-      66,
-      73
-    ],
-    "destructionScope": "structure",
+    "is_destruction": true,
     "information": "The first revolt against Rome disrupted Jerusalem’s long-distance water system. The aqueduct bringing water from Arrub to Solomon’s Pools was destroyed during the war.",
     "sources": [
       139
@@ -491,9 +485,7 @@
   {
     "startYear": 66,
     "endYear": 66,
-    "destructionYear": 66,
-    "destructionScope": "suburb fire",
-    "destructionQualification": "extent uncertain",
+    "is_destruction": true,
     "information": "Roman forces under Cestius Gallus burned Bezetha, Jerusalem’s northern suburb, before withdrawing from the city.",
     "sources": [
       136
@@ -505,11 +497,7 @@
   {
     "startYear": 69,
     "endYear": 70,
-    "destructionYearRange": [
-      69,
-      70
-    ],
-    "destructionScope": "stores",
+    "is_destruction": true,
     "information": "Fighting among the factions defending Jerusalem destroyed food stores before the Roman siege, reducing the provisions available inside the walls.",
     "sources": [
       136
@@ -521,8 +509,7 @@
   {
     "startYear": 70,
     "endYear": 70,
-    "destructionYear": 70,
-    "destructionScope": "structure",
+    "is_destruction": true,
     "information": "Roman troops under Titus destroyed the Second Temple during the siege of Jerusalem. The model in the photograph shows the complex before the siege.",
     "sources": [
       5,
@@ -546,8 +533,7 @@
   {
     "startYear": 70,
     "endYear": 70,
-    "destructionYear": 70,
-    "destructionScope": "structure",
+    "is_destruction": true,
     "information": "Robinson’s Arch fell during the Roman siege. One theory credits the defenders with cutting off this approach to the Temple platform, though Roman demolition is also possible.",
     "sources": [
       168
@@ -559,8 +545,7 @@
   {
     "startYear": 70,
     "endYear": 70,
-    "destructionYear": 70,
-    "destructionScope": "structure",
+    "is_destruction": true,
     "information": "Roman troops burned the Royal Stoa during the sack of Jerusalem. Part of the former basilica’s footprint now lies beneath Al-Aqsa.",
     "sources": [
       154
@@ -597,8 +582,7 @@
   {
     "startYear": 70,
     "endYear": 70,
-    "destructionYear": 70,
-    "destructionScope": "roof",
+    "is_destruction": true,
     "information": "Fire brought down the roof at the Palatial Mansion in the Upper City. Charred beams landed on the mosaic paving near its reception hall.",
     "sources": [
       146
@@ -611,8 +595,7 @@
   {
     "startYear": 70,
     "endYear": 70,
-    "destructionYear": 70,
-    "destructionScope": "structure",
+    "is_destruction": true,
     "information": "Fire engulfed the Burnt House in September during the Roman capture of the Upper City. An inscribed weight found in the ruins connects the house with the priestly Katros family.",
     "sources": [
       161
@@ -648,8 +631,7 @@
   {
     "startYear": 70,
     "endYear": 70,
-    "destructionYear": 70,
-    "destructionScope": "first ramps",
+    "is_destruction": true,
     "information": "John of Gischala’s defenders dug beneath Roman siege ramps at the Antonia and burned the supporting timbers. The earthworks collapsed, forcing the attackers to rebuild.",
     "sources": [
       172
@@ -672,8 +654,7 @@
   {
     "startYear": 70,
     "endYear": 70,
-    "destructionYear": 70,
-    "destructionScope": "structure",
+    "is_destruction": true,
     "information": "Once the Antonia fell, Titus ordered its foundations removed to clear a passage for Roman troops toward the Temple enclosure.",
     "sources": [
       172
@@ -685,8 +666,7 @@
   {
     "startYear": 70,
     "endYear": 70,
-    "destructionYear": 70,
-    "destructionScope": "northwest and adjoining porticoes",
+    "is_destruction": true,
     "information": "Defenders set the northwest Temple portico alight to cut the link with the Antonia. Roman forces burned the neighbouring portico two days later.",
     "sources": [
       172
@@ -709,8 +689,7 @@
   {
     "startYear": 70,
     "endYear": 70,
-    "destructionYear": 70,
-    "destructionScope": "archives and council chamber",
+    "is_destruction": true,
     "information": "The Roman assault on the Lower City burned the civic archives and council chamber. Fire spread through the Ophel toward the palace of Helena of Adiabene.",
     "sources": [
       172
@@ -722,8 +701,7 @@
   {
     "startYear": 70,
     "endYear": 70,
-    "destructionYear": 70,
-    "destructionScope": "structure",
+    "is_destruction": true,
     "information": "A mansion in the Givati excavations collapsed onto its vaulted cellars. Concealed openings in the basement walls suggest attempts to escape. Excavators tentatively associate the building with Adiabene royalty.",
     "sources": [
       172
@@ -758,9 +736,7 @@
   {
     "startYear": 70,
     "endYear": 70,
-    "destructionYear": 70,
-    "destructionScope": "upper courses",
-    "destructionQualification": "inferred",
+    "is_destruction": true,
     "information": "The upper courses of the Western Wall appear to have been dismantled in sequence after the Roman victory. Heavy ashlars fell onto the paved street west of the enclosure.",
     "sources": [
       172

@@ -24,8 +24,7 @@
   {
     "startYear": 1808,
     "endYear": 1808,
-    "destructionYear": 1808,
-    "destructionScope": "rotunda dome",
+    "is_destruction": true,
     "information": "Fire brought down the rotunda dome of the Holy Sepulchre and damaged the shrine enclosing the tomb.",
     "sources": [
       176
@@ -1346,9 +1345,7 @@
   {
     "startYear": 1900,
     "endYear": 1921,
-    "destructionYear": 1921,
-    "destructionScope": "structure",
-    "destructionQualification": "removal",
+    "is_destruction": true,
     "information": "The Sultan’s Sabil, a public fountain beside the opening at Jaffa Gate, stood by about 1900. British authorities removed it in 1921.",
     "sources": [
       305

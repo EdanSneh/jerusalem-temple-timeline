@@ -13,11 +13,7 @@
   {
     "startYear": -587,
     "endYear": -586,
-    "destructionYearRange": [
-      -587,
-      -586
-    ],
-    "destructionScope": "structure",
+    "is_destruction": true,
     "information": "Babylonian forces destroyed the First Temple after breaching Jerusalem’s defences. The illustration is an artist’s interpretation of the burning.",
     "sources": [
       115

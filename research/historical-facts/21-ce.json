@@ -79,8 +79,7 @@
   {
     "startYear": 2004,
     "endYear": 2004,
-    "destructionYear": 2004,
-    "destructionScope": "earthen ramp and part of retaining wall",
+    "is_destruction": true,
     "information": "Part of the retaining wall beside the Mughrabi Gate approach gave way. The damaged earth ramp collapsed during heavy snow, leaving a gap between the plaza and the gateway.",
     "sources": [
       321
@@ -147,9 +146,7 @@
   {
     "startYear": 2006,
     "endYear": 2010,
-    "destructionYear": 2006,
-    "destructionScope": "memorial arch",
-    "destructionQualification": "removal",
+    "is_destruction": true,
     "information": "Workers removed the commemorative arch at the Hurva Synagogue in 2006 to recreate the nineteenth-century building. The reconstructed synagogue reopened in 2010.",
     "sources": [
       41,
@@ -474,9 +471,7 @@
   {
     "startYear": 2014,
     "endYear": 2014,
-    "destructionYear": 2014,
-    "destructionScope": "unfinished second bridge",
-    "destructionQualification": "dismantled",
+    "is_destruction": true,
     "information": "Construction of a second bridge to the Mughrabi Gate began in August. Work stopped at Jordan’s request and the incomplete structure was dismantled.",
     "sources": [
       321

@@ -3,6 +3,17 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Box3 } from 'three';
+import { PNG } from 'pngjs';
+
+// Decode embedded PNG blobs for Three.js in Node.
+globalThis.self ??= globalThis;
+globalThis.createImageBitmap ??= async (blob) => {
+  // GLTFExporter pads buffer views to four-byte boundaries after PNG's IEND chunk.
+  const bytes = Buffer.from(await blob.arrayBuffer());
+  let end = bytes.length;
+  while (end > bytes.length - 3 && bytes[end - 1] === 0) end--;
+  return PNG.sync.read(bytes.subarray(0, end));
+};
 import { validateBytes } from 'gltf-validator';
 
 const catalog = new URL('../src/models/catalog/', import.meta.url);
@@ -38,9 +49,15 @@ for (const [id, model] of Object.entries(models)) {
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length),
     '',
   );
+  const names = new Set(Object.keys(model.scenes));
+  for (const { before, after } of model.losses ?? []) {
+    assert.ok(before && (after === null || after) && before !== after, id);
+    names.add(before);
+    if (after) names.add(after);
+  }
   assert.deepEqual(
     gltf.scenes.map((scene) => scene.name),
-    Object.keys(model.scenes),
+    [...names],
     id,
   );
   assert.equal(gltf.scene.name, 'representative');
@@ -53,29 +70,33 @@ for (const [id, model] of Object.entries(models)) {
     const parts = [];
     scene.traverse((o) => {
       if (!o.isMesh) return;
-      parts.push([o.matrixWorld.elements, o.material.color.getHex(), o.geometry.uuid]);
+      assert.ok(o.material.map?.image?.width && o.geometry.attributes.uv, id + ' missing texture');
+      parts.push([
+        o.matrixWorld.elements,
+        o.material.color.getHex(),
+        o.geometry.type,
+        o.geometry.attributes.position.count,
+      ]);
     });
     const signature = JSON.stringify(parts);
     assert.ok(parts.length && !signatures.has(signature), id + ' repeats ' + scene.name);
     signatures.add(signature);
     const refs = model.scenes[scene.name];
+    if (!refs) continue;
     assert.ok(refs.length, id);
     for (const key of refs) {
       assert.ok(facts.has(key) && !seen.has(key), id + ' ' + key);
       seen.add(key);
     }
   }
-  const expectedLosses = Object.values(model.scenes).flat().flatMap((fact) => {
-    const row = facts.get(fact);
-    if (!('destructionYear' in row || 'destructionYearRange' in row)) return [];
-    const { destructionYear, destructionYearRange, destructionScope, destructionQualification } = row;
-    const date = destructionYearRange ? { destructionYearRange } : { destructionYear };
-    const loss = { fact, ...date, scope: destructionScope };
-    if (destructionQualification) loss.qualification = destructionQualification;
-    return [loss];
-  });
-  const byFact = (a, b) => a.fact.localeCompare(b.fact);
-  assert.deepEqual([...(model.losses ?? [])].sort(byFact), expectedLosses.sort(byFact), id + ' loss mismatch');
+  const flagged = Object.values(model.scenes)
+    .flat()
+    .filter((ref) => facts.get(ref).is_destruction === true);
+  assert.deepEqual(
+    (model.losses ?? []).map((loss) => loss.fact).sort(),
+    flagged.sort(),
+    id + ' event flag mismatch',
+  );
   for (const loss of model.losses ?? []) {
     losses++;
     assert.ok(loss.scope && Object.values(model.scenes).flat().includes(loss.fact), id);

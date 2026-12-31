@@ -25,11 +25,7 @@
   {
     "startYear": 1005,
     "endYear": 1009,
-    "destructionYearRange": [
-      1005,
-      1009
-    ],
-    "destructionScope": "pilgrim hostel",
+    "is_destruction": true,
     "information": "In the early eleventh century, al-Hakim’s campaign against Christian institutions in Jerusalem destroyed the pilgrim hostel in the Muristan.",
     "sources": [
       196,
@@ -42,8 +38,7 @@
   {
     "startYear": 1009,
     "endYear": 1009,
-    "destructionYear": 1009,
-    "destructionScope": "church and tomb shrine",
+    "is_destruction": true,
     "information": "The Fatimid caliph al-Hakim ordered the demolition of the Holy Sepulchre. Workers destroyed the tomb shrine and cut away much of the rock around the burial bench.",
     "sources": [
       176
@@ -55,8 +50,7 @@
   {
     "startYear": 1009,
     "endYear": 1009,
-    "destructionYear": 1009,
-    "destructionScope": "upper church",
+    "is_destruction": true,
     "information": "Al-Hakim’s demolition campaign destroyed the upper church over the traditional Tomb of Mary at Gethsemane.",
     "sources": [
       61
@@ -68,9 +62,7 @@
   {
     "startYear": 1010,
     "endYear": 1010,
-    "destructionYear": 1010,
-    "destructionScope": "Byzantine shrine",
-    "destructionQualification": "order",
+    "is_destruction": true,
     "information": "Al-Hakim ordered the destruction of the Byzantine shrine to Peter’s repentance on the site of Saint Peter in Gallicantu.",
     "sources": [
       74
@@ -82,8 +74,7 @@
   {
     "startYear": 1015,
     "endYear": 1015,
-    "destructionYear": 1015,
-    "destructionScope": "upper structure",
+    "is_destruction": true,
     "information": "An earthquake brought down the upper part of the Dome of the Rock.",
     "sources": [
       192
@@ -161,8 +152,7 @@
   {
     "startYear": 1033,
     "endYear": 1035,
-    "destructionYear": 1033,
-    "destructionScope": "much of prayer hall",
+    "is_destruction": true,
     "information": "An earthquake destroyed much of the Al-Aqsa prayer hall in 1033. The Fatimid caliph al-Zahir rebuilt it around 1035.",
     "sources": [
       24,
@@ -198,8 +188,7 @@
   {
     "startYear": 1033,
     "endYear": 1033,
-    "destructionYear": 1033,
-    "destructionScope": "sections of Eudocian wall",
+    "is_destruction": true,
     "information": "An earthquake destroyed much of the city wall that Empress Eudocia had built in late antiquity.",
     "sources": [
       130
@@ -399,8 +388,7 @@
   {
     "startYear": 1099,
     "endYear": 1099,
-    "destructionYear": 1099,
-    "destructionScope": "synagogue behind gate",
+    "is_destruction": true,
     "information": "The Crusader siege destroyed the synagogue behind Warren’s Gate. Its passage was subsequently sealed and converted into a reservoir known as Cistern 30.",
     "sources": [
       188

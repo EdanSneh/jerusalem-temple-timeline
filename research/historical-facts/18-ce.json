@@ -24,8 +24,7 @@
   {
     "startYear": 1719,
     "endYear": 1719,
-    "destructionYear": 1719,
-    "destructionScope": "two bell tower storeys",
+    "is_destruction": true,
     "information": "The bell tower beside the Holy Sepulchre entrance lost two more storeys, further reducing its medieval height.",
     "sources": [
       176
@@ -59,11 +58,7 @@
   {
     "startYear": 1720,
     "endYear": 1721,
-    "destructionYearRange": [
-      1720,
-      1721
-    ],
-    "destructionScope": "earlier synagogue",
+    "is_destruction": true,
     "information": "Creditors burned the earlier synagogue in Judah HeHasid’s compound over unpaid debts. The resulting ruin gave the later Hurva Synagogue its name. Accounts differ on the year.",
     "sources": [
       283

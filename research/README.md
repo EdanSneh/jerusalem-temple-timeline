@@ -12,8 +12,7 @@ Many records draw on a single Wikipedia article. Use its bibliography to check t
 
 - `startYear` and `endYear` are inclusive. Negative numbers mean BCE, positive numbers mean CE. There is no year zero. Equal years mark a single year.
 - `information` identifies the landmark and explains the event. A range may describe a building campaign or the window in which an event probably occurred. Check the wording before using either endpoint as a construction date.
-- Records describing a loss include `destructionYear` or an inclusive `destructionYearRange` using the same BCE convention. The loss can fall outside the event dates. For example, the Jaffa Gate clock tower record dates its construction to 1907–1908 and its dismantling to 1922.
-- `destructionScope` identifies the affected structure or part. Read any `destructionQualification` alongside it, especially for disputed accounts, partial damage or demolition orders. Other records about the same site may describe different phases. Missing fields make no claim about survival.
+- `is_destruction` is present and true when the event removes or replaces an existing structure or component. Omit it on other records. The model catalogue identifies the affected part, any replacement view, the loss date and historical qualifications. A flag alone does not imply the entire building disappeared.
 - `sources` gives one-based positions in [sources.json](sources.json).
 - `links` gives one-based positions in [image-links.json](image-links.json). For example, image reference 1 resolves to `imageLinks[0]` in JavaScript.
 

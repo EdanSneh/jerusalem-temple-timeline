@@ -68,8 +68,7 @@
   {
     "startYear": 966,
     "endYear": 966,
-    "destructionYear": 966,
-    "destructionScope": "roof and doors",
+    "is_destruction": true,
     "information": "A riot in Jerusalem led to a fire that burned the roof and doors of the Holy Sepulchre basilica. Patriarch John VII was killed.",
     "sources": [
       176

@@ -1,11 +1,12 @@
 // Freestanding architectural studies. Dimensions are compositional units, not surveys.
 import * as T from 'three';
+import { texture, surface } from './model-textures.mjs';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { readFile, writeFile } from 'node:fs/promises';
 
 const dir = new URL('../src/models/catalog/', import.meta.url);
 const { models } = JSON.parse(await readFile(new URL('index.json', dir)));
-// GLTFExporter uses the browser FileReader interface even for texture-free binary exports.
+// GLTFExporter uses the browser FileReader interface for binary exports.
 globalThis.FileReader ??= class {
   async readAsArrayBuffer(blob) {
     this.result = await blob.arrayBuffer();
@@ -56,17 +57,32 @@ function study(id, { form, count: n }, phase) {
   const reduced = phase === 'reduced',
     extended = phase === 'extended';
   function mesh(geometry, color, x, y, z, a, b, c) {
+    const finish =
+      color === blue
+        ? 'glazed-tile'
+        : color === gold || color === iron
+          ? 'metal'
+          : color === red
+            ? 'terracotta'
+            : color === cedar
+              ? 'cedar'
+              : color === water
+                ? 'water'
+                : color === green
+                  ? 'foliage'
+                  : 'limestone';
     if (!materials.has(color))
       materials.set(
         color,
         new T.MeshStandardMaterial({
-          color,
+          color: color === blue ? 0xffffff : color,
+          name: finish,
+          map: texture(finish),
           roughness: color === gold ? 0.32 : 0.85,
           metalness: color === gold ? 0.55 : 0,
         }),
       );
-    geometry.deleteAttribute('uv');
-    const m = new T.Mesh(geometry, materials.get(color));
+    const m = new T.Mesh(surface(geometry, a, b, c), materials.get(color));
     m.position.set(x, y, z);
     m.scale.set(a, b, c);
     scene.add(m);
@@ -111,7 +127,7 @@ function study(id, { form, count: n }, phase) {
   function facade(x, y, z, width, depth, floors, bays = 3) {
     const h = 3 * floors;
     box(x, y, z, width, h, depth);
-    box(x, y + h, z, width + 0.34, 0.27, depth + 0.34, cream);
+    if (phase !== 'roofless') box(x, y + h, z, width + 0.34, 0.27, depth + 0.34, cream);
     repeat(floors, (i) => {
       box(x, y + 3 * i, z, width + 0.15, 0.18, depth + 0.15, sand);
       repeat(bays, (b, j) => {
@@ -155,6 +171,10 @@ function study(id, { form, count: n }, phase) {
       box(x, 0, ((i * 19) % 31) / 4 - 2, 0.83, 0.47, 0.6, i % 2 ? sand : ashlar).rotation.y = i;
     });
   }
+  if (phase === 'earlier') {
+    facade(0, 0, 0, w * 0.8, d, 1, 3);
+    return scene;
+  }
   if (phase === 'ruins') {
     ruins();
     return scene;
@@ -189,6 +209,14 @@ function study(id, { form, count: n }, phase) {
           repeat(6, (i) => pillar(2 * Math.sin((i * pi) / 3), 0, 2 * Math.cos((i * pi) / 3), h));
       } else {
         drum(0, 0, 0, r, h, ashlar, n);
+        if (phase === 'lower-walls') {
+          repeat(4, (i) => {
+            const angle = ((i * 2 + 0.5) * pi) / 4;
+            const edge = r * Math.cos(pi / 8);
+            box(edge * Math.sin(angle), 0, edge * Math.cos(angle), 1.35, 2.5, 0.23, cedar).rotation.y = angle;
+          });
+          break;
+        }
         if (rock) drum(0, 2, 0, r + 0.03, 3, phase === 'mosaic' ? green : blue, 8);
         repeat(sides, (i) => {
           const angle = ((i + 0.5) * 2 * pi) / n;
@@ -217,7 +245,8 @@ function study(id, { form, count: n }, phase) {
       break;
     }
     case 'temple': {
-      const early = phase === 'early' || id === 'first-temple';
+      if (phase === 'altar') box(0, 0.8, 6, 2, 1, 2, stone);
+      const early = phase === 'early' || phase === 'altar' || id === 'first-temple';
       box(0, 0, 0, 18, 0.8, 19, sand);
       box(0, 0.8, -3, 7, 7, 11, cream);
       box(0, 7.8, -3, 7.5, 0.5, 11.5, gold);
@@ -226,6 +255,7 @@ function study(id, { form, count: n }, phase) {
       box(0, 1, 3.7, 2.2, 5.5, 0.2, shadow);
       for (const side of [-1, 1]) {
         pillar(side * 2.4, 0.8, 4, 6);
+        if (phase === 'no-porticoes') continue;
         repeat(n, (_, j) => pillar(side * 8, 0.8, (j * 15) / n, 3));
         box(side * 8, 3.8, 0, 1, 0.4, 16, stone);
       }
@@ -256,6 +286,10 @@ function study(id, { form, count: n }, phase) {
       const width = bays * 2.6 + (extended ? 6 : 2),
         depth = form === 'rotunda' ? 7 : d + 5;
       const y = facade(0, 0, 0, width, depth, reduced || phase === 'timber' ? 1 : 2, bays);
+      if (phase === 'roofless') {
+        if (form === 'sepulchre') drum(-5, 0, 0, 4.35, y, ashlar);
+        break;
+      }
       if (phase === 'timber') {
         box(0, y, 0, width + 1, 0.5, depth + 1, cedar);
         break;
@@ -304,8 +338,8 @@ function study(id, { form, count: n }, phase) {
         if (form === 'mosque') arcade(0, 0, depth / 2 + 1, bays, 2.6);
         if (form === 'sepulchre') {
           drum(-5, 0, 0, 4.35, y, ashlar);
-          dome(-5, y, 0, 4.35);
-          if (phase !== 'early') tower(4, 3, phase === 'high-belfry' ? 15 : 9);
+          if (phase !== 'lost-dome') dome(-5, y, 0, 4.35);
+          if (phase !== 'early') tower(4, 3, phase === 'high-belfry' ? 15 : phase === 'shortened' ? 13 : 9);
         }
         if (id === 'dormition')
           repeat(4, (i) => tower(4.6 * Math.sin((i * pi) / 2), 4.6 * Math.cos((i * pi) / 2), 9, 1));
@@ -337,6 +371,7 @@ function study(id, { form, count: n }, phase) {
         arcade(0, 0, 5, 1, 4, 2);
         tower(-4, 5, 6);
       }
+      if (phase === 'synagogue') facade(0, 0, -4, 6, 4, 1);
       if (phase === 'one-closed') box(span / 2, 0, 0, span, 3.6, 0.5, cedar);
       if (id === 'cotton-gate') {
         box(0, 4.7, 0, 4, 2, 2, cream);
@@ -375,19 +410,29 @@ function study(id, { form, count: n }, phase) {
     case 'platform': {
       const platform = form === 'platform';
       const width = n * 2.4,
-        height = platform ? 1 : 4;
+        height = platform ? 1 : phase === 'lower-walls' ? 2 : 4;
       repeat(height, (i) =>
-        repeat(n, (_, j) => box(j * 2.4, i, 0, 2.38, 0.98, platform ? 12 : 1.65, i % 2 ? stone : ashlar)),
+        repeat(
+          n,
+          (_, j) =>
+            (phase !== 'breach' || j !== 0 || i < 2) &&
+            box(j * 2.4, i, 0, 2.38, 0.98, platform ? 12 : 1.65, i % 2 ? stone : ashlar),
+        ),
       );
       if (form === 'citadel' || phase === 'fortified') {
         for (const side of [-1, 1]) {
           box((side * width) / 2, 0, -4, 1, 4, 8);
-          for (const z of [0, -8]) tower((side * width) / 2, z, 6 + (side + 1), 1.38);
+          for (const z of [0, -8])
+            if (phase !== 'lost-tower' || side < 0 || z < 0)
+              tower((side * width) / 2, z, 6 + (side + 1), 1.38);
         }
         box(0, 0, -8, width, 4, 1.6);
         if (id === 'tower-of-david') drum(0, 0, -4, 1.1, 11, cream, 12);
       } else if (!platform && id !== 'western-wall') {
-        repeat(n * 2, (_, j) => box(j * 1.2, 4, 0, 0.64, 0.7, 1.5));
+        repeat(
+          n * 2,
+          (_, j) => (phase !== 'breach' || Math.abs(j) > 0.5) && box(j * 1.2, 4, 0, 0.64, 0.7, 1.5),
+        );
       }
       if (phase === 'lane') facade(0, 0, 6, width, 4, 1, 7);
       if (platform) stairs(0, 7.7, 4, 6);
@@ -432,6 +477,7 @@ function study(id, { form, count: n }, phase) {
         const top = facade(0, 3.6, 0, width * 0.9, d * 0.9, 1, 3);
         dome(0, top, 0, 2);
       }
+      if (phase === 'monolith') box(-1, 3.6, 0, 1.9, 2.5, d);
       if (form === 'tombs') {
         repeat(n + 1, (_, j) => pillar((j * width) / n, 0, d / 2 + 0.7, 3));
         box(0, 3, d / 2 + 0.7, width + 1, 0.6, 1.6, cream);
@@ -496,6 +542,7 @@ function study(id, { form, count: n }, phase) {
       break;
     }
     case 'bridge': {
+      if (phase === 'second-span') box(-4, 3, 5, 9, 0.45, 3, cedar);
       if (phase === 'ramp') stairs(0, 5, 20, 4, 0.24);
       else
         repeat(n, (i, j) => {
@@ -536,6 +583,7 @@ function study(id, { form, count: n }, phase) {
     case 'campus': {
       repeat(n, (i, j) =>
         repeat(2, (k) => {
+          if (phase === 'lost-block' && k === 1 && j >= 0) return;
           const x = j * 5,
             z = k * (5 + d / 3);
           if (form === 'camp') drum(x, 0, z, 2.6, 2.8, cream, 4, 0.02).rotation.y = pi / 4;
@@ -582,7 +630,8 @@ function study(id, { form, count: n }, phase) {
     case 'hospice': {
       const floors = reduced ? 1 : Math.min(3, n);
       facade(0, 0, -d / 2, w + 6, 3, floors, 5);
-      for (const side of [-1, 1]) facade(side * (w / 2 + 1.5), 0, 1.5, 3, d, floors, 1);
+      for (const side of [-1, 1])
+        if (side < 0 || phase !== 'lost-wing') facade(side * (w / 2 + 1.5), 0, 1.5, 3, d, floors, 1);
       arcade(0, 0, d / 2 + 1.5, 3, w / 3);
       if (id === 'tankiziyya') drum(0, 3.8, 0, 1.3, 0.5, blue, 8);
       if (id === 'tanshaq') arcade(0, 0, -d / 2 + 1.85, 3);
@@ -616,7 +665,12 @@ function study(id, { form, count: n }, phase) {
 }
 
 for (const [id, model] of Object.entries(models)) {
-  const scenes = Object.keys(model.scenes).map((name) => study(id, model, name));
+  const names = new Set(Object.keys(model.scenes));
+  for (const { before, after } of model.losses ?? []) {
+    names.add(before);
+    if (after) names.add(after);
+  }
+  const scenes = Array.from(names, (name) => study(id, model, name));
   const bytes = await new GLTFExporter().parseAsync(scenes, { binary: true, trs: true });
   await writeFile(new URL(id + '.glb', dir), new Uint8Array(bytes));
 }

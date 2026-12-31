@@ -78,10 +78,16 @@
       padding-top: 12px;
       font-size: 15px;
     }
+    #removed {
+      position: absolute;
+      inset: 45% 12px auto;
+      text-align: center;
+      font: 26px Georgia;
+    }
     #loss {
       color: #89411e;
     }
-    output {
+    output:not([hidden]) {
       display: block;
     }
     @media (max-width: 720px) {
@@ -127,6 +133,7 @@
     <div id="facts"></div>
   </aside>
   <main>
+    <output id="removed" hidden></output>
     <canvas aria-label="Rotatable landmark model"></canvas>
     <footer>Drag to rotate · Scroll to zoom <button id="reset">Reset view</button></footer>
   </main>

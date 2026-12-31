@@ -1,5 +1,5 @@
 {
-  "researchSHA256": "c3e7a51a0de316135be420225cefb21a59289118eadf02413c9e60a2b8e49fd8",
+  "researchSHA256": "6e2c449fe07c31104585b8d1b3d38bd1d3f7159bbb1e8cb8470851cb2dab418c",
   "models": {
     "abbot-constantine": {
       "form": "court",
@@ -31,6 +31,8 @@
       "losses": [
         {
           "fact": "02-bce:22",
+          "before": "representative",
+          "after": null,
           "destructionYearRange": [
             -139,
             -130
@@ -50,6 +52,8 @@
       "losses": [
         {
           "fact": "01-ce:61",
+          "before": "representative",
+          "after": "ruins",
           "destructionYear": 70,
           "scope": "structure"
         }
@@ -74,11 +78,15 @@
       "losses": [
         {
           "fact": "11-ce:14",
+          "before": "fifteen-aisles",
+          "after": "representative",
           "destructionYear": 1033,
           "scope": "much of prayer hall"
         },
         {
           "fact": "20-ce:59",
+          "before": "representative",
+          "after": "roofless",
           "destructionYearRange": [
             1927,
             1937
@@ -112,6 +120,8 @@
       "losses": [
         {
           "fact": "08-ce:9",
+          "before": "byzantine",
+          "after": null,
           "destructionYear": 746,
           "scope": "Byzantine basilica"
         }
@@ -140,6 +150,8 @@
       "losses": [
         {
           "fact": "01-ce:57",
+          "before": "representative",
+          "after": null,
           "destructionYear": 70,
           "scope": "structure"
         }
@@ -189,6 +201,8 @@
       "losses": [
         {
           "fact": "01-ce:40",
+          "before": "representative",
+          "after": null,
           "destructionYearRange": [
             66,
             73
@@ -207,6 +221,8 @@
       "losses": [
         {
           "fact": "07-ce:6",
+          "before": "open",
+          "after": null,
           "destructionYear": 614,
           "scope": "open-air sanctuary",
           "qualification": "reported"
@@ -223,12 +239,16 @@
       "losses": [
         {
           "fact": "15-ce:19",
+          "before": "earlier",
+          "after": "representative",
           "destructionYear": 1475,
           "scope": "earlier school",
           "qualification": "order"
         },
         {
           "fact": "15-ce:28",
+          "before": "representative",
+          "after": "reduced",
           "destructionYear": 1496,
           "scope": "most of upper floor"
         }
@@ -245,6 +265,8 @@
       "losses": [
         {
           "fact": "20-ce:152",
+          "before": "representative",
+          "after": "reduced",
           "destructionYear": 1967,
           "scope": "upper floor"
         }
@@ -274,6 +296,8 @@
       "losses": [
         {
           "fact": "01-bce:10",
+          "before": "representative",
+          "after": "lost-tower",
           "destructionYear": -63,
           "scope": "Baris tower"
         }
@@ -295,6 +319,8 @@
       "losses": [
         {
           "fact": "20-ce:123",
+          "before": "representative",
+          "after": "lost-wing",
           "destructionYear": 1948,
           "scope": "synagogue"
         }
@@ -310,6 +336,8 @@
       "losses": [
         {
           "fact": "20-ce:61",
+          "before": "representative",
+          "after": "extended",
           "destructionYearRange": [
             1927,
             1928
@@ -349,6 +377,8 @@
       "losses": [
         {
           "fact": "20-ce:19",
+          "before": "representative",
+          "after": null,
           "destructionYear": 1918,
           "scope": "structure"
         }
@@ -363,6 +393,8 @@
       "losses": [
         {
           "fact": "01-ce:43",
+          "before": "representative",
+          "after": "lost-block",
           "destructionYear": 66,
           "scope": "suburb fire",
           "qualification": "extent uncertain"
@@ -407,6 +439,8 @@
       "losses": [
         {
           "fact": "01-ce:52",
+          "before": "representative",
+          "after": "ruins",
           "destructionYear": 70,
           "scope": "structure"
         }
@@ -494,11 +528,15 @@
       "losses": [
         {
           "fact": "11-ce:17",
+          "before": "representative",
+          "after": "ruins",
           "destructionYear": 1033,
           "scope": "sections of Eudocian wall"
         },
         {
           "fact": "13-ce:12",
+          "before": "representative",
+          "after": "ruins",
           "destructionYear": 1219,
           "scope": "wall sections"
         }
@@ -513,6 +551,8 @@
       "losses": [
         {
           "fact": "01-ce:60",
+          "before": "representative",
+          "after": null,
           "destructionYear": 70,
           "scope": "archives and council chamber"
         }
@@ -566,6 +606,8 @@
       "losses": [
         {
           "fact": "13-ce:13",
+          "before": "outer-works",
+          "after": "representative",
           "destructionYearRange": [
             1219,
             1220
@@ -574,6 +616,8 @@
         },
         {
           "fact": "13-ce:18",
+          "before": "outer-works",
+          "after": "representative",
           "destructionYear": 1239,
           "scope": "outer gatehouse"
         }
@@ -633,6 +677,8 @@
       "losses": [
         {
           "fact": "11-ce:7",
+          "before": "mosaic",
+          "after": "lower-walls",
           "destructionYear": 1015,
           "scope": "upper structure"
         }
@@ -726,6 +772,8 @@
       "losses": [
         {
           "fact": "20-ce:177",
+          "before": "representative",
+          "after": "lost-wing",
           "destructionYear": 1969,
           "scope": "much of madrasa and Abu al-Saud home"
         }
@@ -754,6 +802,8 @@
       "losses": [
         {
           "fact": "06-bce:2",
+          "before": "representative",
+          "after": null,
           "destructionYearRange": [
             -587,
             -586
@@ -778,6 +828,8 @@
       "losses": [
         {
           "fact": "01-ce:44",
+          "before": "representative",
+          "after": null,
           "destructionYearRange": [
             69,
             70
@@ -804,6 +856,8 @@
       "losses": [
         {
           "fact": "11-ce:6",
+          "before": "byzantine",
+          "after": null,
           "destructionYear": 1010,
           "scope": "Byzantine shrine",
           "qualification": "order"
@@ -875,6 +929,8 @@
       "losses": [
         {
           "fact": "07-ce:2",
+          "before": "representative",
+          "after": null,
           "destructionYear": 614,
           "scope": "structure",
           "qualification": "attributed"
@@ -983,6 +1039,8 @@
       "losses": [
         {
           "fact": "01-ce:39",
+          "before": "representative",
+          "after": "lost-wing",
           "destructionYear": 66,
           "scope": "palace fire",
           "qualification": "extent uncertain"
@@ -1015,26 +1073,36 @@
       "losses": [
         {
           "fact": "10-ce:7",
+          "before": "early",
+          "after": "roofless",
           "destructionYear": 966,
           "scope": "roof and doors"
         },
         {
           "fact": "11-ce:4",
+          "before": "early",
+          "after": "ruins",
           "destructionYear": 1009,
           "scope": "church and tomb shrine"
         },
         {
           "fact": "16-ce:22",
+          "before": "high-belfry",
+          "after": "shortened",
           "destructionYear": 1545,
           "scope": "bell tower top storey"
         },
         {
           "fact": "18-ce:3",
+          "before": "shortened",
+          "after": "representative",
           "destructionYear": 1719,
           "scope": "two bell tower storeys"
         },
         {
           "fact": "19-ce:3",
+          "before": "representative",
+          "after": "lost-dome",
           "destructionYear": 1808,
           "scope": "rotunda dome"
         }
@@ -1065,6 +1133,8 @@
       "losses": [
         {
           "fact": "18-ce:6",
+          "before": "earlier",
+          "after": "ruins",
           "destructionYearRange": [
             1720,
             1721
@@ -1073,11 +1143,15 @@
         },
         {
           "fact": "20-ce:104",
+          "before": "representative",
+          "after": "ruins",
           "destructionYear": 1948,
           "scope": "structure"
         },
         {
           "fact": "21-ce:14",
+          "before": "memorial-arch",
+          "after": "representative",
           "destructionYear": 2006,
           "scope": "memorial arch",
           "qualification": "removal"
@@ -1135,6 +1209,8 @@
       "losses": [
         {
           "fact": "20-ce:12",
+          "before": "representative",
+          "after": null,
           "destructionYear": 1922,
           "scope": "structure",
           "qualification": "dismantled"
@@ -1271,6 +1347,8 @@
       "losses": [
         {
           "fact": "20-ce:95",
+          "before": "representative",
+          "after": "damaged",
           "destructionYear": 1946,
           "scope": "southwestern corner"
         }
@@ -1306,6 +1384,8 @@
       "losses": [
         {
           "fact": "20-ce:187",
+          "before": "representative",
+          "after": "breach",
           "destructionYear": 1971,
           "scope": "part of Ribat Kurd"
         }
@@ -1334,6 +1414,8 @@
       "losses": [
         {
           "fact": "20-ce:99",
+          "before": "representative",
+          "after": "lost-block",
           "destructionYear": 1947,
           "scope": "shops",
           "qualification": "extent uncertain"
@@ -1371,11 +1453,15 @@
       "losses": [
         {
           "fact": "20-ce:115",
+          "before": "representative",
+          "after": "facade",
           "destructionYear": 1948,
           "scope": "house except gate and partial facade"
         },
         {
           "fact": "20-ce:157",
+          "before": "facade",
+          "after": null,
           "destructionYear": 1967,
           "scope": "remaining facade"
         }
@@ -1419,6 +1505,8 @@
       "losses": [
         {
           "fact": "13-ce:23",
+          "before": "representative",
+          "after": "ruins",
           "destructionYear": 1244,
           "scope": "structure"
         }
@@ -1478,11 +1566,15 @@
       "losses": [
         {
           "fact": "21-ce:8",
+          "before": "ramp",
+          "after": "scaffold",
           "destructionYear": 2004,
           "scope": "earthen ramp and part of retaining wall"
         },
         {
           "fact": "21-ce:43",
+          "before": "second-span",
+          "after": "representative",
           "destructionYear": 2014,
           "scope": "unfinished second bridge",
           "qualification": "dismantled"
@@ -1505,6 +1597,8 @@
       "losses": [
         {
           "fact": "20-ce:151",
+          "before": "representative",
+          "after": null,
           "destructionYear": 1967,
           "scope": "structure"
         }
@@ -1519,6 +1613,8 @@
       "losses": [
         {
           "fact": "11-ce:3",
+          "before": "representative",
+          "after": "lost-wing",
           "destructionYearRange": [
             1005,
             1009
@@ -1527,6 +1623,8 @@
         },
         {
           "fact": "15-ce:11",
+          "before": "representative",
+          "after": "lost-wing",
           "destructionYear": 1457,
           "scope": "medieval hospital",
           "qualification": "probable"
@@ -1649,6 +1747,8 @@
       "losses": [
         {
           "fact": "20-ce:82",
+          "before": "representative",
+          "after": "lost-wing",
           "destructionYear": 1936,
           "scope": "Ari Synagogue"
         }
@@ -1714,6 +1814,8 @@
       "losses": [
         {
           "fact": "01-ce:51",
+          "before": "representative",
+          "after": "roofless",
           "destructionYear": 70,
           "scope": "roof"
         }
@@ -1737,6 +1839,8 @@
       "losses": [
         {
           "fact": "07-ce:5",
+          "before": "byzantine",
+          "after": null,
           "destructionYear": 614,
           "scope": "Eleona basilica",
           "qualification": "disputed"
@@ -1759,6 +1863,8 @@
       "losses": [
         {
           "fact": "20-ce:124",
+          "before": "representative",
+          "after": null,
           "destructionYear": 1948,
           "scope": "structure"
         }
@@ -1773,6 +1879,8 @@
       "losses": [
         {
           "fact": "07-ce:3",
+          "before": "representative",
+          "after": null,
           "destructionYear": 614,
           "scope": "structure",
           "qualification": "disputed"
@@ -1823,11 +1931,15 @@
       "losses": [
         {
           "fact": "15-ce:18",
+          "before": "earlier",
+          "after": "representative",
           "destructionYear": 1474,
           "scope": "structure"
         },
         {
           "fact": "20-ce:122",
+          "before": "representative",
+          "after": null,
           "destructionYear": 1948,
           "scope": "structure"
         }
@@ -1857,6 +1969,8 @@
       "losses": [
         {
           "fact": "01-ce:47",
+          "before": "representative",
+          "after": "ruins",
           "destructionYear": 70,
           "scope": "structure"
         }
@@ -1899,6 +2013,8 @@
       "losses": [
         {
           "fact": "04-ce:9",
+          "before": "representative",
+          "after": null,
           "destructionYear": 326,
           "scope": "structure",
           "qualification": "approximate"
@@ -1921,6 +2037,8 @@
       "losses": [
         {
           "fact": "01-ce:48",
+          "before": "representative",
+          "after": null,
           "destructionYear": 70,
           "scope": "structure"
         }
@@ -2006,6 +2124,8 @@
       "losses": [
         {
           "fact": "20-ce:176",
+          "before": "representative",
+          "after": "replacement",
           "destructionYear": 1969,
           "scope": "original pulpit"
         }
@@ -2043,22 +2163,30 @@
       "losses": [
         {
           "fact": "02-bce:13",
+          "before": "altar",
+          "after": "early",
           "destructionYear": -164,
           "scope": "foreign altar",
           "qualification": "removal"
         },
         {
           "fact": "01-bce:24",
+          "before": "representative",
+          "after": "no-porticoes",
           "destructionYear": -37,
           "scope": "outer porticoes"
         },
         {
           "fact": "01-ce:45",
+          "before": "representative",
+          "after": "ruins",
           "destructionYear": 70,
           "scope": "structure"
         },
         {
           "fact": "01-ce:58",
+          "before": "representative",
+          "after": "no-porticoes",
           "destructionYear": 70,
           "scope": "northwest and adjoining porticoes"
         }
@@ -2109,6 +2237,8 @@
       "losses": [
         {
           "fact": "01-ce:55",
+          "before": "representative",
+          "after": "ruins",
           "destructionYear": 70,
           "scope": "first ramps"
         }
@@ -2152,6 +2282,8 @@
       "losses": [
         {
           "fact": "01-bce:6",
+          "before": "representative",
+          "after": "flat",
           "destructionYearRange": [
             -63,
             324
@@ -2169,6 +2301,8 @@
       "losses": [
         {
           "fact": "01-bce:7",
+          "before": "monolith",
+          "after": "representative",
           "destructionYearRange": [
             -63,
             636
@@ -2271,6 +2405,8 @@
       "losses": [
         {
           "fact": "19-ce:122",
+          "before": "representative",
+          "after": null,
           "destructionYear": 1921,
           "scope": "structure",
           "qualification": "removal"
@@ -2343,6 +2479,8 @@
       "losses": [
         {
           "fact": "02-bce:16",
+          "before": "fortified",
+          "after": "representative",
           "destructionYearRange": [
             -163,
             -162
@@ -2388,6 +2526,8 @@
       "losses": [
         {
           "fact": "20-ce:120",
+          "before": "representative",
+          "after": null,
           "destructionYear": 1948,
           "scope": "structure"
         }
@@ -2403,11 +2543,15 @@
       "losses": [
         {
           "fact": "11-ce:5",
+          "before": "representative",
+          "after": "crypt-only",
           "destructionYear": 1009,
           "scope": "upper church"
         },
         {
           "fact": "12-ce:42",
+          "before": "representative",
+          "after": "crypt-only",
           "destructionYear": 1187,
           "scope": "upper church"
         }
@@ -2437,11 +2581,15 @@
       "losses": [
         {
           "fact": "13-ce:17",
+          "before": "representative",
+          "after": "ruins",
           "destructionYear": 1239,
           "scope": "citadel"
         },
         {
           "fact": "13-ce:31",
+          "before": "representative",
+          "after": "ruins",
           "destructionYear": 1260,
           "scope": "fortifications"
         }
@@ -2534,6 +2682,8 @@
       "losses": [
         {
           "fact": "11-ce:35",
+          "before": "synagogue",
+          "after": "sealed",
           "destructionYear": 1099,
           "scope": "synagogue behind gate"
         }
@@ -2605,6 +2755,8 @@
       "losses": [
         {
           "fact": "01-ce:64",
+          "before": "representative",
+          "after": "lower-walls",
           "destructionYear": 70,
           "scope": "upper courses",
           "qualification": "inferred"
@@ -2669,6 +2821,8 @@
       "losses": [
         {
           "fact": "13-ce:1",
+          "before": "representative",
+          "after": null,
           "destructionYearRange": [
             1201,
             1300
@@ -2693,6 +2847,8 @@
       "losses": [
         {
           "fact": "20-ce:32",
+          "before": "representative",
+          "after": null,
           "destructionYearRange": [
             1917,
             1948
