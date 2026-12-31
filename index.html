@@ -36,15 +36,27 @@
     </div>
   </div>
   <footer>
-    <div class="playback">
-      <button id="skip" type="button" hidden>Skip animation</button>
-      <button id="replay" type="button" hidden>Replay animation</button>
-    </div>
     <nav id="views" aria-label="Camera views"></nav>
     <section id="timeline" aria-label="Historical timeline">
-      <label class="visually-hidden" for="timeline-slider">Timeline event</label>
-      <input id="timeline-slider" type="range" min="0" step="1" value="1" disabled>
-      <div id="timeline-stops"></div>
+      <div class="timeline-head">
+        <button id="prev-year" aria-label="Previous year">−</button>
+        <output id="year-label" for="timeline-slider">18 BCE</output>
+        <button id="next-year" aria-label="Next year">+</button>
+        <span id="map-count"></span>
+        <select id="find-site" aria-label="Find a landmark"></select>
+      </div>
+      <div class="range-row">
+        <span>1800 BCE</span>
+        <input aria-label="Year" id="timeline-slider" type="range" step="1" disabled>
+        <span>2026 CE</span>
+      </div>
+      <div class="animation-row">
+        <button id="skip" hidden>Skip animation</button>
+        <button id="replay" hidden>Replay animation</button>
+        <button id="previous-event" aria-label="Previous event year">‹</button>
+        <div id="timeline-stops" role="group" aria-label="Dated animations"></div>
+        <button id="next-event" aria-label="Next event year">›</button>
+      </div>
     </section>
     <small><span class="mouse-hint">Drag to orbit · Scroll to zoom · Arrow keys to rotate</span><span class="touch-hint">Drag to orbit · Pinch to zoom</span></small>
   </footer>

@@ -2,7 +2,7 @@
 
 Explore the Temple Mount, the Mount of Olives, Mount Scopus, and the eastern edge of Jerusalem's Old City in an interactive Three.js viewer.
 
-| Timeline stop | What the viewer shows |
+| Featured period | What the viewer shows |
 | --- | --- |
 | First Temple period | Rock-cut burial caves on the western slopes of the Mount of Olives |
 | c. 18 BCE | The Herodian sanctuary and its surrounding courts |
@@ -22,7 +22,13 @@ Explore the Temple Mount, the Mount of Olives, Mount Scopus, and the eastern edg
 
 ## Explore
 
-Drag the timeline slider, click a date, or use the arrow keys while the slider has focus. Step to the next date to play its transition, or jump across dates to see the selected scene directly. The mapped city loads in small batches on the first visit. Changing events preserves the camera position, angle, and zoom. Use the named views to look at a landmark or **Recenter** to restore the selected view. Newly visible landmarks and street blocks shudder briefly as they rise into place. Choose **Ascension towers** to frame both bell towers on the Mount of Olives. The **Replay animation** and **Skip animation** controls appear where applicable. The operating system's reduced-motion setting skips playback.
+Drag the slider to preview any year from 1800 BCE to 2026 CE. Release it to update the map once. Newly visible buildings rise and shake together, even across a long jump. Use the minus and plus buttons or the focused slider’s arrow keys for single years. The calendar goes directly from 1 BCE to 1 CE.
+
+Choose a dated animation below the slider to focus on an event. Use **Find a landmark** to locate a site or jump to its first modeled year if absent. The [model gallery](models.html) shows individual structures and their variations. Left and right arrows move through the gallery.
+
+The [map schedule](src/data/landmark-years.js) gives illustrative locations, dimensions and display years for 296 groups. These are estimates. Some structures overlap, and distant sites including Kathisma, the Sanhedrin tombs, Solomon’s Pools and the Arrub aqueduct appear at the landscape edge. For a loss dated to an interval the map uses its final year unless an explicit scene change overrides it. The surrounding city uses period presets between the featured dates.
+
+Use the named views to look at a landmark or **Recenter** to restore the selected view. Newly visible landmarks and street blocks shudder briefly as they rise into place. Choose **Ascension towers** to frame both bell towers on the Mount of Olives. The **Replay animation** and **Skip animation** controls appear where applicable. The operating system's reduced-motion setting skips playback.
 
 Use **Under the platform** to see a schematic cutaway of the limestone ridge, retained fill, and southern vaulting. At the early twentieth-century stops, **Western Wall** shows the narrow prayer lane beside the Mughrabi Quarter. **Old City streets** shows its relation to the Jewish and Muslim quarter edges. The 1967 stop shows the later plaza in its place. Choose **2026** and **Western Wall** for the present plaza levels, stonework, prayer areas, and covered Mughrabi Bridge. **Dome of the Rock** gives a close view of its geometric tilework, marble facing, and ribbed dome.
 

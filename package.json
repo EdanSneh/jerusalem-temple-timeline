@@ -1,8 +1,9 @@
 {
   "private": true,
+  "type": "module",
   "scripts": {
     "models": "node scripts/build-models.mjs",
-    "test": "node scripts/check-models.mjs"
+    "test": "node scripts/check-models.mjs && node scripts/check-calendar.mjs"
   },
   "devDependencies": {
     "gltf-validator": "2.0.0-dev.3.10",

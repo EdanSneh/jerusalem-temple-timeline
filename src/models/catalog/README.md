@@ -1,10 +1,10 @@
 # Landmark studies
 
-Run `python3 -m http.server 8000` from the repository root, then open [the catalogue](http://localhost:8000/models.html), [the memorial arch](http://localhost:8000/models.html#hurva/memorial-arch) or [the early prayer hall](http://localhost:8000/models.html#al-aqsa/timber). The local page fetches Three.js from jsDelivr. The existing timeline and Pages deployment remain separate.
+Run `python3 -m http.server 8000` from the repository root, then open [the catalogue](http://localhost:8000/models.html), [the memorial arch](http://localhost:8000/models.html#hurva/memorial-arch) or [the early prayer hall](http://localhost:8000/models.html#al-aqsa/timber). The local page fetches Three.js from jsDelivr. The map uses the same catalogue alongside its detailed reconstructions.
 
 Each key in [index.json](index.json) names a self-contained GLB file. The default glTF scene is a representative form. Additional named scenes store selected physical changes in the same file. A viewer that only loads the default scene will omit those variations. In Three.js use `gltf.scenes.find(scene => scene.name === name)`.
 
-These are schematic, freestanding studies. The builder uses shared architectural forms and selected site-specific details. The form controls how to interpret the count, for example arches, bays, tiers or sides. Materials, proportions and spacing are illustrative, including deterministic variation between similar buildings. The models have no surveyed scale or geographic placement. The main timeline retains its more detailed custom geometry.
+These are schematic, freestanding studies. The builder uses shared architectural forms and selected site-specific details. The form controls how to interpret the count, for example arches, bays, tiers or sides. Materials, proportions and spacing are illustrative, including deterministic variation between similar buildings. The [map schedule](../../data/landmark-years.js) supplies approximate scale, placement and dates. The main timeline retains its more detailed custom geometry.
 
 The generator embeds procedural PNG textures for masonry, wood, glazed tiles, metal, terracotta, water and greenery. These patterns illustrate materials and do not reproduce measured historical finishes.
 
