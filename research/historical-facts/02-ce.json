@@ -1,0 +1,37 @@
+[
+  {
+    "startYear": 101,
+    "endYear": 138,
+    "information": "The Eastern Cardo beneath today’s Western Wall Plaza was paved with large, diagonally laid flagstones in the early second century, by Hadrian’s reign at the latest. Excavators caution that the colonnades, sidewalks and shops may have followed in separate phases.",
+    "sources": [
+      10,
+      11
+    ],
+    "links": [
+      9
+    ]
+  },
+  {
+    "startYear": 117,
+    "endYear": 138,
+    "information": "As Jerusalem became the Roman colony of Aelia Capitolina, a monumental northern gate rose beneath the site of today’s Damascus Gate. Two smaller arches flanked the central opening. The date range gives Hadrian’s reign, the period to which the gate is attributed.",
+    "sources": [
+      12,
+      11
+    ],
+    "links": [
+      10
+    ]
+  },
+  {
+    "startYear": 117,
+    "endYear": 138,
+    "information": "The Ecce Homo Arch over the Via Dolorosa preserves the central span of a three-arched entrance to the eastern forum of Aelia Capitolina. Its construction is attributed to Hadrian’s reign. One smaller arch survives inside the Ecce Homo church.",
+    "sources": [
+      11
+    ],
+    "links": [
+      11
+    ]
+  }
+]

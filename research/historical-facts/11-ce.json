@@ -1,0 +1,27 @@
+[
+  {
+    "startYear": 1033,
+    "endYear": 1035,
+    "information": "An earthquake destroyed much of the Al-Aqsa prayer hall in 1033. The Fatimid caliph al-Zahir rebuilt it around 1035.",
+    "sources": [
+      24,
+      22,
+      25
+    ],
+    "links": [
+      20
+    ]
+  },
+  {
+    "startYear": 1042,
+    "endYear": 1048,
+    "information": "Byzantine emperor Constantine IX Monomachos sponsored a reconstruction of the Church of the Holy Sepulchre around 1042–1048. The rebuilt rotunda later became the western end of the Crusader church.",
+    "sources": [
+      26,
+      27
+    ],
+    "links": [
+      21
+    ]
+  }
+]

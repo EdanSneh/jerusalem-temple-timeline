@@ -1,0 +1,41 @@
+[
+  {
+    "startYear": -37,
+    "endYear": -4,
+    "information": "Herod the Great built three defensive towers on Jerusalem’s western edge at the site of the present Tower of David citadel. The range gives his reign. The museum identifies the surviving Herodian base as part of Phasael’s Tower.",
+    "sources": [
+      3,
+      4
+    ],
+    "links": [
+      4,
+      5
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": -18,
+    "information": "Herod began rebuilding the Second Temple around 20–19 BCE. Josephus assigns about eighteen months to the sanctuary itself. The photograph shows a modern reconstruction.",
+    "sources": [
+      5,
+      6
+    ],
+    "links": [
+      6
+    ]
+  },
+  {
+    "startYear": -20,
+    "endYear": 63,
+    "information": "Herod enlarged the Temple Mount with retaining walls and fill. The Western Wall forms part of that enclosure. These approximate dates cover work on the whole complex, which continued after Herod’s death. Individual courses of masonry have different dates.",
+    "sources": [
+      5,
+      7,
+      8
+    ],
+    "links": [
+      7,
+      8
+    ]
+  }
+]

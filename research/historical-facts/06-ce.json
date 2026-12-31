@@ -1,0 +1,29 @@
+[
+  {
+    "startYear": 527,
+    "endYear": 565,
+    "information": "Archaeologists attribute the southern extension of the Western Cardo to Justinian I’s reign, used here as the dating window. The colonnaded street linked the Church of the Holy Sepulchre with the new Nea Church near Zion Gate.",
+    "sources": [
+      15,
+      16,
+      17
+    ],
+    "links": [
+      14
+    ]
+  },
+  {
+    "startYear": 531,
+    "endYear": 543,
+    "information": "Justinian I’s builders extended the hillside with massive vaults to support the southeastern part of the Nea Church, a basilica dedicated to the Virgin Mary. It was consecrated on 20 November 543. The images show a surviving wall and the church on the Madaba mosaic.",
+    "sources": [
+      18,
+      16,
+      15
+    ],
+    "links": [
+      15,
+      16
+    ]
+  }
+]

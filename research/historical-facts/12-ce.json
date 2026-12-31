@@ -1,0 +1,40 @@
+[
+  {
+    "startYear": 1130,
+    "endYear": 1149,
+    "information": "Crusader builders extended the Church of the Holy Sepulchre east from the rotunda, incorporating the raised chapel of Calvary. The main work probably began sometime in the 1130s. The church was inaugurated in 1149.",
+    "sources": [
+      27,
+      13
+    ],
+    "links": [
+      22
+    ]
+  },
+  {
+    "startYear": 1131,
+    "endYear": 1138,
+    "information": "Queen Melisende sponsored the Crusader Church of Saint Anne beside the Bethesda pools. The Museum With No Frontiers dates this Romanesque basilica to 1131–1138.",
+    "sources": [
+      28,
+      29,
+      27
+    ],
+    "links": [
+      23
+    ]
+  },
+  {
+    "startYear": 1192,
+    "endYear": 1193,
+    "information": "After taking Jerusalem in 1187, Saladin converted the Church of Saint Anne into the Salahiyya madrasa for the study of Shafi‘i law. The inscription by the entrance dates the endowment to AH 588 (1192–1193).",
+    "sources": [
+      28,
+      29
+    ],
+    "links": [
+      24,
+      23
+    ]
+  }
+]

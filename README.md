@@ -36,6 +36,8 @@ The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one
 
 ## Project layout
 
+- [Landmark research](research/) collects dated building phases, historical sources and reference images by century.
+
 - `src/timeline.js` defines the ordered events, their camera presets, and the landmarks visible in each period.
 - `src/scenes/` connects each site’s 3D models to the viewer, with camera presets and labels.
 - `src/models/` defines the geometry and materials for the shared Temple Mount, individual landmarks, and the mapped city blocks.
