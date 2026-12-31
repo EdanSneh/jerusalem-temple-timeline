@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "models": "node scripts/build-models.mjs",
+    "test": "node scripts/check-models.mjs"
+  },
+  "devDependencies": {
+    "three": "0.188.0",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

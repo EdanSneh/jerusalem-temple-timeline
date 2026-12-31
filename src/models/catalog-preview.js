@@ -1,0 +1,143 @@
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const el = (id) => document.getElementById(id);
+const canvas = document.querySelector('canvas');
+const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const camera = new T.PerspectiveCamera(36, 1, 0.05, 1000);
+const controls = new OrbitControls(camera, canvas);
+const scene = new T.Scene();
+const sun = new T.DirectionalLight(0xfff3da, 2.2);
+sun.position.set(6, 10, 5);
+scene.add(sun, new T.HemisphereLight(0xffffff, 0xdfd0b7, 1.8));
+const draw = () => renderer.render(scene, camera);
+controls.addEventListener('change', draw);
+const loader = new GLTFLoader();
+const folder = './src/models/catalog/';
+const site = el('site'),
+  phase = el('phase');
+const labels = {
+  hurva: 'Hurva Synagogue',
+  'dome-of-the-rock': 'Dome of the Rock',
+  'dome-of-the-chain': 'Dome of the Chain',
+  'all-nations': 'Church of All Nations',
+  'al-aqsa': 'Al-Aqsa Mosque',
+  'byu-center': 'BYU Center',
+  'mary-magdalene': 'St. Mary Magdalene',
+  ymca: 'YMCA',
+  'tower-of-david': 'Tower of David',
+  'tomb-of-mary': 'Tomb of Mary',
+  'herods-gate': 'Herod’s Gate',
+  'wilsons-arch': 'Wilson’s Arch',
+  'robinsons-arch': 'Robinson’s Arch',
+  'davids-tomb': 'David’s Tomb',
+};
+const title = (s) => labels[s] ?? s.replaceAll('-', ' ').replace(/^.|(?<= )\w/g, (c) => c.toUpperCase());
+const year = (y) => (y < 0 ? -y + ' BCE' : y + ' CE');
+const json = async (path) => (await fetch(path)).json();
+const { models } = await json(folder + 'index.json');
+for (const id of Object.keys(models).sort((a, b) => title(a).localeCompare(title(b))))
+  site.add(new Option(title(id), id));
+let file,
+  current,
+  generation = 0;
+function frame() {
+  if (!current) return;
+  const sphere = new T.Box3().setFromObject(current).getBoundingSphere(new T.Sphere());
+  const angle = T.MathUtils.degToRad(camera.fov / 2);
+  const distance =
+    (1.12 * sphere.radius) / Math.sin(Math.min(angle, Math.atan(Math.tan(angle) * camera.aspect)));
+  controls.target.copy(sphere.center);
+  camera.position.set(0.65, 0.53, 1).setLength(distance).add(sphere.center);
+  controls.update();
+  draw();
+}
+new ResizeObserver(() => {
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+  camera.aspect = canvas.clientWidth / canvas.clientHeight;
+  camera.updateProjectionMatrix();
+  frame();
+}).observe(canvas);
+el('reset').onclick = frame;
+function dispose(asset) {
+  for (const root of asset.scenes)
+    root.traverse((o) => {
+      if (o.isMesh) {
+        o.geometry.dispose();
+        o.material.dispose();
+      }
+    });
+}
+async function show() {
+  const request = ++generation;
+  const [key, stage] = location.hash.slice(1).split('/');
+  const id = Object.hasOwn(models, key) ? key : 'dome-of-the-rock';
+  const model = models[id];
+  site.value = id;
+  phase.replaceChildren(...Object.keys(model.scenes).map((s) => new Option(title(s), s)));
+  if (Object.hasOwn(model.scenes, stage)) phase.value = stage;
+  const name = phase.value;
+  const url = folder + id + '.glb';
+  el('download').href = url;
+  el('status').textContent = 'Loading…';
+  el('facts').replaceChildren();
+  el('loss').replaceChildren();
+  for (const l of model.losses ?? []) {
+    const p = document.createElement('p');
+    const date = l.destructionYearRange?.map(year).join(' – ') ?? year(l.destructionYear);
+    p.textContent =
+      date + ' · ' + l.scope + (l.qualification ? ' (' + l.qualification + ')' : '') + ' · ' + l.fact;
+    el('loss').append(p);
+  }
+  if (model.losses) el('loss').prepend('Recorded losses across all scenes');
+  if (current) {
+    scene.remove(current);
+    current = null;
+    draw();
+  }
+  if (file) {
+    dispose(file);
+    file = null;
+  }
+  try {
+    const asset = await loader.loadAsync(url);
+    if (request !== generation) {
+      dispose(asset);
+      return;
+    }
+    file = asset;
+    current = file.scenes.find((s) => s.name === name);
+    scene.add(current);
+    frame();
+    const refs = model.scenes[name];
+    const centuries = new Map();
+    const rows = await Promise.all(
+      refs.map(async (ref) => {
+        const [century, index] = ref.split(':');
+        if (!centuries.has(century))
+          centuries.set(century, json('./research/historical-facts/' + century + '.json'));
+        const row = (await centuries.get(century))[index - 1];
+        const card = document.createElement('article'),
+          heading = document.createElement('small');
+        heading.textContent =
+          year(row.startYear) +
+          (row.startYear === row.endYear ? '' : ' – ' + year(row.endYear)) +
+          ' · ' +
+          ref;
+        card.append(heading, row.information);
+        return card;
+      }),
+    );
+    if (request !== generation) return;
+    el('facts').replaceChildren(...rows);
+    el('status').textContent = rows.length + ' linked record' + (rows.length === 1 ? '' : 's');
+  } catch (error) {
+    if (request === generation) el('status').textContent = 'Could not load this view. ' + error.message;
+  }
+}
+site.onchange = () => (location.hash = site.value);
+phase.onchange = () => (location.hash = site.value + '/' + phase.value);
+window.addEventListener('hashchange', show);
+show();

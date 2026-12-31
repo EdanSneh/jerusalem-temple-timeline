@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Landmark studies · Jerusalem Through Time</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #2b372f;
+      background: #f6f3ed;
+      font: 16px/1.5 system-ui;
+      display: grid;
+      grid-template-columns: minmax(310px, 26vw) 1fr;
+      height: 100dvh;
+    }
+    aside {
+      overflow: auto;
+      padding: clamp(20px, 2.4vw, 44px);
+    }
+    h1 {
+      font: normal 34px/1.1 Georgia;
+      margin: 12px 0 32px;
+    }
+    small,
+    label {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      font-weight: 650;
+      color: #636b58;
+    }
+    select,
+    button {
+      font: inherit;
+      border: 1px solid #bbb9ac;
+      background: #fffdf8;
+      color: inherit;
+      padding: 9px;
+      border-radius: 6px;
+    }
+    select {
+      width: 100%;
+      margin: 5px 0 16px;
+    }
+    a {
+      color: #396552;
+    }
+    button {
+      cursor: pointer;
+    }
+    main {
+      position: relative;
+      min-height: 0;
+      min-width: 0;
+      background: radial-gradient(#fffcef, #d5dedb);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    footer {
+      position: absolute;
+      inset: auto 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #47554d;
+      font-size: 14px;
+    }
+    article {
+      border-top: 1px solid #cecbbd;
+      margin: 18px 0;
+      padding-top: 12px;
+      font-size: 15px;
+    }
+    #loss {
+      color: #89411e;
+    }
+    output {
+      display: block;
+    }
+    @media (max-width: 720px) {
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+      main {
+        order: -1;
+        flex: 0 0 46dvh;
+      }
+      h1 {
+        font-size: 26px;
+        margin: 5px 0 15px;
+      }
+      footer {
+        inset: auto 12px 10px;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+  <aside>
+    <small>Jerusalem Through Time</small>
+    <h1>Landmark studies</h1>
+    <label for="site">Landmark</label
+    ><select id="site"></select>
+    <label for="phase">Model scene</label
+    ><select id="phase"></select>
+    <a id="download" download>Download GLB</a>
+    <p>
+      Schematic models with estimated proportions. Several records can share one view. Dates below describe
+      the research events.
+    </p>
+    <div id="loss"></div>
+    <output id="status" aria-live="polite">Loading…</output>
+    <div id="facts"></div>
+  </aside>
+  <main>
+    <canvas aria-label="Rotatable landmark model"></canvas>
+    <footer>Drag to rotate · Scroll to zoom <button id="reset">Reset view</button></footer>
+  </main>
+  <script type="module" src="./src/models/catalog-preview.js"></script>
+</html>

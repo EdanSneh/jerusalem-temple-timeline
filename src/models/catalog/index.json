@@ -1,0 +1,2705 @@
+{
+  "researchSHA256": "4474428f6e51c4aea09b8a5fe381fda1afc7d42a67477f6ace4cad6c86791a3d",
+  "models": {
+    "abbot-constantine": {
+      "form": "court",
+      "count": 2,
+      "scenes": {
+        "representative": ["06-ce:9"]
+      }
+    },
+    "ablution-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["13-ce:33"]
+      }
+    },
+    "absalom": {
+      "form": "rotunda",
+      "count": 1,
+      "scenes": {
+        "representative": ["01-ce:6", "01-ce:7"]
+      }
+    },
+    "acra": {
+      "form": "citadel",
+      "count": 4,
+      "scenes": {
+        "representative": ["02-bce:5", "02-bce:6", "02-bce:14", "02-bce:17", "02-bce:21", "02-bce:22"]
+      },
+      "losses": [
+        {
+          "fact": "02-bce:22",
+          "destructionYearRange": [
+            -139,
+            -130
+          ],
+          "scope": "structure",
+          "qualification": "disputed"
+        }
+      ]
+    },
+    "adiabene": {
+      "form": "house",
+      "count": 3,
+      "scenes": {
+        "representative": ["01-ce:14"],
+        "ruins": ["01-ce:61"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:61",
+          "destructionYear": 70,
+          "scope": "structure"
+        }
+      ]
+    },
+    "akeldama": {
+      "form": "vault",
+      "count": 3,
+      "scenes": {
+        "representative": ["12-ce:5"]
+      }
+    },
+    "al-aqsa": {
+      "form": "mosque",
+      "count": 7,
+      "scenes": {
+        "representative": ["08-ce:5", "08-ce:6", "08-ce:7", "11-ce:14", "11-ce:19", "11-ce:22", "11-ce:23", "12-ce:8", "12-ce:14", "13-ce:11", "14-ce:17", "20-ce:44", "20-ce:50", "20-ce:51", "20-ce:52", "20-ce:59", "20-ce:85", "20-ce:180"],
+        "timber": ["07-ce:11", "07-ce:20"],
+        "fifteen-aisles": ["08-ce:10", "09-ce:6", "09-ce:7"],
+        "expanded": ["14-ce:38", "19-ce:6", "19-ce:14"]
+      },
+      "losses": [
+        {
+          "fact": "11-ce:14",
+          "destructionYear": 1033,
+          "scope": "much of prayer hall"
+        },
+        {
+          "fact": "20-ce:59",
+          "destructionYearRange": [
+            1927,
+            1937
+          ],
+          "scope": "roof"
+        }
+      ]
+    },
+    "al-kas": {
+      "form": "basin",
+      "count": 16,
+      "scenes": {
+        "representative": ["12-ce:59", "14-ce:18"]
+      }
+    },
+    "al-wad": {
+      "form": "street",
+      "count": 8,
+      "scenes": {
+        "representative": ["20-ce:10"]
+      }
+    },
+    "all-nations": {
+      "form": "gethsemane",
+      "count": 12,
+      "scenes": {
+        "representative": ["20-ce:36", "20-ce:37", "20-ce:42"],
+        "byzantine": ["04-ce:3", "08-ce:9"],
+        "chapel": ["12-ce:2", "14-ce:39"]
+      },
+      "losses": [
+        {
+          "fact": "08-ce:9",
+          "destructionYear": 746,
+          "scope": "Byzantine basilica"
+        }
+      ]
+    },
+    "american-colony": {
+      "form": "court",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:108", "20-ce:1"]
+      }
+    },
+    "aminiyya": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["14-ce:25"]
+      }
+    },
+    "antonia": {
+      "form": "citadel",
+      "count": 4,
+      "scenes": {
+        "representative": ["01-bce:26", "01-bce:40", "01-ce:49", "01-ce:57"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:57",
+          "destructionYear": 70,
+          "scope": "structure"
+        }
+      ]
+    },
+    "archaeological-park": {
+      "form": "terrace",
+      "count": 6,
+      "scenes": {
+        "representative": ["16-ce:13", "20-ce:172", "20-ce:173"]
+      }
+    },
+    "arghuniyya": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["14-ce:49"]
+      }
+    },
+    "armenian-patriarchate": {
+      "form": "cloister",
+      "count": 5,
+      "scenes": {
+        "representative": ["17-ce:3", "18-ce:12", "19-ce:9", "19-ce:25"]
+      }
+    },
+    "armenian-quarter": {
+      "form": "district",
+      "count": 5,
+      "scenes": {
+        "representative": ["12-ce:39", "14-ce:9", "15-ce:27", "19-ce:1", "19-ce:11", "19-ce:65", "20-ce:26", "20-ce:132", "20-ce:166"]
+      }
+    },
+    "armenians-mosaic": {
+      "form": "tombs",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:107"]
+      }
+    },
+    "arrub-aqueduct": {
+      "form": "aqueduct",
+      "count": 6,
+      "scenes": {
+        "representative": ["01-ce:40"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:40",
+          "destructionYearRange": [
+            66,
+            73
+          ],
+          "scope": "structure"
+        }
+      ]
+    },
+    "ascension-chapel": {
+      "form": "shrine",
+      "count": 8,
+      "scenes": {
+        "representative": ["12-ce:1", "12-ce:41", "12-ce:51", "14-ce:14", "20-ce:224"],
+        "open": ["04-ce:12", "07-ce:6", "07-ce:21"]
+      },
+      "losses": [
+        {
+          "fact": "07-ce:6",
+          "destructionYear": 614,
+          "scope": "open-air sanctuary",
+          "qualification": "reported"
+        }
+      ]
+    },
+    "ashrafiyya": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["15-ce:13", "15-ce:19", "15-ce:20", "15-ce:21", "15-ce:22"],
+        "reduced": ["15-ce:28"]
+      },
+      "losses": [
+        {
+          "fact": "15-ce:19",
+          "destructionYear": 1475,
+          "scope": "earlier school",
+          "qualification": "order"
+        },
+        {
+          "fact": "15-ce:28",
+          "destructionYear": 1496,
+          "scope": "most of upper floor"
+        }
+      ]
+    },
+    "augusta-victoria": {
+      "form": "church",
+      "count": 8,
+      "scenes": {
+        "representative": ["20-ce:55", "20-ce:137", "20-ce:211"],
+        "tall-spire": ["19-ce:114", "20-ce:13", "20-ce:20", "20-ce:25", "20-ce:28", "20-ce:38"],
+        "reduced": ["20-ce:152"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:152",
+          "destructionYear": 1967,
+          "scope": "upper floor"
+        }
+      ]
+    },
+    "austrian-hospice": {
+      "form": "hotel",
+      "count": 3,
+      "scenes": {
+        "representative": ["19-ce:30", "19-ce:51", "20-ce:2", "20-ce:5", "20-ce:15", "20-ce:27", "20-ce:35"],
+        "extended": ["20-ce:76", "20-ce:87", "20-ce:91", "20-ce:127", "20-ce:142", "20-ce:162", "20-ce:208", "20-ce:209", "21-ce:49"]
+      }
+    },
+    "barclays-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["10-ce:9"]
+      }
+    },
+    "baris": {
+      "form": "citadel",
+      "count": 2,
+      "scenes": {
+        "representative": ["02-bce:11", "01-bce:8", "01-bce:9", "01-bce:10"]
+      },
+      "losses": [
+        {
+          "fact": "01-bce:10",
+          "destructionYear": -63,
+          "scope": "Baris tower"
+        }
+      ]
+    },
+    "basitiyya": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["15-ce:4"]
+      }
+    },
+    "batei-mahse": {
+      "form": "court",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:38", "19-ce:83", "20-ce:123"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:123",
+          "destructionYear": 1948,
+          "scope": "synagogue"
+        }
+      ]
+    },
+    "beit-el": {
+      "form": "synagogue",
+      "count": 3,
+      "scenes": {
+        "representative": ["18-ce:10", "20-ce:130"],
+        "extended": ["20-ce:61", "20-ce:195", "20-ce:226"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:61",
+          "destructionYearRange": [
+            1927,
+            1928
+          ],
+          "scope": "earlier building",
+          "qualification": "demolition order"
+        }
+      ]
+    },
+    "beit-haliba": {
+      "form": "hall",
+      "count": 3,
+      "scenes": {
+        "representative": ["21-ce:53"]
+      }
+    },
+    "benei-hezir": {
+      "form": "tombs",
+      "count": 2,
+      "scenes": {
+        "representative": ["02-bce:2", "02-bce:3"]
+      }
+    },
+    "bethesda": {
+      "form": "pool",
+      "count": 6,
+      "scenes": {
+        "representative": ["08-bce:4", "02-bce:1", "01-bce:1", "01-ce:36", "02-ce:8", "20-ce:148"]
+      }
+    },
+    "bezalel-pavilion": {
+      "form": "lookout",
+      "count": 4,
+      "scenes": {
+        "representative": ["20-ce:19"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:19",
+          "destructionYear": 1918,
+          "scope": "structure"
+        }
+      ]
+    },
+    "bezetha": {
+      "form": "district",
+      "count": 3,
+      "scenes": {
+        "representative": ["01-ce:43"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:43",
+          "destructionYear": 66,
+          "scope": "suburb fire",
+          "qualification": "extent uncertain"
+        }
+      ]
+    },
+    "bikur-cholim": {
+      "form": "court",
+      "count": 3,
+      "scenes": {
+        "representative": ["19-ce:8", "19-ce:32", "19-ce:56", "20-ce:53"]
+      }
+    },
+    "botanic-garden": {
+      "form": "garden",
+      "count": 7,
+      "scenes": {
+        "representative": ["20-ce:73", "20-ce:100", "20-ce:201"]
+      }
+    },
+    "broad-wall": {
+      "form": "wall",
+      "count": 7,
+      "scenes": {
+        "representative": ["08-bce:11"]
+      }
+    },
+    "buraq": {
+      "form": "mosque",
+      "count": 2,
+      "scenes": {
+        "representative": ["10-ce:3", "18-ce:20"]
+      }
+    },
+    "burnt-house": {
+      "form": "house",
+      "count": 1,
+      "scenes": {
+        "representative": ["01-ce:5"],
+        "ruins": ["01-ce:52", "20-ce:182"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:52",
+          "destructionYear": 70,
+          "scope": "structure"
+        }
+      ]
+    },
+    "byu-center": {
+      "form": "campus",
+      "count": 7,
+      "scenes": {
+        "representative": ["20-ce:207"]
+      }
+    },
+    "cenacle": {
+      "form": "hall",
+      "count": 2,
+      "scenes": {
+        "representative": ["12-ce:31", "14-ce:2", "14-ce:27", "16-ce:6", "16-ce:23", "16-ce:31", "19-ce:10"]
+      }
+    },
+    "central-post-office": {
+      "form": "hall",
+      "count": 7,
+      "scenes": {
+        "representative": ["20-ce:78"]
+      }
+    },
+    "chain-gate": {
+      "form": "gate",
+      "count": 2,
+      "scenes": {
+        "representative": ["12-ce:64", "20-ce:165"],
+        "one-closed": ["14-ce:40"]
+      }
+    },
+    "chain-minaret": {
+      "form": "minaret",
+      "count": 4,
+      "scenes": {
+        "representative": ["14-ce:23"],
+        "canopy": ["20-ce:48"]
+      }
+    },
+    "chain-street": {
+      "form": "market",
+      "count": 5,
+      "scenes": {
+        "representative": ["15-ce:3"]
+      }
+    },
+    "christ-church": {
+      "form": "church",
+      "count": 3,
+      "scenes": {
+        "representative": ["19-ce:24", "19-ce:47"]
+      }
+    },
+    "city-hall": {
+      "form": "campus",
+      "count": 3,
+      "scenes": {
+        "representative": ["20-ce:69", "20-ce:212"]
+      }
+    },
+    "city-of-david": {
+      "form": "district",
+      "count": 4,
+      "scenes": {
+        "representative": ["12-bce:2", "08-bce:6"]
+      }
+    },
+    "city-of-david-defences": {
+      "form": "wall",
+      "count": 5,
+      "scenes": {
+        "representative": ["18-bce:1", "08-bce:8", "08-bce:9", "08-bce:10", "07-bce:2"]
+      }
+    },
+    "city-walls": {
+      "form": "wall",
+      "count": 12,
+      "scenes": {
+        "representative": ["02-bce:19", "01-ce:56", "03-ce:4", "05-ce:10", "11-ce:18", "11-ce:28", "13-ce:2", "13-ce:20", "13-ce:22", "16-ce:11", "20-ce:46", "20-ce:204"],
+        "ruins": ["11-ce:17", "13-ce:12", "16-ce:9"]
+      },
+      "losses": [
+        {
+          "fact": "11-ce:17",
+          "destructionYear": 1033,
+          "scope": "sections of Eudocian wall"
+        },
+        {
+          "fact": "13-ce:12",
+          "destructionYear": 1219,
+          "scope": "wall sections"
+        }
+      ]
+    },
+    "civic-archives": {
+      "form": "hall",
+      "count": 3,
+      "scenes": {
+        "representative": ["01-ce:60"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:60",
+          "destructionYear": 70,
+          "scope": "archives and council chamber"
+        }
+      ]
+    },
+    "condemnation": {
+      "form": "church",
+      "count": 5,
+      "scenes": {
+        "representative": ["20-ce:9"]
+      }
+    },
+    "cotton-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["14-ce:30", "14-ce:31"],
+        "blocked-window": ["20-ce:62"]
+      }
+    },
+    "cotton-market": {
+      "form": "market",
+      "count": 10,
+      "scenes": {
+        "representative": ["14-ce:29", "14-ce:32", "14-ce:33", "16-ce:20"],
+        "extended": ["16-ce:27"]
+      }
+    },
+    "council-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["13-ce:3", "13-ce:42"]
+      }
+    },
+    "council-inn": {
+      "form": "court",
+      "count": 2,
+      "scenes": {
+        "representative": ["13-ce:30"]
+      }
+    },
+    "damascus-gate": {
+      "form": "gate",
+      "count": 2,
+      "scenes": {
+        "representative": ["16-ce:10", "20-ce:161", "21-ce:33"],
+        "roman": ["02-ce:5", "02-ce:13", "20-ce:147", "20-ce:200"],
+        "outer-works": ["12-ce:4", "13-ce:13", "13-ce:18"]
+      },
+      "losses": [
+        {
+          "fact": "13-ce:13",
+          "destructionYearRange": [
+            1219,
+            1220
+          ],
+          "scope": "outer defences"
+        },
+        {
+          "fact": "13-ce:18",
+          "destructionYear": 1239,
+          "scope": "outer gatehouse"
+        }
+      ]
+    },
+    "darkness-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["13-ce:6"]
+      }
+    },
+    "davids-tomb": {
+      "form": "crypt",
+      "count": 3,
+      "scenes": {
+        "representative": ["09-ce:1", "13-ce:14", "15-ce:6", "20-ce:106"]
+      }
+    },
+    "davidson-center": {
+      "form": "hall",
+      "count": 4,
+      "scenes": {
+        "representative": ["21-ce:2", "21-ce:58"]
+      }
+    },
+    "decumanus": {
+      "form": "street",
+      "count": 6,
+      "scenes": {
+        "representative": ["02-ce:11"]
+      }
+    },
+    "deir-sultan": {
+      "form": "cloister",
+      "count": 2,
+      "scenes": {
+        "representative": ["17-ce:6", "20-ce:183"]
+      }
+    },
+    "dome-of-the-chain": {
+      "form": "canopy",
+      "count": 11,
+      "scenes": {
+        "representative": ["07-ce:22", "09-ce:8", "11-ce:27", "12-ce:62", "13-ce:21", "16-ce:26", "18-ce:16", "20-ce:196"],
+        "twenty-columns": ["10-ce:2"]
+      }
+    },
+    "dome-of-the-rock": {
+      "form": "shrine",
+      "count": 8,
+      "scenes": {
+        "representative": ["20-ce:143", "20-ce:144", "20-ce:163", "20-ce:221"],
+        "mosaic": ["07-ce:23", "07-ce:24", "07-ce:25", "07-ce:27", "09-ce:2", "09-ce:5", "10-ce:4", "11-ce:7", "11-ce:9", "11-ce:11", "11-ce:15", "11-ce:24", "11-ce:26", "11-ce:38", "12-ce:32", "12-ce:52", "12-ce:61", "13-ce:29", "13-ce:32", "13-ce:43", "13-ce:46", "14-ce:12", "14-ce:16", "15-ce:9"],
+        "lead": ["16-ce:21", "16-ce:28", "18-ce:18", "19-ce:57", "19-ce:75", "19-ce:76", "20-ce:43", "20-ce:58"]
+      },
+      "losses": [
+        {
+          "fact": "11-ce:7",
+          "destructionYear": 1015,
+          "scope": "upper structure"
+        }
+      ]
+    },
+    "dominus-flevit": {
+      "form": "rotunda",
+      "count": 1,
+      "scenes": {
+        "representative": ["02-bce:23", "03-ce:1", "20-ce:88", "20-ce:141"],
+        "byzantine": ["05-ce:4", "07-ce:1"]
+      }
+    },
+    "dormition": {
+      "form": "rotunda",
+      "count": 4,
+      "scenes": {
+        "representative": ["19-ce:115", "19-ce:118", "19-ce:121", "20-ce:11", "20-ce:34", "20-ce:54"]
+      }
+    },
+    "duhovnia": {
+      "form": "court",
+      "count": 3,
+      "scenes": {
+        "representative": ["19-ce:49"]
+      }
+    },
+    "dung-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["16-ce:16"],
+        "widened": ["20-ce:139", "20-ce:206"]
+      }
+    },
+    "duwaydariyya": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["13-ce:44"]
+      }
+    },
+    "eastern-cardo": {
+      "form": "street",
+      "count": 8,
+      "scenes": {
+        "representative": ["02-ce:1"]
+      }
+    },
+    "ecce-homo": {
+      "form": "arch",
+      "count": 3,
+      "scenes": {
+        "representative": ["02-ce:6"]
+      }
+    },
+    "ecce-homo-church": {
+      "form": "basilica",
+      "count": 3,
+      "scenes": {
+        "representative": ["19-ce:39"]
+      }
+    },
+    "english-hospital": {
+      "form": "court",
+      "count": 4,
+      "scenes": {
+        "representative": ["20-ce:21", "20-ce:29"]
+      }
+    },
+    "ethiopian-consulate": {
+      "form": "house",
+      "count": 3,
+      "scenes": {
+        "representative": ["20-ce:17", "20-ce:49", "20-ce:118"]
+      }
+    },
+    "etz-chaim": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:40"]
+      }
+    },
+    "fakhriyya": {
+      "form": "school",
+      "count": 3,
+      "scenes": {
+        "representative": ["13-ce:39", "20-ce:177"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:177",
+          "destructionYear": 1969,
+          "scope": "much of madrasa and Abu al-Saud home"
+        }
+      ]
+    },
+    "fakhriyya-minaret": {
+      "form": "minaret",
+      "count": 3,
+      "scenes": {
+        "representative": ["13-ce:35", "20-ce:40"]
+      }
+    },
+    "farisiyya": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["14-ce:42"]
+      }
+    },
+    "first-temple": {
+      "form": "temple",
+      "count": 5,
+      "scenes": {
+        "representative": ["10-bce:2", "10-bce:4", "10-bce:5", "10-bce:6", "10-bce:7", "10-bce:8", "06-bce:1", "06-bce:2"]
+      },
+      "losses": [
+        {
+          "fact": "06-bce:2",
+          "destructionYearRange": [
+            -587,
+            -586
+          ],
+          "scope": "structure"
+        }
+      ]
+    },
+    "flagellation": {
+      "form": "church",
+      "count": 2,
+      "scenes": {
+        "representative": ["16-ce:4", "19-ce:15", "20-ce:65"]
+      }
+    },
+    "food-stores": {
+      "form": "row",
+      "count": 3,
+      "scenes": {
+        "representative": ["01-ce:44"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:44",
+          "destructionYearRange": [
+            69,
+            70
+          ],
+          "scope": "stores"
+        }
+      ]
+    },
+    "four-sephardic": {
+      "form": "synagogue",
+      "count": 4,
+      "scenes": {
+        "representative": ["16-ce:29", "17-ce:1", "18-ce:9", "18-ce:17", "19-ce:12", "20-ce:103", "20-ce:121", "20-ce:190"]
+      }
+    },
+    "gallicantu": {
+      "form": "church",
+      "count": 4,
+      "scenes": {
+        "representative": ["20-ce:71"],
+        "byzantine": ["05-ce:13", "11-ce:6"],
+        "chapel": ["12-ce:7", "12-ce:43"]
+      },
+      "losses": [
+        {
+          "fact": "11-ce:6",
+          "destructionYear": 1010,
+          "scope": "Byzantine shrine",
+          "qualification": "order"
+        }
+      ]
+    },
+    "garden-tomb": {
+      "form": "tombs",
+      "count": 1,
+      "scenes": {
+        "representative": ["08-bce:5", "19-ce:104"]
+      }
+    },
+    "generali": {
+      "form": "hotel",
+      "count": 3,
+      "scenes": {
+        "representative": ["20-ce:79", "20-ce:96", "20-ce:119"]
+      }
+    },
+    "ghanim-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["14-ce:7"]
+      }
+    },
+    "ghawanima": {
+      "form": "minaret",
+      "count": 6,
+      "scenes": {
+        "representative": ["13-ce:45"]
+      }
+    },
+    "gihon-channel": {
+      "form": "tunnel",
+      "count": 3,
+      "scenes": {
+        "representative": ["18-bce:2"]
+      }
+    },
+    "gihon-houses": {
+      "form": "district",
+      "count": 3,
+      "scenes": {
+        "representative": ["08-bce:1"]
+      }
+    },
+    "gihon-spring": {
+      "form": "pool",
+      "count": 2,
+      "scenes": {
+        "representative": ["09-bce:6"]
+      }
+    },
+    "givati": {
+      "form": "terrace",
+      "count": 4,
+      "scenes": {
+        "representative": ["09-bce:2"]
+      }
+    },
+    "givati-administration": {
+      "form": "hall",
+      "count": 5,
+      "scenes": {
+        "representative": ["07-ce:2"]
+      },
+      "losses": [
+        {
+          "fact": "07-ce:2",
+          "destructionYear": 614,
+          "scope": "structure",
+          "qualification": "attributed"
+        }
+      ]
+    },
+    "golden-gate": {
+      "form": "gate",
+      "count": 2,
+      "scenes": {
+        "representative": ["06-ce:2", "07-ce:15", "09-ce:3", "12-ce:6"],
+        "sealed": ["12-ce:34", "16-ce:19", "21-ce:3"]
+      }
+    },
+    "grammarians": {
+      "form": "shrine",
+      "count": 4,
+      "scenes": {
+        "representative": ["13-ce:4", "14-ce:3"]
+      }
+    },
+    "hadassah": {
+      "form": "campus",
+      "count": 6,
+      "scenes": {
+        "representative": ["20-ce:77", "20-ce:105", "20-ce:153", "21-ce:59"]
+      }
+    },
+    "hagia-zion": {
+      "form": "basilica",
+      "count": 5,
+      "scenes": {
+        "representative": ["05-ce:5", "05-ce:8", "07-ce:7"]
+      }
+    },
+    "hakotel": {
+      "form": "school",
+      "count": 4,
+      "scenes": {
+        "representative": ["20-ce:164"]
+      }
+    },
+    "hananeel": {
+      "form": "tower",
+      "count": 3,
+      "scenes": {
+        "representative": ["05-bce:1"]
+      }
+    },
+    "haram-ascension": {
+      "form": "shrine",
+      "count": 8,
+      "scenes": {
+        "representative": ["12-ce:63"]
+      }
+    },
+    "haseki": {
+      "form": "court",
+      "count": 4,
+      "scenes": {
+        "representative": ["16-ce:24"]
+      }
+    },
+    "hasmonean-palace": {
+      "form": "court",
+      "count": 2,
+      "scenes": {
+        "representative": ["02-bce:12"]
+      }
+    },
+    "hebrew-university": {
+      "form": "campus",
+      "count": 5,
+      "scenes": {
+        "representative": ["20-ce:154"],
+        "cornerstone": ["20-ce:33"]
+      }
+    },
+    "herodian-siege": {
+      "form": "camp",
+      "count": 5,
+      "scenes": {
+        "representative": ["01-bce:23"]
+      }
+    },
+    "herodian-theatre": {
+      "form": "theatre",
+      "count": 8,
+      "scenes": {
+        "representative": ["01-bce:21"]
+      }
+    },
+    "herods-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["19-ce:79"]
+      }
+    },
+    "herods-palace": {
+      "form": "court",
+      "count": 4,
+      "scenes": {
+        "representative": ["01-bce:27", "01-bce:28", "01-bce:29", "01-ce:19", "01-ce:39"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:39",
+          "destructionYear": 66,
+          "scope": "palace fire",
+          "qualification": "extent uncertain"
+        }
+      ]
+    },
+    "hezekiah-pool": {
+      "form": "pool",
+      "count": 5,
+      "scenes": {
+        "representative": ["21-ce:24"]
+      }
+    },
+    "holy-name": {
+      "form": "basilica",
+      "count": 3,
+      "scenes": {
+        "representative": ["19-ce:22"]
+      }
+    },
+    "holy-sepulchre": {
+      "form": "sepulchre",
+      "count": 2,
+      "scenes": {
+        "representative": ["11-ce:12", "11-ce:21", "11-ce:41", "12-ce:17", "12-ce:20", "12-ce:36", "13-ce:16", "13-ce:24", "13-ce:40", "16-ce:22", "16-ce:25", "18-ce:3", "18-ce:4", "18-ce:7", "18-ce:14", "18-ce:15", "19-ce:3", "19-ce:4", "19-ce:5", "19-ce:28", "19-ce:64", "20-ce:101", "20-ce:184", "20-ce:222", "21-ce:46", "21-ce:54", "21-ce:55"],
+        "early": ["04-ce:8", "07-ce:4", "07-ce:10", "08-ce:8", "09-ce:4", "10-ce:5", "10-ce:7"],
+        "ruins": ["11-ce:4"],
+        "high-belfry": ["11-ce:30", "12-ce:22"]
+      },
+      "losses": [
+        {
+          "fact": "10-ce:7",
+          "destructionYear": 966,
+          "scope": "roof and doors"
+        },
+        {
+          "fact": "11-ce:4",
+          "destructionYear": 1009,
+          "scope": "church and tomb shrine"
+        },
+        {
+          "fact": "16-ce:22",
+          "destructionYear": 1545,
+          "scope": "bell tower top storey"
+        },
+        {
+          "fact": "18-ce:3",
+          "destructionYear": 1719,
+          "scope": "two bell tower storeys"
+        },
+        {
+          "fact": "19-ce:3",
+          "destructionYear": 1808,
+          "scope": "rotunda dome"
+        }
+      ]
+    },
+    "holy-trinity": {
+      "form": "onion",
+      "count": 5,
+      "scenes": {
+        "representative": ["19-ce:44", "19-ce:71", "19-ce:109"]
+      }
+    },
+    "huldah-gates": {
+      "form": "gate",
+      "count": 3,
+      "scenes": {
+        "representative": ["01-bce:37", "01-bce:38", "07-ce:16", "07-ce:17", "07-ce:18", "10-ce:8", "11-ce:2"]
+      }
+    },
+    "hurva": {
+      "form": "synagogue",
+      "count": 4,
+      "scenes": {
+        "representative": ["18-ce:6", "19-ce:7", "19-ce:13", "19-ce:29", "19-ce:35", "19-ce:45", "19-ce:52", "21-ce:14", "21-ce:20"],
+        "ruins": ["20-ce:104", "20-ce:169"],
+        "memorial-arch": ["20-ce:197"]
+      },
+      "losses": [
+        {
+          "fact": "18-ce:6",
+          "destructionYearRange": [
+            1720,
+            1721
+          ],
+          "scope": "earlier synagogue"
+        },
+        {
+          "fact": "20-ce:104",
+          "destructionYear": 1948,
+          "scope": "structure"
+        },
+        {
+          "fact": "21-ce:14",
+          "destructionYear": 2006,
+          "scope": "memorial arch",
+          "qualification": "removal"
+        }
+      ]
+    },
+    "husayni-residence": {
+      "form": "house",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:58"]
+      }
+    },
+    "iron-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["14-ce:48"]
+      }
+    },
+    "isardiyya": {
+      "form": "school",
+      "count": 3,
+      "scenes": {
+        "representative": ["14-ce:52"]
+      }
+    },
+    "israel-pool": {
+      "form": "pool",
+      "count": 6,
+      "scenes": {
+        "representative": ["02-ce:10", "12-ce:46"]
+      }
+    },
+    "israelite-tower": {
+      "form": "tower",
+      "count": 2,
+      "scenes": {
+        "representative": ["08-bce:7", "06-bce:3", "02-bce:4"]
+      }
+    },
+    "italian-hospital": {
+      "form": "hospice",
+      "count": 6,
+      "scenes": {
+        "representative": ["20-ce:18", "20-ce:86"]
+      }
+    },
+    "jaffa-clock": {
+      "form": "tower",
+      "count": 4,
+      "scenes": {
+        "representative": ["20-ce:12"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:12",
+          "destructionYear": 1922,
+          "scope": "structure",
+          "qualification": "dismantled"
+        }
+      ]
+    },
+    "jaffa-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["16-ce:14"],
+        "breach": ["19-ce:117", "20-ce:31", "21-ce:27"]
+      }
+    },
+    "jaffa-houses": {
+      "form": "row",
+      "count": 5,
+      "scenes": {
+        "representative": ["20-ce:93"]
+      }
+    },
+    "jaffa-road": {
+      "form": "street",
+      "count": 7,
+      "scenes": {
+        "representative": ["21-ce:32"]
+      }
+    },
+    "jason-tomb": {
+      "form": "pyramid",
+      "count": 3,
+      "scenes": {
+        "representative": ["02-bce:27", "01-ce:31"]
+      }
+    },
+    "jawliyya": {
+      "form": "school",
+      "count": 3,
+      "scenes": {
+        "representative": ["14-ce:10"]
+      }
+    },
+    "jewish-quarter": {
+      "form": "district",
+      "count": 5,
+      "scenes": {
+        "representative": ["19-ce:69", "20-ce:128", "20-ce:171", "20-ce:178", "21-ce:31"]
+      }
+    },
+    "joseph-dome": {
+      "form": "canopy",
+      "count": 4,
+      "scenes": {
+        "representative": ["12-ce:53", "17-ce:2"]
+      }
+    },
+    "kathisma": {
+      "form": "shrine",
+      "count": 8,
+      "scenes": {
+        "representative": ["05-ce:7", "05-ce:12", "06-ce:8"]
+      }
+    },
+    "ketef-hinnom": {
+      "form": "tombs",
+      "count": 4,
+      "scenes": {
+        "representative": ["07-bce:3"]
+      }
+    },
+    "khalidi-library": {
+      "form": "hall",
+      "count": 2,
+      "scenes": {
+        "representative": ["14-ce:58"]
+      }
+    },
+    "khalili": {
+      "form": "shrine",
+      "count": 4,
+      "scenes": {
+        "representative": ["18-ce:1"]
+      }
+    },
+    "khan-sultan": {
+      "form": "market",
+      "count": 8,
+      "scenes": {
+        "representative": ["11-ce:39", "14-ce:56", "14-ce:57", "15-ce:2"]
+      }
+    },
+    "khan-tankiz": {
+      "form": "court",
+      "count": 3,
+      "scenes": {
+        "representative": ["14-ce:35"]
+      }
+    },
+    "khatuniyya": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["14-ce:41", "14-ce:47"]
+      }
+    },
+    "khidr": {
+      "form": "canopy",
+      "count": 6,
+      "scenes": {
+        "representative": ["16-ce:3"]
+      }
+    },
+    "khutniyya": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["12-ce:54"]
+      }
+    },
+    "kilaniyya": {
+      "form": "shrine",
+      "count": 4,
+      "scenes": {
+        "representative": ["14-ce:44", "14-ce:45", "14-ce:46"]
+      }
+    },
+    "king-david-hotel": {
+      "form": "hotel",
+      "count": 6,
+      "scenes": {
+        "representative": ["20-ce:72", "20-ce:111", "20-ce:134"],
+        "damaged": ["20-ce:95"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:95",
+          "destructionYear": 1946,
+          "scope": "southwestern corner"
+        }
+      ]
+    },
+    "large-stone-structure": {
+      "form": "hall",
+      "count": 4,
+      "scenes": {
+        "representative": ["10-bce:1"]
+      }
+    },
+    "legion-pool": {
+      "form": "pool",
+      "count": 3,
+      "scenes": {
+        "representative": ["21-ce:28"]
+      }
+    },
+    "lions-gate": {
+      "form": "gate",
+      "count": 2,
+      "scenes": {
+        "representative": ["16-ce:15"]
+      }
+    },
+    "little-wall": {
+      "form": "wall",
+      "count": 3,
+      "scenes": {
+        "representative": ["20-ce:187"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:187",
+          "destructionYear": 1971,
+          "scope": "part of Ribat Kurd"
+        }
+      ]
+    },
+    "mahanaim": {
+      "form": "house",
+      "count": 3,
+      "scenes": {
+        "representative": ["19-ce:90"]
+      }
+    },
+    "malikiyya": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["14-ce:36"]
+      }
+    },
+    "mamilla": {
+      "form": "district",
+      "count": 6,
+      "scenes": {
+        "representative": ["20-ce:99", "20-ce:116", "20-ce:181", "20-ce:189", "20-ce:213", "20-ce:217", "21-ce:16"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:99",
+          "destructionYear": 1947,
+          "scope": "shops",
+          "qualification": "extent uncertain"
+        }
+      ]
+    },
+    "mamilla-burial": {
+      "form": "cave",
+      "count": 4,
+      "scenes": {
+        "representative": ["07-ce:8"]
+      }
+    },
+    "mamilla-cemetery": {
+      "form": "cemetery",
+      "count": 6,
+      "scenes": {
+        "representative": ["11-ce:8", "13-ce:19", "13-ce:41", "20-ce:145", "21-ce:10", "21-ce:18"]
+      }
+    },
+    "mamilla-pool": {
+      "form": "pool",
+      "count": 4,
+      "scenes": {
+        "representative": ["01-bce:20"]
+      }
+    },
+    "mandelbaum": {
+      "form": "house",
+      "count": 3,
+      "scenes": {
+        "representative": ["20-ce:57", "20-ce:67"],
+        "facade": ["20-ce:115", "20-ce:135", "20-ce:157"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:115",
+          "destructionYear": 1948,
+          "scope": "house except gate and partial facade"
+        },
+        {
+          "fact": "20-ce:157",
+          "destructionYear": 1967,
+          "scope": "remaining facade"
+        }
+      ]
+    },
+    "mansur-ribat": {
+      "form": "court",
+      "count": 3,
+      "scenes": {
+        "representative": ["13-ce:37"]
+      }
+    },
+    "mansuri": {
+      "form": "hospice",
+      "count": 4,
+      "scenes": {
+        "representative": ["13-ce:38"]
+      }
+    },
+    "marianskaya": {
+      "form": "court",
+      "count": 3,
+      "scenes": {
+        "representative": ["19-ce:54", "20-ce:30", "20-ce:97", "20-ce:220"]
+      }
+    },
+    "mary-magdalene": {
+      "form": "onion",
+      "count": 7,
+      "scenes": {
+        "representative": ["19-ce:95", "20-ce:81", "20-ce:210"]
+      }
+    },
+    "mary-of-the-germans": {
+      "form": "basilica",
+      "count": 3,
+      "scenes": {
+        "representative": ["12-ce:16", "12-ce:21", "12-ce:45", "13-ce:15"],
+        "ruins": ["13-ce:23", "19-ce:73"]
+      },
+      "losses": [
+        {
+          "fact": "13-ce:23",
+          "destructionYear": 1244,
+          "scope": "structure"
+        }
+      ]
+    },
+    "misgav-ladach": {
+      "form": "court",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:33", "20-ce:131"]
+      }
+    },
+    "mishkenot": {
+      "form": "row",
+      "count": 8,
+      "scenes": {
+        "representative": ["19-ce:43", "20-ce:109", "20-ce:193"]
+      }
+    },
+    "montefiore": {
+      "form": "windmill",
+      "count": 4,
+      "scenes": {
+        "representative": ["19-ce:37", "20-ce:110", "21-ce:36"],
+        "idle": ["19-ce:82"]
+      }
+    },
+    "moroccan-mosque": {
+      "form": "mosque",
+      "count": 3,
+      "scenes": {
+        "representative": ["12-ce:15", "12-ce:48", "12-ce:60", "14-ce:37", "20-ce:47"]
+      }
+    },
+    "moses-dome": {
+      "form": "shrine",
+      "count": 4,
+      "scenes": {
+        "representative": ["13-ce:25", "13-ce:26"]
+      }
+    },
+    "muazzam-cistern": {
+      "form": "vault",
+      "count": 3,
+      "scenes": {
+        "representative": ["13-ce:5", "13-ce:36"]
+      }
+    },
+    "mughrabi-bridge": {
+      "form": "bridge",
+      "count": 6,
+      "scenes": {
+        "representative": ["21-ce:39", "21-ce:43"],
+        "ramp": ["21-ce:8"],
+        "scaffold": ["21-ce:9"]
+      },
+      "losses": [
+        {
+          "fact": "21-ce:8",
+          "destructionYear": 2004,
+          "scope": "earthen ramp and part of retaining wall"
+        },
+        {
+          "fact": "21-ce:43",
+          "destructionYear": 2014,
+          "scope": "unfinished second bridge",
+          "qualification": "dismantled"
+        }
+      ]
+    },
+    "mughrabi-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["14-ce:11"]
+      }
+    },
+    "mughrabi-quarter": {
+      "form": "district",
+      "count": 4,
+      "scenes": {
+        "representative": ["12-ce:57", "14-ce:4", "14-ce:13", "16-ce:7", "19-ce:94", "20-ce:149", "20-ce:151", "21-ce:57"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:151",
+          "destructionYear": 1967,
+          "scope": "structure"
+        }
+      ]
+    },
+    "muristan": {
+      "form": "hospice",
+      "count": 4,
+      "scenes": {
+        "representative": ["08-ce:11", "09-ce:9", "10-ce:10", "11-ce:3", "11-ce:10", "11-ce:25", "11-ce:31", "11-ce:40", "12-ce:11", "12-ce:12", "12-ce:24", "12-ce:37", "12-ce:49", "12-ce:50", "13-ce:10", "15-ce:11", "21-ce:38"]
+      },
+      "losses": [
+        {
+          "fact": "11-ce:3",
+          "destructionYearRange": [
+            1005,
+            1009
+          ],
+          "scope": "pilgrim hostel"
+        },
+        {
+          "fact": "15-ce:11",
+          "destructionYear": 1457,
+          "scope": "medieval hospital",
+          "qualification": "probable"
+        }
+      ]
+    },
+    "muristan-bazaar": {
+      "form": "market",
+      "count": 6,
+      "scenes": {
+        "representative": ["20-ce:6"]
+      }
+    },
+    "museum-on-the-seam": {
+      "form": "house",
+      "count": 3,
+      "scenes": {
+        "representative": ["20-ce:75", "20-ce:156", "20-ce:203", "21-ce:11"]
+      }
+    },
+    "muslim-market": {
+      "form": "market",
+      "count": 8,
+      "scenes": {
+        "representative": ["20-ce:191"]
+      }
+    },
+    "nea": {
+      "form": "basilica",
+      "count": 5,
+      "scenes": {
+        "representative": ["06-ce:4", "06-ce:5", "06-ce:7"]
+      }
+    },
+    "netiv-aryeh": {
+      "form": "school",
+      "count": 3,
+      "scenes": {
+        "representative": ["21-ce:4"]
+      }
+    },
+    "new-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["19-ce:99", "20-ce:160"],
+        "barrier": ["20-ce:98"]
+      }
+    },
+    "nicanor": {
+      "form": "cave",
+      "count": 3,
+      "scenes": {
+        "representative": ["01-ce:15", "01-ce:35", "04-ce:6", "20-ce:80", "20-ce:92"]
+      }
+    },
+    "nikolai-hospice": {
+      "form": "court",
+      "count": 4,
+      "scenes": {
+        "representative": ["20-ce:4", "20-ce:94"]
+      }
+    },
+    "nisa-ribat": {
+      "form": "court",
+      "count": 2,
+      "scenes": {
+        "representative": ["14-ce:24"]
+      }
+    },
+    "north-portico": {
+      "form": "arch",
+      "count": 7,
+      "scenes": {
+        "representative": ["13-ce:7"]
+      }
+    },
+    "northeast-arcade": {
+      "form": "arch",
+      "count": 3,
+      "scenes": {
+        "representative": ["14-ce:15"]
+      }
+    },
+    "northwest-arcade": {
+      "form": "arch",
+      "count": 4,
+      "scenes": {
+        "representative": ["14-ce:53"]
+      }
+    },
+    "notre-dame": {
+      "form": "hospice",
+      "count": 5,
+      "scenes": {
+        "representative": ["19-ce:89", "19-ce:96", "19-ce:105", "19-ce:106", "19-ce:120", "20-ce:7", "20-ce:23", "20-ce:108", "20-ce:133", "20-ce:138", "20-ce:192"]
+      }
+    },
+    "ohel-yitzchak": {
+      "form": "synagogue",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:78", "20-ce:8", "20-ce:84", "21-ce:21"],
+        "reduced": ["20-ce:159"]
+      }
+    },
+    "old-city": {
+      "form": "district",
+      "count": 7,
+      "scenes": {
+        "representative": ["19-ce:19", "20-ce:185"]
+      }
+    },
+    "old-yishuv": {
+      "form": "court",
+      "count": 2,
+      "scenes": {
+        "representative": ["20-ce:82", "20-ce:129", "20-ce:198"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:82",
+          "destructionYear": 1936,
+          "scope": "Ari Synagogue"
+        }
+      ]
+    },
+    "olives-cemetery": {
+      "form": "cemetery",
+      "count": 9,
+      "scenes": {
+        "representative": ["14-ce:1", "15-ce:23"]
+      }
+    },
+    "omar": {
+      "form": "mosque",
+      "count": 1,
+      "scenes": {
+        "representative": ["12-ce:58", "15-ce:12", "19-ce:17"]
+      }
+    },
+    "ophel": {
+      "form": "wall",
+      "count": 6,
+      "scenes": {
+        "representative": ["10-bce:3"]
+      }
+    },
+    "orient-house": {
+      "form": "house",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:113", "20-ce:140", "20-ce:158", "20-ce:205", "20-ce:214", "21-ce:1"]
+      }
+    },
+    "orson-hyde": {
+      "form": "garden",
+      "count": 6,
+      "scenes": {
+        "representative": ["20-ce:199"]
+      }
+    },
+    "our-lady": {
+      "form": "church",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:84"]
+      }
+    },
+    "palace-hotel": {
+      "form": "hotel",
+      "count": 5,
+      "scenes": {
+        "representative": ["20-ce:64", "20-ce:74"],
+        "extended": ["21-ce:42"]
+      }
+    },
+    "palatial-mansion": {
+      "form": "court",
+      "count": 2,
+      "scenes": {
+        "representative": ["01-bce:15", "01-bce:16", "01-bce:17", "01-bce:18"],
+        "ruins": ["01-ce:51", "20-ce:179", "20-ce:216", "21-ce:56"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:51",
+          "destructionYear": 70,
+          "scope": "roof"
+        }
+      ]
+    },
+    "paralytic": {
+      "form": "church",
+      "count": 1,
+      "scenes": {
+        "representative": ["11-ce:34"]
+      }
+    },
+    "pater-noster": {
+      "form": "cloister",
+      "count": 6,
+      "scenes": {
+        "representative": ["19-ce:26", "19-ce:63", "19-ce:70", "20-ce:16", "20-ce:24"],
+        "byzantine": ["04-ce:7", "07-ce:5"],
+        "chapel": ["12-ce:10", "12-ce:23", "12-ce:40"]
+      },
+      "losses": [
+        {
+          "fact": "07-ce:5",
+          "destructionYear": 614,
+          "scope": "Eleona basilica",
+          "qualification": "disputed"
+        }
+      ]
+    },
+    "pilgrim-road": {
+      "form": "street",
+      "count": 9,
+      "scenes": {
+        "representative": ["01-ce:27"]
+      }
+    },
+    "porat-yosef": {
+      "form": "school",
+      "count": 3,
+      "scenes": {
+        "representative": ["20-ce:22", "20-ce:124"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:124",
+          "destructionYear": 1948,
+          "scope": "structure"
+        }
+      ]
+    },
+    "probatike": {
+      "form": "basilica",
+      "count": 3,
+      "scenes": {
+        "representative": ["05-ce:2", "06-ce:6", "07-ce:3"]
+      },
+      "losses": [
+        {
+          "fact": "07-ce:3",
+          "destructionYear": 614,
+          "scope": "structure",
+          "qualification": "disputed"
+        }
+      ]
+    },
+    "prophet": {
+      "form": "canopy",
+      "count": 8,
+      "scenes": {
+        "representative": ["16-ce:17", "17-ce:4"]
+      }
+    },
+    "prophets-tomb": {
+      "form": "tombs",
+      "count": 5,
+      "scenes": {
+        "representative": ["01-bce:2", "04-ce:2", "19-ce:85", "19-ce:100"]
+      }
+    },
+    "public-latrines": {
+      "form": "row",
+      "count": 4,
+      "scenes": {
+        "representative": ["12-ce:56"]
+      }
+    },
+    "qasim-pasha": {
+      "form": "fountain",
+      "count": 8,
+      "scenes": {
+        "representative": ["16-ce:8", "20-ce:41", "20-ce:229"]
+      }
+    },
+    "qaytbay": {
+      "form": "fountain",
+      "count": 8,
+      "scenes": {
+        "representative": ["15-ce:10", "15-ce:24", "15-ce:25", "19-ce:87"]
+      }
+    },
+    "ramban": {
+      "form": "synagogue",
+      "count": 2,
+      "scenes": {
+        "representative": ["13-ce:34", "14-ce:62", "15-ce:18", "15-ce:26", "16-ce:30", "19-ce:21", "20-ce:122"]
+      },
+      "losses": [
+        {
+          "fact": "15-ce:18",
+          "destructionYear": 1474,
+          "scope": "structure"
+        },
+        {
+          "fact": "20-ce:122",
+          "destructionYear": 1948,
+          "scope": "structure"
+        }
+      ]
+    },
+    "redeemer": {
+      "form": "church",
+      "count": 6,
+      "scenes": {
+        "representative": ["19-ce:103", "20-ce:89"]
+      }
+    },
+    "refuse-terrace": {
+      "form": "terrace",
+      "count": 3,
+      "scenes": {
+        "representative": ["01-bce:11"]
+      }
+    },
+    "robinsons-arch": {
+      "form": "arch",
+      "count": 1,
+      "scenes": {
+        "representative": ["01-ce:23", "01-ce:24", "01-ce:25", "01-ce:65"],
+        "ruins": ["01-ce:47", "04-ce:4", "19-ce:16", "19-ce:61", "20-ce:168", "20-ce:170", "20-ce:223", "21-ce:7", "21-ce:41"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:47",
+          "destructionYear": 70,
+          "scope": "structure"
+        }
+      ]
+    },
+    "rockefeller-museum": {
+      "form": "school",
+      "count": 4,
+      "scenes": {
+        "representative": ["20-ce:68", "20-ce:107", "20-ce:150", "20-ce:155"]
+      }
+    },
+    "roman-auditorium": {
+      "form": "theatre",
+      "count": 5,
+      "scenes": {
+        "representative": ["02-ce:9", "03-ce:3", "03-ce:5", "21-ce:44"]
+      }
+    },
+    "roman-camp": {
+      "form": "camp",
+      "count": 6,
+      "scenes": {
+        "representative": ["01-ce:53"]
+      }
+    },
+    "roman-forum": {
+      "form": "platform",
+      "count": 5,
+      "scenes": {
+        "representative": ["02-ce:14"]
+      }
+    },
+    "roman-sanctuary": {
+      "form": "temple",
+      "count": 4,
+      "scenes": {
+        "representative": ["02-ce:16", "04-ce:9"]
+      },
+      "losses": [
+        {
+          "fact": "04-ce:9",
+          "destructionYear": 326,
+          "scope": "structure",
+          "qualification": "approximate"
+        }
+      ]
+    },
+    "rothschild-hospital": {
+      "form": "court",
+      "count": 3,
+      "scenes": {
+        "representative": ["19-ce:97"]
+      }
+    },
+    "royal-stoa": {
+      "form": "basilica",
+      "count": 4,
+      "scenes": {
+        "representative": ["01-bce:39", "01-ce:4", "01-ce:48"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:48",
+          "destructionYear": 70,
+          "scope": "structure"
+        }
+      ]
+    },
+    "russian-ascension": {
+      "form": "church",
+      "count": 7,
+      "scenes": {
+        "representative": ["19-ce:67"]
+      }
+    },
+    "russian-compound": {
+      "form": "campus",
+      "count": 4,
+      "scenes": {
+        "representative": ["19-ce:41", "19-ce:101", "20-ce:113", "20-ce:146"]
+      }
+    },
+    "russian-hospital": {
+      "form": "court",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:50", "20-ce:114"]
+      }
+    },
+    "russian-hostel": {
+      "form": "court",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:53"]
+      }
+    },
+    "saint-anne": {
+      "form": "basilica",
+      "count": 3,
+      "scenes": {
+        "representative": ["12-ce:9", "12-ce:19", "12-ce:55", "15-ce:1", "19-ce:36", "19-ce:46", "19-ce:86"]
+      }
+    },
+    "saint-george": {
+      "form": "church",
+      "count": 5,
+      "scenes": {
+        "representative": ["19-ce:119"]
+      }
+    },
+    "saint-helena": {
+      "form": "crypt",
+      "count": 4,
+      "scenes": {
+        "representative": ["12-ce:18", "20-ce:194", "21-ce:48"]
+      }
+    },
+    "saint-james": {
+      "form": "church",
+      "count": 3,
+      "scenes": {
+        "representative": ["12-ce:26", "18-ce:5"]
+      }
+    },
+    "saint-mark": {
+      "form": "cloister",
+      "count": 3,
+      "scenes": {
+        "representative": ["05-ce:6", "11-ce:32", "15-ce:14", "16-ce:1", "18-ce:2", "18-ce:8", "18-ce:11", "18-ce:19", "19-ce:112", "20-ce:90", "20-ce:219", "21-ce:23"]
+      }
+    },
+    "saint-vincent": {
+      "form": "cloister",
+      "count": 4,
+      "scenes": {
+        "representative": ["19-ce:92"]
+      }
+    },
+    "saladin-minbar": {
+      "form": "pulpit",
+      "count": 9,
+      "scenes": {
+        "representative": ["12-ce:28", "12-ce:29", "12-ce:30", "12-ce:33", "14-ce:26", "20-ce:176"],
+        "replacement": ["21-ce:17"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:176",
+          "destructionYear": 1969,
+          "scope": "original pulpit"
+        }
+      ]
+    },
+    "salahiyya": {
+      "form": "mosque",
+      "count": 2,
+      "scenes": {
+        "representative": ["12-ce:38", "15-ce:5"]
+      }
+    },
+    "sanhedrin": {
+      "form": "tombs",
+      "count": 8,
+      "scenes": {
+        "representative": ["01-ce:12"]
+      }
+    },
+    "scopus-water-tower": {
+      "form": "lookout",
+      "count": 8,
+      "scenes": {
+        "representative": ["20-ce:175"]
+      }
+    },
+    "second-temple": {
+      "form": "temple",
+      "count": 10,
+      "scenes": {
+        "representative": ["01-bce:24", "01-bce:31", "01-bce:33", "01-ce:1", "01-ce:2", "01-ce:16", "01-ce:58", "19-ce:68"],
+        "early": ["06-bce:4", "06-bce:5", "02-bce:8", "02-bce:13"],
+        "ruins": ["01-ce:45", "04-ce:5"]
+      },
+      "losses": [
+        {
+          "fact": "02-bce:13",
+          "destructionYear": -164,
+          "scope": "foreign altar",
+          "qualification": "removal"
+        },
+        {
+          "fact": "01-bce:24",
+          "destructionYear": -37,
+          "scope": "outer porticoes"
+        },
+        {
+          "fact": "01-ce:45",
+          "destructionYear": 70,
+          "scope": "structure"
+        },
+        {
+          "fact": "01-ce:58",
+          "destructionYear": 70,
+          "scope": "northwest and adjoining porticoes"
+        }
+      ]
+    },
+    "second-wall": {
+      "form": "wall",
+      "count": 5,
+      "scenes": {
+        "representative": ["01-bce:22"]
+      }
+    },
+    "sergei-hospice": {
+      "form": "hospice",
+      "count": 3,
+      "scenes": {
+        "representative": ["19-ce:98", "21-ce:19"]
+      }
+    },
+    "shebna": {
+      "form": "tombs",
+      "count": 1,
+      "scenes": {
+        "representative": ["07-bce:1"]
+      }
+    },
+    "sheikh-jarrah-mosque": {
+      "form": "mosque",
+      "count": 1,
+      "scenes": {
+        "representative": ["19-ce:110"]
+      }
+    },
+    "shroud-tomb": {
+      "form": "tombs",
+      "count": 3,
+      "scenes": {
+        "representative": ["01-ce:17", "01-ce:18"]
+      }
+    },
+    "siege-ramps": {
+      "form": "terrace",
+      "count": 5,
+      "scenes": {
+        "representative": ["01-ce:62"],
+        "ruins": ["01-ce:55"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:55",
+          "destructionYear": 70,
+          "scope": "first ramps"
+        }
+      ]
+    },
+    "sifting-project": {
+      "form": "camp",
+      "count": 4,
+      "scenes": {
+        "representative": ["21-ce:6", "21-ce:47"]
+      }
+    },
+    "siloam": {
+      "form": "pool",
+      "count": 5,
+      "scenes": {
+        "representative": ["02-bce:25", "01-ce:46", "05-ce:1"]
+      }
+    },
+    "siloam-dam": {
+      "form": "wall",
+      "count": 4,
+      "scenes": {
+        "representative": ["09-bce:7"]
+      }
+    },
+    "siloam-tunnel": {
+      "form": "tunnel",
+      "count": 5,
+      "scenes": {
+        "representative": ["08-bce:2", "08-bce:3"]
+      }
+    },
+    "silwan-monolith": {
+      "form": "pyramid",
+      "count": 4,
+      "scenes": {
+        "representative": ["09-bce:3"],
+        "flat": ["01-bce:6"]
+      },
+      "losses": [
+        {
+          "fact": "01-bce:6",
+          "destructionYearRange": [
+            -63,
+            324
+          ],
+          "scope": "pyramid"
+        }
+      ]
+    },
+    "silwan-necropolis": {
+      "form": "tombs",
+      "count": 6,
+      "scenes": {
+        "representative": ["09-bce:1", "09-bce:4", "09-bce:5", "01-bce:7"]
+      },
+      "losses": [
+        {
+          "fact": "01-bce:7",
+          "destructionYearRange": [
+            -63,
+            636
+          ],
+          "scope": "upper portion of third monolith"
+        }
+      ]
+    },
+    "simeon": {
+      "form": "tombs",
+      "count": 2,
+      "scenes": {
+        "representative": ["01-ce:38"]
+      }
+    },
+    "single-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["11-ce:20"]
+      }
+    },
+    "solomon-dome": {
+      "form": "canopy",
+      "count": 8,
+      "scenes": {
+        "representative": ["12-ce:44"]
+      }
+    },
+    "solomons-pools": {
+      "form": "pool",
+      "count": 7,
+      "scenes": {
+        "representative": ["02-bce:20", "02-bce:26", "01-bce:19", "01-ce:26"]
+      }
+    },
+    "solomons-stables": {
+      "form": "vault",
+      "count": 6,
+      "scenes": {
+        "representative": ["07-ce:14", "11-ce:16", "12-ce:13", "20-ce:227"],
+        "exit": ["20-ce:230"]
+      }
+    },
+    "southeast-arcade": {
+      "form": "arch",
+      "count": 3,
+      "scenes": {
+        "representative": ["11-ce:13"]
+      }
+    },
+    "southern-wall": {
+      "form": "wall",
+      "count": 9,
+      "scenes": {
+        "representative": ["01-bce:36", "01-ce:3"]
+      }
+    },
+    "southwest-arcade": {
+      "form": "arch",
+      "count": 3,
+      "scenes": {
+        "representative": ["15-ce:15", "15-ce:16", "15-ce:17"]
+      }
+    },
+    "spirits": {
+      "form": "canopy",
+      "count": 8,
+      "scenes": {
+        "representative": ["16-ce:2"]
+      }
+    },
+    "stepped-stone": {
+      "form": "terrace",
+      "count": 9,
+      "scenes": {
+        "representative": ["12-bce:1", "02-bce:7"]
+      }
+    },
+    "stern-house": {
+      "form": "house",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:116", "20-ce:117"]
+      }
+    },
+    "struthion": {
+      "form": "pool",
+      "count": 3,
+      "scenes": {
+        "representative": ["02-bce:10", "01-bce:14", "02-ce:7", "19-ce:62", "20-ce:228"]
+      }
+    },
+    "sultan-sabil": {
+      "form": "fountain",
+      "count": 4,
+      "scenes": {
+        "representative": ["19-ce:122"]
+      },
+      "losses": [
+        {
+          "fact": "19-ce:122",
+          "destructionYear": 1921,
+          "scope": "structure",
+          "qualification": "removal"
+        }
+      ]
+    },
+    "sultans-pool": {
+      "form": "pool",
+      "count": 8,
+      "scenes": {
+        "representative": ["01-bce:25", "16-ce:5"]
+      }
+    },
+    "summer-pulpit": {
+      "form": "pulpit",
+      "count": 7,
+      "scenes": {
+        "representative": ["14-ce:28"]
+      }
+    },
+    "tancred": {
+      "form": "tower",
+      "count": 3,
+      "scenes": {
+        "representative": ["11-ce:1", "12-ce:35"]
+      }
+    },
+    "tankiz-baths": {
+      "form": "bath",
+      "count": 2,
+      "scenes": {
+        "representative": ["14-ce:34"]
+      }
+    },
+    "tankiziyya": {
+      "form": "school",
+      "count": 3,
+      "scenes": {
+        "representative": ["14-ce:19", "14-ce:20", "14-ce:21", "14-ce:22", "19-ce:2"]
+      }
+    },
+    "tanners-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["20-ce:225"]
+      }
+    },
+    "tanshaq": {
+      "form": "court",
+      "count": 3,
+      "scenes": {
+        "representative": ["14-ce:59", "14-ce:60", "14-ce:61"]
+      }
+    },
+    "tashtamuriyya": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["14-ce:54", "14-ce:55"]
+      }
+    },
+    "temple-mount": {
+      "form": "platform",
+      "count": 9,
+      "scenes": {
+        "representative": ["03-bce:1", "02-bce:24", "01-bce:32", "01-bce:43", "01-ce:59", "04-ce:10", "04-ce:11", "20-ce:167"],
+        "fortified": ["02-bce:15", "02-bce:16", "02-bce:18"]
+      },
+      "losses": [
+        {
+          "fact": "02-bce:16",
+          "destructionYearRange": [
+            -163,
+            -162
+          ],
+          "scope": "Maccabean defences"
+        }
+      ]
+    },
+    "terra-sancta": {
+      "form": "hall",
+      "count": 4,
+      "scenes": {
+        "representative": ["20-ce:3", "21-ce:40"]
+      }
+    },
+    "tetrapylon": {
+      "form": "arch",
+      "count": 2,
+      "scenes": {
+        "representative": ["02-ce:15"]
+      }
+    },
+    "theodotus": {
+      "form": "hall",
+      "count": 3,
+      "scenes": {
+        "representative": ["01-bce:3", "01-bce:4"]
+      }
+    },
+    "third-wall": {
+      "form": "wall",
+      "count": 8,
+      "scenes": {
+        "representative": ["01-ce:37", "01-ce:41", "01-ce:54"]
+      }
+    },
+    "tiferet": {
+      "form": "synagogue",
+      "count": 3,
+      "scenes": {
+        "representative": ["19-ce:20", "19-ce:42", "19-ce:66", "19-ce:72", "20-ce:120", "21-ce:37"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:120",
+          "destructionYear": 1948,
+          "scope": "structure"
+        }
+      ]
+    },
+    "tomb-of-mary": {
+      "form": "crypt",
+      "count": 5,
+      "scenes": {
+        "representative": ["01-ce:13", "05-ce:11", "07-ce:19", "11-ce:33", "12-ce:25", "14-ce:50", "18-ce:13"],
+        "crypt-only": ["11-ce:5", "12-ce:42", "20-ce:188"]
+      },
+      "losses": [
+        {
+          "fact": "11-ce:5",
+          "destructionYear": 1009,
+          "scope": "upper church"
+        },
+        {
+          "fact": "12-ce:42",
+          "destructionYear": 1187,
+          "scope": "upper church"
+        }
+      ]
+    },
+    "tombs-of-the-kings": {
+      "form": "tombs",
+      "count": 7,
+      "scenes": {
+        "representative": ["01-ce:9", "01-ce:10", "01-ce:11", "19-ce:23", "19-ce:48", "19-ce:91", "21-ce:25"]
+      }
+    },
+    "torat-chaim": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["19-ce:93", "20-ce:83", "20-ce:202"]
+      }
+    },
+    "tower-of-david": {
+      "form": "citadel",
+      "count": 3,
+      "scenes": {
+        "representative": ["01-bce:13", "01-ce:50", "04-ce:1", "05-ce:3", "11-ce:29", "14-ce:8", "16-ce:12", "17-ce:5", "20-ce:126", "20-ce:218", "21-ce:52"],
+        "ruins": ["13-ce:17", "13-ce:31"]
+      },
+      "losses": [
+        {
+          "fact": "13-ce:17",
+          "destructionYear": 1239,
+          "scope": "citadel"
+        },
+        {
+          "fact": "13-ce:31",
+          "destructionYear": 1260,
+          "scope": "fortifications"
+        }
+      ]
+    },
+    "tribes-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["13-ce:8"]
+      }
+    },
+    "tribes-minaret": {
+      "form": "minaret",
+      "count": 5,
+      "scenes": {
+        "representative": ["14-ce:51"],
+        "bulb": ["20-ce:60"]
+      }
+    },
+    "turkan-khatun": {
+      "form": "shrine",
+      "count": 4,
+      "scenes": {
+        "representative": ["14-ce:43"]
+      }
+    },
+    "tyropoeon-drain": {
+      "form": "tunnel",
+      "count": 7,
+      "scenes": {
+        "representative": ["02-bce:9", "01-bce:34", "01-ce:63"]
+      }
+    },
+    "tzahal-tunnel": {
+      "form": "tunnel",
+      "count": 4,
+      "scenes": {
+        "representative": ["21-ce:5"]
+      }
+    },
+    "umayyad-palaces": {
+      "form": "court",
+      "count": 5,
+      "scenes": {
+        "representative": ["08-ce:2", "08-ce:3", "08-ce:4"]
+      }
+    },
+    "uthmaniyya": {
+      "form": "school",
+      "count": 2,
+      "scenes": {
+        "representative": ["15-ce:7", "15-ce:8"]
+      }
+    },
+    "via-dolorosa": {
+      "form": "street",
+      "count": 9,
+      "scenes": {
+        "representative": ["19-ce:80", "19-ce:88", "19-ce:111", "20-ce:102", "20-ce:231"]
+      }
+    },
+    "wall-chambers": {
+      "form": "cave",
+      "count": 3,
+      "scenes": {
+        "representative": ["21-ce:51"]
+      }
+    },
+    "wall-tunnels": {
+      "form": "tunnel",
+      "count": 6,
+      "scenes": {
+        "representative": ["02-ce:2", "19-ce:55", "20-ce:186", "20-ce:215", "21-ce:26"]
+      }
+    },
+    "war-cemetery": {
+      "form": "cemetery",
+      "count": 10,
+      "scenes": {
+        "representative": ["20-ce:56"]
+      }
+    },
+    "warrens-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["07-ce:12", "11-ce:35"]
+      },
+      "losses": [
+        {
+          "fact": "11-ce:35",
+          "destructionYear": 1099,
+          "scope": "synagogue behind gate"
+        }
+      ]
+    },
+    "well-of-souls": {
+      "form": "cave",
+      "count": 1,
+      "scenes": {
+        "representative": ["07-ce:26", "10-ce:1", "11-ce:36", "11-ce:37"]
+      }
+    },
+    "west-portico": {
+      "form": "arch",
+      "count": 9,
+      "scenes": {
+        "representative": ["14-ce:6"]
+      }
+    },
+    "western-arcade": {
+      "form": "arch",
+      "count": 4,
+      "scenes": {
+        "representative": ["10-ce:6"]
+      }
+    },
+    "western-cardo": {
+      "form": "street",
+      "count": 10,
+      "scenes": {
+        "representative": ["02-ce:12", "06-ce:3"]
+      }
+    },
+    "western-market": {
+      "form": "market",
+      "count": 7,
+      "scenes": {
+        "representative": ["01-ce:29", "01-ce:42"]
+      }
+    },
+    "western-plaza": {
+      "form": "platform",
+      "count": 6,
+      "scenes": {
+        "representative": ["21-ce:30"]
+      }
+    },
+    "western-street": {
+      "form": "street",
+      "count": 5,
+      "scenes": {
+        "representative": ["01-ce:30"]
+      }
+    },
+    "western-vaults": {
+      "form": "vault",
+      "count": 5,
+      "scenes": {
+        "representative": ["13-ce:28"]
+      }
+    },
+    "western-wall": {
+      "form": "wall",
+      "count": 10,
+      "scenes": {
+        "representative": ["01-bce:42", "01-bce:44", "01-bce:45", "01-ce:64", "08-ce:1", "12-ce:27", "13-ce:27", "21-ce:15", "21-ce:35"],
+        "lane": ["19-ce:18", "19-ce:77", "20-ce:39", "20-ce:45", "20-ce:66", "20-ce:70", "20-ce:136"]
+      },
+      "losses": [
+        {
+          "fact": "01-ce:64",
+          "destructionYear": 70,
+          "scope": "upper courses",
+          "qualification": "inferred"
+        }
+      ]
+    },
+    "wilson-banquet": {
+      "form": "hall",
+      "count": 2,
+      "scenes": {
+        "representative": ["01-bce:12", "01-ce:20", "01-ce:21", "01-ce:22", "01-ce:32", "01-ce:33", "01-ce:34", "02-ce:3", "02-ce:4", "06-ce:1", "07-ce:9"]
+      }
+    },
+    "wilsons-arch": {
+      "form": "arch",
+      "count": 1,
+      "scenes": {
+        "representative": ["01-bce:5", "01-bce:30", "01-bce:35", "01-ce:28", "01-ce:66", "03-ce:2", "05-ce:9", "07-ce:13", "14-ce:5", "19-ce:59", "19-ce:81", "20-ce:174", "21-ce:12", "21-ce:13", "21-ce:29", "21-ce:45"]
+      }
+    },
+    "womens-mosque": {
+      "form": "hall",
+      "count": 8,
+      "scenes": {
+        "representative": ["12-ce:47"]
+      }
+    },
+    "yemin-moshe": {
+      "form": "district",
+      "count": 5,
+      "scenes": {
+        "representative": ["19-ce:34", "19-ce:60", "19-ce:102"]
+      }
+    },
+    "ymca": {
+      "form": "hospice",
+      "count": 7,
+      "scenes": {
+        "representative": ["20-ce:63", "20-ce:112"]
+      }
+    },
+    "zechariah": {
+      "form": "pyramid",
+      "count": 4,
+      "scenes": {
+        "representative": ["01-ce:8", "13-ce:9"]
+      }
+    },
+    "zedekiahs-cave": {
+      "form": "cave",
+      "count": 6,
+      "scenes": {
+        "representative": ["01-bce:41", "19-ce:31", "19-ce:74", "20-ce:14", "21-ce:34", "21-ce:50"]
+      }
+    },
+    "zion-abbey": {
+      "form": "basilica",
+      "count": 4,
+      "scenes": {
+        "representative": ["12-ce:3", "13-ce:1"]
+      },
+      "losses": [
+        {
+          "fact": "13-ce:1",
+          "destructionYearRange": [
+            1201,
+            1300
+          ],
+          "scope": "structure"
+        }
+      ]
+    },
+    "zion-gate": {
+      "form": "gate",
+      "count": 1,
+      "scenes": {
+        "representative": ["16-ce:18", "20-ce:125", "21-ce:22"]
+      }
+    },
+    "zion-shops": {
+      "form": "market",
+      "count": 4,
+      "scenes": {
+        "representative": ["19-ce:27", "20-ce:32"]
+      },
+      "losses": [
+        {
+          "fact": "20-ce:32",
+          "destructionYearRange": [
+            1917,
+            1948
+          ],
+          "scope": "shops"
+        }
+      ]
+    }
+  }
+}
