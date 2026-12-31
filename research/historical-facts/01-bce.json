@@ -58,6 +58,11 @@
   {
     "startYear": -63,
     "endYear": 324,
+    "destructionYearRange": [
+      -63,
+      324
+    ],
+    "destructionScope": "pyramid",
     "information": "The flat top of the Monolith of Silwan reflects quarrying during the Roman era. Workers removed the original pyramid in blocks. The interval marks the period of attribution.",
     "sources": [
       117
@@ -69,6 +74,11 @@
   {
     "startYear": -63,
     "endYear": 636,
+    "destructionYearRange": [
+      -63,
+      636
+    ],
+    "destructionScope": "upper portion of third monolith",
     "information": "Quarrying in the Roman or Byzantine period removed the upper part of a third Silwan monolith. Its lower chamber later served as a household cistern.",
     "sources": [
       118
@@ -103,6 +113,8 @@
   {
     "startYear": -63,
     "endYear": -63,
+    "destructionYear": -63,
+    "destructionScope": "Baris tower",
     "information": "After three months the collapse of a Baris tower opened the Temple precinct to Pompey’s troops. Pompey entered the inner sanctuary and ordered the rites resumed the next day.",
     "sources": [
       143
@@ -267,6 +279,8 @@
   {
     "startYear": -37,
     "endYear": -37,
+    "destructionYear": -37,
+    "destructionScope": "outer porticoes",
     "information": "The outer Temple porticoes burned as Herod’s troops gained the outer court. Antigonus withdrew to the Baris while defenders continued holding the inner court.",
     "sources": [
       149

@@ -138,6 +138,9 @@
   {
     "startYear": -164,
     "endYear": -164,
+    "destructionYear": -164,
+    "destructionScope": "foreign altar",
+    "destructionQualification": "removal",
     "information": "The Maccabees removed the foreign altar and rededicated the Second Temple after recovering the sanctuary. Hanukkah commemorates this event.",
     "sources": [
       128
@@ -172,6 +175,11 @@
   {
     "startYear": -163,
     "endYear": -162,
+    "destructionYearRange": [
+      -163,
+      -162
+    ],
+    "destructionScope": "Maccabean defences",
     "information": "The Seleucid king Antiochus V and his regent Lysias retook the Temple enclosure and demolished the new Maccabean defences.",
     "sources": [
       131
@@ -239,6 +247,12 @@
   {
     "startYear": -139,
     "endYear": -130,
+    "destructionYearRange": [
+      -139,
+      -130
+    ],
+    "destructionScope": "structure",
+    "destructionQualification": "disputed",
     "information": "One reconstruction places demolition of the Acra in the 130s BCE, after Antiochus VII demanded its return. Other accounts differ on the fate of the fortifications.",
     "sources": [
       133

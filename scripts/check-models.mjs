@@ -65,6 +65,17 @@ for (const [id, model] of Object.entries(models)) {
       seen.add(key);
     }
   }
+  const expectedLosses = Object.values(model.scenes).flat().flatMap((fact) => {
+    const row = facts.get(fact);
+    if (!('destructionYear' in row || 'destructionYearRange' in row)) return [];
+    const { destructionYear, destructionYearRange, destructionScope, destructionQualification } = row;
+    const date = destructionYearRange ? { destructionYearRange } : { destructionYear };
+    const loss = { fact, ...date, scope: destructionScope };
+    if (destructionQualification) loss.qualification = destructionQualification;
+    return [loss];
+  });
+  const byFact = (a, b) => a.fact.localeCompare(b.fact);
+  assert.deepEqual([...(model.losses ?? [])].sort(byFact), expectedLosses.sort(byFact), id + ' loss mismatch');
   for (const loss of model.losses ?? []) {
     losses++;
     assert.ok(loss.scope && Object.values(model.scenes).flat().includes(loss.fact), id);

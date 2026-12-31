@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "research"
+REQUIRED = {"startYear", "endYear", "information", "sources", "links"}
+LOSS = {"destructionYear", "destructionYearRange", "destructionScope", "destructionQualification"}
 
 
 def check(condition, location, message):
@@ -50,9 +52,22 @@ def main():
         previous = None
         for index, row in enumerate(read_list(path), 1):
             where = f"{path.name} entry {index}"
-            check(isinstance(row, dict) and set(row) == {
-                "startYear", "endYear", "information", "sources", "links"
-            }, where, "unexpected fields")
+            check(isinstance(row, dict) and REQUIRED <= row.keys() <= REQUIRED | LOSS,
+                  where, "missing or unexpected fields")
+            if LOSS & row.keys():
+                check(("destructionYear" in row) != ("destructionYearRange" in row),
+                      where, "expected one destruction year or range")
+                if "destructionYear" in row:
+                    year = row["destructionYear"]
+                    check(type(year) is int and year != 0, where, "invalid destruction year")
+                else:
+                    years = row["destructionYearRange"]
+                    check(isinstance(years, list) and len(years) == 2
+                          and all(type(y) is int and y != 0 for y in years)
+                          and years[0] < years[1], where, "invalid destruction range")
+                for key in ("destructionScope", "destructionQualification"):
+                    if key == "destructionScope" or key in row:
+                        check(isinstance(row.get(key), str) and row[key].strip(), where, f"invalid {key}")
             start, end = row["startYear"], row["endYear"]
             check(type(start) is int and type(end) is int and start and end
                   and start <= end, where, "invalid year range")

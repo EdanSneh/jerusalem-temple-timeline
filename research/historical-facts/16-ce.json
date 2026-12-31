@@ -239,6 +239,8 @@
   {
     "startYear": 1545,
     "endYear": 1545,
+    "destructionYear": 1545,
+    "destructionScope": "bell tower top storey",
     "information": "A collapse cost the Crusader bell tower of the Church of the Holy Sepulchre its top storey.",
     "sources": [
       176

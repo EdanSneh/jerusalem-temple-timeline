@@ -92,6 +92,8 @@
   {
     "startYear": 746,
     "endYear": 746,
+    "destructionYear": 746,
+    "destructionScope": "Byzantine basilica",
     "information": "An earthquake destroyed the Byzantine basilica at Gethsemane beneath today’s Church of All Nations.",
     "sources": [
       65
