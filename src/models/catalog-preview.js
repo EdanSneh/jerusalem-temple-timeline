@@ -139,5 +139,14 @@ async function show() {
 }
 site.onchange = () => (location.hash = site.value);
 phase.onchange = () => (location.hash = site.value + '/' + phase.value);
+window.addEventListener('keydown', (event) => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target.matches('select, input, textarea') || event.target.isContentEditable) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  const step = event.key === 'ArrowRight' ? 1 : -1;
+  site.selectedIndex = (site.selectedIndex + step + site.length) % site.length;
+  location.hash = site.value;
+});
 window.addEventListener('hashchange', show);
 show();
