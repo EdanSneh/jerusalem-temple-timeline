@@ -14,7 +14,7 @@ Open `index.html` in a WebGL 2 browser. An internet connection is needed to load
 
 ## Online deployment
 
-The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one URL. GitHub Actions replaces the site when a pull request from a branch in this repository opens, reopens, or receives a push. A push to `main` publishes that version to the same URL.
+The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one URL. A pull request from a branch in this repository requests a fresh deployment when it opens, reopens, or receives a push. The default-branch deployment workflow fetches the viewer HTML from that commit and publishes it to the shared URL. A push to `main` publishes that version to the same URL.
 
 ## How it works
 
