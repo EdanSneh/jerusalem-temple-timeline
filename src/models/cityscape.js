@@ -1,0 +1,307 @@
+import * as THREE from 'three';
+import { footprints, streets, cityWalls, parks, mappedTrees, oldCityOutline, cemeteryOutline } from '../data/jerusalem-2026.js';
+import { terrainHeight } from '../core/background.js';
+import { masonryTexture } from '../core/stone-textures.js';
+import { cityHeight, inside, isOnTempleMount, pointsFrom } from './site-plan.js';
+import { courtHeight } from './western-wall.js';
+
+const oldCity = pointsFrom(oldCityOutline);
+
+export function* createCityscape(builder, detail) {
+  const { use, box, boxBetween, part, solid, material, flushParts, limestone, joints, ashlar, retainingStone, recess } = builder;
+  const group = new THREE.Group();
+  const present = new THREE.Group();
+  group.name = 'Mapped Old City building fabric';
+  group.visible = false;
+  present.name = 'Present-day city surroundings';
+  group.add(present);
+  use(group);
+  const stone = masonryTexture();
+  const wallMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, map: stone, roughness: 0.96 });
+  const plainMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
+
+  // The graded city surface meets the original hills beyond the modeled area.
+  const substrate = new THREE.PlaneGeometry(805, 1306, 117, 162);
+  substrate.rotateX(-Math.PI / 2);
+  substrate.translate(-532.5, 0, -42);
+  const substratePosition = substrate.attributes.position;
+  for (let i = 0; i < substratePosition.count; i++) {
+    if (i % 960 === 0) yield;
+    const x = substratePosition.getX(i);
+    const z = substratePosition.getZ(i);
+    const y = isOnTempleMount(x, z) ? terrainHeight(x, z) : cityHeight(x, z);
+    substratePosition.setY(i, y - 0.12);
+  }
+  substrate.computeVertexNormals();
+  solid(substrate, material(0xa69a7b), 0, 0, 0);
+
+  const paving = material(0xbab2a0);
+  const roadway = material(0x73716b);
+  const streetGeometry = [[], []];
+  for (const [index, [width, kind, flat]] of streets.entries()) {
+    if (index % 40 === 0) yield;
+    const points = pointsFrom(flat);
+    const positions = streetGeometry[kind];
+    function strip(ax, az, bx, bz) {
+      const length = Math.hypot(bx - ax, bz - az);
+      const nx = -(bz - az) * width / (2 * length);
+      const nz = (bx - ax) * width / (2 * length);
+      const a = [ax + nx, az + nz];
+      const b = [ax - nx, az - nz];
+      const c = [bx + nx, bz + nz];
+      const d = [bx - nx, bz - nz];
+      const onMount = isOnTempleMount(ax, az);
+      // Mapped lines can cross a retaining wall in plan. The gate and ramp
+      // models supply those connections across the change in elevation.
+      if ([a, b, c, d].some(([x, z]) => isOnTempleMount(x, z) !== onMount)) return;
+      if (ax > -290 && ax < -130 && az > 100 && az < 218
+        && courtHeight((ax + bx) / 2, (az + bz) / 2) !== undefined) return;
+      for (const [x, z] of [a, b, c, c, b, d]) positions.push(x, cityHeight(x, z) + 0.18, z);
+    }
+    for (let i = 1; i < points.length; i++) {
+      const [ax, az] = points[i - 1];
+      const [bx, bz] = points[i];
+      const distance = Math.hypot(bx - ax, bz - az);
+      const divisions = Math.ceil(distance / 5.5);
+      for (let j = 0; j < divisions; j++) {
+        const [left, right] = [j / divisions, (j + 1) / divisions];
+        strip(ax + (bx - ax) * left, az + (bz - az) * left, ax + (bx - ax) * right, az + (bz - az) * right);
+      }
+    }
+  }
+  for (const [index, surface] of [paving, roadway].entries()) {
+    const mesh = new THREE.BufferGeometry();
+    mesh.setAttribute('position', new THREE.Float32BufferAttribute(streetGeometry[index], 3));
+    mesh.computeVertexNormals();
+    surface.side = THREE.DoubleSide;
+    const path = new THREE.Mesh(mesh, surface);
+    path.receiveShadow = true;
+    present.add(path);
+  }
+
+  const battlement = material(0xbeb08f);
+  for (const flat of cityWalls) {
+    yield;
+    const points = pointsFrom(flat);
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1];
+      const b = points[i];
+      const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const divisions = Math.ceil(length / 8.6);
+      for (let j = 0; j < divisions; j++) {
+        const start = [THREE.MathUtils.lerp(a[0], b[0], j / divisions), THREE.MathUtils.lerp(a[1], b[1], j / divisions)];
+        const end = [THREE.MathUtils.lerp(a[0], b[0], (j + 1) / divisions), THREE.MathUtils.lerp(a[1], b[1], (j + 1) / divisions)];
+        const y = cityHeight((start[0] + end[0]) / 2, (start[1] + end[1]) / 2);
+        boxBetween(retainingStone, start, end, y + 2.8, 9.8, 2.55, 0.86 + (i + j) % 5 * 0.029);
+        boxBetween(battlement, start, end, y + 7.62, 0.62, 2.8);
+        const spacing = length / divisions;
+        const count = Math.max(1, Math.round(spacing / 2.7));
+        const angle = -Math.atan2(end[1] - start[1], end[0] - start[0]);
+        for (let k = 0; k < count; k++) {
+          const t = (k + 0.42) / count;
+          box(battlement, THREE.MathUtils.lerp(start[0], end[0], t), y + 8.28,
+            THREE.MathUtils.lerp(start[1], end[1], t), Math.min(1.2, spacing / count), 0.89, 1.35, angle);
+        }
+      }
+    }
+  }
+  flushParts();
+
+  const cells = new Map();
+  const buildingCellSize = 128;
+  for (const [index, [id, height, style, flat]] of footprints.entries()) {
+    if (index % 100 === 0) yield;
+    const vertices = pointsFrom(flat);
+    const xs = vertices.map(point => point[0]);
+    const zs = vertices.map(point => point[1]);
+    const x = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const z = (Math.min(...zs) + Math.max(...zs)) / 2;
+    if (z > 80 && z < 232 && x > -228 && x < -136 && !isOnTempleMount(x, z)) continue;
+    const cellX = Math.floor(x / buildingCellSize);
+    const cellZ = Math.floor(z / buildingCellSize);
+    // Undated blocks provide a common illustrative layout inside the Old City walls.
+    const parent = inside(x, z, oldCity) && !isOnTempleMount(x, z) ? group : present;
+    const key = `${cellX},${cellZ},${parent === group}`;
+    if (!cells.has(key)) {
+      cells.set(key, { parent, anchor: [(cellX + 0.5) * buildingCellSize, cityHeight(x, z), (cellZ + 0.5) * buildingCellSize], buildings: [] });
+    }
+    cells.get(key).buildings.push({ id, height, style, points: vertices, x, z });
+  }
+
+  const walls = [0xc6b492, 0xd3c2a2, 0xcfbd9b, 0xbda886, 0xe2d4ba, 0xbfaa8b, 0xd5c6ac].map(value => new THREE.Color(value));
+  const roofStone = [0xb7aa93, 0xcac0ae, 0xad9e83, 0xcbbaa1, 0xc4b6a0].map(value => new THREE.Color(value));
+  const tile = [0xa86d54, 0x9b6953, 0xb67d65].map(value => new THREE.Color(value));
+  const parapet = material(0xcbbb9e);
+  const tank = material(0xa6a6a0);
+
+  function cellMesh(buildings, close) {
+    const model = new THREE.Group();
+    use(model);
+    const positions = [];
+    const colors = [];
+    const uvs = [];
+    function triangle(vertices, shade, uv) {
+      for (const vertex of vertices) {
+        positions.push(...vertex);
+        colors.push(shade.r, shade.g, shade.b);
+      }
+      uvs.push(...uv);
+    }
+    for (const { id, height, style, points, x, z } of buildings) {
+      const ground = cityHeight(x, z) + 0.1;
+      const top = ground + height;
+      const base = Math.min(...points.map(([px, pz]) => cityHeight(px, pz))) - 1.6;
+      const poly = points.map(p => new THREE.Vector2(...p));
+      const clockwise = THREE.ShapeUtils.isClockWise(poly);
+      const numbered = points.map(([px, pz]) => [px, top, pz]);
+      const wallColor = walls[id % walls.length];
+      const roofColor = style & 2 ? tile[id % tile.length] : roofStone[id % roofStone.length];
+      const rectRoof = Boolean(style & 2) && points.length === 4;
+      for (let i = 0; i < points.length; i++) {
+        const j = (i + 1) % points.length;
+        const a = numbered[i];
+        const b = numbered[j];
+        const lowerA = [a[0], base, a[2]];
+        const lowerB = [b[0], base, b[2]];
+        const span = Math.hypot(b[0] - a[0], b[2] - a[2]);
+        const v = (top - base) / 2.6;
+        const u = span / 4.35;
+        triangle(clockwise ? [a, lowerA, lowerB] : [a, lowerB, lowerA], wallColor,
+          clockwise ? [0, v, 0, 0, u, 0] : [0, v, u, 0, 0, 0]);
+        triangle(clockwise ? [a, lowerB, b] : [a, b, lowerB], wallColor,
+          clockwise ? [0, v, u, 0, u, v] : [0, v, u, v, u, 0]);
+        if (close && !(style & 2) && span > 2) {
+          boxBetween(parapet, points[i], points[j], top + 0.22, 0.44, 0.26, 0.91 + id % 5 * 0.025);
+        }
+        if (close && span > 3.2 && height > 3.7) {
+          const dx = (b[0] - a[0]) / span;
+          const dz = (b[2] - a[2]) / span;
+          const outward = clockwise ? -0.032 : 0.032;
+          const count = Math.min(10, Math.floor(span / 3.2));
+          for (let k = 0; k < count; k++) {
+            const t = (k + 0.5) / count;
+            const wx = a[0] + (b[0] - a[0]) * t + dz * outward;
+            const wz = a[2] + (b[2] - a[2]) * t - dx * outward;
+            const angle = -Math.atan2(dz, dx);
+            for (let row = 0; row < Math.min(4, Math.floor(height / 3.15)); row++) {
+              const y = top - 1.55 - row * 2.95;
+              box(joints, wx, y, wz, 1.12, 1.54, 0.135, angle);
+              box(recess, wx + dz * outward, y, wz - dx * outward, 0.83, 1.22, 0.11, angle);
+            }
+          }
+        }
+      }
+      if (rectRoof && close) {
+        const upper = [x, top + Math.min(2.25, Math.sqrt(poly[0].distanceTo(poly[1]) * poly[1].distanceTo(poly[2])) * 0.22), z];
+        for (let i = 0; i < 4; i++) {
+          const next = (i + 1) % 4;
+          triangle(clockwise ? [numbered[i], numbered[next], upper] : [numbered[i], upper, numbered[next]],
+            roofColor, [0, 0, 0.9, 0, 0.4, 0.9]);
+        }
+      } else {
+        for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(poly, [])) {
+          triangle([numbered[a], numbered[c], numbered[b]], roofColor, [0, 0, 0.48, 0, 0, 0.48]);
+        }
+      }
+      if (close && !rectRoof && id % 11 === 3) {
+        box(parapet, x, top + 0.45, z, 1.8, 0.9, 1.65);
+        box(tank, x, top + 0.99, z, 1.65, 0.15, 1.4);
+      }
+    }
+    flushParts();
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geometry.computeVertexNormals();
+    solid(geometry, close ? wallMaterial : plainMaterial, 0, 0, 0);
+    return model;
+  }
+
+  for (const { parent, anchor, buildings } of cells.values()) {
+    detail.add(parent, anchor, [[309, () => cellMesh(buildings, true)], [Infinity, cellMesh(buildings, false)]]);
+    yield;
+  }
+
+  const cemetery = pointsFrom(cemeteryOutline);
+  const memorials = [material(0xe0d2ba), material(0xd2bfa4), material(0xe8deca)];
+  const cemeteryX = cemetery.map(p => p[0]);
+  const cemeteryZ = cemetery.map(p => p[1]);
+  for (let start = Math.min(...cemeteryZ); start <= Math.max(...cemeteryZ); start += 39) {
+    const buildMemorials = level => {
+      const model = new THREE.Group();
+      use(model);
+      const interval = level === 0 ? 1.4 : 5.6;
+      for (let z = start; z < Math.min(start + 39, Math.max(...cemeteryZ)); z += interval) {
+        for (let x = Math.min(...cemeteryX); x <= Math.max(...cemeteryX); x += 3.65) {
+          const px = x + Math.sin(z * 0.041 + x * 0.12) * 1.3;
+          if (!inside(px, z, cemetery) || Math.abs(z - 123 - Math.sin(px * 0.046) * 3) < 2.05) continue;
+          const y = cityHeight(px, z);
+          const color = memorials[Math.abs(Math.round(x * 2 + z * 3)) % memorials.length];
+          box(color, px, y + 0.24, z, 2.8, 0.63, interval * 0.84, -0.08);
+          if (level === 0) box(color, px, y + 0.59, z, 2.9, 0.17, 0.48, -0.08);
+        }
+      }
+      flushParts();
+      return model;
+    };
+    detail.add(present, [480, cityHeight(480, start), start + 18],
+      [[266, () => buildMemorials(0)], [Infinity, buildMemorials(1)]]);
+    yield;
+  }
+
+  use(group);
+  const leaves = material(0x566048);
+  const cypress = material(0x3b4e3e);
+  const canopies = [new THREE.IcosahedronGeometry(1, 1), new THREE.IcosahedronGeometry(1, 0)];
+  const crowns = [new THREE.ConeGeometry(0.66, 2, 7), new THREE.ConeGeometry(0.66, 2, 4)];
+  const color = material(0x6d7a53);
+  const trees = mappedTrees.slice();
+  for (const [index, flat] of parks.entries()) {
+    if (index % 16 === 0) yield;
+    const points = pointsFrom(flat);
+    const xs = points.map(p => p[0]);
+    const zs = points.map(p => p[1]);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const cz = (Math.min(...zs) + Math.max(...zs)) / 2;
+    if (isOnTempleMount(cx, cz)) continue;
+    for (let z = Math.min(...zs) + 5; z < Math.max(...zs); z += 12) {
+      for (let x = Math.min(...xs) + 5; x < Math.max(...xs); x += 12) {
+        const tx = x + Math.sin(z * 0.17) * 3.1;
+        const tz = z + Math.cos(x * 0.14) * 2.7;
+        if (inside(tx, tz, points)) trees.push([tx, tz]);
+      }
+    }
+  }
+  const groves = new Map();
+  const groveSize = 199;
+  for (const [i, [x, z]] of trees.entries()) {
+    if (i % 160 === 0) yield;
+    if (isOnTempleMount(x, z) || (x > -230 && x < -130 && z > 60 && z < 232)) continue;
+    const cellX = Math.floor(x / groveSize);
+    const cellZ = Math.floor(z / groveSize);
+    const key = `${cellX},${cellZ}`;
+    if (!groves.has(key)) groves.set(key, { anchor: [(cellX + 0.5) * groveSize, cityHeight(x, z), (cellZ + 0.5) * groveSize], trees: [] });
+    groves.get(key).trees.push({ x, z, height: 3.2 + i % 7 * 0.54, y: cityHeight(x, z), i });
+  }
+  for (const { anchor, trees: grove } of groves.values()) {
+    const buildGrove = level => {
+      const model = new THREE.Group();
+      use(model);
+      for (const { x, z, y, height, i } of grove) {
+        if (i % 4 === 0) part(crowns[level], cypress, x, y + height * 0.84, z, 1.9, height * 0.87, 1.9);
+        else {
+          if (level === 0) box(ashlar, x, y + height * 0.28, z, 0.34, height * 0.56, 0.33);
+          part(canopies[level], level === 1 || i % 2 ? leaves : color, x, y + height * 0.82, z, height * 0.57,
+            height * 0.53, height * 0.56, 0, 0.79 + i % 6 * 0.05);
+        }
+      }
+      flushParts();
+      if (level === 1) model.children.forEach(mesh => { mesh.castShadow = false; });
+      return model;
+    };
+    detail.add(present, anchor, [[253, () => buildGrove(0)], [Infinity, buildGrove(1)]]);
+    yield;
+  }
+  return { group, present };
+}

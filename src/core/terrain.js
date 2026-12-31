@@ -1,0 +1,86 @@
+import * as THREE from 'three';
+
+export function addTerrainTiles(parent, reference, columns, rows, detail) {
+  const positions = reference.attributes.position;
+  const colors = reference.attributes.color;
+  const normals = reference.attributes.normal;
+  const surface = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
+  const rowLength = columns + 1;
+  const tileSize = 28;
+
+  function makeTile(xMin, xMax, zMin, zMax, stride) {
+    const vertices = [];
+    const shades = [];
+    const directions = [];
+    const indices = [];
+    const lookup = new Map();
+
+    function vertex(x, z) {
+      const key = z * rowLength + x;
+      if (lookup.has(key)) return lookup.get(key);
+      const index = vertices.length / 3;
+      lookup.set(key, index);
+      vertices.push(positions.getX(key), positions.getY(key), positions.getZ(key));
+      shades.push(colors.getX(key), colors.getY(key), colors.getZ(key));
+      directions.push(normals.getX(key), normals.getY(key), normals.getZ(key));
+      return index;
+    }
+
+    for (let z = zMin; z < zMax; z += stride) {
+      const south = Math.min(z + stride, zMax);
+      for (let x = xMin; x < xMax; x += stride) {
+        const east = Math.min(x + stride, xMax);
+        // Keep the original boundary samples so adjacent terrain levels join without cracks.
+        if (stride > 1 && (x === xMin || east === xMax || z === zMin || south === zMax)) {
+          const border = [vertex(x, z)];
+          if (x === xMin) for (let step = z + 1; step < south; step++) border.push(vertex(x, step));
+          border.push(vertex(x, south));
+          if (south === zMax) for (let step = x + 1; step < east; step++) border.push(vertex(step, south));
+          border.push(vertex(east, south));
+          if (east === xMax) for (let step = south - 1; step > z; step--) border.push(vertex(east, step));
+          border.push(vertex(east, z));
+          if (z === zMin) for (let step = east - 1; step > x; step--) border.push(vertex(step, z));
+          if (east - x > 1 && south - z > 1) {
+            const middle = vertex(Math.floor((x + east) / 2), Math.floor((z + south) / 2));
+            for (let i = 0; i < border.length; i++) indices.push(middle, border[i], border[(i + 1) % border.length]);
+          } else {
+            // A one-cell-wide remainder has no interior grid point.
+            const middle = vertices.length / 3;
+            const corner = vertex(x, z);
+            const opposite = vertex(east, south);
+            for (const source of [vertices, shades, directions]) {
+              for (let i = 0; i < 3; i++) source.push((source[corner * 3 + i] + source[opposite * 3 + i]) / 2);
+            }
+            for (let i = 0; i < border.length; i++) indices.push(middle, border[i], border[(i + 1) % border.length]);
+          }
+        } else {
+          const northwest = vertex(x, z);
+          const southwest = vertex(x, south);
+          const northeast = vertex(east, z);
+          const southeast = vertex(east, south);
+          indices.push(northwest, southwest, northeast, southwest, southeast, northeast);
+        }
+      }
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(shades, 3));
+    geometry.setAttribute('normal', new THREE.Float32BufferAttribute(directions, 3));
+    geometry.setIndex(indices);
+    const tile = new THREE.Mesh(geometry, surface);
+    tile.receiveShadow = true;
+    return tile;
+  }
+
+  for (let z = 0; z < rows; z += tileSize) {
+    const south = Math.min(z + tileSize, rows);
+    for (let x = 0; x < columns; x += tileSize) {
+      const east = Math.min(x + tileSize, columns);
+      const center = Math.floor((z + south) / 2) * rowLength + Math.floor((x + east) / 2);
+      const anchor = [positions.getX(center), positions.getY(center), positions.getZ(center)];
+      detail.add(parent, anchor, [[530, makeTile(x, east, z, south, 1)],
+        [1150, makeTile(x, east, z, south, 2)], [Infinity, makeTile(x, east, z, south, 4)]]);
+    }
+  }
+}
