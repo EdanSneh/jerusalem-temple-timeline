@@ -60,12 +60,64 @@ footer small { color: #d8dfd8; background: #162a32eb; border-radius: 4px; paddin
 .touch-hint { display: none; }
 body[data-view]:not([data-view="mount"]) header { text-shadow: 0 1px 10px #13262f, 0 1px 3px #13262f; }
 #status { position: fixed; top: 49%; left: 50%; translate: -50% -50%; max-width: min(340px, 90vw); padding: 14px; text-align: center; background: #182c33ed; border-radius: 5px; }
-dialog { background: #192c33; color: #f4edda; border: 1px solid #ddc8976b; border-radius: 8px; padding: 25px; width: min(510px, calc(100% - 26px)); max-height: 85dvh; line-height: 1.55; }
-dialog::backdrop { background: #0b171bc0; }
-dialog h2 { font: 400 30px Georgia, serif; margin: 0 0 12px; }
-dialog p, dialog li { font-size: 14px; }
-dialog a { color: #ecd9a9; }
-dialog ul { padding-left: 20px; }
+#notes {
+  background: #192c33;
+  color: #f4edda;
+  border: 1px solid #ddc8976b;
+  border-radius: 8px;
+  padding: 0;
+  width: min(790px, calc(100% - 24px));
+  max-height: 92dvh;
+  line-height: 1.55;
+}
+#notes::backdrop { background: #0b171bc0; }
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #ddc89738;
+}
+.notes-header h2 { font: 400 clamp(19px, 4.8vw, 30px) Georgia, serif; margin: 0; }
+.notes-body {
+  display: grid;
+  grid-template-columns: minmax(148px, 28%) minmax(0, 1fr);
+  height: min(60dvh, 550px);
+}
+#notes-periods, #notes-content { overflow: auto; }
+#notes-periods {
+  padding: 10px;
+  background: #14262d;
+  border-right: 1px solid #ddc89738;
+}
+#notes-periods button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 7px 10px;
+  margin-bottom: 5px;
+  text-align: left;
+  line-height: 1.25;
+}
+#notes-periods button:last-child { margin-bottom: 0; }
+#notes-periods button[aria-selected="true"] { background: #e4cea2; color: #1e2c30; border-color: #e4cea2; }
+.notes-period { font-weight: 650; }
+.notes-topic { font-size: 11px; }
+#notes-content { padding: 20px 26px; overflow-wrap: anywhere; }
+#notes-content h3 { font: 400 clamp(20px, 4vw, 28px) Georgia, serif; margin: 0 0 12px; }
+#notes-content h4 { margin: 20px 0 5px; font-size: 13px; }
+#notes p, #notes li { font-size: 14px; }
+#notes a { color: #ecd9a9; }
+#notes ul { margin: 0; padding-left: 20px; }
+@media (max-width: 520px) {
+  .notes-header { padding: 10px 12px; }
+  .notes-body { grid-template-columns: 88px minmax(0, 1fr); height: min(70dvh, 550px); }
+  #notes-periods { padding: 7px; }
+  #notes-periods button { min-height: 35px; padding: 6px; }
+  .notes-topic { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  #notes-content { padding: 12px 14px; }
+}
 @media (max-width: 630px) {
   .masthead { flex-direction: column; gap: 9px; }
   .viewer-tools { align-self: stretch; }

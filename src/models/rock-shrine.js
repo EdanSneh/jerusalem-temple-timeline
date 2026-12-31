@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { shrineTileTexture, shrineMarbleTexture, domeMetalTexture } from '../core/stone-textures.js';
+import { rockShrineSite } from './site-plan.js';
 
-const centerX = -56;
-const centerZ = -33;
+const { x: centerX, z: centerZ } = rockShrineSite;
 
 export function createRockShrine(builder, group, base) {
   const { use, slab, material, box, boxBetween, part, solid, cylinder, flushParts, marble, brightStone, recess } = builder;

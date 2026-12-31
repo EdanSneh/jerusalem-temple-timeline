@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { ashlarTexture, masonryTexture, pavedSurface, pavingTexture } from '../core/stone-textures.js';
-import { cityHeight, templeMountOutline } from './site-plan.js';
+import { cityHeight, templeMountDeckY, templeMountOutline } from './site-plan.js';
 import { createWesternWall, westernFace } from './western-wall.js';
 
 export function createTempleMount(builder, detail) {
@@ -22,7 +22,7 @@ export function createTempleMount(builder, detail) {
   // Continuous retaining walls sit below the planted and paved esplanade.
   slab(enclosure, -0.18, 46.8, material(0xae997b));
   slab(enclosure, 0.045, 0.4, paving);
-  pavedSurface(group, enclosure, 0.057, 0xd0c3aa, pavers, 9.7);
+  pavedSurface(group, enclosure, templeMountDeckY, 0xd0c3aa, pavers, 9.7);
   const perimeter = new Map();
   for (let edge = 1; edge < enclosure.length; edge++) {
     const a = enclosure[edge - 1];

@@ -1,7 +1,8 @@
+import { setupHistoricalNotes } from './core/notes.js';
+
 const stage = document.querySelector('#stage');
 const status = document.querySelector('#status');
-const notes = document.querySelector('#notes');
-document.querySelector('#show-notes').onclick = () => notes.showModal();
+setupHistoricalNotes();
 
 try {
   const { buildViewer } = await import('./viewer.js');
