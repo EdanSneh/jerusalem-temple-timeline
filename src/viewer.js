@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { bindMovement } from './core/movement.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createDetailLevels } from './core/detail.js';
 import { events } from './timeline.js';
@@ -106,7 +107,7 @@ export async function buildViewer(stage) {
   renderer.domElement.tabIndex = 0;
   renderer.domElement.setAttribute(
     'aria-label',
-    '3D model. Use arrow keys to rotate and plus or minus to zoom.',
+    '3D model. Use WASD to move, arrow keys to rotate and plus or minus to zoom.',
   );
   stage.appendChild(renderer.domElement);
 
@@ -601,6 +602,7 @@ export async function buildViewer(stage) {
     ui.focusTimeline();
   }
 
+  bindMovement(controls);
   const rotate = {
     ArrowLeft: () => controls.rotateLeft(0.12),
     ArrowRight: () => controls.rotateLeft(-0.12),

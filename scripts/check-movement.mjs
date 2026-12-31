@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { PerspectiveCamera, Vector3 } from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { moveCamera } from '../src/core/movement.js';
+
+const camera = new PerspectiveCamera();
+const orbit = new OrbitControls(camera);
+function travel(keys, frames = 1, x = 0, z = 80) {
+  orbit.target.set(0, 0, 0);
+  camera.position.set(x, 60, z);
+  orbit.update();
+  const offset = camera.position.clone();
+  const held = new Set([...keys].map(key => 'Key' + key));
+  for (let i = 0; i < frames; i++) moveCamera(orbit, held, 1 / frames);
+  assert.ok(camera.position.clone().sub(orbit.target).distanceTo(offset) < 1e-8);
+  return orbit.target.clone();
+}
+function check(actual, x, z) {
+  assert.ok(actual.distanceTo(new Vector3(x, 0, z)) < 1e-8);
+}
+check(travel('W'), 0, -55);
+check(travel('S'), 0, 55);
+check(travel('D'), 55, 0);
+check(travel('A'), -55, 0);
+check(travel('W', 60, 80, 0), -55, 0);
+check(travel('D', 30, 80, 0), 0, -55);
+check(travel('WASD'), 0, 0);
+check(travel('WD', 120), 55 / Math.SQRT2, -55 / Math.SQRT2);
+assert.ok(travel('W', 1, 0, 10).length() < travel('W').length());
+console.log('WASD direction, speed, diagonal travel and orbit framing passed');
