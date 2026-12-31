@@ -109,13 +109,15 @@
     }
   </style>
   <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
-      }
-    }
-  </script>
+{
+  "imports": {
+    "three": "./src/vendor/three.js",
+    "three/addons/controls/OrbitControls.js": "./src/vendor/three.js",
+    "three/addons/loaders/GLTFLoader.js": "./src/vendor/three.js",
+    "three/addons/utils/BufferGeometryUtils.js": "./src/vendor/three.js"
+  }
+}
+</script>
   <aside>
     <small>Jerusalem Through Time</small>
     <h1>Landmark studies</h1>

@@ -35,7 +35,7 @@
       </aside>
     </div>
   </div>
-  <footer>
+  <footer hidden>
     <nav id="views" aria-label="Camera views"></nav>
     <section id="timeline" aria-label="Historical timeline">
       <div class="timeline-head">
@@ -209,11 +209,15 @@
   </dialog>
 
 <script type="importmap">
-{"imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
-  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
-}}
+{
+  "imports": {
+    "three": "./src/vendor/three.js",
+    "three/addons/controls/OrbitControls.js": "./src/vendor/three.js",
+    "three/addons/loaders/GLTFLoader.js": "./src/vendor/three.js",
+    "three/addons/utils/BufferGeometryUtils.js": "./src/vendor/three.js"
+  }
+}
 </script>
-<script type="module" src="./src/main.js"></script>
+<script type="module" src="./src/main.js?v=2"></script>
 </body>
 </html>

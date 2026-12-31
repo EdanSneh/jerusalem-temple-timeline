@@ -1,6 +1,6 @@
 # Landmark studies
 
-Run `python3 -m http.server 8000` from the repository root, then open [the catalogue](http://localhost:8000/models.html), [the memorial arch](http://localhost:8000/models.html#hurva/memorial-arch) or [the early prayer hall](http://localhost:8000/models.html#al-aqsa/timber). The local page fetches Three.js from jsDelivr. The map uses the same catalogue alongside its detailed reconstructions.
+Run `python3 -m http.server 8000` from the repository root, then open [the catalogue](http://localhost:8000/models.html), [the memorial arch](http://localhost:8000/models.html#hurva/memorial-arch) or [the early prayer hall](http://localhost:8000/models.html#al-aqsa/timber). The gallery uses the same locally hosted Three.js bundle as the map. The map uses the same catalogue alongside its detailed reconstructions.
 
 Each key in [index.json](index.json) names a self-contained GLB file. The default glTF scene is a representative form. Additional named scenes store selected physical changes in the same file. A viewer that only loads the default scene will omit those variations. In Three.js use `gltf.scenes.find(scene => scene.name === name)`.
 

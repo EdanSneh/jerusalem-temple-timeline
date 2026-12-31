@@ -97,7 +97,11 @@ const layerYears = {
 
 export async function buildViewer(stage) {
   const scene = new THREE.Scene();
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('webgl2', { antialias: true, alpha: true })
+    ?? canvas.getContext('webgl2', { antialias: false, alpha: true });
+  if (!context) throw new Error('WebGL 2 is unavailable. Enable graphics acceleration or try another browser.');
+  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -529,12 +533,19 @@ export async function buildViewer(stage) {
     ui.setPlaying(false);
     const to = stageAt(year);
     const needsCity = events[to].layers.includes('cityFabric') && !layers.cityFabric;
+    let loading = false;
+    const message = 'Preparing ' + formatYear(year);
     const timer = setTimeout(() => {
-      if (pendingStage === request) ui.showStatus('Preparing ' + formatYear(year) + '…');
+      loading = true;
+      if (pendingStage === request) ui.showStatus(message + '…');
     }, 180);
+    function progress(done, total) {
+      if (loading && pendingStage === request && (done % 10 === 0 || done === total))
+        ui.showStatus(message + ' · ' + done + ' of ' + total + ' models');
+    }
     try {
       const [commit] = await Promise.all([
-        map.prepare(year, () => pendingStage !== request, play),
+        map.prepare(year, () => pendingStage !== request, play, progress),
         needsCity ? prepareCityscape() : null,
       ]);
       if (pendingStage !== request) return;
@@ -590,6 +601,7 @@ export async function buildViewer(stage) {
     } catch (error) {
       if (pendingStage !== request) return;
       pendingStage = undefined;
+      if (initial) throw error;
       console.error(error);
       ui.showYear(activeYear);
       settle();

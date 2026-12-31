@@ -104,6 +104,8 @@ export function createViewerUI({
     if (tick)
       stops.scrollLeft = tick.offsetLeft - stops.offsetLeft - (stops.clientWidth - tick.offsetWidth) / 2;
   }
+  // Center again once the hidden startup controls have a width, and on resize.
+  new ResizeObserver(() => centerTick(ticks.find((tick) => tick.tabIndex === 0))).observe(stops);
   earlier.onclick = () =>
     onYear(
       years.findLast((y) => y < committed),
