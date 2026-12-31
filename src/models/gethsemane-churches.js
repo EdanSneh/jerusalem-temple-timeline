@@ -1,9 +1,11 @@
+import { bench } from './ground.js';
 import * as THREE from 'three';
 import { churchSites, terrainHeight } from '../core/background.js';
 
 const { mary, nations } = churchSites;
-const maryGround = terrainHeight(mary.x + 4, mary.z);
-const nationsGround = terrainHeight(nations.x + 9, nations.z);
+const churchPad = site => bench(site.x, site.z, site.length + 2.3, site.width + 2.5);
+const maryGround = churchPad(mary).top;
+const nationsGround = churchPad(nations).top;
 export { mary, nations, maryGround, nationsGround };
 
 export function createGethsemane(builder, detail) {
@@ -36,7 +38,7 @@ export function createGethsemane(builder, detail) {
       model.rotation.y = Math.PI / 2;
       use(model);
       const lower = terrainHeight(site.x - site.length / 2 - 9, site.z);
-      const rise = Math.max(2.8, y - lower + 0.55);
+      const rise = Math.max(2.8, y - lower + 0.55, churchPad(site).height + 0.16);
       box(ashlar, 0, -rise / 2 + 0.16, 0, site.width + 2.5, rise, site.length + 2.3);
       for (let i = 1; i <= 6; i++) {
         const height = rise * (1 - i / 7);

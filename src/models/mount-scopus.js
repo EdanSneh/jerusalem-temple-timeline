@@ -1,9 +1,11 @@
+import { bench } from './ground.js';
 import { Group } from 'three';
 import { terrainHeight } from '../core/background.js';
 
 const x = 795;
 const z = -1500;
-const y = terrainHeight(x, z);
+const pad = bench(x - 18, z - 24, 37, 32);
+const y = pad.top;
 export { x, y, z };
 
 export function createScopus(builder, detail) {
@@ -13,7 +15,7 @@ export function createScopus(builder, detail) {
   const estate = new Group();
   estate.name = 'Gray Hill estate and cornerstones';
   use(estate);
-  box(ashlar, x - 18, y - 4, z - 24, 37, 9, 32);
+  box(ashlar, x - 18, pad.center, z - 24, 37, pad.height, 32);
   box(limestone, x - 18, y + 3.6, z - 24, 30, 7.2, 23);
   box(redRoof, x - 18, y + 7.32, z - 24, 31.5, 0.6, 24.3);
   box(limestone, x - 18, y + 7.92, z - 24, 31.3, 0.7, 24.18);
@@ -37,8 +39,9 @@ export function createScopus(builder, detail) {
     use(model);
     // The 1925 event used seating on the hillside and a temporary platform.
     const sx = x + 49;
-    const sy = terrainHeight(sx, z);
-    box(ashlar, sx + 4, sy - 2.2, z, 15, 5, 23);
+    const platform = bench(sx + 4, z, 15, 23);
+    const sy = platform.top;
+    box(ashlar, sx + 4, platform.center, z, 15, platform.height, 23);
     box(marble, sx + 4, sy + 0.52, z, 10, 1.65, 22);
     box(cloth, sx + 3, sy + 6.85, z, 10.5, 0.26, 22.5);
     for (const dz of [-10.8, 10.8]) {
@@ -55,8 +58,9 @@ export function createScopus(builder, detail) {
         const bPoint = [sx + Math.cos(b) * radius, z + Math.sin(b) * radius];
         const cx = (aPoint[0] + bPoint[0]) / 2;
         const cz = (aPoint[1] + bPoint[1]) / 2;
-        const ground = Math.max(floor, terrainHeight(cx, cz) + 0.04);
-        boxBetween(limestone, aPoint, bPoint, ground - 0.12, 0.57, 2.75);
+        const rowPad = bench(cx, cz, Math.abs(aPoint[0]-bPoint[0])+2.75, Math.abs(aPoint[1]-bPoint[1])+2.75);
+        const ground = Math.max(floor, rowPad.top);
+        boxBetween(limestone, aPoint, bPoint, (ground + rowPad.bottom)/2, ground - rowPad.bottom, 2.75);
         if (level === 0 && (i + row) % 5 !== 1) {
           part(unitBox, i % 4 === 0 ? cloth : recess, cx, ground + 0.79, cz, 0.59, 1.09, 0.46, a - Math.PI);
           box(limestone, cx, ground + 1.46, cz, 0.39, 0.33, 0.35);

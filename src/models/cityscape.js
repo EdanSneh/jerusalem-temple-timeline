@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { footprints, streets, cityWalls, parks, mappedTrees, oldCityOutline, cemeteryOutline } from '../data/jerusalem-2026.js';
-import { terrainHeight } from '../core/background.js';
+import { bench, cityGrid, footprint, grade, substrateHeight } from './ground.js';
 import { masonryTexture } from '../core/stone-textures.js';
 import { cityHeight, inside, isOnTempleMount, pointsFrom } from './site-plan.js';
 import { courtHeight } from './western-wall.js';
@@ -14,23 +14,23 @@ export function* createCityscape(builder, detail, clearings = []) {
   group.name = 'Mapped Old City building fabric';
   group.visible = false;
   present.name = 'Present-day city surroundings';
-  group.add(present);
+  const buildings = new THREE.Group();
+  group.add(present, buildings);
   use(group);
   const stone = masonryTexture();
   const wallMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, map: stone, roughness: 0.96 });
   const plainMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
 
   // The graded city surface meets the original hills beyond the modeled area.
-  const substrate = new THREE.PlaneGeometry(805, 1306, 117, 162);
+  const substrate = new THREE.PlaneGeometry(cityGrid.width, cityGrid.depth, cityGrid.columns, cityGrid.rows);
   substrate.rotateX(-Math.PI / 2);
-  substrate.translate(-532.5, 0, -42);
+  substrate.translate(cityGrid.x, 0, cityGrid.z);
   const substratePosition = substrate.attributes.position;
   for (let i = 0; i < substratePosition.count; i++) {
     if (i % 960 === 0) yield;
     const x = substratePosition.getX(i);
     const z = substratePosition.getZ(i);
-    const y = isOnTempleMount(x, z) ? terrainHeight(x, z) : cityHeight(x, z);
-    substratePosition.setY(i, y - 0.12);
+    substratePosition.setY(i, substrateHeight(x, z));
   }
   substrate.computeVertexNormals();
   solid(substrate, material(0xa69a7b), 0, 0, 0);
@@ -79,6 +79,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     present.add(path);
   }
 
+  use(buildings);
   const battlement = material(0xbeb08f);
   for (const flat of cityWalls) {
     yield;
@@ -91,8 +92,11 @@ export function* createCityscape(builder, detail, clearings = []) {
       for (let j = 0; j < divisions; j++) {
         const start = [THREE.MathUtils.lerp(a[0], b[0], j / divisions), THREE.MathUtils.lerp(a[1], b[1], j / divisions)];
         const end = [THREE.MathUtils.lerp(a[0], b[0], (j + 1) / divisions), THREE.MathUtils.lerp(a[1], b[1], (j + 1) / divisions)];
-        const y = cityHeight((start[0] + end[0]) / 2, (start[1] + end[1]) / 2);
-        boxBetween(retainingStone, start, end, y + 2.8, 9.8, 2.55, 0.86 + (i + j) % 5 * 0.029);
+        const cx = (start[0] + end[0]) / 2, cz = (start[1] + end[1]) / 2;
+        const land = grade(footprint(cx, cz, Math.abs(end[0]-start[0])+2.6, Math.abs(end[1]-start[1])+2.6), 1886);
+        const y = Math.max(cityHeight(cx,cz), land.high - 1);
+        const bottom = Math.min(y - 2.1, land.low - 0.35);
+        boxBetween(retainingStone, start, end, (y + 7.7 + bottom) / 2, y + 7.7 - bottom, 2.55, 0.86 + (i + j) % 5 * 0.029);
         boxBetween(battlement, start, end, y + 7.62, 0.62, 2.8);
         const spacing = length / divisions;
         const count = Math.max(1, Math.round(spacing / 2.7));
@@ -122,12 +126,14 @@ export function* createCityscape(builder, detail, clearings = []) {
     const cellX = Math.floor(x / buildingCellSize);
     const cellZ = Math.floor(z / buildingCellSize);
     // Undated blocks provide a common illustrative layout inside the Old City walls.
-    const parent = inside(x, z, oldCity) && !isOnTempleMount(x, z) ? group : present;
-    const key = `${cellX},${cellZ},${parent === group}`;
+    const parent = inside(x, z, oldCity) && !isOnTempleMount(x, z) ? buildings : present;
+    const key = `${cellX},${cellZ},${parent === buildings}`;
     if (!cells.has(key)) {
       cells.set(key, { parent, anchor: [(cellX + 0.5) * buildingCellSize, cityHeight(x, z), (cellZ + 0.5) * buildingCellSize], buildings: [] });
     }
-    cells.get(key).buildings.push({ id, height, style, points: vertices, x, z });
+    const land = grade({ minX: Math.min(...xs), maxX: Math.max(...xs), minZ: Math.min(...zs), maxZ: Math.max(...zs) }, 2026);
+    const top = Math.max(cityHeight(x, z) + 0.1, land.high) + height;
+    cells.get(key).buildings.push({ id, height, top, base: land.low - 0.35, style, points: vertices, x, z });
   }
 
   const walls = [0xc6b492, 0xd3c2a2, 0xcfbd9b, 0xbda886, 0xe2d4ba, 0xbfaa8b, 0xd5c6ac].map(value => new THREE.Color(value));
@@ -149,10 +155,7 @@ export function* createCityscape(builder, detail, clearings = []) {
       }
       uvs.push(...uv);
     }
-    for (const { id, height, style, points, x, z } of buildings) {
-      const ground = cityHeight(x, z) + 0.1;
-      const top = ground + height;
-      const base = Math.min(...points.map(([px, pz]) => cityHeight(px, pz))) - 1.6;
+    for (const { id, height, top, base, style, points, x, z } of buildings) {
       const poly = points.map(p => new THREE.Vector2(...p));
       const clockwise = THREE.ShapeUtils.isClockWise(poly);
       const numbered = points.map(([px, pz]) => [px, top, pz]);
@@ -238,10 +241,10 @@ export function* createCityscape(builder, detail, clearings = []) {
         for (let x = Math.min(...cemeteryX); x <= Math.max(...cemeteryX); x += 3.65) {
           const px = x + Math.sin(z * 0.041 + x * 0.12) * 1.3;
           if (!inside(px, z, cemetery) || Math.abs(z - 123 - Math.sin(px * 0.046) * 3) < 2.05) continue;
-          const y = cityHeight(px, z);
+          const pad = bench(px, z, 3.3, interval * 0.84 + 0.24);
           const color = memorials[Math.abs(Math.round(x * 2 + z * 3)) % memorials.length];
-          box(color, px, y + 0.24, z, 2.8, 0.63, interval * 0.84, -0.08);
-          if (level === 0) box(color, px, y + 0.59, z, 2.9, 0.17, 0.48, -0.08);
+          box(color, px, pad.center + 0.27, z, 2.8, pad.height + 0.54, interval * 0.84, -0.08);
+          if (level === 0) box(color, px, pad.top + 0.59, z, 2.9, 0.17, 0.48, -0.08);
         }
       }
       flushParts();
@@ -307,5 +310,5 @@ export function* createCityscape(builder, detail, clearings = []) {
     detail.add(present, anchor, [[253, () => buildGrove(0)], [Infinity, buildGrove(1)]]);
     yield;
   }
-  return { group, present };
+  return { group, present, buildings };
 }

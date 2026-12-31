@@ -1,3 +1,4 @@
+import { bench } from './ground.js';
 import * as THREE from 'three';
 import { ashlarTexture } from '../core/stone-textures.js';
 import { cityHeight } from './site-plan.js';
@@ -45,7 +46,9 @@ export function createCityLandmarks(builder) {
   cross(-545, sepulchreY + 24.4, -72, 1.5);
   flushParts();
   use(hurva);
-  const hurvaY = cityHeight(-431, 265);
+  const hurvaPad = bench(-431, 265, 27.7, 22.6);
+  const hurvaY = hurvaPad.top;
+  box(ashlar, -431, hurvaPad.center, 265, 27.7, hurvaPad.height, 22.6);
   box(brightStone, -431, hurvaY + 8.6, 265, 27.7, 17.2, 22.6);
   cylinder(limestone, -431, hurvaY + 20.6, 265, 17.2, 6.7);
   part(vault, marble, -431, hurvaY + 23.6, 265, 9.15, 6.72, 9.15);
@@ -73,7 +76,9 @@ export function createCityLandmarks(builder) {
   minaret(-807.8, 212.6, citadelY + 8.4, 20.8);
   flushParts();
   use(dormition);
-  const dormitionY = cityHeight(-606, 628);
+  const dormitionPad = bench(-602.5, 623, 61, 41);
+  const dormitionY = dormitionPad.top;
+  box(ashlar, -602.5, dormitionPad.center, 623, 61, dormitionPad.height, 41);
   cylinder(limestone, -606, dormitionY + 11.3, 628, 30.0, 22.6);
   part(conicalRoof, gray, -606, dormitionY + 27.4, 628, 15.75, 10.1, 15.75);
   cross(-606, dormitionY + 31.75, 628, 1.84);
@@ -118,7 +123,9 @@ export function createCityLandmarks(builder) {
   use(scopus);
   const campusX = 980;
   const campusZ = -1563;
-  const campusY = cityHeight(campusX, campusZ);
+  const towerPad = bench(campusX, campusZ, 5.9, 5.9);
+  const campusY = towerPad.top;
+  cylinder(ashlar, campusX, towerPad.center, campusZ, 5.9, towerPad.height);
   cylinder(ashlar, campusX, campusY + 13.8, campusZ, 5.9, 27.6);
   cylinder(limestone, campusX, campusY + 29.5, campusZ, 9.75, 4.55);
   cylinder(gray, campusX, campusY + 32.05, campusZ, 10.1, 0.76);

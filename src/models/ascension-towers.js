@@ -1,10 +1,13 @@
+import { bench } from './ground.js';
 import * as THREE from 'three';
-import { ascensionRidge, terrainHeight } from '../core/background.js';
+import { ascensionRidge } from '../core/background.js';
 
 const [russianX, russianZ] = ascensionRidge.russian;
 const [augustaX, augustaZ] = ascensionRidge.augusta;
-const russianY = terrainHeight(russianX, russianZ);
-const augustaY = terrainHeight(augustaX, augustaZ);
+const russianPad = bench(russianX + 4, russianZ + 8, 34, 68);
+const russianY = russianPad.top;
+const augustaPad = bench(augustaX + 10, augustaZ + 8, 48, 60);
+const augustaY = augustaPad.top;
 export { russianX, russianZ, russianY, augustaX, augustaZ, augustaY };
 
 export function createAscension(builder, detail) {
@@ -32,14 +35,15 @@ export function createAscension(builder, detail) {
   gableShape.closePath();
   const gable = new THREE.ExtrudeGeometry(gableShape, { depth: 1, bevelEnabled: false });
 
-  function assemble(name, x, y, z, width, length, build) {
+  function assemble(name, x, pad, z, offset, width, length, build) {
+    const y = pad.top;
     const group = new THREE.Group();
     group.name = name;
     const variants = [335, Infinity].map((distance, level) => {
       const model = new THREE.Group();
       model.position.set(x, y, z);
       use(model);
-      box(ashlar, 4, -4.6, 8, width, 9.2, length);
+      box(ashlar, offset, -pad.height / 2, 8, width, pad.height, length);
       build(level === 0);
       flushParts();
       return [distance, model];
@@ -60,7 +64,7 @@ export function createAscension(builder, detail) {
     part(inset, recess, x, bottom, z, width, height, 1, angle);
   }
 
-  const russian = assemble('Russian Orthodox Church of the Ascension', russianX, russianY, russianZ, 34, 53, detailed => {
+  const russian = assemble('Russian Orthodox Church of the Ascension', russianX, russianPad, russianZ, 4, 34, 68, detailed => {
     // The slender, pale bell tower is separate from the domed church.
     box(ivory, 0, 4.4, 0, 10.35, 8.8, 10.35);
     box(ivory, 0, 26, 0, 8.7, 36, 8.7);
@@ -92,7 +96,7 @@ export function createAscension(builder, detail) {
     }
   });
 
-  const augusta = assemble('Augusta Victoria Church of the Ascension', augustaX, augustaY, augustaZ, 40, 43, detailed => {
+  const augusta = assemble('Augusta Victoria Church of the Ascension', augustaX, augustaPad, augustaZ, 10, 48, 60, detailed => {
     // Warm sandstone, a broad square shaft, and grouped Romanesque belfry openings.
     box(romanStone, 0, 8.3, 0, 13.6, 16.6, 13.6);
     box(romanStone, 0, 27.7, 0, 12.2, 25, 12.2);

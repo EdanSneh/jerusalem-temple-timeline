@@ -62,6 +62,14 @@ The architecture, positions and terrain are interpretive. The reconstructed cuta
 [Western Wall foundations](https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=15729) · [Mughrabi Quarter and the plaza](https://whc.unesco.org/document/8721) · [Mount of Olives burials](https://emekshaveh.org/en/death-and-redemption/) · [Hebrew University history](https://en.huji.ac.il/history)
 
 
+## Terrain and animation checks
+
+The map fits each catalogue scene to the terrain triangles beneath its footprint. Level buildings use masonry foundations. Detached buildings and hillside rows can sit at different elevations. The viewer keeps the same terrain detail under these sites at every zoom. The model gallery still shows the standalone geometry.
+
+The [Haram al-Sharif site description](https://www.archnet.org/sites/4348) informs the distinction between the enclosure, elevated shrine terrace and surrounding slopes. The [Israel Nature and Parks Authority](https://en.parks.org.il/reserve-park/jerusalem-walls-city-of-david-national-park) describes the City of David slopes and the relationship between Gihon and Siloam. A [Library of Congress photograph](https://www.loc.gov/item/2014706109/) shows the Jaffa Gate clock tower in its setting. The map uses its own elevation grid and the mapped outlines below. The level areas at Siloam, Sultan’s Pool and Acra, the positions of the two northern pools, and the foundation depths are illustrative. Underground features appear as visible studies.
+
+Run `npm test` for the dated animation sweep, or `node scripts/check-ground.mjs --report` for a diagnostic table. The tests check foundation contact, selected native mesh positions, final animation positions, interruption and the gate and tower moving together. They do not establish historical elevations or rule out overlaps between neighboring buildings.
+
 ## 2026 map data
 
 The 2026 stop uses a snapshot of OpenStreetMap building footprints, paths, streets, walls, and mapped trees. The derived data in `src/data/jerusalem-2026.js` is licensed under the Open Database License 1.0. Model heights, roof shapes, facade details, and terrain are estimates where reference data is limited. OpenStreetMap way IDs in the footprint records make it possible to attach verified construction dates later. [OpenStreetMap contributors and license](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
