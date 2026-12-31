@@ -37,3 +37,13 @@ export const domeTransition = {
     }
   },
 };
+
+// Play the two campaigns independently so a 691 view never builds the later hall.
+export const shrineTransition = {
+  ...domeTransition, duration: mosqueStart, phaseAt: () => shrinePhase,
+};
+export const mosqueTransition = {
+  duration: domeTransition.duration - mosqueStart,
+  phaseAt: () => mosquePhase,
+  animate(time, context) { domeTransition.animate(time + mosqueStart, context); },
+};

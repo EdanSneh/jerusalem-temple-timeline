@@ -7,7 +7,7 @@ import { courtHeight } from './western-wall.js';
 
 const oldCity = pointsFrom(oldCityOutline);
 
-export function* createCityscape(builder, detail) {
+export function* createCityscape(builder, detail, clearings = []) {
   const { use, box, boxBetween, part, solid, material, flushParts, limestone, joints, ashlar, retainingStone, recess } = builder;
   const group = new THREE.Group();
   const present = new THREE.Group();
@@ -117,6 +117,8 @@ export function* createCityscape(builder, detail) {
     const x = (Math.min(...xs) + Math.max(...xs)) / 2;
     const z = (Math.min(...zs) + Math.max(...zs)) / 2;
     if (z > 80 && z < 232 && x > -228 && x < -136 && !isOnTempleMount(x, z)) continue;
+    // Leave space for dated landmarks in the otherwise undated city blocks.
+    if (clearings.some(site => Math.hypot(x-site.x,z-site.z) < site.span*.48)) continue;
     const cellX = Math.floor(x / buildingCellSize);
     const cellZ = Math.floor(z / buildingCellSize);
     // Undated blocks provide a common illustrative layout inside the Old City walls.
@@ -278,6 +280,8 @@ export function* createCityscape(builder, detail) {
   for (const [i, [x, z]] of trees.entries()) {
     if (i % 160 === 0) yield;
     if (isOnTempleMount(x, z) || (x > -230 && x < -130 && z > 60 && z < 232)) continue;
+    // Leave space for dated landmarks in the otherwise undated city blocks.
+    if (clearings.some(site => Math.hypot(x-site.x,z-site.z) < site.span*.48)) continue;
     const cellX = Math.floor(x / groveSize);
     const cellZ = Math.floor(z / groveSize);
     const key = `${cellX},${cellZ}`;

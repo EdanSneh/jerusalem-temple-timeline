@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "research"
+REQUIRED = {"startYear", "endYear", "information", "sources", "links"}
 
 
 def check(condition, location, message):
@@ -50,9 +51,10 @@ def main():
         previous = None
         for index, row in enumerate(read_list(path), 1):
             where = f"{path.name} entry {index}"
-            check(isinstance(row, dict) and set(row) == {
-                "startYear", "endYear", "information", "sources", "links"
-            }, where, "unexpected fields")
+            check(isinstance(row, dict) and REQUIRED <= row.keys() <= REQUIRED | {"is_destruction"},
+                  where, "missing or unexpected fields")
+            if "is_destruction" in row:
+                check(row["is_destruction"] is True, where, "is_destruction must be true or omitted")
             start, end = row["startYear"], row["endYear"]
             check(type(start) is int and type(end) is int and start and end
                   and start <= end, where, "invalid year range")

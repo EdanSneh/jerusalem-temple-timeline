@@ -123,6 +123,7 @@
   {
     "startYear": 1907,
     "endYear": 1908,
+    "is_destruction": true,
     "information": "An Ottoman clock tower commemorating Sultan Abdülhamid II’s jubilee rose above Jaffa Gate. Accounts date its appearance to 1907 or 1908. The tower was dismantled in 1922 under British rule.",
     "sources": [
       49,
@@ -204,6 +205,7 @@
   {
     "startYear": 1912,
     "endYear": 1918,
+    "is_destruction": true,
     "information": "The Bezalel school opened a showroom beside Jaffa Gate in a wooden pavilion clad in tin, with a jagged roof and a tower. It was demolished six years later.",
     "sources": [
       305
@@ -347,6 +349,7 @@
   {
     "startYear": 1917,
     "endYear": 1948,
+    "is_destruction": true,
     "information": "British authorities demolished shops along the southern wall near Zion Gate that had gone up late in the nineteenth century. The dates indicate the British period.",
     "sources": [
       292
@@ -646,6 +649,7 @@
   {
     "startYear": 1927,
     "endYear": 1937,
+    "is_destruction": true,
     "information": "Damage from the 1927 Jericho earthquake and a later tremor in 1937 led to the collapse of the roof at Al-Aqsa Mosque.",
     "sources": [
       187
@@ -668,6 +672,7 @@
   {
     "startYear": 1927,
     "endYear": 1928,
+    "is_destruction": true,
     "information": "Earthquake damage brought a demolition order for Beit El Yeshiva. The community completed a larger replacement in March 1928.",
     "sources": [
       284
@@ -899,6 +904,7 @@
   {
     "startYear": 1936,
     "endYear": 1936,
+    "is_destruction": true,
     "information": "Looters burned the Ari Synagogue, a prayer room inside a home in the courtyard now preserved as the Old Yishuv Court Museum.",
     "sources": [
       309
@@ -1045,6 +1051,7 @@
   {
     "startYear": 1946,
     "endYear": 1946,
+    "is_destruction": true,
     "information": "On 22 July an Irgun bombing destroyed the southwestern corner of the King David Hotel, where British Mandate offices occupied the south wing.",
     "sources": [
       90
@@ -1089,6 +1096,7 @@
   {
     "startYear": 1947,
     "endYear": 1947,
+    "is_destruction": true,
     "information": "On 2 December rioters looted and burned Jewish shops on Mamilla Street after the UN partition vote.",
     "sources": [
       100
@@ -1144,6 +1152,7 @@
   {
     "startYear": 1948,
     "endYear": 1948,
+    "is_destruction": true,
     "information": "Jordanian shellfire damaged the Hurva Synagogue during the fighting in the Jewish Quarter. The building was subsequently demolished.",
     "sources": [
       41
@@ -1265,6 +1274,7 @@
   {
     "startYear": 1948,
     "endYear": 1948,
+    "is_destruction": true,
     "information": "Jordanian explosives brought down Mandelbaum House in July. The gate and part of the front wall survived.",
     "sources": [
       97
@@ -1320,6 +1330,7 @@
   {
     "startYear": 1948,
     "endYear": 1948,
+    "is_destruction": true,
     "information": "The Haganah used Tiferet Yisrael Synagogue as a defensive post. Jordanian Arab Legion troops blew it up during the night of May 20–21.",
     "sources": [
       289
@@ -1343,6 +1354,7 @@
   {
     "startYear": 1948,
     "endYear": 1948,
+    "is_destruction": true,
     "information": "The siege of the Jewish Quarter destroyed the old Ramban Synagogue building, which had long served commercial purposes.",
     "sources": [
       239
@@ -1354,6 +1366,7 @@
   {
     "startYear": 1948,
     "endYear": 1948,
+    "is_destruction": true,
     "information": "The defenders of the Jewish Quarter held the Batei Mahse courtyard until the quarter fell. The complex’s synagogue was destroyed after the capture.",
     "sources": [
       295
@@ -1365,6 +1378,7 @@
   {
     "startYear": 1948,
     "endYear": 1948,
+    "is_destruction": true,
     "information": "Jordanian Arab Legion troops destroyed the original Porat Yosef Yeshiva building in the Jewish Quarter in May.",
     "sources": [
       308
@@ -1665,6 +1679,7 @@
   {
     "startYear": 1967,
     "endYear": 1967,
+    "is_destruction": true,
     "information": "After taking the Old City in June, Israeli authorities displaced residents and demolished the Mughrabi Quarter. The cleared space became the Western Wall Plaza, replacing the narrow prayer lane.",
     "sources": [
       55
@@ -1678,6 +1693,7 @@
   {
     "startYear": 1967,
     "endYear": 1967,
+    "is_destruction": true,
     "information": "Fire gutted the upper floor of the Augusta Victoria building during the Six-Day War.",
     "sources": [
       67
@@ -1733,6 +1749,7 @@
   {
     "startYear": 1967,
     "endYear": 1967,
+    "is_destruction": true,
     "information": "Municipal crews demolished the remaining façade of Mandelbaum House after the June war.",
     "sources": [
       97
@@ -1943,6 +1960,7 @@
   {
     "startYear": 1969,
     "endYear": 1969,
+    "is_destruction": true,
     "information": "An arson attack at Al-Aqsa Mosque destroyed the medieval wooden pulpit that Saladin had installed. Charred fragments survived in the Islamic Museum.",
     "sources": [
       187
@@ -1955,6 +1973,7 @@
   {
     "startYear": 1969,
     "endYear": 1969,
+    "is_destruction": true,
     "information": "Israeli demolition at the south end of the Western Wall Plaza removed much of the Fakhriya madrasa complex and the Abu al-Sa’ud family home, both spared in 1967.",
     "sources": [
       157
@@ -2067,6 +2086,7 @@
   {
     "startYear": 1971,
     "endYear": 1971,
+    "is_destruction": true,
     "information": "Tunnelling along the Little Western Wall caused part of Ribat Kurd to collapse. A proposed clearance for a plaza gave way to repairs with steel supports and a concrete buttress.",
     "sources": [
       315

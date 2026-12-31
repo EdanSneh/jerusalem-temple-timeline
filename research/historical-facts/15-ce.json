@@ -114,6 +114,7 @@
   {
     "startYear": 1457,
     "endYear": 1457,
+    "is_destruction": true,
     "information": "An earthquake probably brought down the medieval hospital in the Muristan. Portions of the ruined complex later accommodated stables and market stalls.",
     "sources": [
       213
@@ -193,6 +194,7 @@
   {
     "startYear": 1474,
     "endYear": 1475,
+    "is_destruction": true,
     "information": "An attack destroyed the Ramban Synagogue in 1474. The Jewish community rebuilt it the following year.",
     "sources": [
       239
@@ -204,6 +206,7 @@
   {
     "startYear": 1475,
     "endYear": 1482,
+    "is_destruction": true,
     "information": "In 1475 Mamluk sultan Qaytbay ordered the demolition and rebuilding of the Ashrafiyya madrasa. The replacement, dated 1482, extends over the western wall of the Haram al-Sharif.",
     "sources": [
       32
@@ -305,6 +308,7 @@
   {
     "startYear": 1496,
     "endYear": 1496,
+    "is_destruction": true,
     "information": "An earthquake destroyed much of the Ashrafiyya madrasa’s upper floor, only fourteen years after Qaytbay’s rebuilding.",
     "sources": [
       264

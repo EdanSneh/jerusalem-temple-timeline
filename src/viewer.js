@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createDetailLevels } from './core/detail.js';
 import { events } from './timeline.js';
+import { createMapLandmarks } from './core/map-landmarks.js';
+import { chapters as dates, stageAt, formatYear } from './core/calendar.js';
 import { createModelBuilder } from './core/modeling.js';
 import { createPeopleBuilder } from './core/actors.js';
 import { addLandscape, landscapeLabels, sharedViews } from './core/background.js';
@@ -13,7 +15,7 @@ import { createDestruction, destructionLabels, destructionViews } from './scenes
 import { createDome, domeLabels, domeViews } from './scenes/dome.js';
 import { templeTransition } from './transitions/temple.js';
 import { destructionTransition } from './transitions/destruction.js';
-import { domeTransition } from './transitions/dome.js';
+import { shrineTransition, mosqueTransition } from './transitions/dome.js';
 import { createLandmarkTransition } from './transitions/landmarks.js';
 import { ascensionClearings, ascensionLabels, ascensionViews, createAscension } from './scenes/ascension.js';
 import { cemeteryLabels, cemeterySite, cemeteryViews, createCemetery } from './scenes/cemetery.js';
@@ -26,22 +28,73 @@ import { createLaterTempleMount } from './models/later-temple-mount.js';
 import { createTempleMount } from './models/temple-mount.js';
 import { createPrayerCourts } from './models/western-wall.js';
 import { createModernJerusalem, modernLabels, modernViews } from './scenes/modern-jerusalem.js';
-import { cityClearing, createFoundationSection, createOldCity, oldCityLabels, oldCityViews } from './scenes/old-city.js';
+import {
+  cityClearing,
+  createFoundationSection,
+  createOldCity,
+  oldCityLabels,
+  oldCityViews,
+} from './scenes/old-city.js';
 
-const herodianViews = Object.fromEntries(Object.entries({ ...templeViews, ...destructionViews })
-  .map(([name, view]) => [name, {
-    ...view, position: alignHerodianPoint(view.position), focus: alignHerodianPoint(view.focus),
-  }]));
-const herodianLabels = [...templeLabels, ...destructionLabels]
-  .map(([name, point, ...options]) => [name, alignHerodianPoint(point), ...options]);
-const views = { ...sharedViews, ...herodianViews, ...domeViews,
-  ...ascensionViews, ...cemeteryViews, ...gethsemaneViews, ...scopusViews, ...oldCityViews, ...modernViews };
-const labelSpecs = [...herodianLabels, ...domeLabels, ...landscapeLabels,
-  ...ascensionLabels, ...cemeteryLabels, ...gethsemaneLabels, ...scopusLabels, ...oldCityLabels, ...modernLabels];
-const transitions = { temple: templeTransition, destruction: destructionTransition, dome: domeTransition };
-const timelineOrder = Object.keys(events);
+const herodianViews = Object.fromEntries(
+  Object.entries({ ...templeViews, ...destructionViews }).map(([name, view]) => [
+    name,
+    {
+      ...view,
+      position: alignHerodianPoint(view.position),
+      focus: alignHerodianPoint(view.focus),
+    },
+  ]),
+);
+const herodianLabels = [...templeLabels, ...destructionLabels].map(([name, point, ...options]) => [
+  name,
+  alignHerodianPoint(point),
+  ...options,
+]);
+const views = {
+  ...sharedViews,
+  ...herodianViews,
+  ...domeViews,
+  ...ascensionViews,
+  ...cemeteryViews,
+  ...gethsemaneViews,
+  ...scopusViews,
+  ...oldCityViews,
+  ...modernViews,
+};
+const labelSpecs = [
+  ...herodianLabels,
+  ...domeLabels,
+  ...landscapeLabels,
+  ...ascensionLabels,
+  ...cemeteryLabels,
+  ...gethsemaneLabels,
+  ...scopusLabels,
+  ...oldCityLabels,
+  ...modernLabels,
+];
+const transitions = {
+  [dates.temple]: templeTransition,
+  [dates.destruction]: destructionTransition,
+  [dates.dome]: shrineTransition,
+  715: mosqueTransition,
+};
+const layerYears = {
+  burialCaves: [dates.burials],
+  cemetery: [dates.cemetery],
+  russian: [dates.russian],
+  magdalene: [dates.magdalene],
+  augusta: [dates.augusta, 1988],
+  basilica: [dates.nations],
+  estate: [dates.cornerstones],
+  opening: [dates.university],
+  plaza: [dates.plaza],
+  hurva: [1864, 2010],
+  dormition: [1910],
+  scopusTower: [2026],
+};
 
-export function buildViewer(stage) {
+export async function buildViewer(stage) {
   const scene = new THREE.Scene();
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.shadowMap.enabled = true;
@@ -51,7 +104,10 @@ export function buildViewer(stage) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
   renderer.domElement.tabIndex = 0;
-  renderer.domElement.setAttribute('aria-label', '3D model. Use arrow keys to rotate and plus or minus to zoom.');
+  renderer.domElement.setAttribute(
+    'aria-label',
+    '3D model. Use arrow keys to rotate and plus or minus to zoom.',
+  );
   stage.appendChild(renderer.domElement);
 
   scene.add(new THREE.HemisphereLight(0xf1f4ff, 0x786550, 2.1));
@@ -78,7 +134,13 @@ export function buildViewer(stage) {
   const herodianFrame = createHerodianFrame();
   herodianFrame.add(temple.group, destruction.group, temple.enclosures, destruction.romans.group);
   scene.add(platform, herodianFrame, dome.group, effects.group);
-  addLandscape(scene, builder, detail, [cemeterySite, ...churchClearings, ...ascensionClearings, scopusSite, cityClearing]);
+  addLandscape(scene, builder, detail, [
+    cemeterySite,
+    ...churchClearings,
+    ...ascensionClearings,
+    scopusSite,
+    cityClearing,
+  ]);
   const oldCity = createOldCity(builder, detail);
   const laterTempleMount = createLaterTempleMount(builder);
   const plaza = createPrayerCourts(builder);
@@ -89,12 +151,32 @@ export function buildViewer(stage) {
   const { magdalene, basilica } = createGethsemane(builder, detail);
   const { estate, opening } = createScopus(builder, detail);
   const layers = {
-    burialCaves, cemetery, magdalene, basilica, russian, augusta, estate, opening, lateMount: laterTempleMount.group,
-    oldCity: oldCity.group, plaza, lane: oldCity.lane, mughrabi: oldCity.mughrabi,
-    landmarks, hurva, dormition, scopusTower: scopus,
+    burialCaves,
+    cemetery,
+    magdalene,
+    basilica,
+    russian,
+    augusta,
+    estate,
+    opening,
+    lateMount: laterTempleMount.group,
+    oldCity: oldCity.group,
+    plaza,
+    lane: oldCity.lane,
+    mughrabi: oldCity.mughrabi,
+    landmarks,
+    hurva,
+    dormition,
+    scopusTower: scopus,
   };
   scene.add(section, ...Object.values(layers));
+  const map = await createMapLandmarks(scene);
   const introductions = {
+    burialCaves: [{ group: burialCaves, depth: 5 }],
+    hurva: [{ group: hurva, depth: 31 }],
+    dormition: [{ group: dormition, depth: 37 }],
+    scopusTower: [{ group: scopus, depth: 34 }],
+    plaza: [{ group: plaza, depth: 4 }],
     cemetery: [{ group: cemetery, depth: 4 }],
     magdalene: [{ group: magdalene, depth: 33 }],
     russian: [{ group: russian, depth: 68 }],
@@ -102,22 +184,8 @@ export function buildViewer(stage) {
     basilica: [{ group: basilica, depth: 21 }],
     estate: [{ group: estate, depth: 11 }],
     opening: [{ group: opening, depth: 11 }],
-    mughrabi: oldCity.mughrabiBlocks.map(group => ({ group, depth: 14 })),
+    mughrabi: oldCity.mughrabiBlocks.map((group) => ({ group, depth: 14 })),
   };
-
-  function newStructures(from, to) {
-    const previous = events[from]?.layers ?? [];
-    return events[to].layers.flatMap(name => previous.includes(name) ? [] : introductions[name] ?? []);
-  }
-
-  function previousEvent(name) {
-    return timelineOrder[timelineOrder.indexOf(name) - 1];
-  }
-
-  function canReplay(name) {
-    return !motionPreference.matches && !events[name].instant
-      && Boolean(transitions[name] || newStructures(previousEvent(name), name).length);
-  }
 
   const initialView = views.mount;
   const camera = new THREE.PerspectiveCamera(initialView.fov, 1, 0.5, 6200);
@@ -135,6 +203,10 @@ export function buildViewer(stage) {
   let cityBuild;
   let pendingStage;
   let activeStage = 'temple';
+  let activeYear = dates.temple;
+  let lastAnimation;
+  let selectedSite;
+  const siteView = 'catalogue';
   let activeView = 'mount';
   let transition = null;
   let frameRequest = 0;
@@ -142,11 +214,20 @@ export function buildViewer(stage) {
   let settingView = false;
   const recordStatsFrame = createPerformancePanel(scene, camera, renderer);
   const ui = createViewerUI({
-    events, views, labelSpecs, onEvent: selectStage, onView: setView,
-    onRecenter: () => setView(activeView), onSkip: skipTransition, onReplay: () => {
-      selectStage(activeStage, true);
+    events,
+    views,
+    labelSpecs,
+    sites: map.sites,
+    onYear: selectYear,
+    onView: setView,
+    onFind: (site) => selectYear(site.at(activeYear) ? activeYear : site.steps[0].year, false, site),
+    onRecenter: () => setView(activeView),
+    onSkip: skipTransition,
+    onReplay: () => {
+      if (lastAnimation) animateYear(lastAnimation);
       ui.focusTimeline();
-    }, onLabels: draw,
+    },
+    onLabels: draw,
   });
 
   function draw() {
@@ -155,7 +236,8 @@ export function buildViewer(stage) {
     renderer.render(scene, camera);
     recordStatsFrame();
     const stageViews = events[activeStage];
-    const labelView = stageViews.views.includes(activeView) ? activeView : stageViews.defaultView;
+    const labelView =
+      activeView === siteView || stageViews.views.includes(activeView) ? activeView : stageViews.defaultView;
     ui.drawLabels(camera, dateTags, labelView, transition !== null);
     if (pending && !transition && !detailFrame) {
       detailFrame = requestAnimationFrame(() => {
@@ -177,15 +259,18 @@ export function buildViewer(stage) {
     const width = stage.clientWidth;
     const height = stage.clientHeight;
     const pixelBudget = 2500000;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65, Math.sqrt(pixelBudget / Math.max(1, width * height))));
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, 1.65, Math.sqrt(pixelBudget / Math.max(1, width * height))),
+    );
     renderer.setSize(width, height, false);
     effects.resize(height * renderer.getPixelRatio());
     applyLens(views[activeView].fov);
     draw();
   }
 
-  function setView(name) {
+  function setView(name, defer = false) {
     activeView = name;
+    if (name !== siteView) selectedSite = null;
     ui.selectView(name);
     if (!transition && !pendingStage) syncScene(activeStage);
     const view = views[name];
@@ -195,7 +280,7 @@ export function buildViewer(stage) {
     controls.update();
     settingView = false;
     applyLens(view.fov);
-    draw();
+    if (!defer) draw();
   }
 
   function showOnly(stageName) {
@@ -207,7 +292,11 @@ export function buildViewer(stage) {
     if (cityBuild) return cityBuild;
     // Keep unfinished geometry and its detail levels out of the active scene.
     const levels = [];
-    const steps = createCityscape(createModelBuilder(), { add: (...level) => levels.push(level) });
+    const steps = createCityscape(
+      createModelBuilder(),
+      { add: (...level) => levels.push(level) },
+      map.sites.filter((site) => site.at(2026) && site.span < 100),
+    );
     cityBuild = new Promise((resolve, reject) => {
       function buildBatch() {
         const deadline = performance.now() + 6;
@@ -230,7 +319,7 @@ export function buildViewer(stage) {
         }
       }
       requestAnimationFrame(buildBatch);
-    }).catch(error => {
+    }).catch((error) => {
       cityBuild = undefined;
       throw error;
     });
@@ -245,31 +334,59 @@ export function buildViewer(stage) {
     }
     const cutaway = !transition && activeView === 'foundations' && event.views.includes('foundations');
     if (presentCity) presentCity.visible = event.layers.includes('modern');
-    platform.visible = event.platform !== false && !cutaway;
+    platform.visible = activeYear >= -20 && !cutaway;
+    map.root.visible = !cutaway;
     westernWall.notes.visible = event.layers.includes('prayerNotes');
     section.visible = cutaway;
     for (const [name, model] of Object.entries(layers)) {
-      model.visible = event.layers.includes(name) && !(cutaway && (name === 'lateMount' || name === 'cityFabric'));
+      model.visible =
+        event.layers.includes(name) && !(cutaway && (name === 'lateMount' || name === 'cityFabric'));
     }
-    laterTempleMount.setShrineFinish(event.shrineFinish ?? 'ottoman');
+    // The calendar is finer than the original chapter presets.
+    layers.burialCaves.visible = activeYear >= dates.burials;
+    layers.hurva.visible = (activeYear >= 1864 && activeYear < 1948) || activeYear >= 2010;
+    layers.dormition.visible = activeYear >= 1910;
+    layers.augusta.visible = activeYear >= 1910 && (activeYear < 1967 || activeYear >= 1988);
+    layers.opening.visible = activeYear === 1925;
+    layers.estate.visible = activeYear >= 1918 && activeYear < 1967;
+    // The combined static landmark layer is replaced by dated catalogue models.
+    layers.landmarks.visible = false;
+    dome.aqsa.visible = activeYear >= 715;
+    dome.mosqueCrew.group.visible = activeYear === 715;
+    laterTempleMount.qibli.visible = activeYear < 1937 || activeYear >= 1943;
+    laterTempleMount.setShrineFinish(activeYear < 1545 ? 'medieval' : activeYear < 1964 ? 'ottoman' : 'gold');
     dateTags.clear();
     dateTags.add(stageName);
     for (const [layer, tag] of [
-      ['burialCaves', 'burials'], ['cemetery', 'cemetery'], ['magdalene', 'magdalene'],
-      ['basilica', 'nations'], ['russian', 'russian'], ['augusta', 'augusta'], ['oldCity', 'quarters'], ['mughrabi', 'historicQuarter'],
-      ['plaza', 'westernWall'], ['lane', 'prayerLane'], ['hurva', 'hurva'],
+      ['burialCaves', 'burials'],
+      ['cemetery', 'cemetery'],
+      ['magdalene', 'magdalene'],
+      ['basilica', 'nations'],
+      ['russian', 'russian'],
+      ['augusta', 'augusta'],
+      ['oldCity', 'quarters'],
+      ['mughrabi', 'historicQuarter'],
+      ['plaza', 'westernWall'],
+      ['lane', 'prayerLane'],
+      ['hurva', 'hurva'],
     ]) {
-      if (event.layers.includes(layer)) dateTags.add(tag);
+      if (layers[layer].visible) dateTags.add(tag);
     }
-    if (event.layers.includes('opening')) dateTags.add('university');
-    else if (event.layers.includes('estate')) dateTags.add('cornerstones');
+    if (layers.opening.visible) dateTags.add('university');
+    else if (layers.estate.visible) dateTags.add('cornerstones');
     if (cutaway) {
       dateTags.add('section');
-      ui.showHeading({ date: event.date, title: 'Under the platform',
-        summary: 'A schematic section through the limestone ridge, fill, and southern vaults' });
-    } else if (!transition) ui.showHeading(event);
-    showOnly(cutaway ? null : event.chapter);
-    destruction.romans.group.visible = !cutaway && event.chapter === 'destruction';
+      ui.showHeading({
+        date: formatYear(activeYear),
+        title: 'Under the platform',
+        summary: 'A schematic section through the limestone ridge, fill, and southern vaults',
+      });
+    } else if (!transition) ui.showHeading(yearHeading());
+    const gap = (activeYear >= 135 && activeYear < 691) || (activeYear >= 1015 && activeYear < 1022);
+    showOnly(cutaway || gap ? null : event.chapter);
+    if (gap || activeYear < dates.burials) dateTags.delete(stageName);
+    if (activeYear !== 70) dateTags.delete('destruction');
+    destruction.romans.group.visible = !cutaway && activeYear === 70;
     renderer.shadowMap.needsUpdate = true;
   }
 
@@ -283,17 +400,44 @@ export function buildViewer(stage) {
     effects.group.visible = false;
   }
 
-  function settle(stageName) {
+  function yearHeading() {
+    const date = formatYear(activeYear);
+    if (selectedSite)
+      return {
+        date,
+        title: selectedSite.title,
+        summary: !selectedSite.at(activeYear)
+          ? 'Not shown in this year'
+          : ['kathisma', 'sanhedrin', 'solomons-pools', 'arrub-aqueduct'].includes(selectedSite.id)
+            ? 'Off-map study placed at the landscape edge'
+            : 'Schematic placement · estimated proportions',
+      };
+    const event = events[activeStage];
+    if (activeYear === 715) return { ...mosqueTransition.phaseAt(), date };
+    if (activeYear === dates.dome) return { ...shrineTransition.phaseAt(), date };
+    if (activeYear === dates[activeStage]) return { ...event, date };
+    const changed = map.sites.filter((site) => site.steps.some((step) => step.year === activeYear));
+    return {
+      date,
+      title: changed[0]?.title ?? 'Jerusalem Through Time',
+      summary:
+        changed.length > 1
+          ? changed.length + ' sites change this year'
+          : changed.length
+            ? 'Landmark change · illustrative reconstruction'
+            : 'Historical reconstruction · approximate dates and locations',
+    };
+  }
+
+  function settle() {
     stopAnimation();
-    activeStage = stageName;
-    const event = events[stageName];
-    if (event.chapter === 'destruction') destruction.romans.update(1, 0, false);
+    if (activeStage === 'destruction') destruction.romans.update(1, 0, false);
     ui.showStatus();
-    ui.setPlaying(false, canReplay(stageName));
-    ui.showEvent(stageName);
-    ui.showViews(stageName);
+    ui.setPlaying(false, Boolean(lastAnimation) && !motionPreference.matches);
+    ui.showEvent(activeStage, yearHeading());
+    ui.showViews(activeStage);
     ui.selectView(activeView);
-    syncScene(stageName);
+    syncScene(activeStage);
     draw();
   }
 
@@ -304,15 +448,20 @@ export function buildViewer(stage) {
     const t = Math.min((now - state.start) / 1000, state.duration);
     const { animation } = state;
     const phase = animation.phaseAt?.(t);
-    if (phase !== state.phase) {
+    if (phase && phase !== state.phase) {
       ui.showHeading(phase);
       state.phase = phase;
     }
     animation.animate(t, {
-      from: state.from, temple, destruction, dome, effects, showOnly,
+      from: state.from,
+      temple,
+      destruction,
+      dome,
+      effects,
+      showOnly,
     });
     if (t >= state.duration) {
-      settle(state.to);
+      settle();
       return;
     }
     if (state.frame++ % 5 === 0) renderer.shadowMap.needsUpdate = true;
@@ -320,78 +469,145 @@ export function buildViewer(stage) {
     frameRequest = requestAnimationFrame(playFrame);
   }
 
-  function enterStage(to, from, play) {
-    const event = events[to];
-    const targets = play ? newStructures(from, to) : [];
-    const animation = play && !motionPreference.matches && !event.instant
-      ? transitions[to] ?? (targets.length ? createLandmarkTransition(targets) : null)
-      : null;
-    if (!animation) {
-      settle(to);
+  function animateYear(animation) {
+    stopAnimation();
+    lastAnimation = animation;
+    if (!animation || motionPreference.matches) {
+      settle();
       return;
     }
-    if (to === 'dome') scene.add(effects.group);
-    if (to === 'temple' || to === 'destruction') herodianFrame.add(effects.group);
-    const phase = animation.phaseAt?.(0);
-    transition = { to, from: events[from]?.chapter, start: null, frame: 0, duration: animation.duration, phase, animation };
-    syncScene(to);
+    if (activeStage === 'dome') scene.add(effects.group);
+    if (activeStage === 'temple' || activeStage === 'destruction') herodianFrame.add(effects.group);
+    const phase = animation.phaseAt?.(0) ?? yearHeading();
+    transition = {
+      to: activeStage,
+      from: activeStage === 'destruction' ? 'temple' : undefined,
+      start: null,
+      frame: 0,
+      duration: animation.duration,
+      phase,
+      animation,
+    };
+    syncScene(activeStage);
     ui.showStatus();
-    ui.showEvent(to, phase);
-    ui.showViews(to);
+    ui.showEvent(activeStage, phase);
+    ui.showViews(activeStage);
     ui.selectView(activeView);
     ui.setPlaying(true);
     frameRequest = requestAnimationFrame(playFrame);
   }
 
-  function selectStage(to, replay = false) {
-    if (transition?.to === to && !replay) return;
-    const interrupted = Boolean(transition || pendingStage);
-    pendingStage = undefined;
+  function combine(targets, special) {
+    if (!targets.length) return special;
+    const rise = createLandmarkTransition(targets);
+    if (!special) return rise;
+    return {
+      duration: Math.max(rise.duration, special.duration),
+      phaseAt: special.phaseAt,
+      animate(t, context) {
+        rise.animate(Math.min(t, rise.duration));
+        special.animate(Math.min(t, special.duration), context);
+      },
+      reset: rise.reset,
+    };
+  }
+
+  async function selectYear(year, play = false, focus = null, initial = false) {
+    if (!initial && !pendingStage && year === activeYear && !play && !focus) {
+      ui.showYear(activeYear);
+      return;
+    }
     stopAnimation();
-    if (activeStage === to && !replay) {
-      if (interrupted) settle(to);
-      return;
-    }
-
-    const event = events[to];
-    const from = replay ? previousEvent(to) : activeStage;
-    const adjacent = previousEvent(to) === activeStage || (activeStage === 'destruction' && to === 'temple');
-    const play = replay || (!interrupted && adjacent);
-    if (!event.layers.includes('cityFabric') || layers.cityFabric) {
-      enterStage(to, from, play);
-      return;
-    }
-
-    const request = { to };
+    const request = { year };
+    ui.showStatus();
     pendingStage = request;
-    if (interrupted) syncScene(activeStage);
-    ui.showEvent(to);
+    ui.showYear(year);
     ui.setPlaying(false);
-    ui.showStatus('Preparing the Old City…');
-    prepareCityscape().then(() => {
+    const to = stageAt(year);
+    const needsCity = events[to].layers.includes('cityFabric') && !layers.cityFabric;
+    const timer = setTimeout(() => {
+      if (pendingStage === request) ui.showStatus('Preparing ' + formatYear(year) + '…');
+    }, 180);
+    try {
+      const [commit] = await Promise.all([
+        map.prepare(year, () => pendingStage !== request, play),
+        needsCity ? prepareCityscape() : null,
+      ]);
       if (pendingStage !== request) return;
+      const previous = activeYear;
+      const oldLayers = new Set(Object.keys(layers).filter((key) => layers[key].visible));
+      const targets = commit();
+      activeYear = year;
+      activeStage = to;
+      const special = play ? transitions[year] : null;
+      if (focus || play) {
+        const changed = map.sites.find((site) => site.steps.some((s) => s.year === year));
+        selectedSite = focus ?? (dates[to] === year || year === 715 ? null : changed);
+        const view = selectedSite ? siteView : year === 715 ? 'mosque' : events[to].defaultView;
+        if (selectedSite) views[siteView] = map.view(selectedSite, year);
+        setView(view, true);
+      }
+      syncScene(to);
+      for (const [key, entries] of Object.entries(introductions)) {
+        const added = play ? layerYears[key]?.includes(year) : !oldLayers.has(key);
+        if (layers[key].visible && added) targets.push(...entries);
+      }
+      if (!play && year >= -18 && year < 70 && (previous < -18 || previous >= 70)) {
+        targets.push({ group: temple.group, depth: 56 }, { group: temple.enclosures, depth: 24 });
+      }
+      if (
+        !special &&
+        year >= 691 &&
+        (play ? [1022, 1545, 1964].includes(year) : previous < 691 || (previous >= 1015 && previous < 1022))
+      )
+        targets.push({ group: year >= 1301 ? laterTempleMount.group : dome.group, depth: 44 });
+      else if (
+        !special &&
+        year >= 715 &&
+        (play
+          ? [775, 1033, 1345, 1943].includes(year)
+          : previous < 715 || (previous >= 1937 && previous < 1943))
+      )
+        targets.push({ group: year >= 1301 ? laterTempleMount.qibli : dome.aqsa, depth: 22 });
+      if (year >= -20 && (play ? year === -20 : previous < -20)) targets.push({ group: platform, depth: 27 });
+      if (layers.cityFabric?.visible && (play ? year === 1886 : !oldLayers.has('cityFabric')))
+        targets.push({ group: layers.cityFabric, depth: 18 });
+      if (
+        play &&
+        !targets.length &&
+        !special &&
+        ['western-wall', 'western-arcade'].includes(selectedSite?.id)
+      ) {
+        targets.push({ group: platform, depth: 6 });
+      }
+      const animation = initial ? null : combine(targets, special);
+      animateYear(animation);
       pendingStage = undefined;
-      enterStage(request.to, from, play);
-    }, error => {
+    } catch (error) {
       if (pendingStage !== request) return;
       pendingStage = undefined;
       console.error(error);
-      settle(activeStage);
-      ui.showStatus('The Old City could not load. Select a date to retry.');
-    });
+      ui.showYear(activeYear);
+      settle();
+      ui.showStatus('Could not prepare this year. Select it again to retry.');
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   function skipTransition() {
     if (!transition) return;
-    settle(transition.to);
+    settle();
     ui.focusTimeline();
   }
 
   const rotate = {
-    ArrowLeft: () => controls.rotateLeft(0.12), ArrowRight: () => controls.rotateLeft(-0.12),
-    ArrowUp: () => controls.rotateUp(-0.12), ArrowDown: () => controls.rotateUp(0.12),
+    ArrowLeft: () => controls.rotateLeft(0.12),
+    ArrowRight: () => controls.rotateLeft(-0.12),
+    ArrowUp: () => controls.rotateUp(-0.12),
+    ArrowDown: () => controls.rotateUp(0.12),
   };
-  renderer.domElement.addEventListener('keydown', event => {
+  renderer.domElement.addEventListener('keydown', (event) => {
     if (Object.hasOwn(rotate, event.key)) {
       event.preventDefault();
       rotate[event.key]();
@@ -401,12 +617,15 @@ export function buildViewer(stage) {
       else controls.dollyIn(0.89);
     }
   });
-  controls.addEventListener('change', () => { if (!transition && !settingView) draw(); });
-  motionPreference.addEventListener('change', event => {
-    if (event.matches && transition) settle(transition.to);
-    else if (!transition && !pendingStage) ui.setPlaying(false, canReplay(activeStage));
+  controls.addEventListener('change', () => {
+    if (!transition && !settingView) draw();
+  });
+  motionPreference.addEventListener('change', (event) => {
+    if (event.matches && transition) settle();
+    else if (!transition && !pendingStage) ui.setPlaying(false, Boolean(lastAnimation) && !event.matches);
   });
   window.addEventListener('resize', resize);
-  settle(activeStage);
+  syncScene(activeStage);
   resize();
+  await selectYear(activeYear, false, null, true);
 }

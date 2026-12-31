@@ -253,7 +253,7 @@ export function createDome(builder, createPeople) {
     mosqueCrew.update(1, 0, false);
   }
 
-  return { group, buildLayers, scaffold, builders, scaffoldCrew, mosqueCrew, shrineX, shrineZ, reset };
+  return { group, aqsa, buildLayers, scaffold, builders, scaffoldCrew, mosqueCrew, shrineX, shrineZ, reset };
 }
 
 function createAqsa(builder, createPeople, buildLayer) {

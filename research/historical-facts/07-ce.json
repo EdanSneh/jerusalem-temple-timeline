@@ -13,6 +13,7 @@
   {
     "startYear": 614,
     "endYear": 614,
+    "is_destruction": true,
     "information": "The burning of a large administrative building in the Givati excavations has been linked to the Persian conquest. Excavators recovered 264 uncirculated gold coins in a side room.",
     "sources": [
       184,
@@ -26,6 +27,7 @@
   {
     "startYear": 614,
     "endYear": 614,
+    "is_destruction": true,
     "information": "Historical accounts link the destruction of the Probatike church at Bethesda to the Persian conquest. Archaeologist Gideon Avni questions the evidence for destruction in that year.",
     "sources": [
       123,
@@ -50,6 +52,7 @@
   {
     "startYear": 614,
     "endYear": 614,
+    "is_destruction": true,
     "information": "Sources describe the loss of the Eleona basilica on the Mount of Olives in the Persian invasion. Archaeologists dispute whether the building was destroyed at this time.",
     "sources": [
       62,
@@ -63,6 +66,7 @@
   {
     "startYear": 614,
     "endYear": 614,
+    "is_destruction": true,
     "information": "Accounts of the Persian invasion describe the destruction of the original open-air Ascension sanctuary on the Mount of Olives. The surviving chapel belongs to later rebuilding.",
     "sources": [
       63,

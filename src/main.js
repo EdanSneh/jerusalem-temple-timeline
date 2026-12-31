@@ -6,7 +6,7 @@ setupHistoricalNotes();
 
 try {
   const { buildViewer } = await import('./viewer.js');
-  buildViewer(stage);
+  await buildViewer(stage);
   status.hidden = true;
 } catch (error) {
   console.error(error);

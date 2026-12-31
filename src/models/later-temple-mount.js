@@ -126,5 +126,5 @@ export function createLaterTempleMount(builder) {
     }
   }
   flushParts();
-  return { group, setShrineFinish };
+  return { group, qibli, setShrineFinish };
 }

@@ -47,9 +47,13 @@ jobs:
                       continue
 
                   asset = PurePosixPath(*path.parts[1:])
-                  if asset != PurePosixPath("index.html") and (
-                      asset.parts[0] != "src" or asset.suffix not in {".js", ".css"}
-                  ):
+                  viewer = asset in (PurePosixPath("index.html"), PurePosixPath("models.html"))
+                  module = asset.parts[0] == "src" and asset.suffix in {".js", ".css"}
+                  model = asset.parent == PurePosixPath("src/models/catalog") and (
+                      asset.suffix == ".glb" or asset.name == "index.json"
+                  )
+                  fact = asset.parent == PurePosixPath("research/historical-facts") and asset.suffix == ".json"
+                  if not (viewer or module or model or fact):
                       continue
 
                   destination = Path("_site", *asset.parts)

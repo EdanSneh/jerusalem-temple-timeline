@@ -1,6 +1,19 @@
 import { Vector3 } from 'three';
+import { chapters, startYear, endYear, ordinal, yearAt, formatYear, bindYearSlider } from './calendar.js';
 
-export function createViewerUI({ events, views, labelSpecs, onEvent, onView, onRecenter, onSkip, onReplay, onLabels }) {
+export function createViewerUI({
+  events,
+  views,
+  labelSpecs,
+  sites,
+  onYear,
+  onFind,
+  onView,
+  onRecenter,
+  onSkip,
+  onReplay,
+  onLabels,
+}) {
   const labelContainer = document.querySelector('#labels');
   const status = document.querySelector('#status');
   const labelToggle = document.querySelector('#label-toggle');
@@ -11,26 +24,98 @@ export function createViewerUI({ events, views, labelSpecs, onEvent, onView, onR
   const slider = document.querySelector('#timeline-slider');
   const stops = document.querySelector('#timeline-stops');
   const replay = document.querySelector('#replay');
-  const eventNames = Object.keys(events);
-  slider.max = String(eventNames.length - 1);
-  slider.disabled = false;
-  const ticks = eventNames.map(name => {
+  const yearLabel = document.querySelector('#year-label');
+  const finder = document.querySelector('#find-site');
+  const count = document.querySelector('#map-count');
+  const previous = document.querySelector('#prev-year');
+  const next = document.querySelector('#next-year');
+  const earlier = document.querySelector('#previous-event');
+  const later = document.querySelector('#next-event');
+  const dates = new Map();
+  for (const site of sites) {
+    for (const { year } of site.steps) {
+      if (!dates.has(year)) dates.set(year, new Set());
+      dates.get(year).add(site);
+    }
+  }
+  const titles = new Map(Object.entries(chapters).map(([name, year]) => [year, events[name].title]));
+  titles.set(691, 'Dome of the Rock');
+  titles.set(715, 'Al-Aqsa Mosque');
+  const years = [...new Set([...dates.keys(), ...titles.keys()])].sort((a, b) => a - b);
+  const ticks = years.map((year) => {
+    const changed = [...(dates.get(year) ?? [])];
     const button = document.createElement('button');
     button.type = 'button';
-    button.tabIndex = -1;
-    const { tick, title, date } = events[name];
-    button.title = `${date} · ${title}`;
-    button.setAttribute('aria-label', button.title);
-    const year = document.createElement('span');
-    year.textContent = tick;
-    button.appendChild(year);
+    button.dataset.year = year;
+    const heading = titles.get(year) ?? changed[0].title;
+    button.textContent =
+      formatYear(year) +
+      ' · ' +
+      heading +
+      (!titles.has(year) && changed.length > 1 ? ' +' + (changed.length - 1) : '');
+    button.title = changed.map((site) => site.title).join(' · ') || heading;
     button.onclick = () => {
       slider.focus({ preventScroll: true });
-      onEvent(name);
+      onYear(year, true);
     };
     return button;
   });
   stops.replaceChildren(...ticks);
+  finder.add(new Option('Find a landmark…', ''));
+  for (const site of [...sites].sort((a, b) => a.title.localeCompare(b.title))) {
+    finder.add(new Option(site.title, site.id));
+  }
+  finder.onchange = () => {
+    const site = sites.find((site) => site.id === finder.value);
+    if (site) onFind(site);
+    finder.value = '';
+  };
+  let committed;
+  function preview(year) {
+    const value = ordinal(year);
+    yearLabel.value = formatYear(year);
+    slider.value = value;
+    slider.setAttribute('aria-valuetext', formatYear(year));
+    timeline.style.setProperty(
+      '--progress',
+      (100 * (value - ordinal(startYear))) / (ordinal(endYear) - ordinal(startYear)) + '%',
+    );
+    previous.disabled = year === startYear;
+    next.disabled = year === endYear;
+    if (year !== committed) count.textContent = 'Release to update the map';
+  }
+  function showYear(year) {
+    committed = year;
+    preview(year);
+    count.textContent = sites.filter((site) => site.at(year)).length + ' sites · approximate locations';
+    earlier.disabled = year <= years[0];
+    later.disabled = year >= years.at(-1);
+    const nearest = years.reduce(
+      (best, y, i) => (Math.abs(y - year) < Math.abs(years[best] - year) ? i : best),
+      0,
+    );
+    ticks.forEach((tick, i) => {
+      tick.toggleAttribute('data-current', years[i] === year);
+      tick.tabIndex = i === nearest ? 0 : -1;
+    });
+    centerTick(ticks[nearest]);
+  }
+  function centerTick(tick) {
+    if (tick)
+      stops.scrollLeft = tick.offsetLeft - stops.offsetLeft - (stops.clientWidth - tick.offsetWidth) / 2;
+  }
+  earlier.onclick = () =>
+    onYear(
+      years.findLast((y) => y < committed),
+      true,
+    );
+  later.onclick = () =>
+    onYear(
+      years.find((y) => y > committed),
+      true,
+    );
+  previous.onclick = () => onYear(yearAt(ordinal(committed) - 1));
+  next.onclick = () => onYear(yearAt(ordinal(committed) + 1));
   const skip = document.querySelector('#skip');
   const title = document.querySelector('#stage-title');
   const eraText = document.querySelector('#era');
@@ -49,9 +134,16 @@ export function createViewerUI({ events, views, labelSpecs, onEvent, onView, onR
     const labelsEnabled = labelToggle.getAttribute('aria-pressed') === 'true';
     for (const { element, point: anchor, stageName, modes } of labels) {
       point.copy(anchor).project(camera);
-      const canShow = !playing && labelsEnabled &&
-        (stageName === null || tags.has(stageName)) && modes.includes(activeView) &&
-        point.z > -1 && point.z < 1 && Math.abs(point.x) < 0.87 && point.y < 0.65 && point.y > -0.66;
+      const canShow =
+        !playing &&
+        labelsEnabled &&
+        (stageName === null || tags.has(stageName)) &&
+        modes.includes(activeView) &&
+        point.z > -1 &&
+        point.z < 1 &&
+        Math.abs(point.x) < 0.87 &&
+        point.y < 0.65 &&
+        point.y > -0.66;
       element.hidden = !canShow;
       if (canShow) {
         element.style.left = `${(point.x + 1) * 50}%`;
@@ -66,34 +158,23 @@ export function createViewerUI({ events, views, labelSpecs, onEvent, onView, onR
     summary.textContent = description;
   }
 
-  function selectTick(index) {
-    const { date, title } = events[eventNames[index]];
-    slider.value = String(index);
-    slider.setAttribute('aria-valuetext', `${date} · ${title}`);
-    timeline.style.setProperty('--progress', `${100 * index / (ticks.length - 1)}%`);
-    ticks.forEach((button, i) => {
-      button.toggleAttribute('data-current', i === index);
-      if (i === index) button.setAttribute('aria-current', 'step');
-      else button.removeAttribute('aria-current');
-    });
-  }
-
   function showEvent(name, phase = events[name]) {
     document.body.dataset.event = name;
     mapCredit.hidden = !events[name].layers.includes('lateMount');
     showHeading(phase);
-    selectTick(eventNames.indexOf(name));
   }
 
   function showViews(name) {
-    viewControls.replaceChildren(...events[name].views.map(name => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.dataset.view = name;
-      button.textContent = views[name].title;
-      button.setAttribute('aria-pressed', 'false');
-      return button;
-    }));
+    viewControls.replaceChildren(
+      ...events[name].views.map((name) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.view = name;
+        button.textContent = views[name].title;
+        button.setAttribute('aria-pressed', 'false');
+        return button;
+      }),
+    );
   }
 
   function selectView(name) {
@@ -106,6 +187,7 @@ export function createViewerUI({ events, views, labelSpecs, onEvent, onView, onR
   function setPlaying(playing, canReplay = false) {
     skip.hidden = !playing;
     replay.hidden = playing || !canReplay;
+    centerTick(ticks.find((tick) => tick.tabIndex === 0));
   }
 
   recenter.disabled = false;
@@ -116,9 +198,16 @@ export function createViewerUI({ events, views, labelSpecs, onEvent, onView, onR
     labelToggle.setAttribute('aria-pressed', String(labelToggle.getAttribute('aria-pressed') !== 'true'));
     onLabels();
   };
-  slider.oninput = () => selectTick(slider.valueAsNumber);
-  slider.onchange = () => onEvent(eventNames[slider.valueAsNumber]);
-  viewControls.onclick = event => {
+  bindYearSlider(
+    slider,
+    (year) => {
+      if (year === committed) showYear(year);
+      else preview(year);
+    },
+    onYear,
+  );
+  slider.onpointercancel = () => showYear(committed);
+  viewControls.onclick = (event) => {
     const button = event.target.closest('button[data-view]');
     if (button) onView(button.dataset.view);
   };
@@ -128,5 +217,15 @@ export function createViewerUI({ events, views, labelSpecs, onEvent, onView, onR
     status.hidden = !message;
   }
 
-  return { drawLabels, showHeading, showEvent, showViews, selectView, setPlaying, showStatus, focusTimeline: () => slider.focus() };
+  return {
+    showYear,
+    drawLabels,
+    showHeading,
+    showEvent,
+    showViews,
+    selectView,
+    setPlaying,
+    showStatus,
+    focusTimeline: () => slider.focus(),
+  };
 }

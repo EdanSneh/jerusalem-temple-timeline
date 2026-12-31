@@ -463,6 +463,7 @@
   {
     "startYear": 1187,
     "endYear": 1187,
+    "is_destruction": true,
     "information": "Saladin dismantled the upper church at Mary’s Tomb and reused its masonry to repair Jerusalem’s defences. The crypt survived.",
     "sources": [
       61
