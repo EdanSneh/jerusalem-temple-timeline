@@ -1,0 +1,32 @@
+import * as THREE from 'three';
+import { cityHeight } from '../models/site-plan.js';
+import { buildModernWesternWall } from '../models/western-wall-2026.js';
+
+const scopusY = cityHeight(980, -1563);
+export const modernViews = {
+  aerial2026: { title: 'Old City aerial', position: [-292, 757, 1320], focus: [-281, -9, -105], fov: 47 },
+  wall2026: { title: 'Western Wall', position: [-237, 9, 188], focus: [-151, -9.4, 110], fov: 49 },
+  sanctuary2026: { title: 'Temple Mount', position: [526, 350, 522], focus: [-4, 1, -15], fov: 37 },
+  rock2026: { title: 'Dome of the Rock', position: [45, 47, 51], focus: [-56, 16, -33], fov: 39 },
+  scopus2026: { title: 'Mount Scopus', position: [642, scopusY + 169, -1422],
+    focus: [980, scopusY + 9, -1563], fov: 42 },
+};
+
+export const modernLabels = [
+  ['Western Wall', [-146, 5.4, 110], 'modern', ['wall2026', 'wall']],
+  ['Mughrabi Bridge', [-169, -7, 148], 'modern', ['wall2026', 'wall']],
+  ['Dome of the Rock', [-56, 42, -33], 'modern', ['aerial2026', 'sanctuary2026', 'mount']],
+  ['Al-Aqsa Mosque', [-28, 24, 177], 'modern', ['aerial2026', 'sanctuary2026']],
+  ['Tower of David', [-808, 49, 193], 'modern', ['aerial2026']],
+  ['Hurva Synagogue', [-431, cityHeight(-431, 265) + 34, 265], 'hurva', ['aerial2026', 'quarters']],
+  ['Church of the Holy Sepulchre', [-580, 58, -63], 'modern', ['aerial2026']],
+  ['Mount of Olives Jewish cemetery', [506, cityHeight(506, 144) + 10, 144], 'modern', ['aerial2026', 'cemetery']],
+  ['Mount Scopus campus', [980, scopusY + 38, -1563], 'modern', ['scopus2026']],
+];
+
+export function createModernJerusalem(builder, wall) {
+  const group = new THREE.Group();
+  group.name = 'Jerusalem in 2026';
+  buildModernWesternWall(builder, group, wall);
+  return group;
+}

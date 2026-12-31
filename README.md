@@ -1,30 +1,59 @@
-# Jerusalem Temple Mount Timeline
+# Jerusalem Through Time
 
-Explore three reconstructions of the same site in an interactive Three.js viewer.
+Explore the Temple Mount, the Mount of Olives, Mount Scopus, and the eastern edge of Jerusalem's Old City in an interactive Three.js viewer.
 
-- **c. 18 BCE · The Second Temple.** The Herodian sanctuary, with the courts and porticoes shown as a reconstruction of the wider building program.
-- **70 CE · Destruction.** Roman troops advance as the sanctuary collapses into falling masonry and dust.
-- **691–692 CE · Dome of the Rock.** Umayyad builders carry materials while the octagonal shrine rises around the Rock.
+| Timeline stop | What the viewer shows |
+| --- | --- |
+| First Temple period | Rock-cut burial caves on the western slopes of the Mount of Olives |
+| c. 18 BCE | The Herodian sanctuary and its surrounding courts |
+| 70 CE | Roman troops and the destruction of the Second Temple |
+| 691–715 CE | The construction phases of the Dome of the Rock and Al-Aqsa Mosque |
+| 14th century | The growing Jewish cemetery on the Mount of Olives |
+| 1886 | The Russian Orthodox Church of the Ascension and its Russian Candle tower |
+| 1888 | The Church of St. Mary Magdalene |
+| 1910 | The Lutheran Church of the Ascension at Augusta Victoria |
+| July 1918 | The Hebrew University cornerstone ceremony on the Gray Hill estate |
+| 1924 | The Church of All Nations at Gethsemane |
+| April 1925 | The opening of the Hebrew University on Mount Scopus |
+| After June 1967 | The Western Wall Plaza and the adjacent edges of the Jewish and Muslim quarters |
+| 2026 | A present-day baseline with mapped Old City blocks, perimeter landmarks, the Western Wall Plaza, Mount of Olives, and Mount Scopus |
 
 ![The Temple Mount and the surrounding hills](preview.png)
 
-## Run it locally
+## Explore
 
-Open `index.html` in a WebGL 2 browser. An internet connection is needed to load the pinned Three.js release from jsDelivr. Drag to orbit, scroll or pinch to zoom, or use the named views. Click a historical stage to play its transition. The skip button and the operating system’s reduced-motion setting both bypass the animation.
+Drag the timeline slider, click a date, or use the arrow keys while the slider has focus. Step to the next date to play its transition, or jump across dates to see the selected scene directly. The mapped city loads in small batches on the first visit. Changing events preserves the camera position, angle, and zoom. Use the named views to look at a landmark or **Recenter** to restore the selected view. Newly visible landmarks and street blocks shudder briefly as they rise into place. Choose **Ascension towers** to frame both bell towers on the Mount of Olives. The **Replay animation** and **Skip animation** controls appear where applicable. The operating system's reduced-motion setting skips playback.
 
-## Online deployment
+Use **Under the platform** to see a schematic cutaway of the limestone ridge, retained fill, and southern vaulting. At the early twentieth-century stops, **Western Wall** shows the narrow prayer lane beside the Mughrabi Quarter. **Old City streets** shows its relation to the Jewish and Muslim quarter edges. The 1967 stop shows the later plaza in its place. Choose **2026** and **Western Wall** for the present plaza levels, stonework, prayer areas, and covered Mughrabi Bridge. **Dome of the Rock** gives a close view of its geometric tilework, marble facing, and ribbed dome.
 
-The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one URL. A pull request from a branch in this repository requests a fresh deployment when it opens, reopens, or receives a push. The default-branch deployment workflow fetches the viewer HTML from that commit and publishes it to the shared URL. A push to `main` publishes that version to the same URL.
+Press **Tab** or click **Stats** to see frame rate, meshes in view, peak count, active meshes, draw calls, and triangles. Terrain tiles keep shared edges while reducing their triangle counts at a distance. Trees batch by grove and switch to fewer canopy clusters and polygons. Masonry, buildings, and cemetery terraces use simplified distant models. Counts reflect the active level of detail and include components such as paving stones and figures.
 
-## How it works
+## Run and deploy
 
-- **Shared site.** One coordinate system puts the common platform and terrain beneath all three stages. A procedural ridge-and-valley mesh, terraces, and repeated tree meshes suggest the landscape around Jerusalem.
-- **Stage models.** Each period is a Three.js group with its own buildings or ruins, figures, labels, and camera presets. The Dome of the Rock is built from four architectural layers so the animation can raise the base, walls, drum, and dome in sequence.
-- **Transitions.** The timeline controls a single animation loop during playback. It interpolates the camera, moves the figures, and updates the instanced falling masonry and dust. When the animation ends, the page renders in response to camera and UI changes.
-- **Delivery.** `index.html` contains the interface, scene geometry, and animation code. Three.js and its OrbitControls add-on are the runtime dependencies. The project runs directly in the browser.
+Run `python3 -m http.server 8000` in the repository and open [localhost:8000](http://localhost:8000/) in a WebGL 2 browser. The browser fetches a pinned Three.js release from jsDelivr.
+
+The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one URL. Opening, reopening, or updating a pull request based on a branch in this repository requests a deployment of that commit. Pushing to `main` publishes the main-branch version to the same URL.
+
+## Project layout
+
+- `src/timeline.js` defines the ordered events, their camera presets, and the landmarks visible in each period.
+- `src/scenes/` connects each site’s 3D models to the viewer, with camera presets and labels.
+- `src/models/` defines the geometry and materials for the shared Temple Mount, individual landmarks, and the mapped city blocks.
+- `src/transitions/` implements the animated Temple Mount transitions and the shorter landmark entrances.
+- `src/core/` provides the landscape, distance-based detail, model batching, figures, effects, and interface.
+- `src/viewer.js` applies the timeline state and connects the scenes to the camera and renderer.
 
 ## Historical scope
 
-The original Second Temple is traditionally dated to about 516–515 BCE. Herod’s rebuilding began around 20–19 BCE, and Josephus reports about eighteen months for the sanctuary alone. The first view uses **c. 18 BCE** for that milestone and includes some features of the wider complex that were finished later. The landscape, fall of the Temple, and construction activity are interpretive scenes. The viewer includes a **Historical notes** panel with sources.
+The Temple Mount platform, retaining walls, and Western Wall masonry use one model at a fixed position from the Herodian scene through 2026. The shared model uses the mapped present-day outline as an approximation for earlier periods. Buildings and masonry that survive across dates share the same meshes and distance thresholds. From 1886 onward, the mapped blocks inside the Old City walls provide consistent volumes for buildings that haven’t been dated individually. This is an illustrative historical layout. The later Al-Aqsa complex and the Western Wall reuse their detailed models. The timeline switches period-specific features such as the Dome of the Rock finishes, the historic prayer lane and later plaza, and the modern covered bridge. The Hurva Synagogue appears at the late Ottoman stops and in 2026, after its destruction in 1948 and reopening in 2010. [Jerusalem Foundation](https://60.jerusalemfoundation.org/hurva-synagogue/)
 
-[Herod’s rebuilding](https://rsc.byu.edu/new-testament-history-culture-society/temple-herod) · [Destruction-era archaeology](https://hadashot.iaa.org.il/report_detail_eng.aspx?id=1738) · [The Dome of the Rock](https://www.metmuseum.org/exhibitions/listings/2012/byzantium-and-islam/blog/where-in-the-world/posts/dome-of-the-rock) · [Jerusalem topography](https://www.cambridge.org/core/books/abs/archaeology-of-the-holy-land/topography-and-early-history-of-jerusalem-to-586-bce/9454460FF2DBAB7E2705059A83A602A0)
+The architecture, positions and terrain are interpretive. The reconstructed cutaway combines evidence about the uneven bedrock, retaining structures, fill and vaults across periods. It illustrates the supporting structures at the scale of the platform. The **Historical notes** panel includes the event sources and identifies which forms are illustrative.
+
+[Western Wall foundations](https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=15729) · [Mughrabi Quarter and the plaza](https://whc.unesco.org/document/8721) · [Mount of Olives burials](https://emekshaveh.org/en/death-and-redemption/) · [Hebrew University history](https://en.huji.ac.il/history)
+
+
+## 2026 map data
+
+The 2026 stop uses a snapshot of OpenStreetMap building footprints, paths, streets, walls, and mapped trees. The derived data in `src/data/jerusalem-2026.js` is licensed under the Open Database License 1.0. Model heights, roof shapes, facade details, and terrain are estimates where reference data is limited. OpenStreetMap way IDs in the footprint records make it possible to attach verified construction dates later. [OpenStreetMap contributors and license](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+
+To regenerate the snapshot, use the [Old City extract](https://api.openstreetmap.org/api/0.6/map?bbox=35.2259,31.7724,35.2411,31.7841) and [Mount Scopus extract](https://api.openstreetmap.org/api/0.6/map?bbox=35.2430,31.7900,35.2493,31.7955) with `python3 scripts/import-modern-map.py old-city.osm mount-scopus.osm src/data/jerusalem-2026.js`.
