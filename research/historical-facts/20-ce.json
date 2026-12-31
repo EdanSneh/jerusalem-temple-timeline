@@ -246,6 +246,17 @@
     ]
   },
   {
+    "startYear": 1914,
+    "endYear": 1917,
+    "information": "During the First World War, Ottoman forces turned the Notre Dame de France pilgrims’ hostel into a military headquarters. The chapels survived the occupation.",
+    "sources": [
+      84
+    ],
+    "links": [
+      78
+    ]
+  },
+  {
     "startYear": 1915,
     "endYear": 1927,
     "information": "The Pater Noster convent moved to make way for a reconstruction of the Byzantine basilica. The French government halted construction when funds ran out, leaving the church unfinished.",
@@ -1009,24 +1020,15 @@
   {
     "startYear": 1944,
     "endYear": 1944,
-    "information": "Buildings beside the walls at the east end of Jaffa Road were demolished in July to open the view of the Old City.",
+    "information": "In July, British officials demolished houses along the wall north of Jaffa Gate to open the view of the Old City from Jaffa Road.",
     "sources": [
+      305,
       101
     ],
     "links": [
-      105
-    ]
-  },
-  {
-    "startYear": 1944,
-    "endYear": 1944,
-    "information": "British officials cleared a row of houses built against the outside of the city wall north of Jaffa Gate.",
-    "sources": [
-      305
-    ],
-    "links": [
       33,
-      430
+      430,
+      105
     ]
   },
   {

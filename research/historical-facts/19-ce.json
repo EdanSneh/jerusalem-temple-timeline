@@ -242,6 +242,17 @@
     ]
   },
   {
+    "startYear": 1847,
+    "endYear": 1847,
+    "information": "An Ottoman governor ordered a search for treasure in the Tombs of the Kings. The search turned up no treasure.",
+    "sources": [
+      81
+    ],
+    "links": [
+      75
+    ]
+  },
+  {
     "startYear": 1849,
     "endYear": 1849,
     "information": "Bishop Samuel Gobat consecrated the Anglican Christ Church inside Jaffa Gate on January 21.",
@@ -1064,17 +1075,6 @@
   {
     "startYear": 1889,
     "endYear": 1889,
-    "information": "Opening the New Gate gave pilgrims staying at Notre Dame de France a nearby entrance to the Christian Quarter.",
-    "sources": [
-      84
-    ],
-    "links": [
-      78
-    ]
-  },
-  {
-    "startYear": 1889,
-    "endYear": 1889,
     "information": "George Franghia completed the Sergei Imperial Hospice in the Russian Compound for aristocratic Russian pilgrims.",
     "sources": [
       92
@@ -1088,10 +1088,12 @@
     "endYear": 1889,
     "information": "The Ottomans cut New Gate through the northwest wall at the French consul’s request to connect the Notre Dame Hospice with the Christian Quarter.",
     "sources": [
-      304
+      304,
+      84
     ],
     "links": [
-      428
+      428,
+      78
     ]
   },
   {
