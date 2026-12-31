@@ -28,16 +28,35 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Fetch the viewer as a static file
+      - name: Package the viewer's static files
         env:
           GH_TOKEN: ${{ github.token }}
           SITE_REF: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
-          mkdir _site
-          # Read one file at the triggering commit. The runner never executes PR code.
-          gh api --method GET -H 'Accept: application/vnd.github.raw+json' \
-            "repos/${GITHUB_REPOSITORY}/contents/index.html" \
-            -f "ref=${SITE_REF}" > _site/index.html
+          # Copy only static viewer files from the triggering commit. Do not execute repository code.
+          gh api "repos/${GITHUB_REPOSITORY}/tarball/${SITE_REF}" > viewer.tar.gz
+          python3 - <<'PY'
+          import tarfile
+          from pathlib import Path, PurePosixPath
+          from shutil import copyfileobj
+
+          with tarfile.open("viewer.tar.gz") as archive:
+              for member in archive:
+                  path = PurePosixPath(member.name)
+                  if not member.isfile() or path.is_absolute() or ".." in path.parts or len(path.parts) < 2:
+                      continue
+
+                  asset = PurePosixPath(*path.parts[1:])
+                  if asset != PurePosixPath("index.html") and (
+                      asset.parts[0] != "src" or asset.suffix not in {".js", ".css"}
+                  ):
+                      continue
+
+                  destination = Path("_site", *asset.parts)
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  with archive.extractfile(member) as source, destination.open("wb") as target:
+                      copyfileobj(source, target)
+          PY
           test -s _site/index.html
       - name: Upload the site
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
