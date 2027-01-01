@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { periods, periodAt, flagsAt } from '../src/core/periods.js';
 import { Group } from 'three';
 import {
   bindYearSlider,
@@ -47,6 +48,22 @@ for (let i = slider.min; i <= slider.max; i++) {
   assert.equal(ordinal(yearAt(i)), i);
 }
 assert.equal(previews.length, 3826);
+assert.equal(new Set(periods.map(p => p.color)).size, periods.length);
+assert.deepEqual(periods.flatMap(period => {
+  assert.notEqual(period.start, 0);
+  assert.equal(periodAt(period.start), period);
+  assert.equal(periodAt(period.end), period);
+  return Array.from({ length: ordinal(period.end) - ordinal(period.start) + 1 },
+    (_, i) => yearAt(ordinal(period.start) + i));
+}), previews);
+assert.equal(periodAt(-18).dates, '37 BCE–5 CE');
+assert.equal(periodAt(-1), periodAt(1));
+assert.equal(periodAt(1098).dates, '1098 CE');
+assert.deepEqual(flagsAt(1843), []);
+assert.deepEqual(flagsAt(1844), ['Ottoman']);
+assert.deepEqual(flagsAt(1917), ['United Kingdom']);
+assert.deepEqual(flagsAt(1948), ['Israel', 'Jordan']);
+assert.deepEqual(flagsAt(1967), ['Israel']);
 assert.equal(previews[1799], -1);
 assert.equal(previews[1800], 1);
 assert.deepEqual(commits, []);

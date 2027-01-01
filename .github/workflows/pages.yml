@@ -53,7 +53,8 @@ jobs:
                       asset.suffix == ".glb" or asset.name == "index.json"
                   )
                   fact = asset.parent == PurePosixPath("research/historical-facts") and asset.suffix == ".json"
-                  if not (viewer or module or model or fact):
+                  flag = asset.parent == PurePosixPath("src/data/flags") and asset.suffix == ".svg"
+                  if not (viewer or module or model or fact or flag):
                       continue
 
                   destination = Path("_site", *asset.parts)

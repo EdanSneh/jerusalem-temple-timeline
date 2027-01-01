@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jerusalem Through Time · Interactive Timeline</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23142c35'/%3E%3Cpath%20fill='%23efb944'%20d='M8%2015a8%208%200%200%201%207-8V4h2v3a8%208%200%200%201%207%208Z'/%3E%3Cpath%20fill='%23ffe5b3'%20d='M4%2027V14h3v6h3v-3h12v3h3v-6h3v13h-9v-4a3%203%200%200%200-6%200v4Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./src/core/ui.css">
+<link rel="stylesheet" href="./src/core/ui.css?v=4">
 </head>
 <body>
   <main id="stage" aria-label="Interactive three-dimensional reconstruction"></main>
@@ -26,6 +26,10 @@
   </aside>
   <div class="masthead">
     <header>
+      <div id="rule" hidden>
+        <span id="insignia"></span>
+        <div><strong id="ruler"></strong><div id="rule-dates"></div></div>
+      </div>
       <p class="place" id="era">Jerusalem · c. 18 BCE</p>
       <h1 id="stage-title">The Second Temple</h1>
       <p id="stage-summary">The Second Temple after Herod’s rebuilding of the sanctuary</p>
@@ -58,6 +62,7 @@
         <button id="prev-year" aria-label="Previous year">−</button>
         <output id="year-label" for="timeline-slider">18 BCE</output>
         <button id="next-year" aria-label="Next year">+</button>
+        <select id="period-picker" aria-label="Go to the first year of a ruling period"></select>
         <span id="map-count"></span>
         <select id="find-site" aria-label="Find a landmark"></select>
       </div>
@@ -86,6 +91,23 @@
     <div class="notes-body">
       <div id="notes-periods" role="tablist" aria-label="Time periods" aria-orientation="vertical"></div>
       <div id="notes-content">
+        <section id="notes-rule" data-period="Timeline">
+          <h3>Who governed Jerusalem?</h3>
+          <p>Each color marks a period of local rule. Choose a period to visit its first displayed year. Dates include the last year shown before the next change. The first and last periods stop at the map’s limits.</p>
+          <p>These are broad periods. Ancient dates are approximate, especially Egyptian influence and the traditional united kingdom. Judah had several imperial overlords. The Byzantine boundary marks Constantine’s sole rule. The 1229 treaty left the Haram under Muslim authority, and control shifted repeatedly in 1239–44.</p>
+          <p>British civil government began in 1920, before the Mandate took effect in 1923. Israel controlled the west and Jordan the east, including the Old City, after the 1948 war. Israel took East Jerusalem in 1967. The timeline describes control, without determining sovereignty. The UN considers East Jerusalem occupied territory.</p>
+          <p>Letter symbols and colors are illustrative. From 1844 the flags represent governing powers, without implying a particular flag flew at any landmark.</p>
+          <h4>Sources</h4>
+          <ul>
+            <li><a href="https://en.wikipedia.org/wiki/Timeline_of_Jerusalem">Jerusalem chronology and references</a></li>
+            <li><a href="https://cojs.org/The_Hasmonean_Dynasty_-142-37_BCE/">Center for Online Judaic Studies · Hasmonean Judea</a></li>
+            <li><a href="https://jscholarship.library.jhu.edu/bitstream/1774.2/60033/1/GOLDMAN-DISSERTATION-2018.pdf#page=51">Seljuq conquest of Jerusalem</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/History_of_Jerusalem_during_the_Early_Muslim_period">Early Muslim administration</a></li>
+            <li><a href="https://api.pageplace.de/preview/DT0400.9781134582723_A24624809/preview-9781134582723_A24624809.pdf">Jerusalem in the Time of the Crusades</a></li>
+            <li><a href="https://www.un.org/unispal/en/history">United Nations · Palestine and East Jerusalem</a></li>
+            <li>Flags of the <a href="https://en.wikipedia.org/wiki/Flags_of_the_Ottoman_Empire">Ottoman Empire</a>, <a href="https://en.wikipedia.org/wiki/Union_Jack">United Kingdom</a>, <a href="https://en.wikipedia.org/wiki/Flag_of_Israel">Israel</a> and <a href="https://en.wikipedia.org/wiki/Flag_of_Jordan">Jordan</a></li>
+          </ul>
+        </section>
         <section id="notes-burials" data-period="Iron Age">
           <h3>Burials on the Mount of Olives</h3>
           <p>Rock-cut graves on the western slope document Iron Age burial. The positions of the caves are illustrative.</p>
@@ -237,6 +259,6 @@
   }
 }
 </script>
-<script type="module" src="./src/main.js?v=2"></script>
+<script type="module" src="./src/main.js?v=4"></script>
 </body>
 </html>

@@ -1,3 +1,5 @@
+import { assetURL } from './asset-url.js';
+import { periods, periodAt, periodTrack, flagsAt } from './periods.js';
 import { Vector3 } from 'three';
 import { chapters, startYear, endYear, ordinal, yearAt, formatYear, bindYearSlider } from './calendar.js';
 
@@ -74,16 +76,46 @@ export function createViewerUI({
     }
     finder.value = '';
   };
+  const picker = document.querySelector('#period-picker');
+  const rule = document.querySelector('#rule');
+  const insignia = document.querySelector('#insignia');
+  const ruler = document.querySelector('#ruler');
+  const ruleDates = document.querySelector('#rule-dates');
+  slider.style.setProperty('--periods', periodTrack);
+  for (const period of periods) {
+    picker.add(new Option(formatYear(period.start) + ' · ' + period.name, period.start));
+  }
+  picker.onchange = () => onYear(Number(picker.value));
+
+  let displayed, flagKey;
+  function showPeriod(year) {
+    const period = periodAt(year);
+    const flags = flagsAt(year);
+    slider.setAttribute('aria-valuetext', formatYear(year) + ', ' + period.name + ', ' + period.dates);
+    if (displayed === period && flagKey === flags.join()) return;
+    displayed = period;
+    flagKey = flags.join();
+    picker.value = period.start;
+    document.body.style.setProperty('--period', period.color);
+    rule.hidden = false;
+    ruler.textContent = period.name;
+    ruleDates.textContent = period.dates + (flags.length ? '' : ' · Illustrative symbol');
+    insignia.replaceChildren(...flags.map(name => {
+      const flag = new Image();
+      flag.src = assetURL('../data/flags/' + name.replaceAll(' ', '-') + '.svg', import.meta.url);
+      flag.alt = name + ' flag';
+      return flag;
+    }));
+    if (!flags.length) insignia.textContent = period.name[0];
+  }
+
   let committed;
   function preview(year) {
     const value = ordinal(year);
     yearLabel.value = formatYear(year);
     slider.value = value;
-    slider.setAttribute('aria-valuetext', formatYear(year));
-    timeline.style.setProperty(
-      '--progress',
-      (100 * (value - ordinal(startYear))) / (ordinal(endYear) - ordinal(startYear)) + '%',
-    );
+    rule.toggleAttribute('data-preview', year !== committed);
+    showPeriod(year);
     previous.disabled = year === startYear;
     next.disabled = year === endYear;
     if (year !== committed) count.textContent = 'Release to update the map';
