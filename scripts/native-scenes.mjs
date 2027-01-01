@@ -1,9 +1,10 @@
 import { russianCandleScene } from './russian-candle.mjs';
 import { augustaScene } from './augusta-victoria.mjs';
-
+import { burialCaveScene } from './cemetery.mjs';
 import { churchScene } from './gethsemane.mjs';
 
 export const nativeScenes = {
+  'olives-cemetery': phase => phase === 'burial-caves' ? burialCaveScene() : null,
   'all-nations': phase => ['representative', 'distant'].includes(phase) ? churchScene('all-nations', phase) : null,
   'mary-magdalene': phase => churchScene('mary-magdalene', phase),
   'russian-ascension': russianCandleScene,

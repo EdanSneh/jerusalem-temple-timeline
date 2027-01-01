@@ -665,6 +665,7 @@ for (const [id, model] of Object.entries(models)) {
     if (after) names.add(after);
   }
   if (model.distant) names.add(model.distant);
+  for (const name of model.mapScenes ?? []) names.add(name);
   const scenes = Array.from(names, (name) =>
     nativeScenes[id]?.(name) ?? study(id, model, name),
   );

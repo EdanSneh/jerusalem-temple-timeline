@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-export function createModelBuilder() {
+export function createModelBuilder(seed = 381) {
   const material = (color, roughness = 0.88, metalness = 0) =>
     new THREE.MeshStandardMaterial({ color, roughness, metalness });
   const limestone = material(0xd6bd93);
@@ -33,7 +33,6 @@ export function createModelBuilder() {
   function use(group) {
     model = group;
   }
-  let seed = 381;
   function random() {
     seed = (1664525 * seed + 1013904223) >>> 0;
     return seed / 4294967296;

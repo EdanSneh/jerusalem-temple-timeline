@@ -51,6 +51,7 @@ for (const [id, model] of Object.entries(models)) {
   );
   const names = new Set(Object.keys(model.scenes));
   if (model.distant) names.add(model.distant);
+  for (const name of model.mapScenes ?? []) names.add(name);
   for (const { before, after } of model.losses ?? []) {
     assert.ok(before && (after === null || after) && before !== after, id);
     names.add(before);

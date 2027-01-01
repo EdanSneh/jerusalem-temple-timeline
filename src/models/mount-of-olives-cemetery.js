@@ -1,3 +1,4 @@
+import { loadScenes } from './landmark.js';
 import { bench } from './ground.js';
 import { Group } from 'three';
 import { terrainHeight } from '../core/background.js';
@@ -7,25 +8,14 @@ const z = 147;
 const ground = terrainHeight(x, z);
 export { x, z, ground };
 
-export function createCemetery(builder, detail) {
-  const { use, box, random, material, flushParts, limestone, recess } = builder;
+export function createCemetery(builder, detail, loader) {
+  const { use, box, material, flushParts, limestone } = builder;
   const burialCaves = new Group();
   burialCaves.name = 'Mount of Olives burial caves';
-  use(burialCaves);
+  const prepareBurialCaves = loadScenes('olives-cemetery', loader, get => {
+    burialCaves.add(get('burial-caves'));
+  });
   const facing = material(0xb3a386);
-  for (let i = 0; i < 9; i++) {
-    const cx = 454 + i % 3 * 11 + random() * 3;
-    const cz = 104 + i * 9;
-    const cy = terrainHeight(cx, cz) - 0.12;
-    const width = 4.5 + random() * 2.3;
-    // Stone surrounds suggest caves cut into the rising hillside.
-    box(facing, cx + 1.95, cy + 1.0, cz, 4.5, 2.4, width);
-    box(limestone, cx - 0.53, cy + 1.34, cz, 0.72, 2.99, width - 0.32);
-    box(recess, cx - 0.93, cy + 0.76, cz, 0.09, 1.68, 1.32);
-    box(facing, cx - 1.0, cy + 1.77, cz, 0.48, 0.42, 1.75);
-  }
-  flushParts();
-
   const cemetery = new Group();
   cemetery.name = 'Mount of Olives Jewish cemetery';
   const stone = [material(0xd0b991), material(0xe1cdaa), material(0xbfac8e)];
@@ -59,5 +49,5 @@ export function createCemetery(builder, detail) {
     return [distance, model];
   });
   detail.add(cemetery, [x, ground, z], variants);
-  return { burialCaves, cemetery };
+  return { burialCaves, cemetery, prepareBurialCaves };
 }
