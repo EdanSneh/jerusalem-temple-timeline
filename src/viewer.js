@@ -646,7 +646,7 @@ export async function buildViewer(stage) {
     [plaza, 'western-plaza'], [oldCity.lane, 'western-wall'], [oldCity.mughrabi, 'mughrabi-quarter'],
   ]) group.userData.landmark = id;
   const inspection = bindInspection({
-    scene, camera, renderer, map, year: () => activeYear, draw, human: () => movement.human,
+    scene, camera, renderer, map, year: () => activeYear, draw,
   });
   const rotate = {
     ArrowLeft: [0.12, 0],

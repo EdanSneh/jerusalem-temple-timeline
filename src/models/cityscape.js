@@ -148,7 +148,6 @@ export function* createCityscape(builder, detail, clearings = []) {
   function cellMesh(buildings, close) {
     const model = new THREE.Group();
     use(model);
-    const ranges = [];
     const positions = [];
     const colors = [];
     const uvs = [];
@@ -160,7 +159,6 @@ export function* createCityscape(builder, detail, clearings = []) {
       uvs.push(...uv);
     }
     for (const { id, height, top, base, style, points, x, z } of buildings) {
-      const start = positions.length / 3;
       const poly = points.map(p => new THREE.Vector2(...p));
       const clockwise = THREE.ShapeUtils.isClockWise(poly);
       const numbered = points.map(([px, pz]) => [px, top, pz]);
@@ -213,7 +211,6 @@ export function* createCityscape(builder, detail, clearings = []) {
           triangle([numbered[a], numbered[c], numbered[b]], roofColor, [0, 0, 0.48, 0, 0, 0.48]);
         }
       }
-      ranges.push({ id, height, start, end: positions.length / 3 });
       if (close && !rectRoof && id % 11 === 3) {
         box(parapet, x, top + 0.45, z, 1.8, 0.9, 1.65);
         box(tank, x, top + 0.99, z, 1.65, 0.15, 1.4);
@@ -222,7 +219,6 @@ export function* createCityscape(builder, detail, clearings = []) {
     flushParts();
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-    geometry.userData.buildings = ranges;
     geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
     geometry.computeVertexNormals();

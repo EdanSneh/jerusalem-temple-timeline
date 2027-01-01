@@ -9,8 +9,7 @@ function landmark(mesh) {
   }
 }
 
-// Batched city geometry is non-indexed. Keep individual houses selectable
-// without splitting the normal city render into thousands of draw calls.
+// Unnamed geometry blocks the ray but has no inspection card.
 export function pick(scene, camera, point) {
   const ray = new THREE.Raycaster();
   ray.setFromCamera(point, camera);
@@ -19,19 +18,11 @@ export function pick(scene, camera, point) {
     if (node.isMesh) meshes.push(node);
   });
   const hit = ray.intersectObjects(meshes, false)[0];
-  if (!hit) return;
-  const block = hit.object.geometry.userData.buildings;
-  return block ? block.find((b) => hit.faceIndex * 3 < b.end) : landmark(hit.object);
+  if (hit) return landmark(hit.object);
 }
 
-// A mouse parked over an anonymous roof can outlive a camera jump.
-// Prefer a named site at the cursor, then one at the center of the view.
-// Clicks always use only the exact hit, including ordinary buildings.
 export function keyboardTarget(scene, camera, pointer) {
-  const hit = pointer && pick(scene, camera, pointer);
-  if (hit?.userData?.landmark) return hit;
-  const center = pick(scene, camera, { x: 0, y: 0 });
-  return center?.userData?.landmark || !hit ? center : hit;
+  return (pointer && pick(scene, camera, pointer)) || pick(scene, camera, { x: 0, y: 0 });
 }
 
 // The featured event can differ from the first alphabetic change that year.
@@ -93,7 +84,7 @@ async function record(ref) {
   return (await centuries.get(century))[index - 1];
 }
 
-export function bindInspection({ scene, camera, renderer, map, year, draw, human }) {
+export function bindInspection({ scene, camera, renderer, map, year, draw }) {
   const canvas = renderer.domElement;
   const panel = document.querySelector('#building-info');
   const title = panel.querySelector('h2'),
@@ -154,11 +145,11 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
 
   function inspectAt(point, keyboard = true) {
     const hit = keyboard ? keyboardTarget(scene, camera, point) : pick(scene, camera, point);
-    activate(hit?.userData?.landmark ?? hit, keyboard);
+    activate(hit?.userData.landmark, keyboard);
   }
 
   function activate(target, keyboard) {
-    if (!keyboard && !target) return close();
+    if (!target) return selected && close();
     if (selected && target === selected) {
       if (!keyboard) return;
       if (keyboardSelection) return close();
@@ -181,19 +172,6 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
     panel.hidden = false;
     body.scrollTop = 0;
     draw();
-    if (!target) {
-      title.textContent = 'No building selected';
-      body.textContent = human()
-        ? 'Point at a building or center it in view and press E.'
-        : 'Point at a building and press E.';
-      return;
-    }
-    if (typeof target !== 'string') {
-      title.textContent = 'Mapped building · ' + target.height + ' m';
-      body.textContent =
-        'This building is modeled from an OpenStreetMap footprint. Its height is an estimate. The project has no recorded name or construction date for it.';
-      return;
-    }
     const id = target;
     const site = sites.get(id);
     const { name, description } = descriptions[id];
@@ -326,24 +304,13 @@ function createGlow(renderer, scene, camera) {
   return (selected) => {
     renderer.getSize(size);
     mask.setSize(size.x, size.y);
-    const saved = [],
-      grouped = [];
+    const saved = [];
     const auto = renderer.autoClear;
     try {
       scene.traverseVisible((mesh) => {
         if (!mesh.isMesh) return;
         saved.push([mesh, mesh.material]);
         mesh.material = landmark(mesh)?.userData.landmark === selected ? white : black;
-        const geometry = mesh.geometry;
-        const block = geometry.userData.buildings;
-        if (!block || typeof selected === 'string') return;
-        const row = block.find((b) => b.id === selected.id);
-        if (!row) return;
-        grouped.push(geometry);
-        geometry.addGroup(0, row.start, 0);
-        geometry.addGroup(row.start, row.end - row.start, 1);
-        geometry.addGroup(row.end, geometry.attributes.position.count - row.end, 0);
-        mesh.material = [black, white];
       });
       renderer.setRenderTarget(mask);
       renderer.render(scene, camera);
@@ -354,7 +321,6 @@ function createGlow(renderer, scene, camera) {
       renderer.autoClear = auto;
       renderer.setRenderTarget(null);
       for (const [mesh, material] of saved) mesh.material = material;
-      for (const geometry of grouped) geometry.clearGroups();
     }
   };
 }

@@ -28,20 +28,20 @@ compound.visible = false;
 assert.equal(pick(scene, camera, center), undefined);
 front.visible = true;
 front.geometry.userData.buildings = [{ id: 1, start: 0, end: 12 }, { id: 2, start: 12, end: 36 }];
-assert.equal(pick(scene, camera, center).id, 2);
+assert.equal(pick(scene, camera, center), undefined, 'Ignore old footprint metadata');
 
 // A parked pointer over a house must not hide a centered landmark.
 compound.visible = true;
 shrine.userData.landmark = 'holy-sepulchre';
-assert.equal(keyboardTarget(scene, camera, null).id, 2, 'Respect foreground occlusion');
+assert.equal(keyboardTarget(scene, camera, null), undefined, 'Respect foreground occlusion');
 front.position.x = 1;
 scene.updateMatrixWorld();
 const offset = { x: 0.7, y: 0 };
-assert.equal(pick(scene, camera, offset).id, 2, 'Direct clicks still select the house');
+assert.equal(pick(scene, camera, offset), undefined, 'Unnamed houses have no card');
 assert.equal(keyboardTarget(scene, camera, offset), shrine);
 assert.equal(keyboardTarget(scene, camera, null), shrine);
 compound.visible = false;
-assert.equal(keyboardTarget(scene, camera, offset).id, 2);
+assert.equal(keyboardTarget(scene, camera, offset), undefined);
 compound.visible = true;
 delete front.geometry.userData.buildings;
 front.userData.landmark = 'hurva';
