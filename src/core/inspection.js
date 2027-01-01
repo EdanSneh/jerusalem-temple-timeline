@@ -1,3 +1,4 @@
+import { descriptions } from '../data/site-descriptions.js';
 import * as THREE from 'three';
 import { formatYear } from './calendar.js';
 
@@ -99,17 +100,24 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
       return;
     }
     if (target.height !== undefined && !target.isObject3D) {
-      title.textContent = 'Mapped building';
+      title.textContent = 'Mapped building · ' + target.height + ' m';
       body.textContent =
-        'Estimated model height ' +
-        target.height +
-        ' m. This footprint comes from OpenStreetMap. Its construction date is unknown, so its appearance in this year is illustrative.';
+        'This building is modeled from an OpenStreetMap footprint. Its height is an estimate. The project has no recorded name or construction date for it.';
       return;
     }
     const id = target.userData.landmark;
     const site = sites.get(id);
-    title.textContent = site.title;
-    body.textContent = 'Loading historical notes…';
+    const { name, description } = descriptions[id];
+    title.textContent = name;
+    const intro = document.createElement('p');
+    intro.textContent = description;
+    const notes = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Historical facts';
+    const records = document.createElement('section');
+    records.textContent = 'Loading historical notes…';
+    notes.append(summary, records);
+    body.replaceChildren(intro, notes);
     const date = year();
     try {
       const refs = references(map.models[id], site.at(date));
@@ -117,7 +125,7 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
       if (ticket !== request) return;
       const distance = (row) => Math.max(0, row.startYear - date, date - row.endYear);
       rows.sort((a, b) => distance(a) - distance(b));
-      body.replaceChildren(
+      records.replaceChildren(
         ...rows.map((row) => {
           const entry = document.createElement('article');
           const label = document.createElement('small');
@@ -131,7 +139,7 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
     } catch (error) {
       console.error(error);
       if (ticket === request)
-        body.textContent = 'Historical notes unavailable. Press E to clear and try again.';
+        records.textContent = 'Historical notes unavailable. Press E to clear and try again.';
     }
   }
   document.addEventListener('keydown', (event) => {

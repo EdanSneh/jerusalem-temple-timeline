@@ -1,3 +1,4 @@
+import { descriptions } from '../src/data/site-descriptions.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { BoxGeometry, Group, Mesh, PerspectiveCamera, Scene } from 'three';
@@ -30,8 +31,11 @@ assert.equal(pick(scene, camera, center).id, 2);
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const { models } = json('src/models/catalog/index.json');
+assert.deepEqual(Object.keys(descriptions).sort(), Object.keys(models).sort());
 const cache = new Map();
 for (const [id, model] of Object.entries(models)) {
+  const { name, description } = descriptions[id];
+  assert.ok(name.trim() && description.trim() && name !== description, id);
   const refs = references(model, 'representative');
   assert.ok(refs.length, id);
   for (const ref of refs) {
