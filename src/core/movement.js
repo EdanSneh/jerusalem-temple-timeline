@@ -19,43 +19,155 @@ export function moveCamera(controls, keys, seconds) {
   controls.update();
 }
 
-export function bindMovement(controls) {
+export function bindMovement(controls, scene, draw, restoreLens) {
   const held = new Set();
-  let frame, last;
-  function tick(now) {
-    moveCamera(controls, held, Math.max(0, Math.min(0.1, (now - last) / 1000)));
-    last = now;
+  const camera = controls.object,
+    canvas = controls.domElement;
+  const button = document.querySelector('#movement-mode');
+  const hint = document.querySelector('.mouse-hint');
+  const flyHint = hint.textContent,
+    near = camera.near;
+  let walker,
+    frame,
+    last,
+    previous = -Infinity,
+    drag,
+    yaw,
+    pitch,
+    distance;
+  function wake() {
+    if (frame) return;
+    last = performance.now();
     frame = requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    frame = 0;
+    const dt = Math.max(0.001, Math.min(0.1, (now - last) / 1000));
+    last = now;
+    if (walker) {
+      camera.position.copy(walker.step(held, yaw, dt));
+      draw();
+    } else moveCamera(controls, held, dt);
+    if (held.size || (walker && !walker.grounded)) frame = requestAnimationFrame(tick);
   }
   function stop() {
     held.clear();
-    cancelAnimationFrame(frame);
+    previous = -Infinity;
+    drag = null;
+    if (!walker || walker.grounded) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
   }
+  function look(dx, dy) {
+    yaw += dx;
+    pitch = Math.max(-1.52, Math.min(1.52, pitch + dy));
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+    draw();
+  }
+  function fly() {
+    if (!walker) return;
+    walker.free();
+    walker = null;
+    stop();
+    camera.near = near;
+    restoreLens();
+    camera.rotation.set(Math.min(-0.05, pitch), yaw, 0, 'YXZ');
+    controls.target.copy(camera.position).addScaledVector(camera.getWorldDirection(new Vector3()), distance);
+    controls.enabled = true;
+    controls.update();
+    button.textContent = 'Fly';
+    button.setAttribute('aria-pressed', 'false');
+    hint.textContent = flyHint;
+    draw();
+  }
+  async function toggle() {
+    if (button.disabled) return;
+    canvas.focus({ preventScroll: true });
+    if (walker) return fly();
+    stop();
+    button.disabled = true;
+    button.textContent = 'Loading…';
+    try {
+      const { createWalker } = await import('./walker.js');
+      distance = controls.getDistance();
+      yaw = controls.getAzimuthalAngle();
+      pitch = -0.07;
+      walker = createWalker(scene);
+      camera.position.copy(walker.place(camera.position));
+      controls.enabled = false;
+      camera.near = 0.08;
+      camera.fov = 72;
+      camera.updateProjectionMatrix();
+      button.textContent = 'Human';
+      button.setAttribute('aria-pressed', 'true');
+      hint.textContent = 'Double Space to fly · WASD walk · Space jump · Shift sprint · Drag to look';
+      look(0, 0);
+      wake();
+    } catch (error) {
+      console.error(error);
+      fly();
+      button.textContent = 'Fly';
+      hint.textContent = 'Walking unavailable. Double Space to retry.';
+    } finally {
+      button.disabled = false;
+    }
+  }
+  button.addEventListener('click', toggle);
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!walker || !e.isPrimary) return;
+    canvas.setPointerCapture(e.pointerId);
+    drag = e;
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!walker || drag?.pointerId !== e.pointerId) return;
+    look((drag.clientX - e.clientX) * 0.004, (drag.clientY - e.clientY) * 0.004);
+    drag = e;
+  });
+  canvas.addEventListener('lostpointercapture', () => (drag = null));
   function blocked(target) {
     return target.isContentEditable || target.closest('dialog, select, textarea, input:not([type=range])');
   }
-  document.addEventListener('keydown', event => {
+  document.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return stop();
-    if (event.defaultPrevented || event.isComposing || blocked(event.target)) return;
+    if (event.defaultPrevented || event.isComposing || blocked(event.target) || button.disabled) return;
     if (!movementKeys.has(event.code)) return;
-    // Keep Space activation and Shift navigation available on UI controls.
     if ((event.code === 'Space' || event.key === 'Shift') && event.target.closest('button, a')) return;
     event.preventDefault();
     if (event.repeat || held.has(event.code)) return;
+    if (event.code === 'Space') {
+      if (event.timeStamp - previous <= 320) return void toggle();
+      previous = event.timeStamp;
+      walker?.jump();
+    }
     held.add(event.code);
-    if (held.size === 1) {
-      // A quick tap can finish before the next animation frame.
-      moveCamera(controls, held, 1 / 60);
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
+    if (!frame) {
+      if (!walker) moveCamera(controls, held, 1 / 60);
+      else camera.position.copy(walker.step(held, yaw, 1 / 60));
+      wake();
     }
   });
-  document.addEventListener('keyup', event => {
-    if (held.delete(event.code) && !held.size) stop();
-  });
-  document.addEventListener('focusin', event => {
+  document.addEventListener('keyup', (event) => held.delete(event.code));
+  document.addEventListener('focusin', (event) => {
     if (blocked(event.target)) stop();
   });
   window.addEventListener('blur', stop);
   document.addEventListener('visibilitychange', stop);
+  return {
+    get human() {
+      return Boolean(walker);
+    },
+    fly,
+    look,
+    refresh() {
+      if (!walker) return;
+      walker.rebuild();
+      wake();
+    },
+    follow() {
+      if (!walker) return;
+      camera.position.copy(walker.step(held, yaw, 0));
+      wake();
+    },
+  };
 }
