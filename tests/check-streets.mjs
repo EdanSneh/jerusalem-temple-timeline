@@ -1,4 +1,4 @@
-import { createWalker } from '../src/core/walker.js';
+import { createWalker } from '../src/core/camera/walker.js';
 import assert from 'node:assert/strict';
 import { LinearMipmapLinearFilter, Raycaster, Vector3 } from 'three';
 import { createCityscape } from '../src/models/cityscape.js';

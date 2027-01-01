@@ -1,5 +1,5 @@
 import { Box3, Matrix4, Ray, Vector3 } from 'three';
-import R from '../vendor/rapier.js';
+import R from '../../vendor/rapier.js';
 
 await R.init();
 

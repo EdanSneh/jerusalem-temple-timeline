@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { bindInspection } from './core/inspection.js';
-import { bindMovement } from './core/movement.js';
+import { bindMovement } from './core/camera/movement.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createDetailLevels } from './core/detail.js';
 import { events } from './timeline.js';
@@ -155,7 +155,7 @@ export async function buildViewer(stage) {
   const oldCity = createOldCity(builder, detail);
   const laterTempleMount = createLaterTempleMount(builder);
   const plaza = createPrayerCourts(builder);
-  const { landmarks, hurva, setHurvaYear, dormition, scopus } = createCityLandmarks(builder);
+  const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition } = createCityLandmarks(builder);
   const section = createFoundationSection(builder);
   const { burialCaves, cemetery, prepareCemetery } = createCemetery(detail);
   const { russian, augusta, prepareRussian, prepareAugusta } = createAscension(detail);
@@ -567,6 +567,7 @@ export async function buildViewer(stage) {
         needsCity ? prepareCityscape() : null,
         year >= dates.burials ? prepareCemetery() : null,
         year >= dates.russian ? prepareRussian() : null,
+        year >= 1910 ? prepareDormition() : null,
         year >= dates.magdalene ? prepareMagdalene() : null,
         year >= dates.nations ? prepareBasilica() : null,
         year >= dates.cornerstones && year < 1967 ? prepareScopus() : null,

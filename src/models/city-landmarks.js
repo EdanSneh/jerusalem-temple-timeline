@@ -1,10 +1,11 @@
+import { loadScenes } from './landmark.js';
 import { rebuiltHurva } from './hurva.js';
 import { bench } from './ground.js';
 import * as THREE from 'three';
 import { ashlarTexture } from '../textures/stone-textures.js';
 import { cityHeight } from './site-plan.js';
 
-export function createCityLandmarks(builder) {
+export function createCityLandmarks(builder, loader) {
   const { use, box, boxBetween, cylinder, slab, solid, part, material, flushParts,
     limestone, ashlar, marble, recess, brightStone } = builder;
   const landmarks = new THREE.Group();
@@ -84,19 +85,7 @@ export function createCityLandmarks(builder) {
   box(ancientStone, -816, citadelY + 6.0, 213.4, 15, 12, 13.8);
   minaret(-807.8, 212.6, citadelY + 8.4, 20.8);
   flushParts();
-  use(dormition);
-  const dormitionPad = bench(-602.5, 623, 61, 41);
-  const dormitionY = dormitionPad.top;
-  box(ashlar, -602.5, dormitionPad.center, 623, 61, dormitionPad.height, 41);
-  cylinder(limestone, -606, dormitionY + 11.3, 628, 30.0, 22.6);
-  part(conicalRoof, gray, -606, dormitionY + 27.4, 628, 15.75, 10.1, 15.75);
-  cross(-606, dormitionY + 31.75, 628, 1.84);
-  cylinder(limestone, -628, dormitionY + 12.5, 618, 9.05, 25);
-  part(conicalRoof, gray, -628, dormitionY + 28.2, 618, 4.91, 6.35, 4.91);
-  box(limestone, -587, dormitionY + 4.65, 624, 28.8, 9.2, 32.7);
-  box(gray, -587, dormitionY + 9.47, 624, 29.2, 0.66, 33.0);
-
-  flushParts();
+  const prepareDormition = loadScenes('dormition', loader, get => dormition.add(get('representative')));
   use(landmarks);
 
   function gate(x, z, angle, width, height) {
@@ -141,5 +130,5 @@ export function createCityLandmarks(builder) {
   box(brightStone, campusX, campusY + 33.1, campusZ, 0.2, 1.5, 0.2);
 
   flushParts();
-  return { landmarks, hurva, setHurvaYear, dormition, scopus };
+  return { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition };
 }
