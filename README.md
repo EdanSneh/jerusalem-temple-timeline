@@ -32,6 +32,17 @@ Use the named views to look at a landmark or **Recenter** to restore the selecte
 
 Use **Under the platform** to see a schematic cutaway of the limestone ridge, retained fill, and southern vaulting. At the early twentieth-century stops, **Western Wall** shows the narrow prayer lane beside the Mughrabi Quarter. **Old City streets** shows its relation to the Jewish and Muslim quarter edges. The 1967 stop shows the later plaza in its place. Choose **2026** and **Western Wall** for the present plaza levels, stonework, prayer areas, and covered Mughrabi Bridge. **Dome of the Rock** gives a close view of its geometric tilework, marble facing, and ribbed dome.
 
+<details>
+<summary>Western Wall Plaza in 2026, from above and on foot</summary>
+
+![The two courts, north arcade, prayer sections, and covered Mughrabi Bridge](previews/western-plaza.jpg)
+
+![Limestone courses, prayer stands, and divider looking toward the Western Wall](previews/western-wall.jpg)
+
+The plaza uses the mapped site outline. The stone relief, furnishings, and architectural details are illustrative. The adjoining arcade and the prayer areas draw on a Google Maps panorama and a [wide view across the plaza](https://commons.wikimedia.org/wiki/File:Dome_of_the_rock-Wailing_wall.jpg).
+
+</details>
+
 Double-tap **Space** within 320 ms or click the **Fly / Human** button to toggle modes. Switching preserves your view unless your body intersects a solid. In midair, gravity starts with your first movement. Single Space actions wait for the double-tap window to close. Drag to look, use WASD to walk (9 m/s), tap Space to jump and hold either Shift to sprint (36 m/s). Recenter and camera presets return to flight. Rapier loads on first use. Run `sh scripts/vendor-rapier.sh` after updating its pinned dependency. Collision uses nearby visible meshes and tracks rising landmark groups. Decorative details and custom cinematic effects can differ from the physical surfaces.
 
 Press **E** to inspect the building under the cursor in flight, or at the center dot in human mode. A blue glow marks the selection. The panel gives the site’s name and a brief explanation. Expand **Historical facts** for dated records. Historical notes are ordered by proximity to the displayed year and can cover other periods. Ordinary mapped houses show estimated model height instead. Press **Esc** or E over the same building to close.

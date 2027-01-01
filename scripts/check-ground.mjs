@@ -7,7 +7,9 @@ import { createCemetery } from '../src/models/mount-of-olives-cemetery.js';
 import { createScopus } from '../src/models/mount-scopus.js';
 import { createTempleMount } from '../src/models/temple-mount.js';
 import { createTemple } from '../src/models/herodian-temple.js';
-import { createPrayerCourts, prayerY } from '../src/models/western-wall.js';
+import { createModernJerusalem } from '../src/scenes/modern-jerusalem.js';
+import { createWalker, eyeHeight } from '../src/core/walker.js';
+import { createPrayerCourts, prayerY, upperCourtY } from '../src/models/western-wall.js';
 import { alignHerodianPoint, createHerodianFrame } from '../src/models/herodian-layout.js';
 import { isOnTempleMount } from '../src/models/site-plan.js';
 import assert from 'node:assert/strict';
@@ -132,6 +134,9 @@ jump.reset();
 // Geometry-only stand-in for the canvas used by native masonry textures.
 const context = {
   fillRect() {},
+  beginPath() {},
+  ellipse() {},
+  fill() {},
   putImageData() {},
   getImageData: () => ({ data: [] }),
   createLinearGradient: () => ({ addColorStop() {} }),
@@ -169,6 +174,22 @@ contact('scopus-water-tower', scopus, 980, -1563);
 contact('hebrew-university', estate, 777, -1524);
 contact('olives-cemetery', cemetery, 487, 154.2);
 contact('western-plaza', plaza, -175, 125, prayerY);
+// Follow the open aisle from the outer plaza and climb back to the landing.
+const modern = createModernJerusalem(builder);
+const walker = createWalker(modern);
+function walk(x, z, yaw, frames, level) {
+  let eye = walker.place(new Vector3(x, prayerY + eyeHeight + 0.05, z));
+  const keys = new Set(['KeyW']);
+  for (let i = 0; i < frames; i++) eye = walker.step(keys, yaw, 1 / 30);
+  assert.ok(Math.abs(eye.y - eyeHeight - level) < 0.1, 'Unexpected level at ' + eye.toArray());
+  return eye;
+}
+const atWall = walk(-207, 133, -1.397, 265, prayerY);
+assert.ok(atWall.x > -141 && atWall.x < -139, 'Walk through the gate up to the masonry');
+walk(-207, 140, 1.38, 59, upperCourtY);
+walk(-200, 151, -1.75, 130, prayerY); // The bridge railing guards the excavation.
+walker.free();
+
 contact('western-wall', platform, -138, 125);
 contact('southern-wall', platform, 0, 193);
 for (const x of [-129, -3, 123]) {
