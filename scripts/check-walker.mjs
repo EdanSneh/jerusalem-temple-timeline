@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { Scene, Mesh, BoxGeometry, Vector3 } from 'three';
+import { Scene, Mesh, BoxGeometry, Vector3, PerspectiveCamera } from 'three';
 import { createWalker } from '../src/core/walker.js';
 import { createLandmarkTransition } from '../src/transitions/landmarks.js';
 
@@ -60,3 +60,40 @@ walker.rebuild();
 near(advance([]).y, 1.725);
 walker.free();
 console.log('Human walk, sprint, jump, wall, moving roof and gravity passed');
+
+// Drive the real key handler and physics without letting any timers elapse.
+const { bindMovement } = await import('../src/core/movement.js');
+const camera = new PerspectiveCamera();
+camera.position.set(0, 1.725, 0);
+const button = { addEventListener(_, handler) { this.toggle = handler; }, setAttribute() {} };
+const canvas = { addEventListener() {}, focus() {} };
+globalThis.document = Object.assign(new EventTarget(), {
+  querySelector: selector => selector === '#movement-mode' ? button : { textContent: '' },
+  closest: () => null,
+});
+globalThis.window = new EventTarget();
+let frame;
+globalThis.requestAnimationFrame = callback => { frame = callback; return 1; };
+globalThis.cancelAnimationFrame = () => { frame = undefined; };
+const movement = bindMovement({
+  object: camera, domElement: canvas, target: new Vector3(), getDistance: () => 1, getAzimuthalAngle: () => 0, update() {},
+}, scene, () => {});
+const space = (type, repeat = false) => document.dispatchEvent(
+  Object.assign(new Event(type, { cancelable: true }), { code: 'Space', key: ' ', repeat }),
+);
+await button.toggle();
+assert.ok(movement.human);
+const initialHeight = camera.position.y;
+space('keydown');
+assert.ok(frame, 'The first press must schedule physics immediately');
+frame(performance.now() + 16);
+assert.ok(camera.position.y > initialHeight, 'The camera rises on the first frame');
+space('keydown', true);
+assert.ok(movement.human, 'Holding Space must not toggle flight');
+space('keyup');
+const airborneHeight = camera.position.y;
+space('keydown');
+assert.ok(!movement.human, 'The second press switches to flight');
+assert.equal(camera.position.y, airborneHeight);
+assert.equal(frame, undefined);
+console.log('Immediate jump, held Space and double-tap flight passed');
