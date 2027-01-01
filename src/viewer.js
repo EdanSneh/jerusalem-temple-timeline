@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { bindInspection } from './core/inspection.js';
-import { bindMovement } from './core/movement.js?v=4';
+import { bindMovement } from './core/movement.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createDetailLevels } from './core/detail.js';
 import { events } from './timeline.js';
@@ -11,7 +11,7 @@ import { createPeopleBuilder } from './core/actors.js';
 import { addLandscape, landscapeLabels, sharedViews } from './core/background.js';
 import { createEffects } from './core/effects.js';
 import { createPerformancePanel } from './core/performance.js';
-import { createViewerUI } from './core/ui.js?v=3';
+import { createViewerUI } from './core/ui.js';
 import { createTemple, templeLabels, templeViews } from './scenes/temple.js';
 import { createDestruction, destructionLabels, destructionViews } from './scenes/destruction.js';
 import { createDome, domeLabels, domeViews } from './scenes/dome.js';
@@ -227,6 +227,7 @@ export async function buildViewer(stage) {
     labelSpecs,
     sites: map.sites,
     onYear: selectYear,
+    onInspect: id => inspection.show(id),
     onView: setView,
     onFind: (site) => selectYear(site.at(activeYear) ? activeYear : site.steps[0].year, false, site),
     onRecenter: () => setView(activeView),
@@ -621,6 +622,8 @@ export async function buildViewer(stage) {
       const animation = initial ? null : combine(targets, special);
       animateYear(animation);
       pendingStage = undefined;
+      if (focus) inspection.show(focus.id);
+      else if (play) inspection.showEvent(year);
     } catch (error) {
       if (pendingStage !== request) return;
       pendingStage = undefined;
@@ -643,7 +646,7 @@ export async function buildViewer(stage) {
   const movement = bindMovement(controls, scene, draw);
   // A nested building takes precedence over the surrounding compound.
   for (const [group, id] of [
-    [platform, 'temple-mount'], [westernWall.wall, 'western-wall'], [section, 'temple-mount'],
+    [platform, 'temple-mount'], [westernWall.wall, 'western-wall'], [westernWall.notes, 'western-wall'], [section, 'temple-mount'],
     [temple.group, 'second-temple'], [temple.enclosures, 'second-temple'], [destruction.group, 'second-temple'],
     [dome.group, 'dome-of-the-rock'], [dome.aqsa, 'al-aqsa'],
     [laterTempleMount.group, 'temple-mount'], [laterTempleMount.qibli, 'al-aqsa'],
@@ -655,7 +658,7 @@ export async function buildViewer(stage) {
     [plaza, 'western-plaza'], [oldCity.lane, 'western-wall'], [oldCity.mughrabi, 'mughrabi-quarter'],
   ]) group.userData.landmark = id;
   const inspection = bindInspection({
-    scene, camera, renderer, map, year: () => activeYear, draw, human: () => movement.human,
+    scene, camera, renderer, map, year: () => activeYear, draw,
   });
   const rotate = {
     ArrowLeft: [0.12, 0],

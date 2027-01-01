@@ -12,6 +12,6 @@ export const destructionViews = {
   roman:     { title: 'Roman troops', position: [19, 42, 32], focus: [-29, 12, -32], fov: 44 },
 };
 export const destructionLabels = [
-  ['Ruins of the sanctuary', [-65, 13, axis], 'destruction', ['mount', 'ruins']],
+  ['Ruins of the sanctuary', [-65, 13, axis], 'destruction', ['mount', 'ruins'], 'second-temple'],
   ['Roman troops', [-22, 12, -16], 'destruction', ['ruins', 'roman']],
 ];

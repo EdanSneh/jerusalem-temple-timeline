@@ -13,10 +13,10 @@ export const templeViews = {
   stoa:      { title: 'Royal Stoa', position: [118, 95, 26], focus: [-3, 10, 204], fov: 52 },
 };
 export const templeLabels = [
-  ['Sanctuary', [-48, 60, axis], 'temple', ['mount', 'east', 'sanctuary']],
-  ['Court of the Women', [58, 10, axis], 'temple', ['mount', 'east']],
-  ['Nicanor Gate', [10, 24.5, axis], 'temple', ['east']],
-  ['Altar court', [-19, 14.5, axis + 4], 'temple', ['sanctuary']],
-  ['Royal Stoa', [-8, 27, 215], 'temple', ['mount', 'stoa']],
-  ['Antonia Fortress', [-125, 43, -209], 'temple', ['mount']],
+  ['Sanctuary', [-48, 60, axis], 'temple', ['mount', 'east', 'sanctuary'], 'second-temple'],
+  ['Court of the Women', [58, 10, axis], 'temple', ['mount', 'east'], 'second-temple'],
+  ['Nicanor Gate', [10, 24.5, axis], 'temple', ['east'], 'second-temple'],
+  ['Altar court', [-19, 14.5, axis + 4], 'temple', ['sanctuary'], 'second-temple'],
+  ['Royal Stoa', [-8, 27, 215], 'temple', ['mount', 'stoa'], 'royal-stoa'],
+  ['Antonia Fortress', [-125, 43, -209], 'temple', ['mount'], 'antonia'],
 ];
