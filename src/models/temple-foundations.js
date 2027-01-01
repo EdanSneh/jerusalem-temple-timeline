@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mountBedrock, terrainHeight } from '../core/background.js';
-import { pavedSlab, pavingTexture } from '../core/stone-textures.js';
+import { pavedSlab, pavingTexture } from '../textures/stone-textures.js';
 import { templeMountOutline } from './site-plan.js';
 
 export function createFoundationSection(builder) {

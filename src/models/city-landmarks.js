@@ -1,7 +1,7 @@
 import { rebuiltHurva } from './hurva.js';
 import { bench } from './ground.js';
 import * as THREE from 'three';
-import { ashlarTexture } from '../core/stone-textures.js';
+import { ashlarTexture } from '../textures/stone-textures.js';
 import { cityHeight } from './site-plan.js';
 
 export function createCityLandmarks(builder) {

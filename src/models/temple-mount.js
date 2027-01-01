@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { ashlarTexture, masonryTexture, pavedSlab, pavingTexture } from '../core/stone-textures.js';
+import { ashlarTexture, masonryTexture, pavedSlab, pavingTexture } from '../textures/stone-textures.js';
 import { templeMountDeckY, templeMountOutline } from './site-plan.js';
 import { bench } from './ground.js';
 import { createWesternWall, westernFace } from './western-wall.js';

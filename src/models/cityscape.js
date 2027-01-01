@@ -4,7 +4,7 @@ import { bench, cityGrid, footprint, grade, substrateHeight } from './ground.js'
 import { buildSites, atGate } from './old-city-sites.js';
 import { addStreetSigns } from './street-signs.js';
 import { modernTerrainHeight, terrainHeight } from '../core/background.js';
-import { masonryTexture } from '../core/stone-textures.js';
+import { masonryTexture } from '../textures/stone-textures.js';
 import { buildModernRoads } from './modern-roads.js';
 import { cityHeight, inside, isOnTempleMount, pointsFrom } from './site-plan.js';
 import { prayerY, upperCourt, upperCourtY } from './western-wall.js';

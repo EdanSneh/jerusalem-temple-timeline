@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { shrineTileTexture, shrineMarbleTexture, domeMetalTexture } from '../core/stone-textures.js';
+import { shrineTileTexture, shrineMarbleTexture, domeMetalTexture } from '../textures/stone-textures.js';
 import { rockShrineSite } from './site-plan.js';
 
 const { x: centerX, z: centerZ } = rockShrineSite;

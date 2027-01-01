@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { furnishPrayerArea } from './prayer-area.js';
 import { mughrabiPath, wilsonFootprint } from '../data/jerusalem-2026.js';
-import { ashlarTexture, masonryTexture, pavedSlab, pavingTexture } from '../core/stone-textures.js';
+import { ashlarTexture, masonryTexture, pavedSlab, pavingTexture } from '../textures/stone-textures.js';
 import { terrainHeight } from '../core/background.js';
 import { cityHeight, inside, pointsFrom } from './site-plan.js';
 import { courtHeight, foundationDepth, lowerCourt, prayerY } from './western-wall.js';

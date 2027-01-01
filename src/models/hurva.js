@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { masonryTexture } from '../core/stone-textures.js';
+import { masonryTexture } from '../textures/stone-textures.js';
 import { bench } from './ground.js';
 
 export const hurvaView = {

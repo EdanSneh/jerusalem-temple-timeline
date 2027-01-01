@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { grade, footprint } from '../models/ground.js';
-import { masonryTexture } from './stone-textures.js';
+import { masonryTexture } from '../textures/stone-textures.js';
 import { fitStudy } from './foundations.js';
 import { hurvaView } from '../models/hurva.js';
 import { gates, approach } from '../models/old-city-sites.js';

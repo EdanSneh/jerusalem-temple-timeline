@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { ashlarTexture, pavedSlab, pavingTexture, wornLimestoneTexture } from '../core/stone-textures.js';
+import { ashlarTexture, pavedSlab, pavingTexture, wornLimestoneTexture } from '../textures/stone-textures.js';
 import boundaries from '../data/paving-boundaries.js';
 import { plazaOutline } from '../data/jerusalem-2026.js';
 import { terrainHeight } from '../core/background.js';

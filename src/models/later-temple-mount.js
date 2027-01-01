@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { shrineTerrace } from '../data/jerusalem-2026.js';
-import { ashlarTexture, pavedSlab, pavingTexture } from '../core/stone-textures.js';
+import { ashlarTexture, pavedSlab, pavingTexture } from '../textures/stone-textures.js';
 import { pointsFrom, qibliSite } from './site-plan.js';
 import { createRockShrine } from './rock-shrine.js';
 

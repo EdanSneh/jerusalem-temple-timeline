@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { cityHeight } from './site-plan.js';
-import { ashlarTexture } from '../core/stone-textures.js';
+import { ashlarTexture } from '../textures/stone-textures.js';
 
 // OSM way IDs, edge index, distance along edge and outward bearing. These
 // are representative wall positions, not surveyed plaque locations.

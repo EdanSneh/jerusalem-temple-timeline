@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { retainingWalls } from '../data/old-city-courts.js';
 import boundaries from '../data/paving-boundaries.js';
 import { cityHeight, pointsFrom } from './site-plan.js';
-import { masonryTexture } from '../core/stone-textures.js';
+import { masonryTexture } from '../textures/stone-textures.js';
 
 // OSM entrance thresholds (east, south), exterior bearing from +Z, frontage,
 // passage depth, parapet and opening width in metres. Dimensions are approximate.
