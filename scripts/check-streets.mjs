@@ -2,6 +2,7 @@ import { createWalker } from '../src/core/walker.js';
 import assert from 'node:assert/strict';
 import { Raycaster, Vector3 } from 'three';
 import { createCityscape } from '../src/models/cityscape.js';
+import { rebuiltHurva } from '../src/models/hurva.js';
 import { gates } from '../src/models/old-city-sites.js';
 import { cityHeight } from '../src/models/site-plan.js';
 import { streets } from '../src/models/street-signs.js';
@@ -76,5 +77,13 @@ for (const [id, [x, z, a, , depth]] of Object.entries(gates)) {
     assert.ok((eye.x - x) * Math.cos(a) - (eye.z - z) * Math.sin(a) < -6, 'Jaffa side exit');
   }
 }
+const synagogue = rebuiltHurva(createModelBuilder());
+group.add(synagogue);
+group.updateMatrixWorld(true);
+const approach = synagogue.localToWorld(new Vector3(22, -1.95, 9.08));
+let eye = walker.place(approach);
+for (let i = 0; i < 70; i++) eye = walker.step(new Set(['KeyW']), Math.PI / 2 + synagogue.rotation.y, 1 / 60);
+const landing = synagogue.worldToLocal(eye);
+assert.ok(landing.x < 13.3 && landing.y > 1.7 && landing.y < 2, 'Hurva terrace stair ascent');
 walker.free();
 console.log('2011–2026 gate clearances, mapped signs and historical visibility passed');

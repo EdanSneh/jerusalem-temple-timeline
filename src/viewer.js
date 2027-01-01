@@ -153,7 +153,7 @@ export async function buildViewer(stage) {
   const oldCity = createOldCity(builder, detail);
   const laterTempleMount = createLaterTempleMount(builder);
   const plaza = createPrayerCourts(builder);
-  const { landmarks, hurva, dormition, scopus } = createCityLandmarks(builder);
+  const { landmarks, hurva, setHurvaYear, dormition, scopus } = createCityLandmarks(builder);
   const section = createFoundationSection(builder);
   const { burialCaves, cemetery } = createCemetery(builder, detail);
   const { russian, augusta } = createAscension(builder, detail);
@@ -359,6 +359,7 @@ export async function buildViewer(stage) {
     }
     // The calendar is finer than the original chapter presets.
     layers.burialCaves.visible = activeYear >= dates.burials;
+    setHurvaYear(activeYear);
     layers.hurva.visible = (activeYear >= 1864 && activeYear < 1948) || activeYear >= 2010;
     layers.dormition.visible = activeYear >= 1910;
     layers.augusta.visible = activeYear >= 1910 && (activeYear < 1967 || activeYear >= 1988);

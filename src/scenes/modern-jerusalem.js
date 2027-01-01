@@ -1,11 +1,13 @@
 import * as THREE from 'three';
 import { createWesternWall, createPrayerCourts } from '../models/western-wall.js';
+import { hurvaView } from '../models/hurva.js';
 import { approach } from '../models/old-city-sites.js';
 import { cityHeight } from '../models/site-plan.js';
 import { buildModernWesternWall } from '../models/western-wall-2026.js';
 
 const scopusY = cityHeight(980, -1563);
 export const modernViews = {
+  hurvaPlaza: hurvaView,
   damascus: { title: 'Damascus Gate', ...approach('damascus-gate') },
   sepulchre: { title: 'Holy Sepulchre', ...approach('holy-sepulchre') },
   misgav: { title: 'Misgav Ladakh', position: [-295.1, 11.53, 211.9], focus: [-268, 3.5, 204.6], fov: 62 },

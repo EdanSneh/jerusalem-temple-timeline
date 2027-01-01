@@ -1,6 +1,6 @@
 # Walking the Old City, 2011–2026
 
-Choose **Misgav Ladakh**, **Damascus Gate** or **Holy Sepulchre** in the view bar. Use **Find a landmark** for the other gates and **Al-Kas Fountain**. Double Space switches to walking. Press E while facing a landmark to inspect it.
+Choose **Misgav Ladakh**, **Damascus Gate**, **Hurva Synagogue** or **Holy Sepulchre** in the view bar. Use **Find a landmark** for the other gates and **Al-Kas Fountain**. Double Space switches to walking. Press E while facing a landmark to inspect it.
 
 | Misgav Ladakh Street | Damascus Gate |
 | --- | --- |
@@ -26,6 +26,16 @@ Choose **Misgav Ladakh**, **Damascus Gate** or **Holy Sepulchre** in the view ba
 - [Al-Kas](https://www.openstreetmap.org/way/291836683) sits between the Dome of the Rock and Al-Aqsa. The modeled fountain has a circular basin, concentric curbs, taps and an [ornamental iron fence](https://masjidalaqsa.net/water-sources-and-wells/).
 - At [Hurva Plaza](https://www.openstreetmap.org/way/290730185), the pavement follows the mapped square beside the synagogue. A second paved area lies to the west.
 - The detailed Western Wall and prayer courts are visible throughout this range. The bridge keeps the timeline’s scaffold variant in 2011 and switches to the covered walkway in 2012.
+
+### Hurva Synagogue
+
+| From the plaza | From above |
+| --- | --- |
+| ![East terrace, stairs and stained glass](previews/hurva-plaza.jpg) | ![Dome, iron balcony and low western wing](previews/hurva-above.jpg) |
+
+The rebuilt exterior appears from 2010 onward. The [mapped footprint](https://www.openstreetmap.org/way/45081545) includes the low western wing. The white dome sits over the square eastern hall. Follow the steps up from the plaza to see the large arch and the three-lobed stained glass. Twelve windows open onto a circular balcony above.
+
+The model uses [architectural descriptions and photographs](https://en.wikipedia.org/wiki/Hurva_Synagogue), a [plaza view](https://commons.wikimedia.org/wiki/File:18067-Jerusalem_(28992334565).jpg) and a [stained glass detail](https://commons.wikimedia.org/wiki/File:Hurvastainedglassexterior.jpg). The stair run fits the viewer’s terrain. Ornament and proportions are approximate.
 
 ## Street plaques
 

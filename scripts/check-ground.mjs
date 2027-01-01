@@ -146,7 +146,7 @@ const builder = createModelBuilder(),
   detail = createDetailLevels();
 const { russian, augusta } = createAscension(builder, detail);
 const { magdalene, basilica } = createGethsemane(builder, detail);
-const { dormition, hurva, scopus } = createCityLandmarks(builder);
+const { dormition, hurva, setHurvaYear, scopus } = createCityLandmarks(builder);
 const { cemetery } = createCemetery(builder, detail);
 const { estate } = createScopus(builder, detail);
 const { group: platform } = createTempleMount(builder, detail);
@@ -169,7 +169,16 @@ contact('augusta-victoria', augusta, 1233, -1050);
 contact('mary-magdalene', magdalene, 453, -126);
 contact('all-nations', basilica, 353, -169);
 contact('dormition', dormition, -606, 628);
-contact('hurva', hurva, -431, 265);
+const [originalHurva, rebuiltHurva] = hurva.children;
+for (const year of [1917, 2010, 2026, 1935, 2011]) {
+  setHurvaYear(year);
+  assert.equal(originalHurva.visible, year < 2010);
+  assert.equal(rebuiltHurva.visible, year >= 2010);
+}
+contact('hurva', originalHurva, -431, 265);
+contact('hurva', rebuiltHurva, -431, 265);
+const roof = new Box3().setFromObject(rebuiltHurva);
+assert.ok(Math.abs(roof.max.y - rebuiltHurva.position.y - 24) < 0.2, 'Hurva dome height');
 contact('scopus-water-tower', scopus, 980, -1563);
 contact('hebrew-university', estate, 777, -1524);
 contact('olives-cemetery', cemetery, 487, 154.2);

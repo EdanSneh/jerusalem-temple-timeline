@@ -4,6 +4,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { grade, footprint } from '../models/ground.js';
 import { masonryTexture } from './stone-textures.js';
 import { fitStudy } from './foundations.js';
+import { hurvaView } from '../models/hurva.js';
 import { gates, approach } from '../models/old-city-sites.js';
 import { calendar } from './calendar.js';
 
@@ -193,6 +194,7 @@ export async function createMapLandmarks(scene, assets) {
     };
   }
   function view(site, year) {
+    if (year >= 2010 && site.id === 'hurva') return hurvaView;
     const entrance = year >= 2011 && approach(site.id);
     if (entrance) return { title: title(site.id), ...entrance };
     const { x, z, span } = site;
