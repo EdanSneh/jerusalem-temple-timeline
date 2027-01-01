@@ -71,7 +71,7 @@ jobs:
               start = text.index('<script type="importmap">') + len('<script type="importmap">')
               end = text.index("</script>", start)
               imports = json.loads(text[start:end])["imports"]
-              imports = {key: modules.get(url, url) for key, url in imports.items()}
+              imports = {key: modules.get(url.split("?")[0], url) for key, url in imports.items()}
               mapping = json.dumps({"imports": {**modules, **imports}}).replace("<", r"\u003c")
               text = text[:start] + mapping + text[end:]
               text = re.sub(r'((?:src|href)="\./src/[^"?]+\.(?:js|css))(?:\?[^"]*)?"',

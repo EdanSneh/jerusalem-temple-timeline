@@ -10,7 +10,7 @@
 <body>
   <main id="stage" aria-label="Interactive three-dimensional reconstruction"></main>
   <div id="aim" aria-hidden="true"></div>
-  <div id="labels" aria-hidden="true"></div>
+  <div id="labels"></div>
   <aside id="building-info" aria-labelledby="building-name" hidden>
     <button type="button" aria-label="Close building facts" title="Close (Esc)">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
@@ -79,7 +79,7 @@
         <button id="next-event" aria-label="Next event year">›</button>
       </div>
     </section>
-    <small><span class="mouse-hint">Double Space to walk · WASD move · Space up · Shift down · Drag to look · E inspect at cursor</span><span class="touch-hint">Drag to look · Pinch to zoom</span></small>
+    <small><span class="mouse-hint">Double Space to walk · WASD move · Space up · Shift down · Drag to look · Click or press E to inspect</span><span class="touch-hint">Drag to look · Pinch to zoom · Tap to inspect</span></small>
   </footer>
   <a id="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden>© OpenStreetMap contributors</a>
   <p id="status" role="status">Loading the reconstruction…</p>
@@ -250,6 +250,9 @@
 {
   "imports": {
     "three": "./src/vendor/three.js",
+    "./src/core/inspection.js": "./src/core/inspection.js?rev=inspect5",
+    "./src/core/map-landmarks.js": "./src/core/map-landmarks.js?rev=site-ids-1",
+    "./src/core/movement.js": "./src/core/movement.js?rev=inspect4",
     "three/addons/controls/OrbitControls.js": "./src/vendor/three.js",
     "three/addons/loaders/GLTFLoader.js": "./src/vendor/three.js",
     "three/addons/utils/BufferGeometryUtils.js": "./src/vendor/three.js"

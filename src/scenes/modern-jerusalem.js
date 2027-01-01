@@ -13,15 +13,15 @@ export const modernViews = {
 };
 
 export const modernLabels = [
-  ['Western Wall', [-146, 5.4, 110], 'modern', ['wall2026', 'wall']],
-  ['Mughrabi Bridge', [-169, -7, 148], 'modern', ['wall2026', 'wall']],
-  ['Dome of the Rock', [-56, 42, -33], 'modern', ['aerial2026', 'sanctuary2026', 'mount']],
-  ['Al-Aqsa Mosque', [-28, 24, 177], 'modern', ['aerial2026', 'sanctuary2026']],
-  ['Tower of David', [-808, 49, 193], 'modern', ['aerial2026']],
-  ['Hurva Synagogue', [-431, cityHeight(-431, 265) + 34, 265], 'hurva', ['aerial2026', 'quarters']],
-  ['Church of the Holy Sepulchre', [-580, 58, -63], 'modern', ['aerial2026']],
-  ['Mount of Olives Jewish cemetery', [506, cityHeight(506, 144) + 10, 144], 'modern', ['aerial2026', 'cemetery']],
-  ['Mount Scopus campus', [980, scopusY + 38, -1563], 'modern', ['scopus2026']],
+  ['Western Wall', [-146, 5.4, 110], 'modern', ['wall2026', 'wall'], 'western-wall'],
+  ['Mughrabi Bridge', [-169, -7, 148], 'modern', ['wall2026', 'wall'], 'mughrabi-bridge'],
+  ['Dome of the Rock', [-56, 42, -33], 'modern', ['aerial2026', 'sanctuary2026', 'mount'], 'dome-of-the-rock'],
+  ['Al-Aqsa Mosque', [-28, 24, 177], 'modern', ['aerial2026', 'sanctuary2026'], 'al-aqsa'],
+  ['Tower of David', [-808, 49, 193], 'modern', ['aerial2026'], 'tower-of-david'],
+  ['Hurva Synagogue', [-431, cityHeight(-431, 265) + 34, 265], 'hurva', ['aerial2026', 'quarters'], 'hurva'],
+  ['Church of the Holy Sepulchre', [-580, 58, -63], 'modern', ['aerial2026'], 'holy-sepulchre'],
+  ['Mount of Olives Jewish cemetery', [506, cityHeight(506, 144) + 10, 144], 'modern', ['aerial2026', 'cemetery'], 'olives-cemetery'],
+  ['Mount Scopus campus', [980, scopusY + 38, -1563], 'modern', ['scopus2026'], 'hebrew-university'],
 ];
 
 export function createModernJerusalem(builder, wall) {
