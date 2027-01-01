@@ -111,7 +111,7 @@ export async function buildViewer(stage) {
   renderer.domElement.tabIndex = 0;
   renderer.domElement.setAttribute(
     'aria-label',
-    '3D model. Use WASD to move, Space to rise, Shift to descend, arrow keys to rotate and plus or minus to zoom.',
+    '3D map. Double Space toggles flight and human mode. WASD moves, Space rises or jumps, Shift descends or sprints. Arrow keys rotate.',
   );
   stage.appendChild(renderer.domElement);
 
@@ -135,6 +135,7 @@ export async function buildViewer(stage) {
   dome.reset();
   const chapters = { temple: temple.group, destruction: destruction.group, dome: dome.group };
   const effects = createEffects(builder);
+  effects.group.userData.noCollision = true;
   effects.group.visible = false;
   const herodianFrame = createHerodianFrame();
   herodianFrame.add(temple.group, destruction.group, temple.enclosures, destruction.romans.group);
@@ -200,7 +201,7 @@ export async function buildViewer(stage) {
   controls.target.set(...initialView.focus);
   controls.update();
   controls.enablePan = false;
-  controls.maxPolarAngle = Math.PI * 0.487;
+  controls.enableRotate = false;
   controls.minDistance = 24;
   controls.maxDistance = 1900;
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -275,6 +276,7 @@ export async function buildViewer(stage) {
   }
 
   function setView(name, defer = false) {
+    movement.fly();
     activeView = name;
     if (name !== siteView) selectedSite = null;
     ui.selectView(name);
@@ -402,6 +404,7 @@ export async function buildViewer(stage) {
     if (!transition) return;
     cancelAnimationFrame(frameRequest);
     transition.animation.reset?.();
+    movement.follow();
     transition = null;
     temple.reset();
     dome.reset();
@@ -446,6 +449,7 @@ export async function buildViewer(stage) {
     ui.showViews(activeStage);
     ui.selectView(activeView);
     syncScene(activeStage);
+    movement.refresh();
     draw();
   }
 
@@ -468,6 +472,8 @@ export async function buildViewer(stage) {
       effects,
       showOnly,
     });
+    if (!state.frame) movement.refresh();
+    else movement.follow();
     if (t >= state.duration) {
       settle();
       return;
@@ -555,7 +561,7 @@ export async function buildViewer(stage) {
       activeYear = year;
       activeStage = to;
       const special = play ? transitions[year] : null;
-      if (focus || play) {
+      if (focus || (play && !movement.human)) {
         const changed = map.sites.find((site) => site.steps.some((s) => s.year === year));
         selectedSite = focus ?? (dates[to] === year || year === 715 ? null : changed);
         const view = selectedSite ? siteView : year === 715 ? 'mosque' : events[to].defaultView;
@@ -617,25 +623,26 @@ export async function buildViewer(stage) {
     ui.focusTimeline();
   }
 
-  bindMovement(controls);
+  const movement = bindMovement(controls, scene, draw);
   const rotate = {
-    ArrowLeft: () => controls.rotateLeft(0.12),
-    ArrowRight: () => controls.rotateLeft(-0.12),
-    ArrowUp: () => controls.rotateUp(-0.12),
-    ArrowDown: () => controls.rotateUp(0.12),
+    ArrowLeft: [0.12, 0],
+    ArrowRight: [-0.12, 0],
+    ArrowUp: [0, 0.12],
+    ArrowDown: [0, -0.12],
   };
   renderer.domElement.addEventListener('keydown', (event) => {
     if (Object.hasOwn(rotate, event.key)) {
       event.preventDefault();
-      rotate[event.key]();
+      movement.look(...rotate[event.key]);
     } else if (['+', '=', '-'].includes(event.key)) {
       event.preventDefault();
+      if (movement.human) return;
       if (event.key === '-') controls.dollyOut(0.89);
       else controls.dollyIn(0.89);
     }
   });
   controls.addEventListener('change', () => {
-    if (!transition && !settingView) draw();
+    if (!movement.human && !transition && !settingView) draw();
   });
   motionPreference.addEventListener('change', (event) => {
     if (event.matches && transition) settle();

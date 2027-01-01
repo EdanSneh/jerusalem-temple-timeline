@@ -3,9 +3,10 @@
   "type": "module",
   "scripts": {
     "models": "node scripts/build-models.mjs",
-    "test": "node scripts/check-models.mjs && node scripts/check-calendar.mjs && node scripts/check-movement.mjs && node scripts/check-ground.mjs"
+    "test": "node scripts/check-models.mjs && node scripts/check-calendar.mjs && node scripts/check-movement.mjs && node scripts/check-ground.mjs && node scripts/check-walker.mjs"
   },
   "devDependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
     "gltf-validator": "2.0.0-dev.3.10",
     "pngjs": "7.0.0",
     "three": "0.188.0"
