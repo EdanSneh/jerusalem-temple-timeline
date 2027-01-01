@@ -1,6 +1,7 @@
 // Freestanding architectural studies. Dimensions are compositional units, not surveys.
 import * as T from 'three';
 import { texture, surface } from './model-textures.mjs';
+import { russianCandleScene } from './russian-candle.mjs';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { readFile, writeFile } from 'node:fs/promises';
 
@@ -314,14 +315,7 @@ function study(id, { form, count: n }, phase) {
           drum(x, y + height + 1.7 * r, z, 0.05, 0.7, gold);
         });
       } else if (form === 'church') {
-        const height =
-          id === 'russian-ascension'
-            ? 21
-            : id === 'augusta-victoria'
-              ? phase === 'tall-spire'
-                ? 23
-                : 19
-              : n + 7;
+        const height = id === 'augusta-victoria' ? (phase === 'tall-spire' ? 23 : 19) : n + 7;
         tower(-width / 2 - 1.4, depth / 3, height);
         drum(-width / 2 - 1.4, height + 0.55, depth / 3, 2, 4, red, 4, 0.01).rotation.y = pi / 4;
         box(0, y, 0, width * 0.5, 1, depth, red);
@@ -670,7 +664,10 @@ for (const [id, model] of Object.entries(models)) {
     names.add(before);
     if (after) names.add(after);
   }
-  const scenes = Array.from(names, (name) => study(id, model, name));
+  if (model.distant) names.add(model.distant);
+  const scenes = Array.from(names, (name) =>
+    id === 'russian-ascension' ? russianCandleScene(name) : study(id, model, name),
+  );
   const bytes = await new GLTFExporter().parseAsync(scenes, { binary: true, trs: true });
   await writeFile(new URL(id + '.glb', dir), new Uint8Array(bytes));
 }

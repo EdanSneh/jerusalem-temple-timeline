@@ -158,7 +158,7 @@ export async function buildViewer(stage) {
   const { landmarks, hurva, setHurvaYear, dormition, scopus } = createCityLandmarks(builder);
   const section = createFoundationSection(builder);
   const { burialCaves, cemetery } = createCemetery(builder, detail);
-  const { russian, augusta } = createAscension(builder, detail);
+  const { russian, augusta, prepareRussian } = createAscension(builder, detail);
   const { magdalene, basilica } = createGethsemane(builder, detail);
   const { estate, opening } = createScopus(builder, detail);
   const layers = {
@@ -565,6 +565,7 @@ export async function buildViewer(stage) {
       const [commit] = await Promise.all([
         map.prepare(year, () => pendingStage !== request, play, progress),
         needsCity ? prepareCityscape() : null,
+        year >= dates.russian ? prepareRussian() : null,
       ]);
       if (pendingStage !== request) return;
       // Construct the modern layer before committing the year. A failed build

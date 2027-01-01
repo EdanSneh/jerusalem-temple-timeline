@@ -2047,6 +2047,7 @@
     "russian-ascension": {
       "form": "church",
       "count": 7,
+      "distant": "distant",
       "scenes": {
         "representative": ["19-ce:67"]
       }

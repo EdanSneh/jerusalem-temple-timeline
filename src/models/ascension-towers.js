@@ -1,23 +1,18 @@
 import { bench } from './ground.js';
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { assetURL } from '../core/asset-url.js';
 import { ascensionRidge } from '../core/background.js';
 
 const [russianX, russianZ] = ascensionRidge.russian;
 const [augustaX, augustaZ] = ascensionRidge.augusta;
-const russianPad = bench(russianX + 4, russianZ + 8, 34, 68);
+export const russianPad = bench(russianX + 4, russianZ + 8, 34, 68);
 const russianY = russianPad.top;
 const augustaPad = bench(augustaX + 10, augustaZ + 8, 48, 60);
 const augustaY = augustaPad.top;
 export { russianX, russianZ, russianY, augustaX, augustaZ, augustaY };
 
-export function createAscension(builder, detail) {
-  const { use, box, solid, part, cylinder, flushParts, material, limestone, marble, ashlar, recess, bronze } = builder;
-  const ivory = material(0xded0ad);
-  const rusRoof = material(0x9b9d88);
-  const romanStone = material(0xba9e73);
-  const redTiles = material(0x7c6156);
-  const metal = material(0x616d66);
-
+export function createTowerParts({ box, part, recess }) {
   const roundArch = new THREE.Shape();
   roundArch.moveTo(-0.5, 0);
   roundArch.lineTo(0.5, 0);
@@ -28,6 +23,55 @@ export function createAscension(builder, detail) {
   const cap = new THREE.ConeGeometry(Math.SQRT1_2, 1, 4).rotateY(Math.PI / 4);
   const dome = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2);
   const apse = new THREE.CylinderGeometry(1, 1, 1, 16);
+
+  function cross(x, y, z, surface, size) {
+    box(surface, x, y + size * 0.5, z, 0.14 * size, size, 0.15 * size);
+    box(surface, x, y + size * 0.67, z, 0.66 * size, 0.12 * size, 0.15 * size);
+  }
+
+  function windowOnTower(face, extent, offset, bottom, width, height) {
+    const angle = face * Math.PI / 2;
+    const x = Math.sin(angle) * extent + Math.cos(angle) * offset;
+    const z = Math.cos(angle) * extent - Math.sin(angle) * offset;
+    part(inset, recess, x, bottom, z, width, height, 1, angle);
+  }
+
+  return { cap, inset, dome, apse, cross, windowOnTower };
+}
+
+export function createAscension(builder, detail, loader = new GLTFLoader()) {
+  const { use, box, solid, part, flushParts, material, limestone, marble, ashlar, recess, bronze } = builder;
+  const { cap, inset, dome, apse, cross, windowOnTower } = createTowerParts(builder);
+  const romanStone = material(0xba9e73);
+  const redTiles = material(0x7c6156);
+  const metal = material(0x616d66);
+
+  const russian = new THREE.Group();
+  russian.name = 'Russian Orthodox Church of the Ascension';
+  let loading;
+  function prepareRussian() {
+    if (loading) return loading;
+    const url = assetURL('./catalog/russian-ascension.glb', import.meta.url);
+    loading = loader.loadAsync(url)
+      .then(({ scenes }) => {
+        const variants = ['representative', 'distant'].map(name => {
+          const model = scenes.find(scene => scene.name === name);
+          if (!model) throw new Error('Missing Russian Candle scene: ' + name);
+          model.position.set(russianX, russianY, russianZ);
+          model.traverse(mesh => {
+            if (mesh.isMesh) mesh.castShadow = mesh.receiveShadow = true;
+          });
+          return model;
+        });
+        detail.add(russian, [russianX, russianY + 22, russianZ], [[335, variants[0]], [Infinity, variants[1]]]);
+      })
+      .catch(error => {
+        loading = undefined;
+        throw error;
+      });
+    return loading;
+  }
+
   const gableShape = new THREE.Shape();
   gableShape.moveTo(-0.5, 0);
   gableShape.lineTo(0.5, 0);
@@ -51,50 +95,6 @@ export function createAscension(builder, detail) {
     detail.add(group, [x, y + 22, z], variants);
     return group;
   }
-
-  function cross(x, y, z, surface, size) {
-    box(surface, x, y + size * 0.5, z, 0.14 * size, size, 0.15 * size);
-    box(surface, x, y + size * 0.67, z, 0.66 * size, 0.12 * size, 0.15 * size);
-  }
-
-  function windowOnTower(face, extent, offset, bottom, width, height) {
-    const angle = face * Math.PI / 2;
-    const x = Math.sin(angle) * extent + Math.cos(angle) * offset;
-    const z = Math.cos(angle) * extent - Math.sin(angle) * offset;
-    part(inset, recess, x, bottom, z, width, height, 1, angle);
-  }
-
-  const russian = assemble('Russian Orthodox Church of the Ascension', russianX, russianPad, russianZ, 4, 34, 68, detailed => {
-    // The slender, pale bell tower is separate from the domed church.
-    box(ivory, 0, 4.4, 0, 10.35, 8.8, 10.35);
-    box(ivory, 0, 26, 0, 8.7, 36, 8.7);
-    box(ivory, 0, 49, 0, 7.9, 10.0, 7.9);
-    part(cap, rusRoof, 0, 56.7, 0, 8.05, 5.4, 8.05);
-    cylinder(bronze, 0, 59.62, 0, 0.62, 0.69);
-    cross(0, 60.05, 0, bronze, 2.12);
-    for (const [height, width] of [[8.55, 10.15], [18.8, 9.2], [30.8, 9.2], [43.9, 9.4], [53.8, 8.3]]) {
-      box(marble, 0, height, 0, width, 0.5, width);
-    }
-    for (let face = 0; face < 4; face++) {
-      windowOnTower(face, 4, 0, 45.75, 2.5, 4.91);
-      if (detailed) {
-        for (const height of [11.2, 22.5, 34.8]) windowOnTower(face, 4.37, 0, height, 1.67, 3.12);
-        windowOnTower(face, 5.19, 0, 0.79, 2.65, 3.35);
-      }
-    }
-    // The solid dome and compact cross-shaped church mass contrast with the spire.
-    const cz = 22;
-    box(limestone, 2, 6.0, cz, 20.6, 12, 27.7);
-    box(limestone, 2, 5.8, cz, 29.2, 11.6, 12.4);
-    part(apse, limestone, 2, 4.8, cz + 12.5, 6.5, 9.6, 6.5);
-    box(ivory, 2, 12.15, cz, 21.3, 0.7, 28.25);
-    cylinder(ivory, 2, 14.3, cz, 12.4, 4.15);
-    part(dome, rusRoof, 2, 16.18, cz, 6.6, 4.56, 6.6);
-    cross(2, 20.65, cz, bronze, 1.63);
-    if (detailed) {
-      for (const x of [-4, 2, 8]) part(inset, recess, x, 3.64, cz - 13.89, 1.83, 3.25, 1, Math.PI);
-    }
-  });
 
   const augusta = assemble('Augusta Victoria Church of the Ascension', augustaX, augustaPad, augustaZ, 10, 48, 60, detailed => {
     // Warm sandstone, a broad square shaft, and grouped Romanesque belfry openings.
@@ -133,5 +133,5 @@ export function createAscension(builder, detail) {
     }
   });
 
-  return { russian, augusta };
+  return { russian, augusta, prepareRussian };
 }

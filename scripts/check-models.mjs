@@ -50,6 +50,7 @@ for (const [id, model] of Object.entries(models)) {
     '',
   );
   const names = new Set(Object.keys(model.scenes));
+  if (model.distant) names.add(model.distant);
   for (const { before, after } of model.losses ?? []) {
     assert.ok(before && (after === null || after) && before !== after, id);
     names.add(before);
@@ -70,12 +71,17 @@ for (const [id, model] of Object.entries(models)) {
     const parts = [];
     scene.traverse((o) => {
       if (!o.isMesh) return;
-      assert.ok(o.material.map?.image?.width && o.geometry.attributes.uv, id + ' missing texture');
+      if (id === 'russian-ascension') {
+        assert.ok(o.material.color && o.geometry.attributes.normal, id + ' missing surface');
+      } else {
+        assert.ok(o.material.map?.image?.width && o.geometry.attributes.uv, id + ' missing texture');
+      }
       parts.push([
         o.matrixWorld.elements,
         o.material.color.getHex(),
         o.geometry.type,
         o.geometry.attributes.position.count,
+        o.count,
       ]);
     });
     const signature = JSON.stringify(parts);

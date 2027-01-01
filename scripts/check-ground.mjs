@@ -144,7 +144,11 @@ const context = {
 globalThis.document = { createElement: () => ({ getContext: () => context }) };
 const builder = createModelBuilder(),
   detail = createDetailLevels();
-const { russian, augusta } = createAscension(builder, detail);
+const { russian, augusta, prepareRussian } = createAscension(builder, detail, {
+  loadAsync: async url => loader.parseAsync((await readFile(new URL(url))).buffer, ''),
+});
+await Promise.all([prepareRussian(), prepareRussian()]);
+assert.deepEqual(russian.children.map(model => model.name), ['representative', 'distant']);
 const { magdalene, basilica } = createGethsemane(builder, detail);
 const { dormition, hurva, setHurvaYear, scopus } = createCityLandmarks(builder);
 const { cemetery } = createCemetery(builder, detail);
@@ -164,7 +168,14 @@ function contact(id, model, x, z, level = terrainHeight(x, z)) {
   assert.ok(bottom <= level + 0.1 && top >= level - 0.1, id + ' ' + [x, z, bottom, level, top]);
   nativeSites.add(id);
 }
-contact('russian-ascension', russian, 1075, -123);
+const [near, far] = russian.children;
+const camera = { position: near.position.clone() };
+detail.update(camera);
+assert.ok(near.visible && !far.visible);
+camera.position.x += 500;
+detail.update(camera);
+assert.ok(!near.visible && far.visible);
+for (const model of russian.children) contact('russian-ascension', model, 1075, -123);
 contact('augusta-victoria', augusta, 1233, -1050);
 contact('mary-magdalene', magdalene, 453, -126);
 contact('all-nations', basilica, 353, -169);

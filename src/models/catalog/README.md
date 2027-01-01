@@ -6,6 +6,8 @@ Each key in [index.json](index.json) names a self-contained GLB file. The defaul
 
 These are schematic, freestanding studies. The builder uses shared architectural forms and selected site-specific details. The form controls how to interpret the count, for example arches, bays, tiers or sides. Materials, proportions and spacing are illustrative, including deterministic variation between similar buildings. The [map schedule](../../data/landmark-years.js) supplies approximate scale, placement and dates. The main timeline retains its more detailed custom geometry.
 
+The [Russian Candle](../../../scripts/russian-candle.mjs) uses the same GLB in the gallery and on the map. Its `representative` scene contains the detailed church and bell tower. The map switches to the `distant` scene as the camera moves away. Both use the original solid colors and include the foundation.
+
 The generator embeds procedural PNG textures for masonry, wood, glazed tiles, metal, terracotta, water and greenery. These patterns illustrate materials and do not reproduce measured historical finishes.
 
 ## Research references
