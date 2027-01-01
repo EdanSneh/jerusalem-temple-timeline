@@ -153,8 +153,8 @@ assert.deepEqual(russian.children.map(model => model.name), ['representative', '
 const { magdalene, basilica, prepareMagdalene, prepareBasilica } = createGethsemane(detail, nativeLoader);
 await Promise.all([prepareMagdalene(), prepareBasilica()]);
 const { dormition, hurva, setHurvaYear, scopus } = createCityLandmarks(builder);
-const { cemetery, prepareBurialCaves } = createCemetery(builder, detail, nativeLoader);
-await prepareBurialCaves();
+const { cemetery, prepareCemetery } = createCemetery(detail, nativeLoader);
+await prepareCemetery();
 const { estate } = createScopus(builder, detail);
 const { group: platform } = createTempleMount(builder, detail);
 const plaza = createPrayerCourts(builder);

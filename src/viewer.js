@@ -157,7 +157,7 @@ export async function buildViewer(stage) {
   const plaza = createPrayerCourts(builder);
   const { landmarks, hurva, setHurvaYear, dormition, scopus } = createCityLandmarks(builder);
   const section = createFoundationSection(builder);
-  const { burialCaves, cemetery, prepareBurialCaves } = createCemetery(builder, detail);
+  const { burialCaves, cemetery, prepareCemetery } = createCemetery(detail);
   const { russian, augusta, prepareRussian, prepareAugusta } = createAscension(detail);
   const { magdalene, basilica, prepareMagdalene, prepareBasilica } = createGethsemane(detail);
   const { estate, opening } = createScopus(builder, detail);
@@ -565,7 +565,7 @@ export async function buildViewer(stage) {
       const [commit] = await Promise.all([
         map.prepare(year, () => pendingStage !== request, play, progress),
         needsCity ? prepareCityscape() : null,
-        year >= dates.burials ? prepareBurialCaves() : null,
+        year >= dates.burials ? prepareCemetery() : null,
         year >= dates.russian ? prepareRussian() : null,
         year >= dates.magdalene ? prepareMagdalene() : null,
         year >= dates.nations ? prepareBasilica() : null,

@@ -1760,6 +1760,7 @@
     "olives-cemetery": {
       "form": "cemetery",
       "count": 9,
+      "distant": "distant",
       "mapScenes": ["burial-caves"],
       "scenes": {
         "representative": ["14-ce:1", "15-ce:23"]
