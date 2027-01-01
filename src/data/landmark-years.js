@@ -1,7 +1,21 @@
-// Interpretive placements in the viewer's east/south frame. The fourth column
-// is a display span. Dated changes use year:scene, a bare year restores the
-// representative scene, and "-" retires an illustration. These are display
-// decisions, including approximate positions and chronology, not survey data.
+/**
+ * @typedef {object} LandmarkStep
+ * @property {number} year - First year of this change. Negative years are BCE, positive years are CE.
+ * @property {string|null} name - Catalogue scene name, or null to hide the landmark.
+ */
+
+/**
+ * @typedef {object} LandmarkPlacement
+ * @property {string} id - Landmark key in the model catalogue.
+ * @property {number} x - Eastward offset from the map origin in metres.
+ * @property {number} z - Southward offset from the map origin in metres.
+ * @property {number} span - Approximate display width in metres.
+ * @property {LandmarkStep[]} steps - Changes in chronological order.
+ */
+
+// Row format: id x z span year[:scene] ...
+// A bare year selects "representative". A year followed by ":-" hides the landmark.
+/** @type {LandmarkPlacement[]} */
 export const placements = `
 abbot-constantine -445 -579 27 551 638:-
 ablution-gate -194 -43 14 1266
