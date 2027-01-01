@@ -54,7 +54,9 @@ Press **Tab** or click **Stats** to see frame rate, meshes in view, peak count, 
 
 ## Run and deploy
 
-Run `python3 scripts/serve.py 8000` in the repository and open [127.0.0.1:8000](http://127.0.0.1:8000/) in a WebGL 2 browser. Reload after edits. The preview server versions modules, styles, models and historical records together based on their contents. The map and gallery share a local Three.js bundle. Run `npm ci` and `sh scripts/vendor-three.sh` to regenerate it when the pinned dependency changes.
+Use Node 22 or later. Run `npm ci` to install dependencies, then `npm start` and open [127.0.0.1:8000](http://127.0.0.1:8000/) in a WebGL 2 browser. Use `npm start -- 8080` to choose another port. Reload after edits. The preview server versions modules, styles, models and historical records together based on their contents. The map and gallery share a local Three.js bundle. Run `sh scripts/vendor-three.sh` to regenerate it when the pinned dependency changes.
+
+Run `npm test` in a Git checkout to run all checks in parallel. Node discovers every `scripts/check-*.mjs` file. To run a single check, use `node --test scripts/check-preview.mjs` or substitute another filename. The research check compares reference numbers with `HEAD` by default.
 
 The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one URL. Opening, reopening, or updating a pull request targeting `main` from a branch in this repository requests a deployment of that commit. Pushing to `main` publishes the main-branch version to the same URL.
 

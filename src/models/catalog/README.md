@@ -1,6 +1,6 @@
 # Landmark studies
 
-Run `python3 -m http.server 8000` from the repository root, then open [the catalogue](http://localhost:8000/models.html), [the memorial arch](http://localhost:8000/models.html#hurva/memorial-arch) or [the early prayer hall](http://localhost:8000/models.html#al-aqsa/timber). The gallery uses the same locally hosted Three.js bundle as the map. The map uses the same catalogue alongside its detailed reconstructions.
+Run `npm start` from the repository root, then open [the catalogue](http://127.0.0.1:8000/models.html), [the memorial arch](http://127.0.0.1:8000/models.html#hurva/memorial-arch) or [the early prayer hall](http://127.0.0.1:8000/models.html#al-aqsa/timber). The gallery uses the same locally hosted Three.js bundle as the map. The map uses the same catalogue alongside its detailed reconstructions.
 
 Each key in [index.json](index.json) names a self-contained GLB file. The default glTF scene is a representative form. Additional named scenes store selected physical changes in the same file. A viewer that only loads the default scene will omit those variations. In Three.js use `gltf.scenes.find(scene => scene.name === name)`.
 
@@ -18,6 +18,6 @@ Losses cite the associated record and identify what was lost. A destructionYearR
 
 ## Maintenance
 
-Use Node 22 or later. Run `npm ci`, then `npm run models` to regenerate the GLBs and `npm test` to validate glTF, load every scene in Three.js and check the one-to-one research references. Run `python3 scripts/check-research.py` for research validation.
+Use Node 22 or later. Run `npm ci`, then `npm run models` to regenerate the GLBs and `npm test` to validate glTF, load every scene in Three.js, check the one-to-one research references and validate the historical records.
 
 After changing research, review affected row numbers and assignments before updating researchSHA256. The digest covers the UTF-8 JSON.stringify serialization of the flattened rows in lexical filename order. This guards against silently associating models with different facts after inserting or moving a row.
