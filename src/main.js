@@ -4,7 +4,7 @@ const status = document.querySelector('#status');
 try {
   const { setupHistoricalNotes } = await import('./core/notes.js');
   setupHistoricalNotes();
-  const { buildViewer } = await import('./viewer.js?v=4');
+  const { buildViewer } = await import('./viewer.js');
   await buildViewer(stage);
   document.querySelector('footer').hidden = false;
   status.hidden = true;

@@ -1,3 +1,4 @@
+import { assetURL } from './asset-url.js';
 import { periods, periodAt, periodTrack, flagsAt } from './periods.js';
 import { Vector3 } from 'three';
 import { chapters, startYear, endYear, ordinal, yearAt, formatYear, bindYearSlider } from './calendar.js';
@@ -9,6 +10,7 @@ export function createViewerUI({
   sites,
   onYear,
   onFind,
+  onInspect,
   onView,
   onRecenter,
   onSkip,
@@ -68,7 +70,10 @@ export function createViewerUI({
   }
   finder.onchange = () => {
     const site = sites.find((site) => site.id === finder.value);
-    if (site) onFind(site);
+    if (site) {
+      slider.focus({ preventScroll: true });
+      onFind(site);
+    }
     finder.value = '';
   };
   const picker = document.querySelector('#period-picker');
@@ -97,7 +102,7 @@ export function createViewerUI({
     ruleDates.textContent = period.dates + (flags.length ? '' : ' · Illustrative symbol');
     insignia.replaceChildren(...flags.map(name => {
       const flag = new Image();
-      flag.src = new URL('../data/flags/' + name.replaceAll(' ', '-') + '.svg', import.meta.url);
+      flag.src = assetURL('../data/flags/' + name.replaceAll(' ', '-') + '.svg', import.meta.url);
       flag.alt = name + ' flag';
       return flag;
     }));
@@ -155,8 +160,13 @@ export function createViewerUI({
   const summary = document.querySelector('#stage-summary');
   const point = new Vector3();
 
-  const labels = labelSpecs.map(([name, p, stageName, modes]) => {
-    const element = document.createElement('span');
+  const labels = labelSpecs.map(([name, p, stageName, modes, id]) => {
+    const element = document.createElement(id ? 'button' : 'span');
+    if (id) {
+      element.type = 'button';
+      element.dataset.site = id;
+      element.onclick = () => onInspect(id);
+    }
     element.className = 'label';
     element.textContent = name;
     labelContainer.appendChild(element);
