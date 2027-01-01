@@ -11,7 +11,7 @@ import { createPeopleBuilder } from './core/actors.js';
 import { addLandscape, landscapeLabels, sharedViews } from './core/background.js';
 import { createEffects } from './core/effects.js';
 import { createPerformancePanel } from './core/performance.js';
-import { createViewerUI } from './core/ui.js';
+import { createViewerUI } from './core/ui.js?v=3';
 import { createTemple, templeLabels, templeViews } from './scenes/temple.js';
 import { createDestruction, destructionLabels, destructionViews } from './scenes/destruction.js';
 import { createDome, domeLabels, domeViews } from './scenes/dome.js';
