@@ -19,6 +19,7 @@ export const chapters = {
   nations: 1924,
   university: 1925,
   plaza: 1967,
+  streets: 2011,
   modern: 2026,
 };
 export const stageAt = (year) =>

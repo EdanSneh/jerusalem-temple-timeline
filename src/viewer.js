@@ -353,7 +353,10 @@ export async function buildViewer(stage) {
       model.visible =
         event.layers.includes(name) && !(cutaway && (name === 'lateMount' || name === 'cityFabric'));
     }
-    if (modern) plaza.visible = false;
+    if (modern) {
+      plaza.visible = false;
+      layers.modern.getObjectByName('modern-bridge').visible = activeYear >= 2012;
+    }
     // The calendar is finer than the original chapter presets.
     layers.burialCaves.visible = activeYear >= dates.burials;
     layers.hurva.visible = (activeYear >= 1864 && activeYear < 1948) || activeYear >= 2010;
@@ -369,6 +372,7 @@ export async function buildViewer(stage) {
     laterTempleMount.setShrineFinish(activeYear < 1545 ? 'medieval' : activeYear < 1964 ? 'ottoman' : 'gold');
     dateTags.clear();
     dateTags.add(stageName);
+    if (modern) dateTags.add('modern');
     for (const [layer, tag] of [
       ['burialCaves', 'burials'],
       ['cemetery', 'cemetery'],

@@ -197,6 +197,7 @@ export function buildModernWesternWall(builder, group, { face, angle }) {
   }
   flushParts();
   const walkway = new THREE.Group();
+  walkway.name = 'modern-bridge';
   walkway.userData.landmark = 'mughrabi-bridge';
   group.add(walkway);
   use(walkway);

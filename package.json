@@ -3,7 +3,7 @@
   "type": "module",
   "scripts": {
     "models": "node scripts/build-models.mjs",
-    "test": "node scripts/check-models.mjs && node scripts/check-calendar.mjs && node scripts/check-movement.mjs && node scripts/check-ground.mjs && node scripts/check-walker.mjs && node scripts/check-inspection.mjs"
+    "test": "node scripts/check-models.mjs && node scripts/check-calendar.mjs && node scripts/check-movement.mjs && node scripts/check-ground.mjs && node scripts/check-walker.mjs && node scripts/check-inspection.mjs && node scripts/check-streets.mjs"
   },
   "devDependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",
