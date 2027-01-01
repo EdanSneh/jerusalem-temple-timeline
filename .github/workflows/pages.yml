@@ -36,7 +36,7 @@ jobs:
           # Copy only static viewer files from the triggering commit. Do not execute repository code.
           gh api "repos/${GITHUB_REPOSITORY}/tarball/${SITE_REF}" > viewer.tar.gz
           python3 - <<'PY'
-          import tarfile
+          import json, os, re, tarfile
           from pathlib import Path, PurePosixPath
           from shutil import copyfileobj
 
@@ -60,6 +60,23 @@ jobs:
                   destination.parent.mkdir(parents=True, exist_ok=True)
                   with archive.extractfile(member) as source, destination.open("wb") as target:
                       copyfileobj(source, target)
+
+          # Give the entire module graph one revision, including relative imports.
+          root = Path("_site")
+          revision = "?v=" + os.environ["SITE_REF"]
+          modules = {"./" + str(p.relative_to(root)): "./" + str(p.relative_to(root)) + revision
+                     for p in (root / "src").rglob("*.js")}
+          for page in root.glob("*.html"):
+              text = page.read_text()
+              start = text.index('<script type="importmap">') + len('<script type="importmap">')
+              end = text.index("</script>", start)
+              imports = json.loads(text[start:end])["imports"]
+              imports = {key: modules.get(url, url) for key, url in imports.items()}
+              mapping = json.dumps({"imports": {**modules, **imports}}).replace("<", r"\u003c")
+              text = text[:start] + mapping + text[end:]
+              text = re.sub(r'((?:src|href)="\./src/[^"?]+\.(?:js|css))(?:\?[^"]*)?"',
+                            lambda m: m[1] + revision + '"', text)
+              page.write_text(text)
           PY
           test -s _site/index.html
       - name: Upload the site

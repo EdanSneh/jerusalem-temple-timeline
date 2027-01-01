@@ -10,13 +10,13 @@ function travel(keys, frames = 1, x = 0, z = 80) {
   camera.position.set(x, 60, z);
   orbit.update();
   const offset = camera.position.clone();
-  const held = new Set([...keys].map(key => 'Key' + key));
+  const held = new Set(Array.isArray(keys) ? keys : [...keys].map(key => 'Key' + key));
   for (let i = 0; i < frames; i++) moveCamera(orbit, held, 1 / frames);
   assert.ok(camera.position.clone().sub(orbit.target).distanceTo(offset) < 1e-8);
   return orbit.target.clone();
 }
-function check(actual, x, z) {
-  assert.ok(actual.distanceTo(new Vector3(x, 0, z)) < 1e-8);
+function check(actual, x, z, y = 0) {
+  assert.ok(actual.distanceTo(new Vector3(x, y, z)) < 1e-8);
 }
 check(travel('W'), 0, -66);
 check(travel('S'), 0, 66);
@@ -28,4 +28,10 @@ check(travel('WASD'), 0, 0);
 check(travel('W', 60, 0, 1000), 0, -360);
 check(travel('WD', 120), 66 / Math.SQRT2, -66 / Math.SQRT2);
 assert.ok(travel('W', 1, 0, 10).length() < travel('W').length());
-console.log('WASD direction, speed, diagonal travel and orbit framing passed');
+check(travel(['Space'], 60), 0, 0, 66);
+check(travel(['ShiftLeft']), 0, 0, -66);
+check(travel(['ShiftRight']), 0, 0, -66);
+check(travel(['ShiftLeft', 'ShiftRight']), 0, 0, -66);
+check(travel(['Space', 'ShiftRight']), 0, 0);
+check(travel(['KeyW', 'Space'], 60, 80, 0), -66 / Math.SQRT2, 0, 66 / Math.SQRT2);
+console.log('WASD, Space and Shift direction, speed, diagonal travel and orbit framing passed');

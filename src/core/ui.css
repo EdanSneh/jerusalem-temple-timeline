@@ -48,7 +48,7 @@ footer { grid-template-columns: minmax(0,1fr); }
 #find-site { margin-left:auto; min-width:0; max-width: 45%; padding:5px; border: 1px solid #f6e9c345; border-radius: 5px; background: #192f39; color: inherit; }
 #timeline-slider { min-width:0; }
 #timeline-stops { overflow-x:auto; flex:1; scrollbar-width:thin; scrollbar-color:#687973 transparent; }
-#timeline-stops button { flex:none; padding: 5px 8px; font-size:11px; white-space:nowrap; }
+#timeline-stops button { flex:none; max-width:100%; overflow:hidden; text-overflow:ellipsis; padding: 5px 8px; font-size:11px; white-space:nowrap; }
 #timeline-stops button[data-current] { color:#162a32; background:#efd39c; }
 #timeline-stops button::before { content:"▶ "; font-size:9px; }
 
@@ -65,6 +65,12 @@ footer { grid-template-columns: minmax(0,1fr); }
 #map-credit { position: fixed; right: 8px; bottom: 5px; color: #f8f0d8; background: #14262deb;
   border-radius: 3px; padding: 2px 5px; font-size: 10px; }
 #skip, #replay { flex: 0 0 120px; white-space: nowrap; }
+@media (max-width: 560px) {
+  #skip, #replay { flex-basis: 34px; font-size: 0; }
+  #skip::before { content: '⏭'; font-size: 15px; }
+  #replay::before { content: '↻'; font-size: 15px; }
+}
+#status button { display:block; margin:10px auto 0; }
 [hidden] { display: none !important; }
 footer small { color: #d8dfd8; background: #162a32eb; border-radius: 4px; padding: 4px 8px; text-align: center; }
 .touch-hint { display: none; }

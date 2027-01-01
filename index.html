@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jerusalem Through Time · Interactive Timeline</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23142c35'/%3E%3Cpath%20fill='%23efb944'%20d='M8%2015a8%208%200%200%201%207-8V4h2v3a8%208%200%200%201%207%208Z'/%3E%3Cpath%20fill='%23ffe5b3'%20d='M4%2027V14h3v6h3v-3h12v3h3v-6h3v13h-9v-4a3%203%200%200%200-6%200v4Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./src/core/ui.css">
 </head>
 <body>
@@ -35,7 +36,7 @@
       </aside>
     </div>
   </div>
-  <footer>
+  <footer hidden>
     <nav id="views" aria-label="Camera views"></nav>
     <section id="timeline" aria-label="Historical timeline">
       <div class="timeline-head">
@@ -58,7 +59,7 @@
         <button id="next-event" aria-label="Next event year">›</button>
       </div>
     </section>
-    <small><span class="mouse-hint">WASD to move · Drag to orbit · Scroll to zoom · Arrow keys to rotate</span><span class="touch-hint">Drag to orbit · Pinch to zoom</span></small>
+    <small><span class="mouse-hint">WASD to move · Space up · Shift down · Drag to orbit · Scroll to zoom · Arrow keys to rotate</span><span class="touch-hint">Drag to orbit · Pinch to zoom</span></small>
   </footer>
   <a id="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden>© OpenStreetMap contributors</a>
   <p id="status" role="status">Loading the reconstruction…</p>
@@ -209,11 +210,15 @@
   </dialog>
 
 <script type="importmap">
-{"imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
-  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
-}}
+{
+  "imports": {
+    "three": "./src/vendor/three.js",
+    "three/addons/controls/OrbitControls.js": "./src/vendor/three.js",
+    "three/addons/loaders/GLTFLoader.js": "./src/vendor/three.js",
+    "three/addons/utils/BufferGeometryUtils.js": "./src/vendor/three.js"
+  }
+}
 </script>
-<script type="module" src="./src/main.js"></script>
+<script type="module" src="./src/main.js?v=2"></script>
 </body>
 </html>

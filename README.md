@@ -32,15 +32,15 @@ Use the named views to look at a landmark or **Recenter** to restore the selecte
 
 Use **Under the platform** to see a schematic cutaway of the limestone ridge, retained fill, and southern vaulting. At the early twentieth-century stops, **Western Wall** shows the narrow prayer lane beside the Mughrabi Quarter. **Old City streets** shows its relation to the Jewish and Muslim quarter edges. The 1967 stop shows the later plaza in its place. Choose **2026** and **Western Wall** for the present plaza levels, stonework, prayer areas, and covered Mughrabi Bridge. **Dome of the Rock** gives a close view of its geometric tilework, marble facing, and ribbed dome.
 
-Hold **W** or **S** to move forward or backward across the map. **A** and **D** move sideways. Movement follows the direction you face and slows down as you zoom in. Use **Recenter** to return to the selected view.
+Hold **W** or **S** to move forward or backward across the map. **A** and **D** move sideways. Hold **Space** to rise or either **Shift** key to descend. Combine them with WASD to move diagonally. Movement follows the direction you face and slows down as you zoom in. Use **Recenter** to return to the selected view.
 
 Press **Tab** or click **Stats** to see frame rate, meshes in view, peak count, active meshes, draw calls, and triangles. Terrain tiles keep shared edges while reducing their triangle counts at a distance. Trees batch by grove and switch to fewer canopy clusters and polygons. Masonry, buildings, and cemetery terraces use simplified distant models. Counts reflect the active level of detail and include components such as paving stones and figures.
 
 ## Run and deploy
 
-Run `python3 -m http.server 8000` in the repository and open [localhost:8000](http://localhost:8000/) in a WebGL 2 browser. The browser fetches a pinned Three.js release from jsDelivr.
+Run `python3 -m http.server 8000` in the repository and open [localhost:8000](http://localhost:8000/) in a WebGL 2 browser. The map and gallery share a local Three.js bundle. Run `npm ci` and `sh scripts/vendor-three.sh` to regenerate it when the pinned dependency changes.
 
-The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one URL. Opening, reopening, or updating a pull request based on a branch in this repository requests a deployment of that commit. Pushing to `main` publishes the main-branch version to the same URL.
+The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one URL. Opening, reopening, or updating a pull request targeting `main` from a branch in this repository requests a deployment of that commit. Pushing to `main` publishes the main-branch version to the same URL.
 
 ## Project layout
 

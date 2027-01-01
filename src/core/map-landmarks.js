@@ -80,9 +80,16 @@ function batch(root) {
   return group;
 }
 
+async function loadIndex() {
+  const url = new URL('index.json', folder);
+  const response = await fetch(url, { cache: 'no-cache' });
+  if (!response.ok) throw new Error('Landmark catalogue unavailable (HTTP ' + response.status + ').');
+  return response.json();
+}
+
 export async function createMapLandmarks(scene, assets) {
   const stone = new THREE.MeshStandardMaterial({ color: 0xb9a787, map: assets ? null : masonryTexture() });
-  const { models } = assets ?? (await (await fetch(new URL('index.json', folder))).json());
+  const { models } = assets ?? (await loadIndex());
   const sites = calendar(models);
   const root = new THREE.Group();
   scene.add(root);
@@ -124,13 +131,13 @@ export async function createMapLandmarks(scene, assets) {
         })
         .catch((error) => {
           cache.delete(site.id);
-          throw error;
+          throw new Error('Could not load the model for ' + site.title + '.', { cause: error });
         });
       cache.set(site.id, asset);
     }
     return cache.get(site.id);
   }
-  async function prepare(year, cancelled, play) {
+  async function prepare(year, cancelled, play, progress) {
     const visible = sites.filter((s) => s.at(year) && !native(s.id, year));
     const next = new Map();
     const departures = [];
@@ -150,7 +157,9 @@ export async function createMapLandmarks(scene, assets) {
       while (cursor < visible.length && !cancelled()) {
         const site = visible[cursor++];
         const get = await load(site);
-        if (!cancelled()) next.set(site, get(site.at(year), year));
+        if (cancelled()) return;
+        next.set(site, get(site.at(year), year));
+        progress?.(next.size, visible.length);
       }
     }
     await Promise.all(Array.from({ length: 8 }, worker));
