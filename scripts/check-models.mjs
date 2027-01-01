@@ -71,7 +71,7 @@ for (const [id, model] of Object.entries(models)) {
     const parts = [];
     scene.traverse((o) => {
       if (!o.isMesh) return;
-      if (id === 'russian-ascension') {
+      if (scene.userData.reconstruction) {
         assert.ok(o.material.color && o.geometry.attributes.normal, id + ' missing surface');
       } else {
         assert.ok(o.material.map?.image?.width && o.geometry.attributes.uv, id + ' missing texture');

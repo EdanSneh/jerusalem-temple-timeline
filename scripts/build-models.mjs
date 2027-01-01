@@ -1,7 +1,7 @@
 // Freestanding architectural studies. Dimensions are compositional units, not surveys.
 import * as T from 'three';
 import { texture, surface } from './model-textures.mjs';
-import { russianCandleScene } from './russian-candle.mjs';
+import { nativeScenes } from './native-scenes.mjs';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { readFile, writeFile } from 'node:fs/promises';
 
@@ -666,7 +666,7 @@ for (const [id, model] of Object.entries(models)) {
   }
   if (model.distant) names.add(model.distant);
   const scenes = Array.from(names, (name) =>
-    id === 'russian-ascension' ? russianCandleScene(name) : study(id, model, name),
+    nativeScenes[id]?.(name) ?? study(id, model, name),
   );
   const bytes = await new GLTFExporter().parseAsync(scenes, { binary: true, trs: true });
   await writeFile(new URL(id + '.glb', dir), new Uint8Array(bytes));

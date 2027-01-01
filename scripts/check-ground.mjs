@@ -144,10 +144,10 @@ const context = {
 globalThis.document = { createElement: () => ({ getContext: () => context }) };
 const builder = createModelBuilder(),
   detail = createDetailLevels();
-const { russian, augusta, prepareRussian } = createAscension(builder, detail, {
+const { russian, augusta, prepareRussian, prepareAugusta } = createAscension(detail, {
   loadAsync: async url => loader.parseAsync((await readFile(new URL(url))).buffer, ''),
 });
-await Promise.all([prepareRussian(), prepareRussian()]);
+await Promise.all([prepareRussian(), prepareRussian(), prepareAugusta()]);
 assert.deepEqual(russian.children.map(model => model.name), ['representative', 'distant']);
 const { magdalene, basilica } = createGethsemane(builder, detail);
 const { dormition, hurva, setHurvaYear, scopus } = createCityLandmarks(builder);

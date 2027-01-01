@@ -1,0 +1,34 @@
+import { Group } from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { assetURL } from '../core/asset-url.js';
+
+const catalog = new URL('./catalog/', import.meta.url);
+
+export function createLandmark(id, title, position, detail, distance, height, loader = new GLTFLoader()) {
+  const group = new Group();
+  group.name = title;
+  let loading;
+  function prepare() {
+    if (loading) return loading;
+    loading = loader.loadAsync(assetURL(id + '.glb', catalog))
+      .then(({ scenes }) => {
+        const variants = ['representative', 'distant'].map(name => {
+          const model = scenes.find(scene => scene.name === name);
+          if (!model) throw new Error('Missing ' + id + ' scene: ' + name);
+          model.position.set(...position);
+          model.traverse(mesh => {
+            if (mesh.isMesh) mesh.castShadow = mesh.receiveShadow = true;
+          });
+          return model;
+        });
+        const [x, y, z] = position;
+        detail.add(group, [x, y + height, z], [[distance, variants[0]], [Infinity, variants[1]]]);
+      })
+      .catch(error => {
+        loading = undefined;
+        throw error;
+      });
+    return loading;
+  }
+  return { group, prepare };
+}

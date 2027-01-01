@@ -1,11 +1,12 @@
 import { Scene } from 'three';
 import { createModelBuilder } from '../src/core/modeling.js';
-import { createTowerParts, russianPad } from '../src/models/ascension-towers.js';
+import { createTowerParts } from './tower-parts.mjs';
+import { russianPad } from '../src/models/ascension-towers.js';
 
 export function russianCandleScene(phase) {
   const scene = new Scene();
   scene.name = phase;
-  scene.userData = { landmark: 'russian-ascension' };
+  scene.userData = { landmark: 'russian-ascension', reconstruction: true };
   const builder = createModelBuilder();
   const { use, box, part, cylinder, flushParts, material, limestone, marble, ashlar, recess, bronze } = builder;
   const { cap, inset, dome, apse, cross, windowOnTower } = createTowerParts(builder);
