@@ -1,10 +1,16 @@
 import * as THREE from 'three';
 import { createWesternWall, createPrayerCourts } from '../models/western-wall.js';
+import { hurvaView } from '../models/hurva.js';
+import { approach } from '../models/old-city-sites.js';
 import { cityHeight } from '../models/site-plan.js';
 import { buildModernWesternWall } from '../models/western-wall-2026.js';
 
 const scopusY = cityHeight(980, -1563);
 export const modernViews = {
+  hurvaPlaza: hurvaView,
+  damascus: { title: 'Damascus Gate', ...approach('damascus-gate') },
+  sepulchre: { title: 'Holy Sepulchre', ...approach('holy-sepulchre') },
+  misgav: { title: 'Misgav Ladakh', position: [-295.1, 11.53, 211.9], focus: [-268, 3.5, 204.6], fov: 62 },
   aerial2026: { title: 'Old City aerial', position: [-292, 757, 1320], focus: [-281, -9, -105], fov: 47 },
   wall2026: { title: 'Western Wall', position: [-221, 22, 174], focus: [-169, -10, 119], fov: 56 },
   sanctuary2026: { title: 'Temple Mount', position: [526, 350, 522], focus: [-4, 1, -15], fov: 37 },
@@ -20,7 +26,7 @@ export const modernLabels = [
   ['Al-Aqsa Mosque', [-28, 24, 177], 'modern', ['aerial2026', 'sanctuary2026'], 'al-aqsa'],
   ['Tower of David', [-808, 49, 193], 'modern', ['aerial2026'], 'tower-of-david'],
   ['Hurva Synagogue', [-431, cityHeight(-431, 265) + 34, 265], 'hurva', ['aerial2026', 'quarters'], 'hurva'],
-  ['Church of the Holy Sepulchre', [-580, 58, -63], 'modern', ['aerial2026'], 'holy-sepulchre'],
+  ['Church of the Holy Sepulchre', [-595, 72, -79], 'modern', ['aerial2026'], 'holy-sepulchre'],
   ['Mount of Olives Jewish cemetery', [506, cityHeight(506, 144) + 10, 144], 'modern', ['aerial2026', 'cemetery'], 'olives-cemetery'],
   ['Mount Scopus campus', [980, scopusY + 38, -1563], 'modern', ['scopus2026'], 'hebrew-university'],
 ];

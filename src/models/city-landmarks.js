@@ -1,3 +1,4 @@
+import { rebuiltHurva } from './hurva.js';
 import { bench } from './ground.js';
 import * as THREE from 'three';
 import { ashlarTexture } from '../core/stone-textures.js';
@@ -45,7 +46,15 @@ export function createCityLandmarks(builder) {
   cross(-581, sepulchreY + 34.9, -65, 2.1);
   cross(-545, sepulchreY + 24.4, -72, 1.5);
   flushParts();
-  use(hurva);
+  const original = new THREE.Group();
+  const rebuilt = rebuiltHurva(builder);
+  hurva.add(original, rebuilt);
+  function setHurvaYear(year) {
+    original.visible = year < 2010;
+    rebuilt.visible = !original.visible;
+  }
+  setHurvaYear(2010);
+  use(original);
   const hurvaPad = bench(-431, 265, 27.7, 22.6);
   const hurvaY = hurvaPad.top;
   box(ashlar, -431, hurvaPad.center, 265, 27.7, hurvaPad.height, 22.6);
@@ -132,5 +141,5 @@ export function createCityLandmarks(builder) {
   box(brightStone, campusX, campusY + 33.1, campusZ, 0.2, 1.5, 0.2);
 
   flushParts();
-  return { landmarks, hurva, dormition, scopus };
+  return { landmarks, hurva, setHurvaYear, dormition, scopus };
 }

@@ -153,7 +153,7 @@ export async function buildViewer(stage) {
   const oldCity = createOldCity(builder, detail);
   const laterTempleMount = createLaterTempleMount(builder);
   const plaza = createPrayerCourts(builder);
-  const { landmarks, hurva, dormition, scopus } = createCityLandmarks(builder);
+  const { landmarks, hurva, setHurvaYear, dormition, scopus } = createCityLandmarks(builder);
   const section = createFoundationSection(builder);
   const { burialCaves, cemetery } = createCemetery(builder, detail);
   const { russian, augusta } = createAscension(builder, detail);
@@ -354,9 +354,13 @@ export async function buildViewer(stage) {
       model.visible =
         event.layers.includes(name) && !(cutaway && (name === 'lateMount' || name === 'cityFabric'));
     }
-    if (modern) plaza.visible = false;
+    if (modern) {
+      plaza.visible = false;
+      layers.modern.getObjectByName('modern-bridge').visible = activeYear >= 2012;
+    }
     // The calendar is finer than the original chapter presets.
     layers.burialCaves.visible = activeYear >= dates.burials;
+    setHurvaYear(activeYear);
     layers.hurva.visible = (activeYear >= 1864 && activeYear < 1948) || activeYear >= 2010;
     layers.dormition.visible = activeYear >= 1910;
     layers.augusta.visible = activeYear >= 1910 && (activeYear < 1967 || activeYear >= 1988);
@@ -370,6 +374,7 @@ export async function buildViewer(stage) {
     laterTempleMount.setShrineFinish(activeYear < 1545 ? 'medieval' : activeYear < 1964 ? 'ottoman' : 'gold');
     dateTags.clear();
     dateTags.add(stageName);
+    if (modern) dateTags.add('modern');
     for (const [layer, tag] of [
       ['burialCaves', 'burials'],
       ['cemetery', 'cemetery'],
