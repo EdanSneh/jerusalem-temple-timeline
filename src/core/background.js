@@ -72,7 +72,20 @@ function elevation(x, z) {
 }
 export const terrain = { width: 5400, depth: 5300, columns: 235, rows: 232 };
 
-export function terrainHeight(x, z) {
+export const jerichoCircle = { x: 435, z: 423 };
+const gradeRadius = 115;
+function gradeJericho(x, y, z) {
+  const dx = x - jerichoCircle.x, dz = z - jerichoCircle.z;
+  const blend = 1 - THREE.MathUtils.smoothstep(Math.hypot(dx, dz), 38, gradeRadius);
+  // A gently sloping junction cut into the schematic Mount of Olives hillside.
+  return THREE.MathUtils.lerp(y, -4.15 + dx * 0.067 - dz * 0.025, blend);
+}
+
+export function modernTerrainHeight(x, z) {
+  return terrainHeight(x, z, gradeJericho);
+}
+
+export function terrainHeight(x, z, grade = (_, y) => y) {
   const dx = terrain.width / terrain.columns;
   const dz = terrain.depth / terrain.rows;
   const column = (x + terrain.width / 2) / dx;
@@ -81,10 +94,11 @@ export function terrainHeight(x, z) {
   const v = row - Math.floor(row);
   const west = x - u * dx;
   const north = z - v * dz;
-  const ne = elevation(west + dx, north);
-  const sw = elevation(west, north + dz);
-  if (u + v <= 1) return elevation(west, north) * (1 - u - v) + ne * u + sw * v;
-  return elevation(west + dx, north + dz) * (u + v - 1) + ne * (1 - v) + sw * (1 - u);
+  const sample = (px, pz) => grade(px, elevation(px, pz), pz);
+  const ne = sample(west + dx, north);
+  const sw = sample(west, north + dz);
+  if (u + v <= 1) return sample(west, north) * (1 - u - v) + ne * u + sw * v;
+  return sample(west + dx, north + dz) * (u + v - 1) + ne * (1 - v) + sw * (1 - u);
 }
 
 export function addLandscape(scene, builder, detail, clearings) {
@@ -114,7 +128,9 @@ export function addLandscape(scene, builder, detail, clearings) {
   }
   groundGeometry.setAttribute('color', new THREE.BufferAttribute(groundColors, 3));
   groundGeometry.computeVertexNormals();
-  addTerrainTiles(landscape, groundGeometry, terrain.columns, terrain.rows, detail);
+  const setTerrainGrade = addTerrainTiles(landscape, groundGeometry, terrain.columns, terrain.rows, detail, {
+    ...jerichoCircle, radius: gradeRadius, height: gradeJericho,
+  });
   groundGeometry.dispose();
   use(landscape);
 
@@ -230,4 +246,31 @@ export function addLandscape(scene, builder, detail, clearings) {
       size, size * 0.49, size * 0.94, random() * 6, 0.71 + random() * 0.28);
   }
   flushParts();
+
+  // Keep existing rocks and vegetation seated when the modern road cut is visible.
+  const scenery = [];
+  const matrix = new THREE.Matrix4();
+  landscape.traverse(node => {
+    if (!node.isInstancedMesh) return;
+    for (let i = 0; i < node.count; i++) {
+      node.getMatrixAt(i, matrix);
+      const [x, y, z] = matrix.elements.slice(12, 15);
+      if (Math.hypot(x - jerichoCircle.x, z - jerichoCircle.z) > gradeRadius + 34) continue;
+      const offset = modernTerrainHeight(x, z) - terrainHeight(x, z);
+      if (Math.abs(offset) > 0.001) scenery.push({ node, i, y, offset });
+    }
+  });
+  let modern = false;
+  return enabled => {
+    if (modern === enabled) return;
+    modern = enabled;
+    setTerrainGrade(modern);
+    for (const { node, i, y, offset } of scenery) {
+      node.getMatrixAt(i, matrix);
+      matrix.elements[13] = y + (modern ? offset : 0);
+      node.setMatrixAt(i, matrix);
+      node.instanceMatrix.needsUpdate = true;
+      node.boundingBox = node.boundingSphere = null;
+    }
+  };
 }

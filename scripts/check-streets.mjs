@@ -1,9 +1,10 @@
 import { createWalker } from '../src/core/walker.js';
 import assert from 'node:assert/strict';
-import { Raycaster, Vector3 } from 'three';
+import { LinearMipmapLinearFilter, Raycaster, Vector3 } from 'three';
 import { createCityscape } from '../src/models/cityscape.js';
 import { rebuiltHurva } from '../src/models/hurva.js';
 import { gates } from '../src/models/old-city-sites.js';
+import { modernTerrainHeight, terrainHeight } from '../src/core/background.js';
 import { cityHeight } from '../src/models/site-plan.js';
 import { streets } from '../src/models/street-signs.js';
 import { createDetailLevels } from '../src/core/detail.js';
@@ -41,9 +42,43 @@ for (const year of [2010, 2011, 2018, 2025, 2026, 1917, 2026]) {
   group.traverseVisible((o) => names.push(o.name));
   for (const [, , name, anchors] of streets)
     assert.equal(names.filter((n) => n === name).length, year >= 2011 ? anchors.length : 0, name);
+  assert.equal(names.includes('Modern carriageways and paving'), year >= 2011);
   for (const id of [...Object.keys(gates), 'holy-sepulchre', 'al-kas'])
     assert.equal(names.includes(id), year >= 2011, id);
 }
+const streetscape = group.getObjectByName('Modern carriageways and paving');
+const streetTops = streetscape.children.filter(mesh => mesh.name !== 'curb');
+const down = new Vector3(0, -1, 0);
+function pavingAt(x, z, expected) {
+  const hits = new Raycaster(new Vector3(x, 200, z), down).intersectObjects(streetTops);
+  assert.equal(hits.length, expected === null ? 0 : 1, `Paving layers at ${x}, ${z}`);
+  if (!hits.length) return;
+  if (expected) assert.equal(hits[0].object.name, expected, `Surface at ${x}, ${z}`);
+  assert.ok(hits[0].point.y > modernTerrainHeight(x, z), 'Paving has clearance over the terrain');
+  return hits[0].point.y;
+}
+pavingAt(-594.01, -471.19); // Previously two almost coplanar path triangles.
+pavingAt(-535.01, -479); // Route and plaza used to cross one another here.
+pavingAt(-550, -461, 'court');
+pavingAt(-739.2, 112.9, 'setts');
+pavingAt(-591, -465.4, 'paint');
+pavingAt(-162.7, 320.9, 'asphalt');
+pavingAt(-56, -33, null); // Temple Mount deck owns this surface.
+pavingAt(-240, 155, null); // Upper Western Wall court owns this surface.
+
+for (const [center, lane] of [
+  [[-611.2, -464.31], [[-620.3, -464.25], [-610.9, -475.4], [-599.3, -464.5], [-610.4, -452]]],
+  [[435, 423], [[445, 422.6], [435, 433.2], [424.42, 424.1], [435, 413.1]]],
+]) {
+  pavingAt(...center, 'island');
+  for (const point of lane) pavingAt(...point, 'asphalt');
+}
+const west = pavingAt(424.42, 424.1, 'asphalt');
+const east = pavingAt(445, 422.6, 'asphalt');
+assert.ok(Math.abs(east - west) < 2, 'Jericho circulating lane follows the graded junction');
+assert.ok(Math.abs(terrainHeight(445, 422.6) - terrainHeight(424.42, 424.1)) > 15, 'Earlier hillside remains steep');
+assert.equal(streetscape.getObjectByName('setts').material.map.minFilter, LinearMipmapLinearFilter);
+assert.ok(streetscape.getObjectByName('setts').material.map.anisotropy >= 8);
 const walker = createWalker(group);
 const meshes = [];
 group.traverseVisible((o) => {
@@ -86,4 +121,4 @@ for (let i = 0; i < 70; i++) eye = walker.step(new Set(['KeyW']), Math.PI / 2 + 
 const landing = synagogue.worldToLocal(eye);
 assert.ok(landing.x < 13.3 && landing.y > 1.7 && landing.y < 2, 'Hurva terrace stair ascent');
 walker.free();
-console.log('2011–2026 gate clearances, mapped signs and historical visibility passed');
+console.log('2011–2026 roads, paving seams, roundabouts, gate crossings, mapped signs and visibility passed');

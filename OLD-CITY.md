@@ -51,10 +51,30 @@ The 19 signs use raised limestone frames and three rows of glazed tile. Hebrew a
 | [Via Dolorosa](https://www.openstreetmap.org/way/44830379) | 3 | On the eastern approach and along the stepped western section. |
 | [Lions’ Gate Street](https://www.openstreetmap.org/way/744664057) | 2 | Along the eastern route toward Via Dolorosa. |
 
+## Roads and traffic circles
+
+Choose **Elia Kahvedjian Square** or **Jericho Road circle** for a close aerial view. Both are part of the same streetscape from 2011 through 2026.
+
+| Location | Reference used in the model |
+| --- | --- |
+| Elia Kahvedjian Square, Sultan Suleiman Street | November 2011 Street View shows asphalt curving around a raised stone island, pale sidewalks and a zebra crossing near the entrance. The model follows the mapped ring and island, with split approaches and crossings. [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.781964,35.229531&heading=245) · [OSM circle](https://www.openstreetmap.org/way/106154657) · [OSM island](https://www.openstreetmap.org/way/615432475) · [OSM crossing](https://www.openstreetmap.org/way/615432483) |
+| Jericho Road, Ras al-Amud | November 2011 Street View shows a raised, stone-paved central island, dark asphalt, and a pale curb and sidewalk. The model uses the mapped approaches and a smoothed profile through the junction. The island outline is estimated from the ring centerline. [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.774035,35.240467&heading=173) · [OSM circle](https://www.openstreetmap.org/way/237338382) |
+| Jaffa Gate and Omar Ibn El-Khattab Square | September 2011 Street View shows a broad stone-sett roadway that meets the pedestrian paving. The square and the Armenian Patriarchate Street approach use joined stone paving. [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.77669,35.22825&heading=95) · [OSM square](https://www.openstreetmap.org/way/1544960780) · [OSM approach](https://www.openstreetmap.org/way/265414845) |
+| Damascus Gate and Holy Sepulchre | The gate’s stepped forecourt and the church lanes use mapped pedestrian areas and continuous paving across path joins. September 2011 Street View shows narrow stone-paved market lanes near the church. [Damascus plaza photograph](https://commons.wikimedia.org/wiki/File:Damascus_Gate_plaza_Jerusalem_view_from_Old_City_Walls.jpg) · [Holy Sepulchre Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.77748,35.22969&heading=345) · [OSM Damascus plaza](https://www.openstreetmap.org/way/217547413) |
+| Dung Gate and Ma’ale HaShalom | The road outside the southern gate connects to the gate passage and the interior road. The model uses the mapped approaches, retaining walls and sidewalks. The selected gate panorama was unavailable, so the ground-level reference was a photograph. [Dung Gate photograph](https://commons.wikimedia.org/wiki/File:Jerusalem_Dung_Gate_(2121760696).jpg) · [OSM Ma’ale HaShalom](https://www.openstreetmap.org/way/23255026) · [OSM Batei Mahase](https://www.openstreetmap.org/way/290693162) |
+
+The road mesh uses disjoint footprints for asphalt, markings, setts, sidewalks and plazas. Its triangles follow the terrain and city grade, and distinct raised faces form the curbs. The Western Wall courts and Temple Mount deck supply their own paving. Width and lane tags guide the model where available. Heights, curb profiles, some widths and markings, and the short approach grades are estimates. The modern Jericho Road grade is an interpretation of the street-level reference.
+
+To rebuild the road data, install Shapely 2.1 and save the [Old City XML](https://api.openstreetmap.org/api/0.6/map?bbox=35.2259,31.7724,35.2411,31.7841) and [Mount Scopus XML](https://api.openstreetmap.org/api/0.6/map?bbox=35.2430,31.7900,35.2493,31.7955).
+
+```sh
+python3 scripts/import-modern-map.py --roads old-city.osm mount-scopus.osm src/data/modern-road-surfaces.js
+```
+
 ## Evidence and limits
 
 The shared streetscape combines [September 2011 Street View near the Holy Sepulchre](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.77748,35.22969&heading=345), the supplied plaque photo, [Jaffa Gate](https://commons.wikimedia.org/wiki/File:Jaffa_Gate_Jerusalem.jpg), [Lions’ Gate](https://commons.wikimedia.org/wiki/File:LionsGate_Jerusalem.JPG) and [church](https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_(cropped).jpg) photographs, and a later OpenStreetMap snapshot. Google imagery is reference only. The project does not embed or request it.
 
 One layout serves 2011–2026. The projection, terrain, stair rises, railing patterns, building heights and passage bends are approximate. The models depict exteriors. The sealed Golden Gate and the individual entrances to the Temple Mount retain their prior models.
 
-The [supplemental court geometry](src/data/old-city-courts.js) and wall anchors derive from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). To refresh the courts, save the [Old City XML extract](https://api.openstreetmap.org/api/0.6/map?bbox=35.225,31.771,35.238,31.784) and run `python3 scripts/import-modern-map.py --courts old-city.osm src/data/old-city-courts.js`. Check the way IDs and sign anchors when updating the underlying map.
+The [road and court geometry](src/data/modern-road-surfaces.js) and [retaining wall anchors](src/data/old-city-courts.js) derive from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). To refresh the retaining walls, save the [Old City XML extract](https://api.openstreetmap.org/api/0.6/map?bbox=35.225,31.771,35.238,31.784) and run `python3 scripts/import-modern-map.py --courts old-city.osm src/data/old-city-courts.js`. Check the way IDs and sign anchors when updating the underlying map.

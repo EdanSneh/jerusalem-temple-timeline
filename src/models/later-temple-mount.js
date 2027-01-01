@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { shrineTerrace } from '../data/jerusalem-2026.js';
-import { ashlarTexture, pavedSurface, pavingTexture } from '../core/stone-textures.js';
+import { ashlarTexture, pavedSlab, pavingTexture } from '../core/stone-textures.js';
 import { pointsFrom, qibliSite } from './site-plan.js';
 import { createRockShrine } from './rock-shrine.js';
 
@@ -31,8 +31,7 @@ export function createLaterTempleMount(builder) {
   const window = new THREE.ShapeGeometry(arch, 12);
   const pavers = pavingTexture();
   const sanctuary = pointsFrom(shrineTerrace);
-  slab(sanctuary, 3.1, 3.08, paving);
-  pavedSurface(group, sanctuary, 3.111, 0xd6cbb6, pavers, 7.4);
+  pavedSlab(builder, sanctuary, 3.111, 3.091, paving, 0xd6cbb6, pavers, 7.4);
   function octagon(x, z, radius) {
     return Array.from({ length: 8 }, (_, i) => {
       const a = (i + 0.5) * Math.PI / 4;

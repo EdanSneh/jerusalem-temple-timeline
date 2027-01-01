@@ -92,13 +92,28 @@ export function createModelBuilder() {
     batches.clear();
   }
 
-  function slab(outline, top, depth, surface) {
+  function slab(outline, top, depth, surface, finish) {
     const shape = new THREE.Shape();
     outline.forEach(([x, z], index) => shape[index ? 'lineTo' : 'moveTo'](x, -z));
     shape.closePath();
     const geometry = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
     geometry.rotateX(-Math.PI / 2);
-    const mesh = new THREE.Mesh(geometry, surface);
+    if (finish) {
+      const { position, normal, uv } = geometry.attributes;
+      // ExtrudeGeometry groups both lids together. Assign the upward faces
+      // their paving material directly, with world-space texture scale.
+      geometry.clearGroups();
+      for (let i = 0; i < position.count; i += 3) {
+        const materialIndex = normal.getY(i) > 0.99 ? 1 : 0;
+        const segment = geometry.groups.at(-1);
+        if (segment?.materialIndex === materialIndex) segment.count += 3;
+        else geometry.addGroup(i, 3, materialIndex);
+        if (materialIndex) {
+          for (let j = i; j < i + 3; j++) uv.setXY(j, position.getX(j) / finish.spacing, position.getZ(j) / finish.spacing);
+        }
+      }
+    }
+    const mesh = new THREE.Mesh(geometry, finish ? [surface, finish.top] : surface);
     mesh.position.y = top - depth;
     mesh.castShadow = true;
     mesh.receiveShadow = true;

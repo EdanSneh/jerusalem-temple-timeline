@@ -142,7 +142,7 @@ export async function buildViewer(stage) {
   herodianFrame.add(temple.group, destruction.group, temple.enclosures, destruction.romans.group);
   scene.add(platform, herodianFrame, dome.group, effects.group);
   const map = await createMapLandmarks(scene);
-  addLandscape(scene, builder, detail, [
+  const setModernTerrain = addLandscape(scene, builder, detail, [
     cemeterySite,
     ...churchClearings,
     ...ascensionClearings,
@@ -345,6 +345,7 @@ export async function buildViewer(stage) {
     const cutaway = !transition && activeView === 'foundations' && event.views.includes('foundations');
     const modern = event.layers.includes('modern');
     setModernCity?.(modern);
+    setModernTerrain(modern);
     westernWall.wall.visible = !modern;
     platform.visible = activeYear >= -20 && !cutaway;
     map.root.visible = !cutaway;

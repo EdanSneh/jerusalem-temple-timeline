@@ -73,14 +73,14 @@ function overlaps(r, polygon) {
   });
 }
 
-export function grade(rect, year) {
+export function grade(rect, year, terrainAt = terrainHeight) {
   let low = Infinity,
     high = -Infinity;
   const visit = (y) => {
     low = Math.min(low, y);
     high = Math.max(high, y);
   };
-  sampleGrid(rect, terrain, terrainHeight, visit);
+  sampleGrid(rect, terrain, terrainAt, visit);
   if (year >= 1886) sampleGrid(rect, cityGrid, substrateHeight, visit);
   if (rect.maxX < -300 || rect.minX > 180 || rect.minZ > 250 || rect.maxZ < -300) return { low, high };
   if (year >= -20 && overlaps(rect, templeMountOutline)) visit(templeMountDeckY);

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-function texture(draw, repeat = true) {
+function texture(draw, repeat = true, { grain = 23, anisotropy = 4 } = {}) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 256;
   const context = canvas.getContext('2d');
@@ -9,13 +9,13 @@ function texture(draw, repeat = true) {
   let seed = 971;
   for (let i = 0; i < pixels.data.length; i += 4) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    const noise = (seed / 4294967296 - 0.5) * 23;
+    const noise = (seed / 4294967296 - 0.5) * grain;
     for (let channel = 0; channel < 3; channel++) pixels.data[i + channel] += noise;
   }
   context.putImageData(pixels, 0, 0);
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = 4;
+  map.anisotropy = anisotropy;
   if (repeat) map.wrapS = map.wrapT = THREE.RepeatWrapping;
   return map;
 }
@@ -60,37 +60,35 @@ export function ashlarTexture() {
   }, false);
 }
 
-export function pavingTexture() {
+export function pavingTexture({ ground = false } = {}) {
   return texture(context => {
-    context.fillStyle = '#b7b1a6';
+    context.fillStyle = ground ? '#c5bdb0' : '#b7b1a6';
     context.fillRect(0, 0, 256, 256);
     for (let row = 0; row < 4; row++) {
       const y = row * 64;
       for (let column = -1; column < 4; column++) {
         const x = column * 85.33 + row % 2 * 42.665;
         const tint = 221 + (row * 7 + (column + 4) % 3 * 13) % 28;
-        context.fillStyle = `rgb(${tint} ${tint - 2} ${tint - 7})`;
+        const stone = ground ? 224 + (tint - 221) * 0.52 : tint;
+        context.fillStyle = `rgb(${stone} ${stone - 2} ${stone - 7})`;
         context.fillRect(x + 0.9, y + 0.85, 83.6, 62.28);
-        context.fillStyle = '#f2ede2';
+        context.fillStyle = ground ? '#e7e1d6' : '#f2ede2';
         context.fillRect(x + 1.1, y + 1.0, 82.6, 1.1);
       }
     }
-  });
+  }, true, { grain: ground ? 12 : 23, anisotropy: 12 });
 }
 
-export function pavedSurface(group, outline, height, color, map, spacing) {
-  const shape = new THREE.Shape();
-  outline.forEach(([x, z], i) => shape[i ? 'lineTo' : 'moveTo'](x, -z));
-  shape.closePath();
-  const geometry = new THREE.ShapeGeometry(shape);
-  geometry.rotateX(-Math.PI / 2);
-  const position = geometry.attributes.position;
-  const uv = geometry.attributes.uv;
-  for (let i = 0; i < position.count; i++) uv.setXY(i, position.getX(i) / spacing, position.getZ(i) / spacing);
-  const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color, map, roughness: 0.95 }));
-  mesh.position.y = height;
-  mesh.receiveShadow = true;
-  group.add(mesh);
+export function asphaltTexture() {
+  return texture(context => {
+    context.fillStyle = '#e6e4df';
+    context.fillRect(0, 0, 256, 256);
+  }, true, { grain: 26, anisotropy: 12 });
+}
+
+export function pavedSlab(builder, outline, height, depth, sides, color, map, spacing) {
+  const top = new THREE.MeshStandardMaterial({ color, map, roughness: 0.95 });
+  builder.slab(outline, height, depth, sides, { top, spacing });
 }
 
 export function shrineTileTexture(ottoman) {

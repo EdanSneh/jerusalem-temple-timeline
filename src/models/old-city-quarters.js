@@ -1,14 +1,14 @@
 import { bench } from './ground.js';
 import * as THREE from 'three';
 import { terrainHeight } from '../core/background.js';
-import { masonryTexture, pavedSurface, pavingTexture } from '../core/stone-textures.js';
+import { masonryTexture, pavedSlab, pavingTexture } from '../core/stone-textures.js';
 import { prayerY, westernFace } from './western-wall.js';
 
 const [northFace, southFace] = westernFace;
 const wallX = z => northFace[0] + (z - northFace[1]) * (southFace[0] - northFace[0]) / (southFace[1] - northFace[1]);
 
 export function createOldCity(builder, detail) {
-  const { use, box, boxBetween, slab, solid, part, material, flushParts, random,
+  const { use, box, boxBetween, solid, part, material, flushParts, random,
     limestone, joints, retainingStone, brightStone, ashlar, recess, roof } = builder;
   const group = new THREE.Group();
   const lane = new THREE.Group();
@@ -22,8 +22,7 @@ export function createOldCity(builder, detail) {
   coursedStone.map = masonryTexture();
   use(lane);
   const laneOutline = [[wallX(93) - 5.65, 93], [wallX(93), 93], [wallX(121), 121], [wallX(121) - 5.28, 121]];
-  slab(laneOutline, prayerY - 0.03, 9.2, joints);
-  pavedSurface(lane, laneOutline, prayerY, 0xcbbda5, pavingTexture(), 4.3);
+  pavedSlab(builder, laneOutline, prayerY, 9.23, joints, 0xcbbda5, pavingTexture(), 4.3);
   flushParts();
 
   function mughrabiRow(centerX, centerZ) {
