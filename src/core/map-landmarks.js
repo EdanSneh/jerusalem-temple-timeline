@@ -1,9 +1,12 @@
+import { assetURL } from './asset-url.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { grade, footprint } from '../models/ground.js';
 import { masonryTexture } from './stone-textures.js';
 import { fitStudy } from './foundations.js';
+import { hurvaView } from '../models/hurva.js';
+import { gates, approach } from '../models/old-city-sites.js';
 import { calendar } from './calendar.js';
 
 const folder = new URL('../models/catalog/', import.meta.url);
@@ -15,6 +18,7 @@ const labels = {
   'all-nations': 'Church of All Nations',
   'mary-magdalene': 'St. Mary Magdalene',
   'tower-of-david': 'Tower of David',
+  'al-kas': 'Al-Kas Fountain',
   'holy-sepulchre': 'Church of the Holy Sepulchre',
   'jaffa-clock': 'Jaffa Gate clock tower',
   'russian-ascension': 'Russian Candle',
@@ -39,7 +43,9 @@ function native(id, year) {
   if (id === 'hurva') return (year >= 1864 && year < 1948) || year >= 2010;
   if (id === 'dormition') return year >= 1910;
   if (id === 'city-walls') return year >= 1886;
-  if (['mughrabi-bridge', 'scopus-water-tower'].includes(id)) return year === 2026;
+  if (year >= 2011 && (Object.hasOwn(gates, id) || id === 'holy-sepulchre' || id === 'al-kas')) return true;
+  if (id === 'mughrabi-bridge') return year >= 2012;
+  if (id === 'scopus-water-tower') return year === 2026;
   return false;
 }
 
@@ -81,7 +87,7 @@ function batch(root) {
 }
 
 async function loadIndex() {
-  const url = new URL('index.json', folder);
+  const url = assetURL('index.json', folder);
   const response = await fetch(url, { cache: 'no-cache' });
   if (!response.ok) throw new Error('Landmark catalogue unavailable (HTTP ' + response.status + ').');
   return response.json();
@@ -97,7 +103,7 @@ export async function createMapLandmarks(scene, assets) {
   const mounted = new Map();
   function load(site) {
     if (!cache.has(site.id)) {
-      const asset = (assets ? assets.load(site.id) : loader.loadAsync(new URL(site.id + '.glb', folder).href))
+      const asset = (assets ? assets.load(site.id) : loader.loadAsync(assetURL(site.id + '.glb', folder)))
         .then((file) => {
           const size = new THREE.Box3().setFromObject(file.scene).getSize(new THREE.Vector3());
           const scale = site.span / Math.max(size.x, size.z);
@@ -123,7 +129,7 @@ export async function createMapLandmarks(scene, assets) {
               );
               const group = batch(model);
               group.name = site.id;
-              group.userData = { ...info, name };
+              group.userData = { ...info, name, landmark: site.id };
               variants.set(key, group);
             }
             return variants.get(key);
@@ -189,6 +195,9 @@ export async function createMapLandmarks(scene, assets) {
     };
   }
   function view(site, year) {
+    if (year >= 2010 && site.id === 'hurva') return hurvaView;
+    const entrance = year >= 2011 && approach(site.id);
+    if (entrance) return { title: title(site.id), ...entrance };
     const { x, z, span } = site;
     const h = mounted.get(site)?.userData.height ?? (site.id === 'jaffa-clock' ? 24 : span * 0.6);
     const distance = Math.max(span, h, 15) * 2.35;
@@ -199,14 +208,14 @@ export async function createMapLandmarks(scene, assets) {
     if (['jaffa-clock', 'jaffa-gate'].includes(site.id))
       return { title: title(site.id), position: [x - 36, y + 30, z - 44], focus: [x, y, z], fov: 39 };
     const side = ['orson-hyde', 'givati', 'tomb-of-mary'].includes(site.id) ? -1 : 1;
-    const approach = site.id === 'acra' ? -distance : distance;
+    const offsetZ = site.id === 'acra' ? -distance : distance;
     return {
       title: title(site.id),
-      position: [x + side * distance * 0.55, y + distance * 0.72, z + approach],
+      position: [x + side * distance * 0.55, y + distance * 0.72, z + offsetZ],
       focus: [x, y, z],
       fov: 40,
     };
   }
   for (const site of sites) site.title = title(site.id);
-  return { root, sites, prepare, view };
+  return { root, sites, models, prepare, view };
 }

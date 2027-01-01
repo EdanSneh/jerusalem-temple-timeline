@@ -8,6 +8,6 @@ export const cemeteryViews = {
   cemetery: { title: 'Jewish cemetery', position: [285, ground + 71, 230], focus: [x, ground, z], fov: 40 },
 };
 export const cemeteryLabels = [
-  ['Rock-cut burial caves', [466, terrainHeight(466, 145) + 4, 145], 'burials', ['tombs']],
-  ['Mount of Olives Jewish cemetery', [506, ground + 10, 144], 'cemetery', ['cemetery']],
+  ['Rock-cut burial caves', [466, terrainHeight(466, 145) + 4, 145], 'burials', ['tombs'], 'olives-cemetery'],
+  ['Mount of Olives Jewish cemetery', [506, ground + 10, 144], 'cemetery', ['cemetery'], 'olives-cemetery'],
 ];

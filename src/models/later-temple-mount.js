@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { shrineTerrace } from '../data/jerusalem-2026.js';
-import { ashlarTexture, pavedSurface, pavingTexture } from '../core/stone-textures.js';
+import { ashlarTexture, pavedSlab, pavingTexture } from '../core/stone-textures.js';
 import { pointsFrom, qibliSite } from './site-plan.js';
 import { createRockShrine } from './rock-shrine.js';
 
@@ -31,15 +31,23 @@ export function createLaterTempleMount(builder) {
   const window = new THREE.ShapeGeometry(arch, 12);
   const pavers = pavingTexture();
   const sanctuary = pointsFrom(shrineTerrace);
-  slab(sanctuary, 3.1, 3.08, paving);
-  pavedSurface(group, sanctuary, 3.111, 0xd6cbb6, pavers, 7.4);
+  pavedSlab(builder, sanctuary, 3.111, 3.091, paving, 0xd6cbb6, pavers, 7.4);
   function octagon(x, z, radius) {
     return Array.from({ length: 8 }, (_, i) => {
       const a = (i + 0.5) * Math.PI / 4;
       return [x + Math.cos(a) * radius, z + Math.sin(a) * radius];
     });
   }
-  const setShrineFinish = createRockShrine(builder, group, 3.1);
+  function landmark(id) {
+    flushParts();
+    const model = new THREE.Group();
+    model.userData.landmark = id;
+    group.add(model);
+    use(model);
+    return model;
+  }
+  const setShrineFinish = createRockShrine(builder, landmark('dome-of-the-rock'), 3.1);
+  use(group);
   function arcades(x, z, count, rotation = 0) {
     const width = (count - 1) * 3.05;
     const a = [x - width * Math.cos(rotation) / 2, z + width * Math.sin(rotation) / 2];
@@ -51,11 +59,15 @@ export function createLaterTempleMount(builder) {
     boxBetween(limestone, a, b, 7.08, 0.65, 0.9);
   }
   arcades(-62, 38, 5, -0.16);
+  landmark('western-arcade');
   arcades(-118, -37, 4, Math.PI / 2);
+  flushParts();
+  use(group);
   arcades(-54, -141, 4, -0.16);
   arcades(26, -64, 4, Math.PI / 2);
   for (let step = 0; step < 10; step++) box(limestone, -62, (step + 1) * 0.15, 49 - step * 1.15, 13.6, (step + 1) * 0.3, 1.19, 0.15);
 
+  landmark('dome-of-the-chain');
   for (let i = 0; i < 10; i++) {
     const a = i / 10 * Math.PI * 2;
     column(-14.7 + Math.sin(a) * 5.4, 3.1, -39.9 + Math.cos(a) * 5.4, 4.8, 0.72);

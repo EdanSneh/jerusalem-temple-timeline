@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-function texture(draw, repeat = true) {
+function texture(draw, repeat = true, { grain = 23, anisotropy = 4 } = {}) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 256;
   const context = canvas.getContext('2d');
@@ -9,13 +9,13 @@ function texture(draw, repeat = true) {
   let seed = 971;
   for (let i = 0; i < pixels.data.length; i += 4) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    const noise = (seed / 4294967296 - 0.5) * 23;
+    const noise = (seed / 4294967296 - 0.5) * grain;
     for (let channel = 0; channel < 3; channel++) pixels.data[i + channel] += noise;
   }
   context.putImageData(pixels, 0, 0);
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = 4;
+  map.anisotropy = anisotropy;
   if (repeat) map.wrapS = map.wrapT = THREE.RepeatWrapping;
   return map;
 }
@@ -60,37 +60,54 @@ export function ashlarTexture() {
   }, false);
 }
 
-export function pavingTexture() {
+export function pavingTexture({ ground = false } = {}) {
   return texture(context => {
-    context.fillStyle = '#b7b1a6';
+    context.fillStyle = ground ? '#c5bdb0' : '#b7b1a6';
     context.fillRect(0, 0, 256, 256);
     for (let row = 0; row < 4; row++) {
       const y = row * 64;
       for (let column = -1; column < 4; column++) {
         const x = column * 85.33 + row % 2 * 42.665;
         const tint = 221 + (row * 7 + (column + 4) % 3 * 13) % 28;
-        context.fillStyle = `rgb(${tint} ${tint - 2} ${tint - 7})`;
+        const stone = ground ? 224 + (tint - 221) * 0.52 : tint;
+        context.fillStyle = `rgb(${stone} ${stone - 2} ${stone - 7})`;
         context.fillRect(x + 0.9, y + 0.85, 83.6, 62.28);
-        context.fillStyle = '#f2ede2';
+        context.fillStyle = ground ? '#e7e1d6' : '#f2ede2';
         context.fillRect(x + 1.1, y + 1.0, 82.6, 1.1);
       }
     }
-  });
+  }, true, { grain: ground ? 12 : 23, anisotropy: 12 });
 }
 
-export function pavedSurface(group, outline, height, color, map, spacing) {
-  const shape = new THREE.Shape();
-  outline.forEach(([x, z], i) => shape[i ? 'lineTo' : 'moveTo'](x, -z));
-  shape.closePath();
-  const geometry = new THREE.ShapeGeometry(shape);
-  geometry.rotateX(-Math.PI / 2);
-  const position = geometry.attributes.position;
-  const uv = geometry.attributes.uv;
-  for (let i = 0; i < position.count; i++) uv.setXY(i, position.getX(i) / spacing, position.getZ(i) / spacing);
-  const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color, map, roughness: 0.95 }));
-  mesh.position.y = height;
-  mesh.receiveShadow = true;
-  group.add(mesh);
+export function asphaltTexture() {
+  return texture(context => {
+    context.fillStyle = '#e6e4df';
+    context.fillRect(0, 0, 256, 256);
+  }, true, { grain: 26, anisotropy: 12 });
+}
+
+export function pavingMaterial(parameters) {
+  const material = new THREE.MeshStandardMaterial(parameters);
+  material.onBeforeCompile = shader => {
+    // The map repeats three columns by four rows. Fade toward its average
+    // as a pixel starts to cover a tile, including at grazing angles.
+    const filteredMap = THREE.ShaderChunk.map_fragment.replace(
+      'diffuseColor *= sampledDiffuseColor;',
+      `vec2 tileFootprint = fwidth(vMapUv) * vec2(3.0, 4.0);
+      float fade = smoothstep(0.20, 0.58, max(tileFootprint.x, tileFootprint.y));
+      if (fade > 0.0) {
+        sampledDiffuseColor = mix(sampledDiffuseColor, textureLod(map, vMapUv, 8.0), fade);
+      }
+      diffuseColor *= sampledDiffuseColor;`,
+    );
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', filteredMap);
+  };
+  return material;
+}
+
+export function pavedSlab(builder, outline, height, depth, sides, color, map, spacing) {
+  const top = pavingMaterial({ color, map, roughness: 0.95 });
+  builder.slab(outline, height, depth, sides, { top, spacing });
 }
 
 export function shrineTileTexture(ottoman) {
@@ -181,4 +198,24 @@ export function domeMetalTexture() {
   });
   map.repeat.set(5, 1);
   return map;
+}
+
+// Mottled limestone, with small pockets of erosion concentrated along the beds.
+export function wornLimestoneTexture() {
+  return texture(context => {
+    context.fillStyle = '#ede7dc';
+    context.fillRect(0, 0, 256, 256);
+    let seed = 321;
+    const noise = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
+    for (let i = 0; i < 2400; i++) {
+      const x = noise() * 256, y = noise() * 256;
+      const r = i < 350 ? 2 + noise() * 15 : 0.25 + noise() * 1.6;
+      const edge = Math.min(x, y, 256 - x, 256 - y);
+      const opacity = r > 2 ? 0.047 : edge < 20 ? 0.33 : 0.14;
+      context.fillStyle = `rgba(94,75,54,${opacity})`;
+      context.beginPath();
+      context.ellipse(x, y, r, r * (0.4 + noise()), noise(), 0, 2 * Math.PI);
+      context.fill();
+    }
+  }, false);
 }

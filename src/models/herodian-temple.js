@@ -20,6 +20,7 @@ export function createTemple(builder) {
     enclosures.add(pivot);
     wallSections.push({ pivot, start, drop, tiltX, tiltZ });
     use(wall);
+    return pivot;
   }
 
   function resumeCourt() {
@@ -56,7 +57,7 @@ export function createTemple(builder) {
 
   // Royal Stoa, expressed as a raised central nave with lower flanking aisles.
   const stoa = { x: -3, z: 219, span: 252 };
-  beginWallSection(stoa.x, stoa.z, { start: 2.77, drop: 29, tiltX: 0.76 });
+  beginWallSection(stoa.x, stoa.z, { start: 2.77, drop: 29, tiltX: 0.76 }).userData.landmark = 'royal-stoa';
   box(limestone, stoa.x, 0.7, stoa.z, stoa.span + 4, 1.4, 29);
   box(limestone, stoa.x, 6.2, 232.8, stoa.span, 10.8, 2.2);
   for (const [z, height] of [[205, 10.5], [212.8, 15.4], [225.3, 15.4]]) {
@@ -215,7 +216,7 @@ export function createTemple(builder) {
   group.add(ramp);
 
   // The Antonia is shown as approximate massing at the northwest corner.
-  beginWallSection(-125, -208, { start: 3.06, drop: 43, tiltZ: 0.35 });
+  beginWallSection(-125, -208, { start: 3.06, drop: 43, tiltZ: 0.35 }).userData.landmark = 'antonia';
   box(limestone, -125, 11.6, -208, 55, 23.2, 59);
   box(brightStone, -125, 23.5, -208, 57, 1.1, 61);
   for (const [x, z, height] of [[-146, -230, 30], [-104, -230, 30], [-146, -185, 30], [-104, -185, 37]]) {

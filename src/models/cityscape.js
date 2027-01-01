@@ -1,9 +1,13 @@
 import * as THREE from 'three';
-import { footprints, streets, cityWalls, parks, mappedTrees, oldCityOutline, cemeteryOutline } from '../data/jerusalem-2026.js';
+import { footprints, cityWalls, parks, mappedTrees, oldCityOutline, cemeteryOutline } from '../data/jerusalem-2026.js';
 import { bench, cityGrid, footprint, grade, substrateHeight } from './ground.js';
+import { buildSites, atGate } from './old-city-sites.js';
+import { addStreetSigns } from './street-signs.js';
+import { modernTerrainHeight, terrainHeight } from '../core/background.js';
 import { masonryTexture } from '../core/stone-textures.js';
+import { buildModernRoads } from './modern-roads.js';
 import { cityHeight, inside, isOnTempleMount, pointsFrom } from './site-plan.js';
-import { courtHeight } from './western-wall.js';
+import { prayerY, upperCourt, upperCourtY } from './western-wall.js';
 
 const oldCity = pointsFrom(oldCityOutline);
 
@@ -33,53 +37,41 @@ export function* createCityscape(builder, detail, clearings = []) {
     substratePosition.setY(i, substrateHeight(x, z));
   }
   substrate.computeVertexNormals();
-  solid(substrate, material(0xa69a7b), 0, 0, 0);
-
-  const paving = material(0xbab2a0);
-  const roadway = material(0x73716b);
-  const streetGeometry = [[], []];
-  for (const [index, [width, kind, flat]] of streets.entries()) {
-    if (index % 40 === 0) yield;
-    const points = pointsFrom(flat);
-    const positions = streetGeometry[kind];
-    function strip(ax, az, bx, bz) {
-      const length = Math.hypot(bx - ax, bz - az);
-      const nx = -(bz - az) * width / (2 * length);
-      const nz = (bx - ax) * width / (2 * length);
-      const a = [ax + nx, az + nz];
-      const b = [ax - nx, az - nz];
-      const c = [bx + nx, bz + nz];
-      const d = [bx - nx, bz - nz];
-      const onMount = isOnTempleMount(ax, az);
-      // Mapped lines can cross a retaining wall in plan. The gate and ramp
-      // models supply those connections across the change in elevation.
-      if ([a, b, c, d].some(([x, z]) => isOnTempleMount(x, z) !== onMount)) return;
-      if (ax > -290 && ax < -130 && az > 100 && az < 218
-        && courtHeight((ax + bx) / 2, (az + bz) / 2) !== undefined) return;
-      for (const [x, z] of [a, b, c, c, b, d]) positions.push(x, cityHeight(x, z) + 0.18, z);
-    }
-    for (let i = 1; i < points.length; i++) {
-      const [ax, az] = points[i - 1];
-      const [bx, bz] = points[i];
-      const distance = Math.hypot(bx - ax, bz - az);
-      const divisions = Math.ceil(distance / 5.5);
-      for (let j = 0; j < divisions; j++) {
-        const [left, right] = [j / divisions, (j + 1) / divisions];
-        strip(ax + (bx - ax) * left, az + (bz - az) * left, ax + (bx - ax) * right, az + (bz - az) * right);
-      }
-    }
+  // The city grid spans the cut into the slope. Keep its original grade for
+  // earlier dates and tuck the modern version under both terrace slabs.
+  const graded = substrate.clone();
+  const floor = graded.attributes.position;
+  const [, [northX, northZ], [southX, southZ]] = upperCourt;
+  const cellWidth = cityGrid.width / cityGrid.columns;
+  for (let i = 0; i < floor.count; i++) {
+    const x = floor.getX(i), z = floor.getZ(i);
+    if (x < -251 || x > -143 || z < 85 || z > 213) continue;
+    const edge = THREE.MathUtils.lerp(northX, southX, (z - northZ) / (southZ - northZ));
+    const height = x < edge - cellWidth ? upperCourtY : prayerY;
+    floor.setY(i, Math.min(floor.getY(i), height - 0.3));
   }
-  for (const [index, surface] of [paving, roadway].entries()) {
-    const mesh = new THREE.BufferGeometry();
-    mesh.setAttribute('position', new THREE.Float32BufferAttribute(streetGeometry[index], 3));
-    mesh.computeVertexNormals();
-    surface.side = THREE.DoubleSide;
-    const path = new THREE.Mesh(mesh, surface);
-    path.receiveShadow = true;
-    present.add(path);
+  graded.computeVertexNormals();
+  const base = new THREE.Mesh(substrate, material(0xa69a7b));
+  base.castShadow = base.receiveShadow = true;
+  group.add(base);
+  function setModern(enabled) {
+    present.visible = enabled;
+    earlier.visible = !enabled;
+    base.geometry = enabled ? graded : substrate;
   }
 
-  use(buildings);
+  const earlier = new THREE.Group();
+  buildings.add(earlier);
+  yield* buildModernRoads(present, floor);
+
+  const wallsGroup = new THREE.Group();
+  wallsGroup.userData.landmark = 'city-walls';
+  buildings.add(wallsGroup);
+  const oldSections = new THREE.Group();
+  oldSections.userData.landmark = 'city-walls';
+  earlier.add(oldSections);
+  let current = wallsGroup;
+  use(current);
   const battlement = material(0xbeb08f);
   for (const flat of cityWalls) {
     yield;
@@ -93,6 +85,12 @@ export function* createCityscape(builder, detail, clearings = []) {
         const start = [THREE.MathUtils.lerp(a[0], b[0], j / divisions), THREE.MathUtils.lerp(a[1], b[1], j / divisions)];
         const end = [THREE.MathUtils.lerp(a[0], b[0], (j + 1) / divisions), THREE.MathUtils.lerp(a[1], b[1], (j + 1) / divisions)];
         const cx = (start[0] + end[0]) / 2, cz = (start[1] + end[1]) / 2;
+        const section = atGate(cx, cz) ? oldSections : wallsGroup;
+        if (section !== current) {
+          flushParts();
+          current = section;
+          use(current);
+        }
         const land = grade(footprint(cx, cz, Math.abs(end[0]-start[0])+2.6, Math.abs(end[1]-start[1])+2.6), 1886);
         const y = Math.max(cityHeight(cx,cz), land.high - 1);
         const bottom = Math.min(y - 2.1, land.low - 0.35);
@@ -111,6 +109,8 @@ export function* createCityscape(builder, detail, clearings = []) {
   }
   flushParts();
 
+  buildSites(present, builder);
+  const gateBlocks = new Set([290671706, 291746174, 1393450805, 1545285986]);
   const cells = new Map();
   const buildingCellSize = 128;
   for (const [index, [id, height, style, flat]] of footprints.entries()) {
@@ -126,12 +126,16 @@ export function* createCityscape(builder, detail, clearings = []) {
     const cellX = Math.floor(x / buildingCellSize);
     const cellZ = Math.floor(z / buildingCellSize);
     // Undated blocks provide a common illustrative layout inside the Old City walls.
-    const parent = inside(x, z, oldCity) && !isOnTempleMount(x, z) ? buildings : present;
-    const key = `${cellX},${cellZ},${parent === buildings}`;
+    const historicBlock = inside(x, z, oldCity) && !isOnTempleMount(x, z);
+    // A generic block outside the historical layer should never appear in
+    // earlier years just because its modern replacement has a passage.
+    if (gateBlocks.has(id) && !historicBlock) continue;
+    const parent = gateBlocks.has(id) ? earlier : historicBlock ? buildings : present;
+    const key = `${cellX},${cellZ},${parent.id}`;
     if (!cells.has(key)) {
       cells.set(key, { parent, anchor: [(cellX + 0.5) * buildingCellSize, cityHeight(x, z), (cellZ + 0.5) * buildingCellSize], buildings: [] });
     }
-    const land = grade({ minX: Math.min(...xs), maxX: Math.max(...xs), minZ: Math.min(...zs), maxZ: Math.max(...zs) }, 2026);
+    const land = grade({ minX: Math.min(...xs), maxX: Math.max(...xs), minZ: Math.min(...zs), maxZ: Math.max(...zs) }, 2026, historicBlock ? undefined : modernTerrainHeight);
     const top = Math.max(cityHeight(x, z) + 0.1, land.high) + height;
     cells.get(key).buildings.push({ id, height, top, base: land.low - 0.35, style, points: vertices, x, z });
   }
@@ -228,6 +232,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     yield;
   }
 
+  addStreetSigns(present, builder, [...cells.values()].filter(c => c.parent === buildings).flatMap(c => c.buildings));
   const cemetery = pointsFrom(cemeteryOutline);
   const memorials = [material(0xe0d2ba), material(0xd2bfa4), material(0xe8deca)];
   const cemeteryX = cemetery.map(p => p[0]);
@@ -235,6 +240,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   for (let start = Math.min(...cemeteryZ); start <= Math.max(...cemeteryZ); start += 39) {
     const buildMemorials = level => {
       const model = new THREE.Group();
+      model.userData.landmark = 'olives-cemetery';
       use(model);
       const interval = level === 0 ? 1.4 : 5.6;
       for (let z = start; z < Math.min(start + 39, Math.max(...cemeteryZ)); z += interval) {
@@ -289,7 +295,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     const cellZ = Math.floor(z / groveSize);
     const key = `${cellX},${cellZ}`;
     if (!groves.has(key)) groves.set(key, { anchor: [(cellX + 0.5) * groveSize, cityHeight(x, z), (cellZ + 0.5) * groveSize], trees: [] });
-    groves.get(key).trees.push({ x, z, height: 3.2 + i % 7 * 0.54, y: cityHeight(x, z), i });
+    groves.get(key).trees.push({ x, z, height: 3.2 + i % 7 * 0.54, y: cityHeight(x, z) + modernTerrainHeight(x, z) - terrainHeight(x, z), i });
   }
   for (const { anchor, trees: grove } of groves.values()) {
     const buildGrove = level => {
@@ -310,5 +316,5 @@ export function* createCityscape(builder, detail, clearings = []) {
     detail.add(present, anchor, [[253, () => buildGrove(0)], [Infinity, buildGrove(1)]]);
     yield;
   }
-  return { group, present, buildings };
+  return { group, buildings, setModern };
 }

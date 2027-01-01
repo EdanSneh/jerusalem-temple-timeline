@@ -1,3 +1,4 @@
+import { assetURL } from '../core/asset-url.js';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -36,7 +37,7 @@ const labels = {
 };
 const title = (s) => labels[s] ?? s.replaceAll('-', ' ').replace(/^.|(?<= )\w/g, (c) => c.toUpperCase());
 const year = (y) => (y < 0 ? -y + ' BCE' : y + ' CE');
-const json = async (path) => (await fetch(path)).json();
+const json = async (path) => (await fetch(assetURL(path, document.baseURI))).json();
 const { models } = await json(folder + 'index.json');
 for (const id of Object.keys(models).sort((a, b) => title(a).localeCompare(title(b))))
   site.add(new Option(title(id), id));
@@ -92,7 +93,7 @@ async function show() {
   phase.replaceChildren(...Object.keys(model.scenes).map((s) => new Option(title(s), s)));
   if (Object.hasOwn(model.scenes, stage)) phase.value = stage;
   el('removed').hidden = true;
-  const url = folder + id + '.glb';
+  const url = assetURL(folder + id + '.glb', document.baseURI);
   el('download').href = url;
   el('status').textContent = 'Loading…';
   el('facts').replaceChildren();

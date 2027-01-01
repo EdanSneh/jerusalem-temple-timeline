@@ -11,6 +11,6 @@ export const gethsemaneViews = {
     focus: [410, (maryGround + nationsGround) / 2 + 18, -149], fov: 47 },
 };
 export const gethsemaneLabels = [
-  ['St. Mary Magdalene', [mary.x, maryGround + 29, mary.z], 'magdalene', ['magdalene', 'gethsemane', 'landscape']],
-  ['Church of All Nations', [nations.x, nationsGround + 21, nations.z], 'nations', ['nations', 'gethsemane', 'landscape']],
+  ['St. Mary Magdalene', [mary.x, maryGround + 29, mary.z], 'magdalene', ['magdalene', 'gethsemane', 'landscape'], 'mary-magdalene'],
+  ['Church of All Nations', [nations.x, nationsGround + 21, nations.z], 'nations', ['nations', 'gethsemane', 'landscape'], 'all-nations'],
 ];

@@ -16,6 +16,7 @@ Explore the Temple Mount, the Mount of Olives, Mount Scopus, and the eastern edg
 | 1924 | The Church of All Nations at Gethsemane |
 | April 1925 | The opening of the Hebrew University on Mount Scopus |
 | After June 1967 | The Western Wall Plaza and the adjacent edges of the Jewish and Muslim quarters |
+| 2011–2025 | [Old City walking guide](OLD-CITY.md) with seven gates, holy sites, pedestrian courts, trilingual street plaques and two roundabouts |
 | 2026 | A present-day baseline with mapped Old City blocks, perimeter landmarks, the Western Wall Plaza, Mount of Olives, and Mount Scopus |
 
 ![The Temple Mount and the surrounding hills](preview.png)
@@ -32,13 +33,28 @@ Use the named views to look at a landmark or **Recenter** to restore the selecte
 
 Use **Under the platform** to see a schematic cutaway of the limestone ridge, retained fill, and southern vaulting. At the early twentieth-century stops, **Western Wall** shows the narrow prayer lane beside the Mughrabi Quarter. **Old City streets** shows its relation to the Jewish and Muslim quarter edges. The 1967 stop shows the later plaza in its place. Choose **2026** and **Western Wall** for the present plaza levels, stonework, prayer areas, and covered Mughrabi Bridge. **Dome of the Rock** gives a close view of its geometric tilework, marble facing, and ribbed dome.
 
-Hold **W** or **S** to move forward or backward across the map. **A** and **D** move sideways. Hold **Space** to rise or either **Shift** key to descend. Combine them with WASD to move diagonally. Movement follows the direction you face and slows down as you zoom in. Use **Recenter** to return to the selected view.
+<details>
+<summary>Western Wall Plaza in 2026, from above and on foot</summary>
+
+![The two courts, north arcade, prayer sections, and covered Mughrabi Bridge](previews/western-plaza.jpg)
+
+![Limestone courses, prayer stands, and divider looking toward the Western Wall](previews/western-wall.jpg)
+
+The plaza uses the mapped site outline. The stone relief, furnishings, and architectural details are illustrative. The adjoining arcade and the prayer areas draw on a Google Maps panorama and a [wide view across the plaza](https://commons.wikimedia.org/wiki/File:Dome_of_the_rock-Wailing_wall.jpg).
+
+</details>
+
+Double-tap **Space** within 320 ms or click the **Fly / Human** button to toggle modes. Switching preserves your view unless your body intersects a solid. In midair, gravity starts with your first movement. In Human mode, the first press jumps immediately and the second switches to flight from your current height. In Fly mode, ascent waits for the double-tap window to close. Drag to look, use WASD to walk (9 m/s), tap Space to jump and hold either Shift to sprint (36 m/s). Recenter and camera presets return to flight. Rapier loads on first use. Run `sh scripts/vendor-rapier.sh` after updating its pinned dependency. Collision uses nearby visible meshes and tracks rising landmark groups. Decorative details and custom cinematic effects can differ from the physical surfaces.
+
+Click or tap a named landmark or its label to inspect it. Press **E** to inspect a landmark under the cursor or, if none is there, at the center of the view. Unnamed buildings have no card. Moving or dragging to look resets the aim to the center until you move the cursor again. Selecting a dated event or using **Find a landmark** also opens the site card. When several sites change in the same year, choose one in the card to read its records, even if the building has disappeared. A blue glow marks the selection. The panel gives the site’s name and a brief explanation. Expand **Historical facts** for dated records or follow **View in model gallery** to examine the model separately. Historical notes are ordered by proximity to the displayed year and can cover other periods. If a card opened from a click or navigation, pressing **E** over that site expands its historical facts. Press **Esc** or repeat **E** over the same building to close.
+
+In both modes, drag or use the arrow keys on the map to turn in place. In flight, hold **W** or **S** to move forward or backward across the map. **A** and **D** move sideways. Hold **Space** to rise or either **Shift** key to descend. Combine them with WASD to move diagonally. Movement follows the direction you face and slows down as you zoom in. Use **Recenter** to return to the selected view.
 
 Press **Tab** or click **Stats** to see frame rate, meshes in view, peak count, active meshes, draw calls, and triangles. Terrain tiles keep shared edges while reducing their triangle counts at a distance. Trees batch by grove and switch to fewer canopy clusters and polygons. Masonry, buildings, and cemetery terraces use simplified distant models. Counts reflect the active level of detail and include components such as paving stones and figures.
 
 ## Run and deploy
 
-Run `python3 -m http.server 8000` in the repository and open [localhost:8000](http://localhost:8000/) in a WebGL 2 browser. The map and gallery share a local Three.js bundle. Run `npm ci` and `sh scripts/vendor-three.sh` to regenerate it when the pinned dependency changes.
+Run `python3 scripts/serve.py 8000` in the repository and open [127.0.0.1:8000](http://127.0.0.1:8000/) in a WebGL 2 browser. Reload after edits. The preview server versions modules, styles, models and historical records together based on their contents. The map and gallery share a local Three.js bundle. Run `npm ci` and `sh scripts/vendor-three.sh` to regenerate it when the pinned dependency changes.
 
 The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one URL. Opening, reopening, or updating a pull request targeting `main` from a branch in this repository requests a deployment of that commit. Pushing to `main` publishes the main-branch version to the same URL.
 
@@ -70,8 +86,10 @@ The [Haram al-Sharif site description](https://www.archnet.org/sites/4348) infor
 
 Run `npm test` for the dated animation sweep, or `node scripts/check-ground.mjs --report` for a diagnostic table. The tests check foundation contact, selected native mesh positions, final animation positions, interruption and the gate and tower moving together. They do not establish historical elevations or rule out overlaps between neighboring buildings.
 
-## 2026 map data
+## 2011–2026 map data
 
-The 2026 stop uses a snapshot of OpenStreetMap building footprints, paths, streets, walls, and mapped trees. The derived data in `src/data/jerusalem-2026.js` is licensed under the Open Database License 1.0. Model heights, roof shapes, facade details, and terrain are estimates where reference data is limited. OpenStreetMap way IDs in the footprint records make it possible to attach verified construction dates later. [OpenStreetMap contributors and license](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+The 2011–2026 streetscape uses a snapshot of OpenStreetMap building footprints, paths, streets, walls, and mapped trees. The derived data in `src/data/jerusalem-2026.js` and `src/data/modern-road-surfaces.js` is licensed under the Open Database License 1.0. Model heights, roof shapes, facade details, and terrain are estimates where reference data is limited. OpenStreetMap way IDs in the footprint records make it possible to attach verified construction dates later. [OpenStreetMap contributors and license](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
 
 To regenerate the snapshot, use the [Old City extract](https://api.openstreetmap.org/api/0.6/map?bbox=35.2259,31.7724,35.2411,31.7841) and [Mount Scopus extract](https://api.openstreetmap.org/api/0.6/map?bbox=35.2430,31.7900,35.2493,31.7955) with `python3 scripts/import-modern-map.py old-city.osm mount-scopus.osm src/data/jerusalem-2026.js`.
+
+Road and court data are regenerated separately. See the [road references and import command](OLD-CITY.md#roads-and-traffic-circles).
