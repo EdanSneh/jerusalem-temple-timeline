@@ -23,6 +23,16 @@ export function pick(scene, camera, point) {
   return block ? block.find((b) => hit.faceIndex * 3 < b.end) : landmark(hit.object);
 }
 
+// A mouse parked over an anonymous roof can outlive a camera jump.
+// Prefer a named site at the cursor, then one at the center of the view.
+// Clicks always use only the exact hit, including ordinary buildings.
+export function keyboardTarget(scene, camera, pointer) {
+  const hit = pointer && pick(scene, camera, pointer);
+  if (hit?.userData?.landmark) return hit;
+  const center = pick(scene, camera, { x: 0, y: 0 });
+  return center?.userData?.landmark || !hit ? center : hit;
+}
+
 // The featured event can differ from the first alphabetic change that year.
 const featured = new Map([
   [-800, 'olives-cemetery'], [-18, 'second-temple'], [70, 'second-temple'],
@@ -132,7 +142,7 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
   });
   canvas.addEventListener('pointermove', e => {
     if (moved(e)) tap = null;
-    pointer = e.pointerType === 'touch' || (human() && e.buttons) ? null : coordinates(e);
+    pointer = e.pointerType === 'touch' || e.buttons ? null : coordinates(e);
   });
   canvas.addEventListener('pointercancel', () => { tap = null; });
   canvas.addEventListener('pointerup', e => {
@@ -142,7 +152,7 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
   canvas.addEventListener('pointerleave', () => (pointer = null));
 
   function inspectAt(point, keyboard = true) {
-    const hit = pick(scene, camera, point);
+    const hit = keyboard ? keyboardTarget(scene, camera, point) : pick(scene, camera, point);
     activate(hit?.userData?.landmark ?? hit, keyboard);
   }
 
@@ -240,7 +250,7 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
   }
   // Movement consumes these keys before the inspection handler runs.
   document.addEventListener('keydown', event => {
-    if (event.code === 'Space' || (human() && /^(Key[WASD]|Arrow)/.test(event.code)))
+    if (/^(Key[WASD]|Arrow|Space|Shift)/.test(event.code))
       pointer = null;
   }, true);
   document.addEventListener('keydown', (event) => {
@@ -260,11 +270,14 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
       event.preventDefault();
       const label = document.querySelector('.label[data-site]:hover');
       if (label) activate(label.dataset.site, true);
-      else inspectAt(pointer ?? { x: 0, y: 0 });
+      else inspectAt(pointer);
     }
   });
   return {
-    clear,
+    clear() {
+      pointer = null;
+      clear();
+    },
     show: inspect,
     showEvent(date) {
       const ids = eventSites(map.sites, date);

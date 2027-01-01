@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { BoxGeometry, Group, Mesh, PerspectiveCamera, Scene } from 'three';
 import { calendar } from '../src/core/calendar.js';
-import { eventSites, galleryLink, pick, references } from '../src/core/inspection.js';
+import { eventSites, galleryLink, keyboardTarget, pick, references } from '../src/core/inspection.js';
 
 const scene = new Scene();
 const camera = new PerspectiveCamera();
@@ -29,6 +29,23 @@ assert.equal(pick(scene, camera, center), undefined);
 front.visible = true;
 front.geometry.userData.buildings = [{ id: 1, start: 0, end: 12 }, { id: 2, start: 12, end: 36 }];
 assert.equal(pick(scene, camera, center).id, 2);
+
+// A parked pointer over a house must not hide a centered landmark.
+compound.visible = true;
+shrine.userData.landmark = 'holy-sepulchre';
+assert.equal(keyboardTarget(scene, camera, null).id, 2, 'Respect foreground occlusion');
+front.position.x = 1;
+scene.updateMatrixWorld();
+const offset = { x: 0.7, y: 0 };
+assert.equal(pick(scene, camera, offset).id, 2, 'Direct clicks still select the house');
+assert.equal(keyboardTarget(scene, camera, offset), shrine);
+assert.equal(keyboardTarget(scene, camera, null), shrine);
+compound.visible = false;
+assert.equal(keyboardTarget(scene, camera, offset).id, 2);
+compound.visible = true;
+delete front.geometry.userData.buildings;
+front.userData.landmark = 'hurva';
+assert.equal(keyboardTarget(scene, camera, offset), front, 'A pointed landmark wins');
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const { models } = json('src/models/catalog/index.json');
