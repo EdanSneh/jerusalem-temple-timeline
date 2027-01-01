@@ -19,6 +19,18 @@ export function moveCamera(controls, keys, seconds) {
   controls.update();
 }
 
+// Keep the focus point on the new sightline so zoom and WASD follow the turn.
+export function turnInPlace(controls, dx, dy, distance = controls.getDistance()) {
+  const camera = controls.object;
+  const direction = camera.getWorldDirection(new Vector3());
+  const yaw = Math.atan2(-direction.x, -direction.z) + dx;
+  const pitch = Math.max(-1.52, Math.min(1.52, Math.asin(direction.y) + dy));
+  camera.rotation.set(pitch, yaw, 0, 'YXZ');
+  controls.target.copy(camera.position).addScaledVector(camera.getWorldDirection(direction), distance);
+  controls.update();
+  return yaw;
+}
+
 export function bindMovement(controls, scene, draw) {
   const held = new Set();
   const camera = controls.object,
@@ -27,7 +39,7 @@ export function bindMovement(controls, scene, draw) {
   const hint = document.querySelector('.mouse-hint');
   const flyHint = hint.textContent,
     near = camera.near;
-  let walker, frame, last, pendingSpace, spaceDown, drag, yaw, pitch, distance;
+  let walker, frame, last, pendingSpace, spaceDown, drag, yaw, distance;
   function wake() {
     if (frame) return;
     last = performance.now();
@@ -55,10 +67,8 @@ export function bindMovement(controls, scene, draw) {
     }
   }
   function look(dx, dy) {
-    yaw += dx;
-    pitch = Math.max(-1.52, Math.min(1.52, pitch + dy));
-    camera.rotation.set(pitch, yaw, 0, 'YXZ');
-    draw();
+    yaw = turnInPlace(controls, dx, dy, walker ? distance : controls.getDistance());
+    if (walker) draw();
   }
   function fly() {
     if (!walker) return;
@@ -67,7 +77,6 @@ export function bindMovement(controls, scene, draw) {
     stop();
     camera.near = near;
     camera.updateProjectionMatrix();
-    controls.maxPolarAngle = Math.max(Math.PI * 0.487, Math.PI / 2 + pitch);
     controls.target.copy(camera.position).addScaledVector(camera.getWorldDirection(new Vector3()), distance);
     controls.enabled = true;
     controls.update();
@@ -87,7 +96,6 @@ export function bindMovement(controls, scene, draw) {
       const { createWalker } = await import('./walker.js');
       distance = controls.getDistance();
       yaw = controls.getAzimuthalAngle();
-      pitch = Math.asin(camera.getWorldDirection(new Vector3()).y);
       walker = createWalker(scene);
       camera.position.copy(walker.place(camera.position));
       controls.enabled = false;
@@ -109,12 +117,16 @@ export function bindMovement(controls, scene, draw) {
   }
   button.addEventListener('click', toggle);
   canvas.addEventListener('pointerdown', (e) => {
-    if (!walker || !e.isPrimary) return;
+    if (!e.isPrimary) {
+      // Let a two-finger pinch zoom without also turning the camera.
+      drag = null;
+      return;
+    }
     canvas.setPointerCapture(e.pointerId);
     drag = e;
   });
   canvas.addEventListener('pointermove', (e) => {
-    if (!walker || drag?.pointerId !== e.pointerId) return;
+    if (drag?.pointerId !== e.pointerId) return;
     look((drag.clientX - e.clientX) * 0.004, (drag.clientY - e.clientY) * 0.004);
     drag = e;
   });
