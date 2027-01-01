@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { bindInspection } from './core/inspection.js';
-import { bindMovement } from './core/movement.js?v=4';
+import { bindMovement } from './core/movement.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createDetailLevels } from './core/detail.js';
 import { events } from './timeline.js';
@@ -11,7 +11,7 @@ import { createPeopleBuilder } from './core/actors.js';
 import { addLandscape, landscapeLabels, sharedViews } from './core/background.js';
 import { createEffects } from './core/effects.js';
 import { createPerformancePanel } from './core/performance.js';
-import { createViewerUI } from './core/ui.js?v=3';
+import { createViewerUI } from './core/ui.js';
 import { createTemple, templeLabels, templeViews } from './scenes/temple.js';
 import { createDestruction, destructionLabels, destructionViews } from './scenes/destruction.js';
 import { createDome, domeLabels, domeViews } from './scenes/dome.js';

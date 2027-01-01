@@ -1,3 +1,4 @@
+import { assetURL } from './asset-url.js';
 import { periods, periodAt, periodTrack, flagsAt } from './periods.js';
 import { Vector3 } from 'three';
 import { chapters, startYear, endYear, ordinal, yearAt, formatYear, bindYearSlider } from './calendar.js';
@@ -101,7 +102,7 @@ export function createViewerUI({
     ruleDates.textContent = period.dates + (flags.length ? '' : ' · Illustrative symbol');
     insignia.replaceChildren(...flags.map(name => {
       const flag = new Image();
-      flag.src = new URL('../data/flags/' + name.replaceAll(' ', '-') + '.svg', import.meta.url);
+      flag.src = assetURL('../data/flags/' + name.replaceAll(' ', '-') + '.svg', import.meta.url);
       flag.alt = name + ' flag';
       return flag;
     }));
