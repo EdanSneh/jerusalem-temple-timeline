@@ -11,6 +11,6 @@ export const ascensionViews = {
     focus: [augustaX + 8, augustaY + 23, augustaZ], fov: 38 },
 };
 export const ascensionLabels = [
-  ['Russian Candle', [russianX, russianY + 66, russianZ], 'russian', ['russian', 'ascension', 'landscape']],
-  ['Augusta Victoria', [augustaX, augustaY + 64, augustaZ], 'augusta', ['augusta', 'ascension', 'landscape']],
+  ['Russian Candle', [russianX, russianY + 66, russianZ], 'russian', ['russian', 'ascension', 'landscape'], 'russian-ascension'],
+  ['Augusta Victoria', [augustaX, augustaY + 64, augustaZ], 'augusta', ['augusta', 'ascension', 'landscape'], 'augusta-victoria'],
 ];

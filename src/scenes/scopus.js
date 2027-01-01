@@ -8,6 +8,6 @@ export const scopusViews = {
     focus: [x, y + 5, z], fov: 37 },
 };
 export const scopusLabels = [
-  ['Gray Hill estate', [x - 17, y + 13, z - 24], 'cornerstones', ['scopus']],
-  ['Hebrew University opening ceremony', [x + 26, y + 9, z + 2], 'university', ['scopus']],
+  ['Gray Hill estate', [x - 17, y + 13, z - 24], 'cornerstones', ['scopus'], 'hebrew-university'],
+  ['Hebrew University opening ceremony', [x + 26, y + 9, z + 2], 'university', ['scopus'], 'hebrew-university'],
 ];

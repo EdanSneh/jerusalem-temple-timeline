@@ -14,7 +14,7 @@ export const domeViews = {
   crew:      { title: 'Work crews', position: [23, 22, 45], focus: [-34, 10, -10], fov: 44 },
 };
 export const domeLabels = [
-  ['Dome of the Rock', [rockShrineSite.x, 40, rockShrineSite.z], 'dome', ['mount', 'shrine']],
-  ['Al-Aqsa Mosque', [qibliSite.x, 25, qibliSite.z], 'dome', ['mount', 'mosque']],
+  ['Dome of the Rock', [rockShrineSite.x, 40, rockShrineSite.z], 'dome', ['mount', 'shrine'], 'dome-of-the-rock'],
+  ['Al-Aqsa Mosque', [qibliSite.x, 25, qibliSite.z], 'dome', ['mount', 'mosque'], 'al-aqsa'],
   ['Umayyad work crews', [-22, 9, 1], 'dome', ['shrine', 'crew']],
 ];

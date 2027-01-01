@@ -104,7 +104,7 @@ export function bindMovement(controls, scene, draw) {
       camera.updateProjectionMatrix();
       button.textContent = 'Human';
       button.setAttribute('aria-pressed', 'true');
-      hint.textContent = 'Double Space to fly · WASD walk · Space jump · Shift sprint · Drag to look';
+      hint.textContent = 'Double Space to fly · WASD walk · Space jump · Shift sprint · Drag to look · E inspect at cursor or center';
       // Hold the entry pose, even in midair, until movement starts.
       draw();
     } catch (error) {

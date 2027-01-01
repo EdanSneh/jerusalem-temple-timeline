@@ -1,3 +1,4 @@
+import { assetURL } from './asset-url.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -81,7 +82,7 @@ function batch(root) {
 }
 
 async function loadIndex() {
-  const url = new URL('index.json', folder);
+  const url = assetURL('index.json', folder);
   const response = await fetch(url, { cache: 'no-cache' });
   if (!response.ok) throw new Error('Landmark catalogue unavailable (HTTP ' + response.status + ').');
   return response.json();
@@ -97,7 +98,7 @@ export async function createMapLandmarks(scene, assets) {
   const mounted = new Map();
   function load(site) {
     if (!cache.has(site.id)) {
-      const asset = (assets ? assets.load(site.id) : loader.loadAsync(new URL(site.id + '.glb', folder).href))
+      const asset = (assets ? assets.load(site.id) : loader.loadAsync(assetURL(site.id + '.glb', folder)))
         .then((file) => {
           const size = new THREE.Box3().setFromObject(file.scene).getSize(new THREE.Vector3());
           const scale = site.span / Math.max(size.x, size.z);
@@ -123,7 +124,7 @@ export async function createMapLandmarks(scene, assets) {
               );
               const group = batch(model);
               group.name = site.id;
-              group.userData = { ...info, name };
+              group.userData = { ...info, name, landmark: site.id };
               variants.set(key, group);
             }
             return variants.get(key);
@@ -208,5 +209,5 @@ export async function createMapLandmarks(scene, assets) {
     };
   }
   for (const site of sites) site.title = title(site.id);
-  return { root, sites, prepare, view };
+  return { root, sites, models, prepare, view };
 }

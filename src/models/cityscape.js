@@ -79,7 +79,10 @@ export function* createCityscape(builder, detail, clearings = []) {
     present.add(path);
   }
 
-  use(buildings);
+  const wallsGroup = new THREE.Group();
+  wallsGroup.userData.landmark = 'city-walls';
+  buildings.add(wallsGroup);
+  use(wallsGroup);
   const battlement = material(0xbeb08f);
   for (const flat of cityWalls) {
     yield;
@@ -235,6 +238,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   for (let start = Math.min(...cemeteryZ); start <= Math.max(...cemeteryZ); start += 39) {
     const buildMemorials = level => {
       const model = new THREE.Group();
+      model.userData.landmark = 'olives-cemetery';
       use(model);
       const interval = level === 0 ? 1.4 : 5.6;
       for (let z = start; z < Math.min(start + 39, Math.max(...cemeteryZ)); z += interval) {
