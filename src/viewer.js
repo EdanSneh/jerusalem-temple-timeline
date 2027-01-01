@@ -342,11 +342,6 @@ export async function buildViewer(stage) {
 
   function syncScene(stageName) {
     const event = events[stageName];
-    if (event.layers.includes('modern') && !layers.modern) {
-      layers.modern = createModernJerusalem(builder);
-      layers.modern.userData.landmark = 'western-plaza';
-      scene.add(layers.modern);
-    }
     const cutaway = !transition && activeView === 'foundations' && event.views.includes('foundations');
     const modern = event.layers.includes('modern');
     setModernCity?.(modern);
@@ -564,6 +559,15 @@ export async function buildViewer(stage) {
         needsCity ? prepareCityscape() : null,
       ]);
       if (pendingStage !== request) return;
+      // Construct the modern layer before committing the year. A failed build
+      // must leave the current map and its date intact so a retry can succeed.
+      if (events[to].layers.includes('modern') && !layers.modern) {
+        const modern = createModernJerusalem(createModelBuilder());
+        modern.userData.landmark = 'western-plaza';
+        modern.visible = false;
+        scene.add(modern);
+        layers.modern = modern;
+      }
       const previous = activeYear;
       const oldLayers = new Set(Object.keys(layers).filter((key) => layers[key].visible));
       const targets = commit();
