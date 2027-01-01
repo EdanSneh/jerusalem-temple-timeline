@@ -13,319 +13,2376 @@
  * @property {LandmarkStep[]} steps - Changes in chronological order.
  */
 
-// Row format: id x z span year[:scene] ...
-// A bare year selects "representative". A year followed by ":-" hides the landmark.
 /** @type {LandmarkPlacement[]} */
-export const placements = `
-abbot-constantine -445 -579 27 551 638:-
-ablution-gate -194 -43 14 1266
-absalom 244 153 15 1
-acra -113 332 52 -175
-adiabene -114 428 22 1 135:-
-akeldama -246 1060 32 1101
-al-aqsa -29 174 74 638:timber 715 775:fifteen-aisles 1345:expanded 1943
-al-kas -41 85 12 1193
-al-wad -339 -227 38 1905
-all-nations 353 -169 48 380:byzantine 1101:chapel 1187:- 1924
-american-colony -393 -1390 52 1895
-aminiyya -121 -295 19 1330
-antonia -125 -209 65 -35
-archaeological-park -105 264 35 1968
-arghuniyya -240 -94 19 1356
-armenian-patriarchate -636 351 42 1601
-armenian-quarter -688 328 52 1187 1886:-
-armenians-mosaic -521 -624 12 1894
-arrub-aqueduct -927 1555 89 30
-ascension-chapel 950 -99 14 384:open 1101
-ashrafiyya -176 -6 24 1465:earlier
-augusta-victoria 1202 -1070 56 1910:tall-spire 1927 1988
-austrian-hospice -361 -166 40 1854 1932:extended
-barclays-gate -141 142 12 -20
-baris -146 -215 40 -167 -35:-
-basitiyya -63 -307 18 1412
-batei-mahse -390 372 40 1857
-beit-el -389 228 19 1737
-beit-haliba -226 111 24 2021
-benei-hezir 253 201 16 -200
-bethesda -4 -404 61 -800
-bezalel-pavilion -837 112 10 1912
-bezetha -210 -504 56 1 135:-
-bikur-cholim -390 319 21 1826
-botanic-garden 894 -1602 70 1931
-broad-wall -451 193 43 -725
-buraq -130 132 12 903
-burnt-house -345 213 17 1 135:- 1970:ruins
-byu-center 694 -784 76 1984
-cenacle -550 658 28 1180
-central-post-office -1230 -371 39 1934
-chain-gate -156 66 18 1200 1345:one-closed
-chain-minaret -167 52 6 1329 1923:canopy
-chain-street -340 73 38 1401
-christ-church -736 168 30 1849
-city-hall -951 -312 75 1930
-city-of-david -36 573 64 -1200 70:-
-city-of-david-defences 39 508 53 -1800 70:-
-city-walls -608 -382 100 -150 1099 1537 1886:-
-civic-archives -334 105 27 1
-condemnation -191 -309 18 1904
-cotton-gate -180 -70 16 1336 1927:blocked-window
-cotton-market -271 -57 72 1336 1564:extended
-council-gate -197 -144 14 1203
-council-inn -219 -159 17 1260
-damascus-gate -466 -472 33 135:roman 1101:outer-works 1230:outer-works 1537
-darkness-gate -88 -293 15 1213
-davids-tomb -556 685 22 801
-davidson-center -159 249 23 2001
-decumanus -444 -201 71 130 638:-
-deir-sultan -522 -70 21 1654
-dome-of-the-chain -19 -35 14 691 903:twenty-columns 1190
-dome-of-the-rock -56 -33 56 691:mosaic 1022:mosaic 1545:lead 1964
-dominus-flevit 531 -25 18 401:byzantine 638:- 1955
-dormition -606 628 44 1910
-duhovnia -1163 -536 44 1863
-dung-gate -225 309 19 1538 1952:widened
-duwaydariyya -92 -325 18 1295
-eastern-cardo -327 -120 64 135 638:-
-ecce-homo -254 -257 20 135
-ecce-homo-church -256 -287 27 1857
-english-hospital -1580 -734 50 1914
-ethiopian-consulate -1449 -764 25 1910
-etz-chaim -445 293 20 1857
-fakhriyya -165 182 23 1282
-fakhriyya-minaret -130 211 5 1278
-farisiyya -12 -311 17 1352
-first-temple -56 -33 79 -1000
-flagellation -165 -314 22 1839
-food-stores -472 94 26 66
-four-sephardic -414 339 30 1586
-gallicantu -400 723 37 457:byzantine 1102:chapel 1187:- 1931
-garden-tomb -445 -780 13 -800
-generali -1310 -488 40 1934
-ghanim-gate -214 -244 12 1308
-ghawanima -207 -250 5 1297
-gihon-channel 53 587 40 -1800
-gihon-houses 32 456 42 -800 -586:-
-gihon-spring 63 540 22 -825
-givati -124 380 47 -900
-givati-administration -97 391 26 550
-golden-gate 116 -195 21 520 1187:sealed
-grammarians -94 24 15 1207
-hadassah 1110 -1830 125 1934
-hagia-zion -594 679 47 401 1010:-
-hakotel -322 298 35 1967
-hananeel -187 -301 14 -500 70:-
-haram-ascension -83 -56 10 1200
-haseki -410 -127 41 1552
-hasmonean-palace -390 107 45 -167 70:-
-hebrew-university 795 -1500 108 1918:cornerstone 1925 1967
-herodian-siege -622 -540 55 -37 -36:-
-herodian-theatre -599 232 52 -37 70:-
-herods-gate -103 -650 17 1875
-herods-palace -766 297 86 -25 135:-
-hezekiah-pool -676 30 54 1
-holy-name -836 -115 35 1872
-holy-sepulchre -560 -64 72 326:early 970:early 1048 1149:high-belfry 1810
-holy-trinity -1100 -492 45 1860
-huldah-gates -34 218 32 -20
-hurva -431 265 28 1720:earlier 1721:- 1864 1977:memorial-arch 2006:- 2010
-husayni-residence -318 -1483 27 1865
-iron-gate -191 -106 14 1354
-isardiyya -35 -304 17 1369
-israel-pool 56 -309 48 130 1936:-
-israelite-tower -339 174 13 -800 -586:-
-italian-hospital -849 -835 61 1912
-jaffa-clock -802 131 7 1908
-jaffa-gate -802 131 25 1538 1898:breach
-jaffa-houses -814 43 44 1890
-jaffa-road -1120 -237 75 2011
-jason-tomb -2152 461 14 -103
-jawliyya -165 -282 20 1312
-jewish-quarter -473 328 50 1871 1886:-
-joseph-dome -25 11 9 1191
-kathisma -742 2340 62 450 900:-
-ketef-hinnom -1070 884 33 -625
-khalidi-library -262 82 19 1389
-khalili -99 -88 12 1701
-khan-sultan -444 71 49 1099
-khan-tankiz -286 -20 20 1336
-khatuniyya -196 -22 18 1349
-khidr -103 -122 9 1517
-khutniyya -26 204 13 1191
-kilaniyya -300 59 12 1352
-king-david-hotel -1290 467 88 1931 1950
-large-stone-structure -6 414 40 -1000 -586:-
-legion-pool -477 229 18 135 400:- 2010
-lions-gate 137 -364 22 1538
-little-wall -194 -120 11 70
-mahanaim -1187 -710 30 1885
-malikiyya -150 -294 18 1340
-mamilla -1021 128 93 1890 2007
-mamilla-burial -1247 64 14 614
-mamilla-cemetery -1245 -19 72 1020
-mamilla-pool -1280 108 56 -37
-mandelbaum -618 -1245 25 1927
-mansur-ribat -249 -143 21 1282
-mansuri -283 -161 20 1282
-marianskaya -1071 -412 49 1864
-mary-magdalene 453 -126 31 1888
-mary-of-the-germans -323 245 23 1126
-misgav-ladach -452 357 22 1854
-mishkenot -961 654 55 1860
-montefiore -1015 672 15 1857 1878:idle 2012
-moroccan-mosque -97 196 25 1119
-moses-dome -92 99 14 1249
-muazzam-cistern -108 35 20 1210
-mughrabi-bridge -169 148 47 1967:ramp 2004:- 2005:scaffold 2012
-mughrabi-gate -142 165 11 1313
-mughrabi-quarter -204 152 91 1193
-muristan -594 30 58 800 1050 1457:-
-muristan-bazaar -563 26 50 1903
-museum-on-the-seam -624 -1116 21 1932
-muslim-market -430 -205 50 1972
-nea -423 445 64 543 1100:-
-netiv-aryeh -213 79 20 2003
-new-gate -802 -217 20 1889 1946:barrier 1967
-nicanor 905 -1538 14 1
-nikolai-hospice -1231 -619 49 1903
-nisa-ribat -210 53 18 1329
-north-portico -38 -271 93 1213
-northeast-arcade -4 -129 12 1325
-northwest-arcade -96 -147 15 1376
-notre-dame -846 -244 65 1884
-ohel-yitzchak -263 18 19 1875 1967:reduced 2008
-old-city -642 -220 59 1841 1886:-
-old-yishuv -504 286 28 1880
-olives-cemetery 506 144 140 1301
-omar -598 -17 14 1193
-ophel -9 306 48 -1000 -586:-
-orient-house -396 -1201 34 1897
-orson-hyde 415 63 74 1979
-our-lady -335 -177 21 1881
-palace-hotel -1257 192 68 1929 2014:extended
-palatial-mansion -353 271 35 -37 135:- 1988:ruins
-paralytic 8 -447 17 1101 1200:-
-pater-noster 966 -28 52 325:byzantine 1106:chapel 1187:- 1868
-pilgrim-road -192 415 88 30 70:- 2019
-porat-yosef -304 179 32 1923
-probatike 13 -389 24 401
-prophet -68 -63 8 1539
-prophets-tomb 646 64 26 -100
-public-latrines -238 -10 13 1193
-qasim-pasha -128 57 9 1526
-qaytbay -138 -16 11 1455
-ramban -458 272 17 1267 1474:- 1475 1967
-redeemer -515 7 35 1898
-refuse-terrace 137 332 32 -50 70:-
-robinsons-arch -160 204 27 18
-rockefeller-museum 15 -753 79 1930
-roman-auditorium -196 84 15 125 305:-
-roman-camp 708 -1480 85 70 71:-
-roman-forum -564 4 70 135 326:-
-roman-sanctuary -560 -64 60 135
-rothschild-hospital -1442 -608 38 1888
-royal-stoa -16 204 177 -18
-russian-ascension 1075 -123 41 1886
-russian-compound -1146 -454 75 1858
-russian-hospital -975 -360 38 1863
-russian-hostel -1061 -608 55 1864
-saint-anne -52 -382 42 1138
-saint-george -557 -1290 40 1899
-saint-helena -529 -43 14 1130
-saint-james -653 289 40 1162
-saint-mark -582 187 29 401
-saint-vincent -967 76 42 1886
-saladin-minbar -17 179 5 1187 1969:- 2007:replacement
-salahiyya -584 -119 21 1187
-sanhedrin -2400 -2310 31 1
-scopus-water-tower 980 -1563 21 1969
-second-temple -56 -33 89 -515:early -164:early -37:no-porticoes -18 70:ruins 135:-
-second-wall -581 -268 86 -37 70:-
-sergei-hospice -1196 -610 44 1889
-shebna 145 518 10 -700
-sheikh-jarrah-mosque -411 -1599 24 1895
-shroud-tomb -184 1015 14 1
-siege-ramps -157 -331 35 70 71:-
-sifting-project 1411 -1329 35 2004
-siloam -133 823 56 -103 70:- 450 1100:- 2004
-siloam-dam -144 766 30 -810
-siloam-tunnel -55 684 63 -800
-silwan-monolith 191 462 14 -900
-silwan-necropolis 185 395 34 -900:monolith
-simeon -372 -1739 21 41
-single-gate 70 203 11 1034
-solomon-dome -81 -194 12 1187
-solomons-pools -1420 2420 130 -150
-solomons-stables 70 156 57 661 1999:exit
-southeast-arcade -5 32 13 1030
-southern-wall -6 234 93 -20
-southwest-arcade -83 33 15 1472
-spirits -46 -80 8 1517
-stepped-stone 5 467 38 -1200
-stern-house -1008 184 22 1898
-struthion -149 -274 24 -167
-sultan-sabil -824 147 8 1900
-sultans-pool -900 811 106 -37
-summer-pulpit -53 33 6 1335
-tancred -799 -279 26 1001 1219:-
-tankiz-baths -302 -29 17 1336
-tankiziyya -186 63 22 1328
-tanners-gate -265 367 12 1995
-tanshaq -407 -248 37 1391
-tashtamuriyya -378 73 19 1382
-temple-mount -44 -32 196 -219 -164:fortified
-terra-sancta -672 -174 38 1902
-tetrapylon -589 -144 17 135 638:-
-theodotus -67 466 25 -100 70:-
-third-wall -408 -716 116 41 70:-
-tiferet -371 218 26 1872
-tomb-of-mary 309 -219 29 401 1130
-tombs-of-the-kings -362 -1389 62 1
-torat-chaim -434 -8 20 1886
-tower-of-david -796 178 78 -37 1240 1310
-tribes-gate 80 -287 15 1213
-tribes-minaret 93 -275 5 1367 1927:bulb
-turkan-khatun -323 85 13 1352
-tyropoeon-drain -206 490 40 -167
-tzahal-tunnel -931 -208 70 2004
-umayyad-palaces -10 262 65 701 1033:-
-uthmaniyya -211 -64 20 1436
-via-dolorosa -289 -233 54 1875
-wall-chambers -238 53 14 2020
-wall-tunnels -176 7 30 101
-war-cemetery 580 -1655 118 1927
-warrens-gate -163 25 12 638
-well-of-souls -48 -24 10 685
-west-portico -165 -45 52 1307
-western-arcade -118 -37 14 951
-western-cardo -510 119 86 135 638:-
-western-market -183 183 22 30 70:-
-western-plaza -201 124 82 1967
-western-street -227 15 40 30 70:-
-western-vaults -270 45 23 1250
-western-wall -146 110 68 -20 701 1840:lane 1967
-wilson-banquet -208 21 18 -50
-wilsons-arch -165 85 22 -90
-womens-mosque -67 194 37 1187
-yemin-moshe -983 539 75 1855
-ymca -1397 468 69 1933
-zechariah 277 224 13 1
-zedekiahs-cave -390 -511 48 -20
-zion-abbey -584 622 37 1101
-zion-gate -551 505 24 1540
-zion-shops -584 484 35 1851
-`
-  .trim()
-  .split('\n')
-  .map((line) => {
-    const [id, x, z, span, ...steps] = line.split(' ');
-    return {
-      id,
-      x: +x,
-      z: +z,
-      span: +span,
-      steps: steps.map((step) => {
-        const [year, name = 'representative'] = step.split(':');
-        return { year: +year, name: name === '-' ? null : name };
-      }),
-    };
-  });
+export const placements = [
+  {
+    id: 'abbot-constantine',
+    x: -445,
+    z: -579,
+    span: 27,
+    steps: [
+      { year: 551, name: 'representative' },
+      { year: 638, name: null },
+    ],
+  },
+  {
+    id: 'ablution-gate',
+    x: -194,
+    z: -43,
+    span: 14,
+    steps: [{ year: 1266, name: 'representative' }],
+  },
+  {
+    id: 'absalom',
+    x: 244,
+    z: 153,
+    span: 15,
+    steps: [{ year: 1, name: 'representative' }],
+  },
+  {
+    id: 'acra',
+    x: -113,
+    z: 332,
+    span: 52,
+    steps: [{ year: -175, name: 'representative' }],
+  },
+  {
+    id: 'adiabene',
+    x: -114,
+    z: 428,
+    span: 22,
+    steps: [
+      { year: 1, name: 'representative' },
+      { year: 135, name: null },
+    ],
+  },
+  {
+    id: 'akeldama',
+    x: -246,
+    z: 1060,
+    span: 32,
+    steps: [{ year: 1101, name: 'representative' }],
+  },
+  {
+    id: 'al-aqsa',
+    x: -29,
+    z: 174,
+    span: 74,
+    steps: [
+      { year: 638, name: 'timber' },
+      { year: 715, name: 'representative' },
+      { year: 775, name: 'fifteen-aisles' },
+      { year: 1345, name: 'expanded' },
+      { year: 1943, name: 'representative' },
+    ],
+  },
+  {
+    id: 'al-kas',
+    x: -41,
+    z: 85,
+    span: 12,
+    steps: [{ year: 1193, name: 'representative' }],
+  },
+  {
+    id: 'al-wad',
+    x: -339,
+    z: -227,
+    span: 38,
+    steps: [{ year: 1905, name: 'representative' }],
+  },
+  {
+    id: 'all-nations',
+    x: 353,
+    z: -169,
+    span: 48,
+    steps: [
+      { year: 380, name: 'byzantine' },
+      { year: 1101, name: 'chapel' },
+      { year: 1187, name: null },
+      { year: 1924, name: 'representative' },
+    ],
+  },
+  {
+    id: 'american-colony',
+    x: -393,
+    z: -1390,
+    span: 52,
+    steps: [{ year: 1895, name: 'representative' }],
+  },
+  {
+    id: 'aminiyya',
+    x: -121,
+    z: -295,
+    span: 19,
+    steps: [{ year: 1330, name: 'representative' }],
+  },
+  {
+    id: 'antonia',
+    x: -125,
+    z: -209,
+    span: 65,
+    steps: [{ year: -35, name: 'representative' }],
+  },
+  {
+    id: 'archaeological-park',
+    x: -105,
+    z: 264,
+    span: 35,
+    steps: [{ year: 1968, name: 'representative' }],
+  },
+  {
+    id: 'arghuniyya',
+    x: -240,
+    z: -94,
+    span: 19,
+    steps: [{ year: 1356, name: 'representative' }],
+  },
+  {
+    id: 'armenian-patriarchate',
+    x: -636,
+    z: 351,
+    span: 42,
+    steps: [{ year: 1601, name: 'representative' }],
+  },
+  {
+    id: 'armenian-quarter',
+    x: -688,
+    z: 328,
+    span: 52,
+    steps: [
+      { year: 1187, name: 'representative' },
+      { year: 1886, name: null },
+    ],
+  },
+  {
+    id: 'armenians-mosaic',
+    x: -521,
+    z: -624,
+    span: 12,
+    steps: [{ year: 1894, name: 'representative' }],
+  },
+  {
+    id: 'arrub-aqueduct',
+    x: -927,
+    z: 1555,
+    span: 89,
+    steps: [{ year: 30, name: 'representative' }],
+  },
+  {
+    id: 'ascension-chapel',
+    x: 950,
+    z: -99,
+    span: 14,
+    steps: [
+      { year: 384, name: 'open' },
+      { year: 1101, name: 'representative' },
+    ],
+  },
+  {
+    id: 'ashrafiyya',
+    x: -176,
+    z: -6,
+    span: 24,
+    steps: [{ year: 1465, name: 'earlier' }],
+  },
+  {
+    id: 'augusta-victoria',
+    x: 1202,
+    z: -1070,
+    span: 56,
+    steps: [
+      { year: 1910, name: 'tall-spire' },
+      { year: 1927, name: 'representative' },
+      { year: 1988, name: 'representative' },
+    ],
+  },
+  {
+    id: 'austrian-hospice',
+    x: -361,
+    z: -166,
+    span: 40,
+    steps: [
+      { year: 1854, name: 'representative' },
+      { year: 1932, name: 'extended' },
+    ],
+  },
+  {
+    id: 'barclays-gate',
+    x: -141,
+    z: 142,
+    span: 12,
+    steps: [{ year: -20, name: 'representative' }],
+  },
+  {
+    id: 'baris',
+    x: -146,
+    z: -215,
+    span: 40,
+    steps: [
+      { year: -167, name: 'representative' },
+      { year: -35, name: null },
+    ],
+  },
+  {
+    id: 'basitiyya',
+    x: -63,
+    z: -307,
+    span: 18,
+    steps: [{ year: 1412, name: 'representative' }],
+  },
+  {
+    id: 'batei-mahse',
+    x: -390,
+    z: 372,
+    span: 40,
+    steps: [{ year: 1857, name: 'representative' }],
+  },
+  {
+    id: 'beit-el',
+    x: -389,
+    z: 228,
+    span: 19,
+    steps: [{ year: 1737, name: 'representative' }],
+  },
+  {
+    id: 'beit-haliba',
+    x: -226,
+    z: 111,
+    span: 24,
+    steps: [{ year: 2021, name: 'representative' }],
+  },
+  {
+    id: 'benei-hezir',
+    x: 253,
+    z: 201,
+    span: 16,
+    steps: [{ year: -200, name: 'representative' }],
+  },
+  {
+    id: 'bethesda',
+    x: -4,
+    z: -404,
+    span: 61,
+    steps: [{ year: -800, name: 'representative' }],
+  },
+  {
+    id: 'bezalel-pavilion',
+    x: -837,
+    z: 112,
+    span: 10,
+    steps: [{ year: 1912, name: 'representative' }],
+  },
+  {
+    id: 'bezetha',
+    x: -210,
+    z: -504,
+    span: 56,
+    steps: [
+      { year: 1, name: 'representative' },
+      { year: 135, name: null },
+    ],
+  },
+  {
+    id: 'bikur-cholim',
+    x: -390,
+    z: 319,
+    span: 21,
+    steps: [{ year: 1826, name: 'representative' }],
+  },
+  {
+    id: 'botanic-garden',
+    x: 894,
+    z: -1602,
+    span: 70,
+    steps: [{ year: 1931, name: 'representative' }],
+  },
+  {
+    id: 'broad-wall',
+    x: -451,
+    z: 193,
+    span: 43,
+    steps: [{ year: -725, name: 'representative' }],
+  },
+  {
+    id: 'buraq',
+    x: -130,
+    z: 132,
+    span: 12,
+    steps: [{ year: 903, name: 'representative' }],
+  },
+  {
+    id: 'burnt-house',
+    x: -345,
+    z: 213,
+    span: 17,
+    steps: [
+      { year: 1, name: 'representative' },
+      { year: 135, name: null },
+      { year: 1970, name: 'ruins' },
+    ],
+  },
+  {
+    id: 'byu-center',
+    x: 694,
+    z: -784,
+    span: 76,
+    steps: [{ year: 1984, name: 'representative' }],
+  },
+  {
+    id: 'cenacle',
+    x: -550,
+    z: 658,
+    span: 28,
+    steps: [{ year: 1180, name: 'representative' }],
+  },
+  {
+    id: 'central-post-office',
+    x: -1230,
+    z: -371,
+    span: 39,
+    steps: [{ year: 1934, name: 'representative' }],
+  },
+  {
+    id: 'chain-gate',
+    x: -156,
+    z: 66,
+    span: 18,
+    steps: [
+      { year: 1200, name: 'representative' },
+      { year: 1345, name: 'one-closed' },
+    ],
+  },
+  {
+    id: 'chain-minaret',
+    x: -167,
+    z: 52,
+    span: 6,
+    steps: [
+      { year: 1329, name: 'representative' },
+      { year: 1923, name: 'canopy' },
+    ],
+  },
+  {
+    id: 'chain-street',
+    x: -340,
+    z: 73,
+    span: 38,
+    steps: [{ year: 1401, name: 'representative' }],
+  },
+  {
+    id: 'christ-church',
+    x: -736,
+    z: 168,
+    span: 30,
+    steps: [{ year: 1849, name: 'representative' }],
+  },
+  {
+    id: 'city-hall',
+    x: -951,
+    z: -312,
+    span: 75,
+    steps: [{ year: 1930, name: 'representative' }],
+  },
+  {
+    id: 'city-of-david',
+    x: -36,
+    z: 573,
+    span: 64,
+    steps: [
+      { year: -1200, name: 'representative' },
+      { year: 70, name: null },
+    ],
+  },
+  {
+    id: 'city-of-david-defences',
+    x: 39,
+    z: 508,
+    span: 53,
+    steps: [
+      { year: -1800, name: 'representative' },
+      { year: 70, name: null },
+    ],
+  },
+  {
+    id: 'city-walls',
+    x: -608,
+    z: -382,
+    span: 100,
+    steps: [
+      { year: -150, name: 'representative' },
+      { year: 1099, name: 'representative' },
+      { year: 1537, name: 'representative' },
+      { year: 1886, name: null },
+    ],
+  },
+  {
+    id: 'civic-archives',
+    x: -334,
+    z: 105,
+    span: 27,
+    steps: [{ year: 1, name: 'representative' }],
+  },
+  {
+    id: 'condemnation',
+    x: -191,
+    z: -309,
+    span: 18,
+    steps: [{ year: 1904, name: 'representative' }],
+  },
+  {
+    id: 'cotton-gate',
+    x: -180,
+    z: -70,
+    span: 16,
+    steps: [
+      { year: 1336, name: 'representative' },
+      { year: 1927, name: 'blocked-window' },
+    ],
+  },
+  {
+    id: 'cotton-market',
+    x: -271,
+    z: -57,
+    span: 72,
+    steps: [
+      { year: 1336, name: 'representative' },
+      { year: 1564, name: 'extended' },
+    ],
+  },
+  {
+    id: 'council-gate',
+    x: -197,
+    z: -144,
+    span: 14,
+    steps: [{ year: 1203, name: 'representative' }],
+  },
+  {
+    id: 'council-inn',
+    x: -219,
+    z: -159,
+    span: 17,
+    steps: [{ year: 1260, name: 'representative' }],
+  },
+  {
+    id: 'damascus-gate',
+    x: -466,
+    z: -472,
+    span: 33,
+    steps: [
+      { year: 135, name: 'roman' },
+      { year: 1101, name: 'outer-works' },
+      { year: 1230, name: 'outer-works' },
+      { year: 1537, name: 'representative' },
+    ],
+  },
+  {
+    id: 'darkness-gate',
+    x: -88,
+    z: -293,
+    span: 15,
+    steps: [{ year: 1213, name: 'representative' }],
+  },
+  {
+    id: 'davids-tomb',
+    x: -556,
+    z: 685,
+    span: 22,
+    steps: [{ year: 801, name: 'representative' }],
+  },
+  {
+    id: 'davidson-center',
+    x: -159,
+    z: 249,
+    span: 23,
+    steps: [{ year: 2001, name: 'representative' }],
+  },
+  {
+    id: 'decumanus',
+    x: -444,
+    z: -201,
+    span: 71,
+    steps: [
+      { year: 130, name: 'representative' },
+      { year: 638, name: null },
+    ],
+  },
+  {
+    id: 'deir-sultan',
+    x: -522,
+    z: -70,
+    span: 21,
+    steps: [{ year: 1654, name: 'representative' }],
+  },
+  {
+    id: 'dome-of-the-chain',
+    x: -19,
+    z: -35,
+    span: 14,
+    steps: [
+      { year: 691, name: 'representative' },
+      { year: 903, name: 'twenty-columns' },
+      { year: 1190, name: 'representative' },
+    ],
+  },
+  {
+    id: 'dome-of-the-rock',
+    x: -56,
+    z: -33,
+    span: 56,
+    steps: [
+      { year: 691, name: 'mosaic' },
+      { year: 1022, name: 'mosaic' },
+      { year: 1545, name: 'lead' },
+      { year: 1964, name: 'representative' },
+    ],
+  },
+  {
+    id: 'dominus-flevit',
+    x: 531,
+    z: -25,
+    span: 18,
+    steps: [
+      { year: 401, name: 'byzantine' },
+      { year: 638, name: null },
+      { year: 1955, name: 'representative' },
+    ],
+  },
+  {
+    id: 'dormition',
+    x: -606,
+    z: 628,
+    span: 44,
+    steps: [{ year: 1910, name: 'representative' }],
+  },
+  {
+    id: 'duhovnia',
+    x: -1163,
+    z: -536,
+    span: 44,
+    steps: [{ year: 1863, name: 'representative' }],
+  },
+  {
+    id: 'dung-gate',
+    x: -225,
+    z: 309,
+    span: 19,
+    steps: [
+      { year: 1538, name: 'representative' },
+      { year: 1952, name: 'widened' },
+    ],
+  },
+  {
+    id: 'duwaydariyya',
+    x: -92,
+    z: -325,
+    span: 18,
+    steps: [{ year: 1295, name: 'representative' }],
+  },
+  {
+    id: 'eastern-cardo',
+    x: -327,
+    z: -120,
+    span: 64,
+    steps: [
+      { year: 135, name: 'representative' },
+      { year: 638, name: null },
+    ],
+  },
+  {
+    id: 'ecce-homo',
+    x: -254,
+    z: -257,
+    span: 20,
+    steps: [{ year: 135, name: 'representative' }],
+  },
+  {
+    id: 'ecce-homo-church',
+    x: -256,
+    z: -287,
+    span: 27,
+    steps: [{ year: 1857, name: 'representative' }],
+  },
+  {
+    id: 'english-hospital',
+    x: -1580,
+    z: -734,
+    span: 50,
+    steps: [{ year: 1914, name: 'representative' }],
+  },
+  {
+    id: 'ethiopian-consulate',
+    x: -1449,
+    z: -764,
+    span: 25,
+    steps: [{ year: 1910, name: 'representative' }],
+  },
+  {
+    id: 'etz-chaim',
+    x: -445,
+    z: 293,
+    span: 20,
+    steps: [{ year: 1857, name: 'representative' }],
+  },
+  {
+    id: 'fakhriyya',
+    x: -165,
+    z: 182,
+    span: 23,
+    steps: [{ year: 1282, name: 'representative' }],
+  },
+  {
+    id: 'fakhriyya-minaret',
+    x: -130,
+    z: 211,
+    span: 5,
+    steps: [{ year: 1278, name: 'representative' }],
+  },
+  {
+    id: 'farisiyya',
+    x: -12,
+    z: -311,
+    span: 17,
+    steps: [{ year: 1352, name: 'representative' }],
+  },
+  {
+    id: 'first-temple',
+    x: -56,
+    z: -33,
+    span: 79,
+    steps: [{ year: -1000, name: 'representative' }],
+  },
+  {
+    id: 'flagellation',
+    x: -165,
+    z: -314,
+    span: 22,
+    steps: [{ year: 1839, name: 'representative' }],
+  },
+  {
+    id: 'food-stores',
+    x: -472,
+    z: 94,
+    span: 26,
+    steps: [{ year: 66, name: 'representative' }],
+  },
+  {
+    id: 'four-sephardic',
+    x: -414,
+    z: 339,
+    span: 30,
+    steps: [{ year: 1586, name: 'representative' }],
+  },
+  {
+    id: 'gallicantu',
+    x: -400,
+    z: 723,
+    span: 37,
+    steps: [
+      { year: 457, name: 'byzantine' },
+      { year: 1102, name: 'chapel' },
+      { year: 1187, name: null },
+      { year: 1931, name: 'representative' },
+    ],
+  },
+  {
+    id: 'garden-tomb',
+    x: -445,
+    z: -780,
+    span: 13,
+    steps: [{ year: -800, name: 'representative' }],
+  },
+  {
+    id: 'generali',
+    x: -1310,
+    z: -488,
+    span: 40,
+    steps: [{ year: 1934, name: 'representative' }],
+  },
+  {
+    id: 'ghanim-gate',
+    x: -214,
+    z: -244,
+    span: 12,
+    steps: [{ year: 1308, name: 'representative' }],
+  },
+  {
+    id: 'ghawanima',
+    x: -207,
+    z: -250,
+    span: 5,
+    steps: [{ year: 1297, name: 'representative' }],
+  },
+  {
+    id: 'gihon-channel',
+    x: 53,
+    z: 587,
+    span: 40,
+    steps: [{ year: -1800, name: 'representative' }],
+  },
+  {
+    id: 'gihon-houses',
+    x: 32,
+    z: 456,
+    span: 42,
+    steps: [
+      { year: -800, name: 'representative' },
+      { year: -586, name: null },
+    ],
+  },
+  {
+    id: 'gihon-spring',
+    x: 63,
+    z: 540,
+    span: 22,
+    steps: [{ year: -825, name: 'representative' }],
+  },
+  {
+    id: 'givati',
+    x: -124,
+    z: 380,
+    span: 47,
+    steps: [{ year: -900, name: 'representative' }],
+  },
+  {
+    id: 'givati-administration',
+    x: -97,
+    z: 391,
+    span: 26,
+    steps: [{ year: 550, name: 'representative' }],
+  },
+  {
+    id: 'golden-gate',
+    x: 116,
+    z: -195,
+    span: 21,
+    steps: [
+      { year: 520, name: 'representative' },
+      { year: 1187, name: 'sealed' },
+    ],
+  },
+  {
+    id: 'grammarians',
+    x: -94,
+    z: 24,
+    span: 15,
+    steps: [{ year: 1207, name: 'representative' }],
+  },
+  {
+    id: 'hadassah',
+    x: 1110,
+    z: -1830,
+    span: 125,
+    steps: [{ year: 1934, name: 'representative' }],
+  },
+  {
+    id: 'hagia-zion',
+    x: -594,
+    z: 679,
+    span: 47,
+    steps: [
+      { year: 401, name: 'representative' },
+      { year: 1010, name: null },
+    ],
+  },
+  {
+    id: 'hakotel',
+    x: -322,
+    z: 298,
+    span: 35,
+    steps: [{ year: 1967, name: 'representative' }],
+  },
+  {
+    id: 'hananeel',
+    x: -187,
+    z: -301,
+    span: 14,
+    steps: [
+      { year: -500, name: 'representative' },
+      { year: 70, name: null },
+    ],
+  },
+  {
+    id: 'haram-ascension',
+    x: -83,
+    z: -56,
+    span: 10,
+    steps: [{ year: 1200, name: 'representative' }],
+  },
+  {
+    id: 'haseki',
+    x: -410,
+    z: -127,
+    span: 41,
+    steps: [{ year: 1552, name: 'representative' }],
+  },
+  {
+    id: 'hasmonean-palace',
+    x: -390,
+    z: 107,
+    span: 45,
+    steps: [
+      { year: -167, name: 'representative' },
+      { year: 70, name: null },
+    ],
+  },
+  {
+    id: 'hebrew-university',
+    x: 795,
+    z: -1500,
+    span: 108,
+    steps: [
+      { year: 1918, name: 'cornerstone' },
+      { year: 1925, name: 'representative' },
+      { year: 1967, name: 'representative' },
+    ],
+  },
+  {
+    id: 'herodian-siege',
+    x: -622,
+    z: -540,
+    span: 55,
+    steps: [
+      { year: -37, name: 'representative' },
+      { year: -36, name: null },
+    ],
+  },
+  {
+    id: 'herodian-theatre',
+    x: -599,
+    z: 232,
+    span: 52,
+    steps: [
+      { year: -37, name: 'representative' },
+      { year: 70, name: null },
+    ],
+  },
+  {
+    id: 'herods-gate',
+    x: -103,
+    z: -650,
+    span: 17,
+    steps: [{ year: 1875, name: 'representative' }],
+  },
+  {
+    id: 'herods-palace',
+    x: -766,
+    z: 297,
+    span: 86,
+    steps: [
+      { year: -25, name: 'representative' },
+      { year: 135, name: null },
+    ],
+  },
+  {
+    id: 'hezekiah-pool',
+    x: -676,
+    z: 30,
+    span: 54,
+    steps: [{ year: 1, name: 'representative' }],
+  },
+  {
+    id: 'holy-name',
+    x: -836,
+    z: -115,
+    span: 35,
+    steps: [{ year: 1872, name: 'representative' }],
+  },
+  {
+    id: 'holy-sepulchre',
+    x: -560,
+    z: -64,
+    span: 72,
+    steps: [
+      { year: 326, name: 'early' },
+      { year: 970, name: 'early' },
+      { year: 1048, name: 'representative' },
+      { year: 1149, name: 'high-belfry' },
+      { year: 1810, name: 'representative' },
+    ],
+  },
+  {
+    id: 'holy-trinity',
+    x: -1100,
+    z: -492,
+    span: 45,
+    steps: [{ year: 1860, name: 'representative' }],
+  },
+  {
+    id: 'huldah-gates',
+    x: -34,
+    z: 218,
+    span: 32,
+    steps: [{ year: -20, name: 'representative' }],
+  },
+  {
+    id: 'hurva',
+    x: -431,
+    z: 265,
+    span: 28,
+    steps: [
+      { year: 1720, name: 'earlier' },
+      { year: 1721, name: null },
+      { year: 1864, name: 'representative' },
+      { year: 1977, name: 'memorial-arch' },
+      { year: 2006, name: null },
+      { year: 2010, name: 'representative' },
+    ],
+  },
+  {
+    id: 'husayni-residence',
+    x: -318,
+    z: -1483,
+    span: 27,
+    steps: [{ year: 1865, name: 'representative' }],
+  },
+  {
+    id: 'iron-gate',
+    x: -191,
+    z: -106,
+    span: 14,
+    steps: [{ year: 1354, name: 'representative' }],
+  },
+  {
+    id: 'isardiyya',
+    x: -35,
+    z: -304,
+    span: 17,
+    steps: [{ year: 1369, name: 'representative' }],
+  },
+  {
+    id: 'israel-pool',
+    x: 56,
+    z: -309,
+    span: 48,
+    steps: [
+      { year: 130, name: 'representative' },
+      { year: 1936, name: null },
+    ],
+  },
+  {
+    id: 'israelite-tower',
+    x: -339,
+    z: 174,
+    span: 13,
+    steps: [
+      { year: -800, name: 'representative' },
+      { year: -586, name: null },
+    ],
+  },
+  {
+    id: 'italian-hospital',
+    x: -849,
+    z: -835,
+    span: 61,
+    steps: [{ year: 1912, name: 'representative' }],
+  },
+  {
+    id: 'jaffa-clock',
+    x: -802,
+    z: 131,
+    span: 7,
+    steps: [{ year: 1908, name: 'representative' }],
+  },
+  {
+    id: 'jaffa-gate',
+    x: -802,
+    z: 131,
+    span: 25,
+    steps: [
+      { year: 1538, name: 'representative' },
+      { year: 1898, name: 'breach' },
+    ],
+  },
+  {
+    id: 'jaffa-houses',
+    x: -814,
+    z: 43,
+    span: 44,
+    steps: [{ year: 1890, name: 'representative' }],
+  },
+  {
+    id: 'jaffa-road',
+    x: -1120,
+    z: -237,
+    span: 75,
+    steps: [{ year: 2011, name: 'representative' }],
+  },
+  {
+    id: 'jason-tomb',
+    x: -2152,
+    z: 461,
+    span: 14,
+    steps: [{ year: -103, name: 'representative' }],
+  },
+  {
+    id: 'jawliyya',
+    x: -165,
+    z: -282,
+    span: 20,
+    steps: [{ year: 1312, name: 'representative' }],
+  },
+  {
+    id: 'jewish-quarter',
+    x: -473,
+    z: 328,
+    span: 50,
+    steps: [
+      { year: 1871, name: 'representative' },
+      { year: 1886, name: null },
+    ],
+  },
+  {
+    id: 'joseph-dome',
+    x: -25,
+    z: 11,
+    span: 9,
+    steps: [{ year: 1191, name: 'representative' }],
+  },
+  {
+    id: 'kathisma',
+    x: -742,
+    z: 2340,
+    span: 62,
+    steps: [
+      { year: 450, name: 'representative' },
+      { year: 900, name: null },
+    ],
+  },
+  {
+    id: 'ketef-hinnom',
+    x: -1070,
+    z: 884,
+    span: 33,
+    steps: [{ year: -625, name: 'representative' }],
+  },
+  {
+    id: 'khalidi-library',
+    x: -262,
+    z: 82,
+    span: 19,
+    steps: [{ year: 1389, name: 'representative' }],
+  },
+  {
+    id: 'khalili',
+    x: -99,
+    z: -88,
+    span: 12,
+    steps: [{ year: 1701, name: 'representative' }],
+  },
+  {
+    id: 'khan-sultan',
+    x: -444,
+    z: 71,
+    span: 49,
+    steps: [{ year: 1099, name: 'representative' }],
+  },
+  {
+    id: 'khan-tankiz',
+    x: -286,
+    z: -20,
+    span: 20,
+    steps: [{ year: 1336, name: 'representative' }],
+  },
+  {
+    id: 'khatuniyya',
+    x: -196,
+    z: -22,
+    span: 18,
+    steps: [{ year: 1349, name: 'representative' }],
+  },
+  {
+    id: 'khidr',
+    x: -103,
+    z: -122,
+    span: 9,
+    steps: [{ year: 1517, name: 'representative' }],
+  },
+  {
+    id: 'khutniyya',
+    x: -26,
+    z: 204,
+    span: 13,
+    steps: [{ year: 1191, name: 'representative' }],
+  },
+  {
+    id: 'kilaniyya',
+    x: -300,
+    z: 59,
+    span: 12,
+    steps: [{ year: 1352, name: 'representative' }],
+  },
+  {
+    id: 'king-david-hotel',
+    x: -1290,
+    z: 467,
+    span: 88,
+    steps: [
+      { year: 1931, name: 'representative' },
+      { year: 1950, name: 'representative' },
+    ],
+  },
+  {
+    id: 'large-stone-structure',
+    x: -6,
+    z: 414,
+    span: 40,
+    steps: [
+      { year: -1000, name: 'representative' },
+      { year: -586, name: null },
+    ],
+  },
+  {
+    id: 'legion-pool',
+    x: -477,
+    z: 229,
+    span: 18,
+    steps: [
+      { year: 135, name: 'representative' },
+      { year: 400, name: null },
+      { year: 2010, name: 'representative' },
+    ],
+  },
+  {
+    id: 'lions-gate',
+    x: 137,
+    z: -364,
+    span: 22,
+    steps: [{ year: 1538, name: 'representative' }],
+  },
+  {
+    id: 'little-wall',
+    x: -194,
+    z: -120,
+    span: 11,
+    steps: [{ year: 70, name: 'representative' }],
+  },
+  {
+    id: 'mahanaim',
+    x: -1187,
+    z: -710,
+    span: 30,
+    steps: [{ year: 1885, name: 'representative' }],
+  },
+  {
+    id: 'malikiyya',
+    x: -150,
+    z: -294,
+    span: 18,
+    steps: [{ year: 1340, name: 'representative' }],
+  },
+  {
+    id: 'mamilla',
+    x: -1021,
+    z: 128,
+    span: 93,
+    steps: [
+      { year: 1890, name: 'representative' },
+      { year: 2007, name: 'representative' },
+    ],
+  },
+  {
+    id: 'mamilla-burial',
+    x: -1247,
+    z: 64,
+    span: 14,
+    steps: [{ year: 614, name: 'representative' }],
+  },
+  {
+    id: 'mamilla-cemetery',
+    x: -1245,
+    z: -19,
+    span: 72,
+    steps: [{ year: 1020, name: 'representative' }],
+  },
+  {
+    id: 'mamilla-pool',
+    x: -1280,
+    z: 108,
+    span: 56,
+    steps: [{ year: -37, name: 'representative' }],
+  },
+  {
+    id: 'mandelbaum',
+    x: -618,
+    z: -1245,
+    span: 25,
+    steps: [{ year: 1927, name: 'representative' }],
+  },
+  {
+    id: 'mansur-ribat',
+    x: -249,
+    z: -143,
+    span: 21,
+    steps: [{ year: 1282, name: 'representative' }],
+  },
+  {
+    id: 'mansuri',
+    x: -283,
+    z: -161,
+    span: 20,
+    steps: [{ year: 1282, name: 'representative' }],
+  },
+  {
+    id: 'marianskaya',
+    x: -1071,
+    z: -412,
+    span: 49,
+    steps: [{ year: 1864, name: 'representative' }],
+  },
+  {
+    id: 'mary-magdalene',
+    x: 453,
+    z: -126,
+    span: 31,
+    steps: [{ year: 1888, name: 'representative' }],
+  },
+  {
+    id: 'mary-of-the-germans',
+    x: -323,
+    z: 245,
+    span: 23,
+    steps: [{ year: 1126, name: 'representative' }],
+  },
+  {
+    id: 'misgav-ladach',
+    x: -452,
+    z: 357,
+    span: 22,
+    steps: [{ year: 1854, name: 'representative' }],
+  },
+  {
+    id: 'mishkenot',
+    x: -961,
+    z: 654,
+    span: 55,
+    steps: [{ year: 1860, name: 'representative' }],
+  },
+  {
+    id: 'montefiore',
+    x: -1015,
+    z: 672,
+    span: 15,
+    steps: [
+      { year: 1857, name: 'representative' },
+      { year: 1878, name: 'idle' },
+      { year: 2012, name: 'representative' },
+    ],
+  },
+  {
+    id: 'moroccan-mosque',
+    x: -97,
+    z: 196,
+    span: 25,
+    steps: [{ year: 1119, name: 'representative' }],
+  },
+  {
+    id: 'moses-dome',
+    x: -92,
+    z: 99,
+    span: 14,
+    steps: [{ year: 1249, name: 'representative' }],
+  },
+  {
+    id: 'muazzam-cistern',
+    x: -108,
+    z: 35,
+    span: 20,
+    steps: [{ year: 1210, name: 'representative' }],
+  },
+  {
+    id: 'mughrabi-bridge',
+    x: -169,
+    z: 148,
+    span: 47,
+    steps: [
+      { year: 1967, name: 'ramp' },
+      { year: 2004, name: null },
+      { year: 2005, name: 'scaffold' },
+      { year: 2012, name: 'representative' },
+    ],
+  },
+  {
+    id: 'mughrabi-gate',
+    x: -142,
+    z: 165,
+    span: 11,
+    steps: [{ year: 1313, name: 'representative' }],
+  },
+  {
+    id: 'mughrabi-quarter',
+    x: -204,
+    z: 152,
+    span: 91,
+    steps: [{ year: 1193, name: 'representative' }],
+  },
+  {
+    id: 'muristan',
+    x: -594,
+    z: 30,
+    span: 58,
+    steps: [
+      { year: 800, name: 'representative' },
+      { year: 1050, name: 'representative' },
+      { year: 1457, name: null },
+    ],
+  },
+  {
+    id: 'muristan-bazaar',
+    x: -563,
+    z: 26,
+    span: 50,
+    steps: [{ year: 1903, name: 'representative' }],
+  },
+  {
+    id: 'museum-on-the-seam',
+    x: -624,
+    z: -1116,
+    span: 21,
+    steps: [{ year: 1932, name: 'representative' }],
+  },
+  {
+    id: 'muslim-market',
+    x: -430,
+    z: -205,
+    span: 50,
+    steps: [{ year: 1972, name: 'representative' }],
+  },
+  {
+    id: 'nea',
+    x: -423,
+    z: 445,
+    span: 64,
+    steps: [
+      { year: 543, name: 'representative' },
+      { year: 1100, name: null },
+    ],
+  },
+  {
+    id: 'netiv-aryeh',
+    x: -213,
+    z: 79,
+    span: 20,
+    steps: [{ year: 2003, name: 'representative' }],
+  },
+  {
+    id: 'new-gate',
+    x: -802,
+    z: -217,
+    span: 20,
+    steps: [
+      { year: 1889, name: 'representative' },
+      { year: 1946, name: 'barrier' },
+      { year: 1967, name: 'representative' },
+    ],
+  },
+  {
+    id: 'nicanor',
+    x: 905,
+    z: -1538,
+    span: 14,
+    steps: [{ year: 1, name: 'representative' }],
+  },
+  {
+    id: 'nikolai-hospice',
+    x: -1231,
+    z: -619,
+    span: 49,
+    steps: [{ year: 1903, name: 'representative' }],
+  },
+  {
+    id: 'nisa-ribat',
+    x: -210,
+    z: 53,
+    span: 18,
+    steps: [{ year: 1329, name: 'representative' }],
+  },
+  {
+    id: 'north-portico',
+    x: -38,
+    z: -271,
+    span: 93,
+    steps: [{ year: 1213, name: 'representative' }],
+  },
+  {
+    id: 'northeast-arcade',
+    x: -4,
+    z: -129,
+    span: 12,
+    steps: [{ year: 1325, name: 'representative' }],
+  },
+  {
+    id: 'northwest-arcade',
+    x: -96,
+    z: -147,
+    span: 15,
+    steps: [{ year: 1376, name: 'representative' }],
+  },
+  {
+    id: 'notre-dame',
+    x: -846,
+    z: -244,
+    span: 65,
+    steps: [{ year: 1884, name: 'representative' }],
+  },
+  {
+    id: 'ohel-yitzchak',
+    x: -263,
+    z: 18,
+    span: 19,
+    steps: [
+      { year: 1875, name: 'representative' },
+      { year: 1967, name: 'reduced' },
+      { year: 2008, name: 'representative' },
+    ],
+  },
+  {
+    id: 'old-city',
+    x: -642,
+    z: -220,
+    span: 59,
+    steps: [
+      { year: 1841, name: 'representative' },
+      { year: 1886, name: null },
+    ],
+  },
+  {
+    id: 'old-yishuv',
+    x: -504,
+    z: 286,
+    span: 28,
+    steps: [{ year: 1880, name: 'representative' }],
+  },
+  {
+    id: 'olives-cemetery',
+    x: 506,
+    z: 144,
+    span: 140,
+    steps: [{ year: 1301, name: 'representative' }],
+  },
+  {
+    id: 'omar',
+    x: -598,
+    z: -17,
+    span: 14,
+    steps: [{ year: 1193, name: 'representative' }],
+  },
+  {
+    id: 'ophel',
+    x: -9,
+    z: 306,
+    span: 48,
+    steps: [
+      { year: -1000, name: 'representative' },
+      { year: -586, name: null },
+    ],
+  },
+  {
+    id: 'orient-house',
+    x: -396,
+    z: -1201,
+    span: 34,
+    steps: [{ year: 1897, name: 'representative' }],
+  },
+  {
+    id: 'orson-hyde',
+    x: 415,
+    z: 63,
+    span: 74,
+    steps: [{ year: 1979, name: 'representative' }],
+  },
+  {
+    id: 'our-lady',
+    x: -335,
+    z: -177,
+    span: 21,
+    steps: [{ year: 1881, name: 'representative' }],
+  },
+  {
+    id: 'palace-hotel',
+    x: -1257,
+    z: 192,
+    span: 68,
+    steps: [
+      { year: 1929, name: 'representative' },
+      { year: 2014, name: 'extended' },
+    ],
+  },
+  {
+    id: 'palatial-mansion',
+    x: -353,
+    z: 271,
+    span: 35,
+    steps: [
+      { year: -37, name: 'representative' },
+      { year: 135, name: null },
+      { year: 1988, name: 'ruins' },
+    ],
+  },
+  {
+    id: 'paralytic',
+    x: 8,
+    z: -447,
+    span: 17,
+    steps: [
+      { year: 1101, name: 'representative' },
+      { year: 1200, name: null },
+    ],
+  },
+  {
+    id: 'pater-noster',
+    x: 966,
+    z: -28,
+    span: 52,
+    steps: [
+      { year: 325, name: 'byzantine' },
+      { year: 1106, name: 'chapel' },
+      { year: 1187, name: null },
+      { year: 1868, name: 'representative' },
+    ],
+  },
+  {
+    id: 'pilgrim-road',
+    x: -192,
+    z: 415,
+    span: 88,
+    steps: [
+      { year: 30, name: 'representative' },
+      { year: 70, name: null },
+      { year: 2019, name: 'representative' },
+    ],
+  },
+  {
+    id: 'porat-yosef',
+    x: -304,
+    z: 179,
+    span: 32,
+    steps: [{ year: 1923, name: 'representative' }],
+  },
+  {
+    id: 'probatike',
+    x: 13,
+    z: -389,
+    span: 24,
+    steps: [{ year: 401, name: 'representative' }],
+  },
+  {
+    id: 'prophet',
+    x: -68,
+    z: -63,
+    span: 8,
+    steps: [{ year: 1539, name: 'representative' }],
+  },
+  {
+    id: 'prophets-tomb',
+    x: 646,
+    z: 64,
+    span: 26,
+    steps: [{ year: -100, name: 'representative' }],
+  },
+  {
+    id: 'public-latrines',
+    x: -238,
+    z: -10,
+    span: 13,
+    steps: [{ year: 1193, name: 'representative' }],
+  },
+  {
+    id: 'qasim-pasha',
+    x: -128,
+    z: 57,
+    span: 9,
+    steps: [{ year: 1526, name: 'representative' }],
+  },
+  {
+    id: 'qaytbay',
+    x: -138,
+    z: -16,
+    span: 11,
+    steps: [{ year: 1455, name: 'representative' }],
+  },
+  {
+    id: 'ramban',
+    x: -458,
+    z: 272,
+    span: 17,
+    steps: [
+      { year: 1267, name: 'representative' },
+      { year: 1474, name: null },
+      { year: 1475, name: 'representative' },
+      { year: 1967, name: 'representative' },
+    ],
+  },
+  {
+    id: 'redeemer',
+    x: -515,
+    z: 7,
+    span: 35,
+    steps: [{ year: 1898, name: 'representative' }],
+  },
+  {
+    id: 'refuse-terrace',
+    x: 137,
+    z: 332,
+    span: 32,
+    steps: [
+      { year: -50, name: 'representative' },
+      { year: 70, name: null },
+    ],
+  },
+  {
+    id: 'robinsons-arch',
+    x: -160,
+    z: 204,
+    span: 27,
+    steps: [{ year: 18, name: 'representative' }],
+  },
+  {
+    id: 'rockefeller-museum',
+    x: 15,
+    z: -753,
+    span: 79,
+    steps: [{ year: 1930, name: 'representative' }],
+  },
+  {
+    id: 'roman-auditorium',
+    x: -196,
+    z: 84,
+    span: 15,
+    steps: [
+      { year: 125, name: 'representative' },
+      { year: 305, name: null },
+    ],
+  },
+  {
+    id: 'roman-camp',
+    x: 708,
+    z: -1480,
+    span: 85,
+    steps: [
+      { year: 70, name: 'representative' },
+      { year: 71, name: null },
+    ],
+  },
+  {
+    id: 'roman-forum',
+    x: -564,
+    z: 4,
+    span: 70,
+    steps: [
+      { year: 135, name: 'representative' },
+      { year: 326, name: null },
+    ],
+  },
+  {
+    id: 'roman-sanctuary',
+    x: -560,
+    z: -64,
+    span: 60,
+    steps: [{ year: 135, name: 'representative' }],
+  },
+  {
+    id: 'rothschild-hospital',
+    x: -1442,
+    z: -608,
+    span: 38,
+    steps: [{ year: 1888, name: 'representative' }],
+  },
+  {
+    id: 'royal-stoa',
+    x: -16,
+    z: 204,
+    span: 177,
+    steps: [{ year: -18, name: 'representative' }],
+  },
+  {
+    id: 'russian-ascension',
+    x: 1075,
+    z: -123,
+    span: 41,
+    steps: [{ year: 1886, name: 'representative' }],
+  },
+  {
+    id: 'russian-compound',
+    x: -1146,
+    z: -454,
+    span: 75,
+    steps: [{ year: 1858, name: 'representative' }],
+  },
+  {
+    id: 'russian-hospital',
+    x: -975,
+    z: -360,
+    span: 38,
+    steps: [{ year: 1863, name: 'representative' }],
+  },
+  {
+    id: 'russian-hostel',
+    x: -1061,
+    z: -608,
+    span: 55,
+    steps: [{ year: 1864, name: 'representative' }],
+  },
+  {
+    id: 'saint-anne',
+    x: -52,
+    z: -382,
+    span: 42,
+    steps: [{ year: 1138, name: 'representative' }],
+  },
+  {
+    id: 'saint-george',
+    x: -557,
+    z: -1290,
+    span: 40,
+    steps: [{ year: 1899, name: 'representative' }],
+  },
+  {
+    id: 'saint-helena',
+    x: -529,
+    z: -43,
+    span: 14,
+    steps: [{ year: 1130, name: 'representative' }],
+  },
+  {
+    id: 'saint-james',
+    x: -653,
+    z: 289,
+    span: 40,
+    steps: [{ year: 1162, name: 'representative' }],
+  },
+  {
+    id: 'saint-mark',
+    x: -582,
+    z: 187,
+    span: 29,
+    steps: [{ year: 401, name: 'representative' }],
+  },
+  {
+    id: 'saint-vincent',
+    x: -967,
+    z: 76,
+    span: 42,
+    steps: [{ year: 1886, name: 'representative' }],
+  },
+  {
+    id: 'saladin-minbar',
+    x: -17,
+    z: 179,
+    span: 5,
+    steps: [
+      { year: 1187, name: 'representative' },
+      { year: 1969, name: null },
+      { year: 2007, name: 'replacement' },
+    ],
+  },
+  {
+    id: 'salahiyya',
+    x: -584,
+    z: -119,
+    span: 21,
+    steps: [{ year: 1187, name: 'representative' }],
+  },
+  {
+    id: 'sanhedrin',
+    x: -2400,
+    z: -2310,
+    span: 31,
+    steps: [{ year: 1, name: 'representative' }],
+  },
+  {
+    id: 'scopus-water-tower',
+    x: 980,
+    z: -1563,
+    span: 21,
+    steps: [{ year: 1969, name: 'representative' }],
+  },
+  {
+    id: 'second-temple',
+    x: -56,
+    z: -33,
+    span: 89,
+    steps: [
+      { year: -515, name: 'early' },
+      { year: -164, name: 'early' },
+      { year: -37, name: 'no-porticoes' },
+      { year: -18, name: 'representative' },
+      { year: 70, name: 'ruins' },
+      { year: 135, name: null },
+    ],
+  },
+  {
+    id: 'second-wall',
+    x: -581,
+    z: -268,
+    span: 86,
+    steps: [
+      { year: -37, name: 'representative' },
+      { year: 70, name: null },
+    ],
+  },
+  {
+    id: 'sergei-hospice',
+    x: -1196,
+    z: -610,
+    span: 44,
+    steps: [{ year: 1889, name: 'representative' }],
+  },
+  {
+    id: 'shebna',
+    x: 145,
+    z: 518,
+    span: 10,
+    steps: [{ year: -700, name: 'representative' }],
+  },
+  {
+    id: 'sheikh-jarrah-mosque',
+    x: -411,
+    z: -1599,
+    span: 24,
+    steps: [{ year: 1895, name: 'representative' }],
+  },
+  {
+    id: 'shroud-tomb',
+    x: -184,
+    z: 1015,
+    span: 14,
+    steps: [{ year: 1, name: 'representative' }],
+  },
+  {
+    id: 'siege-ramps',
+    x: -157,
+    z: -331,
+    span: 35,
+    steps: [
+      { year: 70, name: 'representative' },
+      { year: 71, name: null },
+    ],
+  },
+  {
+    id: 'sifting-project',
+    x: 1411,
+    z: -1329,
+    span: 35,
+    steps: [{ year: 2004, name: 'representative' }],
+  },
+  {
+    id: 'siloam',
+    x: -133,
+    z: 823,
+    span: 56,
+    steps: [
+      { year: -103, name: 'representative' },
+      { year: 70, name: null },
+      { year: 450, name: 'representative' },
+      { year: 1100, name: null },
+      { year: 2004, name: 'representative' },
+    ],
+  },
+  {
+    id: 'siloam-dam',
+    x: -144,
+    z: 766,
+    span: 30,
+    steps: [{ year: -810, name: 'representative' }],
+  },
+  {
+    id: 'siloam-tunnel',
+    x: -55,
+    z: 684,
+    span: 63,
+    steps: [{ year: -800, name: 'representative' }],
+  },
+  {
+    id: 'silwan-monolith',
+    x: 191,
+    z: 462,
+    span: 14,
+    steps: [{ year: -900, name: 'representative' }],
+  },
+  {
+    id: 'silwan-necropolis',
+    x: 185,
+    z: 395,
+    span: 34,
+    steps: [{ year: -900, name: 'monolith' }],
+  },
+  {
+    id: 'simeon',
+    x: -372,
+    z: -1739,
+    span: 21,
+    steps: [{ year: 41, name: 'representative' }],
+  },
+  {
+    id: 'single-gate',
+    x: 70,
+    z: 203,
+    span: 11,
+    steps: [{ year: 1034, name: 'representative' }],
+  },
+  {
+    id: 'solomon-dome',
+    x: -81,
+    z: -194,
+    span: 12,
+    steps: [{ year: 1187, name: 'representative' }],
+  },
+  {
+    id: 'solomons-pools',
+    x: -1420,
+    z: 2420,
+    span: 130,
+    steps: [{ year: -150, name: 'representative' }],
+  },
+  {
+    id: 'solomons-stables',
+    x: 70,
+    z: 156,
+    span: 57,
+    steps: [
+      { year: 661, name: 'representative' },
+      { year: 1999, name: 'exit' },
+    ],
+  },
+  {
+    id: 'southeast-arcade',
+    x: -5,
+    z: 32,
+    span: 13,
+    steps: [{ year: 1030, name: 'representative' }],
+  },
+  {
+    id: 'southern-wall',
+    x: -6,
+    z: 234,
+    span: 93,
+    steps: [{ year: -20, name: 'representative' }],
+  },
+  {
+    id: 'southwest-arcade',
+    x: -83,
+    z: 33,
+    span: 15,
+    steps: [{ year: 1472, name: 'representative' }],
+  },
+  {
+    id: 'spirits',
+    x: -46,
+    z: -80,
+    span: 8,
+    steps: [{ year: 1517, name: 'representative' }],
+  },
+  {
+    id: 'stepped-stone',
+    x: 5,
+    z: 467,
+    span: 38,
+    steps: [{ year: -1200, name: 'representative' }],
+  },
+  {
+    id: 'stern-house',
+    x: -1008,
+    z: 184,
+    span: 22,
+    steps: [{ year: 1898, name: 'representative' }],
+  },
+  {
+    id: 'struthion',
+    x: -149,
+    z: -274,
+    span: 24,
+    steps: [{ year: -167, name: 'representative' }],
+  },
+  {
+    id: 'sultan-sabil',
+    x: -824,
+    z: 147,
+    span: 8,
+    steps: [{ year: 1900, name: 'representative' }],
+  },
+  {
+    id: 'sultans-pool',
+    x: -900,
+    z: 811,
+    span: 106,
+    steps: [{ year: -37, name: 'representative' }],
+  },
+  {
+    id: 'summer-pulpit',
+    x: -53,
+    z: 33,
+    span: 6,
+    steps: [{ year: 1335, name: 'representative' }],
+  },
+  {
+    id: 'tancred',
+    x: -799,
+    z: -279,
+    span: 26,
+    steps: [
+      { year: 1001, name: 'representative' },
+      { year: 1219, name: null },
+    ],
+  },
+  {
+    id: 'tankiz-baths',
+    x: -302,
+    z: -29,
+    span: 17,
+    steps: [{ year: 1336, name: 'representative' }],
+  },
+  {
+    id: 'tankiziyya',
+    x: -186,
+    z: 63,
+    span: 22,
+    steps: [{ year: 1328, name: 'representative' }],
+  },
+  {
+    id: 'tanners-gate',
+    x: -265,
+    z: 367,
+    span: 12,
+    steps: [{ year: 1995, name: 'representative' }],
+  },
+  {
+    id: 'tanshaq',
+    x: -407,
+    z: -248,
+    span: 37,
+    steps: [{ year: 1391, name: 'representative' }],
+  },
+  {
+    id: 'tashtamuriyya',
+    x: -378,
+    z: 73,
+    span: 19,
+    steps: [{ year: 1382, name: 'representative' }],
+  },
+  {
+    id: 'temple-mount',
+    x: -44,
+    z: -32,
+    span: 196,
+    steps: [
+      { year: -219, name: 'representative' },
+      { year: -164, name: 'fortified' },
+    ],
+  },
+  {
+    id: 'terra-sancta',
+    x: -672,
+    z: -174,
+    span: 38,
+    steps: [{ year: 1902, name: 'representative' }],
+  },
+  {
+    id: 'tetrapylon',
+    x: -589,
+    z: -144,
+    span: 17,
+    steps: [
+      { year: 135, name: 'representative' },
+      { year: 638, name: null },
+    ],
+  },
+  {
+    id: 'theodotus',
+    x: -67,
+    z: 466,
+    span: 25,
+    steps: [
+      { year: -100, name: 'representative' },
+      { year: 70, name: null },
+    ],
+  },
+  {
+    id: 'third-wall',
+    x: -408,
+    z: -716,
+    span: 116,
+    steps: [
+      { year: 41, name: 'representative' },
+      { year: 70, name: null },
+    ],
+  },
+  {
+    id: 'tiferet',
+    x: -371,
+    z: 218,
+    span: 26,
+    steps: [{ year: 1872, name: 'representative' }],
+  },
+  {
+    id: 'tomb-of-mary',
+    x: 309,
+    z: -219,
+    span: 29,
+    steps: [
+      { year: 401, name: 'representative' },
+      { year: 1130, name: 'representative' },
+    ],
+  },
+  {
+    id: 'tombs-of-the-kings',
+    x: -362,
+    z: -1389,
+    span: 62,
+    steps: [{ year: 1, name: 'representative' }],
+  },
+  {
+    id: 'torat-chaim',
+    x: -434,
+    z: -8,
+    span: 20,
+    steps: [{ year: 1886, name: 'representative' }],
+  },
+  {
+    id: 'tower-of-david',
+    x: -796,
+    z: 178,
+    span: 78,
+    steps: [
+      { year: -37, name: 'representative' },
+      { year: 1240, name: 'representative' },
+      { year: 1310, name: 'representative' },
+    ],
+  },
+  {
+    id: 'tribes-gate',
+    x: 80,
+    z: -287,
+    span: 15,
+    steps: [{ year: 1213, name: 'representative' }],
+  },
+  {
+    id: 'tribes-minaret',
+    x: 93,
+    z: -275,
+    span: 5,
+    steps: [
+      { year: 1367, name: 'representative' },
+      { year: 1927, name: 'bulb' },
+    ],
+  },
+  {
+    id: 'turkan-khatun',
+    x: -323,
+    z: 85,
+    span: 13,
+    steps: [{ year: 1352, name: 'representative' }],
+  },
+  {
+    id: 'tyropoeon-drain',
+    x: -206,
+    z: 490,
+    span: 40,
+    steps: [{ year: -167, name: 'representative' }],
+  },
+  {
+    id: 'tzahal-tunnel',
+    x: -931,
+    z: -208,
+    span: 70,
+    steps: [{ year: 2004, name: 'representative' }],
+  },
+  {
+    id: 'umayyad-palaces',
+    x: -10,
+    z: 262,
+    span: 65,
+    steps: [
+      { year: 701, name: 'representative' },
+      { year: 1033, name: null },
+    ],
+  },
+  {
+    id: 'uthmaniyya',
+    x: -211,
+    z: -64,
+    span: 20,
+    steps: [{ year: 1436, name: 'representative' }],
+  },
+  {
+    id: 'via-dolorosa',
+    x: -289,
+    z: -233,
+    span: 54,
+    steps: [{ year: 1875, name: 'representative' }],
+  },
+  {
+    id: 'wall-chambers',
+    x: -238,
+    z: 53,
+    span: 14,
+    steps: [{ year: 2020, name: 'representative' }],
+  },
+  {
+    id: 'wall-tunnels',
+    x: -176,
+    z: 7,
+    span: 30,
+    steps: [{ year: 101, name: 'representative' }],
+  },
+  {
+    id: 'war-cemetery',
+    x: 580,
+    z: -1655,
+    span: 118,
+    steps: [{ year: 1927, name: 'representative' }],
+  },
+  {
+    id: 'warrens-gate',
+    x: -163,
+    z: 25,
+    span: 12,
+    steps: [{ year: 638, name: 'representative' }],
+  },
+  {
+    id: 'well-of-souls',
+    x: -48,
+    z: -24,
+    span: 10,
+    steps: [{ year: 685, name: 'representative' }],
+  },
+  {
+    id: 'west-portico',
+    x: -165,
+    z: -45,
+    span: 52,
+    steps: [{ year: 1307, name: 'representative' }],
+  },
+  {
+    id: 'western-arcade',
+    x: -118,
+    z: -37,
+    span: 14,
+    steps: [{ year: 951, name: 'representative' }],
+  },
+  {
+    id: 'western-cardo',
+    x: -510,
+    z: 119,
+    span: 86,
+    steps: [
+      { year: 135, name: 'representative' },
+      { year: 638, name: null },
+    ],
+  },
+  {
+    id: 'western-market',
+    x: -183,
+    z: 183,
+    span: 22,
+    steps: [
+      { year: 30, name: 'representative' },
+      { year: 70, name: null },
+    ],
+  },
+  {
+    id: 'western-plaza',
+    x: -201,
+    z: 124,
+    span: 82,
+    steps: [{ year: 1967, name: 'representative' }],
+  },
+  {
+    id: 'western-street',
+    x: -227,
+    z: 15,
+    span: 40,
+    steps: [
+      { year: 30, name: 'representative' },
+      { year: 70, name: null },
+    ],
+  },
+  {
+    id: 'western-vaults',
+    x: -270,
+    z: 45,
+    span: 23,
+    steps: [{ year: 1250, name: 'representative' }],
+  },
+  {
+    id: 'western-wall',
+    x: -146,
+    z: 110,
+    span: 68,
+    steps: [
+      { year: -20, name: 'representative' },
+      { year: 701, name: 'representative' },
+      { year: 1840, name: 'lane' },
+      { year: 1967, name: 'representative' },
+    ],
+  },
+  {
+    id: 'wilson-banquet',
+    x: -208,
+    z: 21,
+    span: 18,
+    steps: [{ year: -50, name: 'representative' }],
+  },
+  {
+    id: 'wilsons-arch',
+    x: -165,
+    z: 85,
+    span: 22,
+    steps: [{ year: -90, name: 'representative' }],
+  },
+  {
+    id: 'womens-mosque',
+    x: -67,
+    z: 194,
+    span: 37,
+    steps: [{ year: 1187, name: 'representative' }],
+  },
+  {
+    id: 'yemin-moshe',
+    x: -983,
+    z: 539,
+    span: 75,
+    steps: [{ year: 1855, name: 'representative' }],
+  },
+  {
+    id: 'ymca',
+    x: -1397,
+    z: 468,
+    span: 69,
+    steps: [{ year: 1933, name: 'representative' }],
+  },
+  {
+    id: 'zechariah',
+    x: 277,
+    z: 224,
+    span: 13,
+    steps: [{ year: 1, name: 'representative' }],
+  },
+  {
+    id: 'zedekiahs-cave',
+    x: -390,
+    z: -511,
+    span: 48,
+    steps: [{ year: -20, name: 'representative' }],
+  },
+  {
+    id: 'zion-abbey',
+    x: -584,
+    z: 622,
+    span: 37,
+    steps: [{ year: 1101, name: 'representative' }],
+  },
+  {
+    id: 'zion-gate',
+    x: -551,
+    z: 505,
+    span: 24,
+    steps: [{ year: 1540, name: 'representative' }],
+  },
+  {
+    id: 'zion-shops',
+    x: -584,
+    z: 484,
+    span: 35,
+    steps: [{ year: 1851, name: 'representative' }],
+  },
+];
