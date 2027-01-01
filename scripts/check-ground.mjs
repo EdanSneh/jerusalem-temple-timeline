@@ -150,8 +150,8 @@ const nativeLoader = {
 const { russian, augusta, prepareRussian, prepareAugusta } = createAscension(detail, nativeLoader);
 await Promise.all([prepareRussian(), prepareRussian(), prepareAugusta()]);
 assert.deepEqual(russian.children.map(model => model.name), ['representative', 'distant']);
-const { magdalene, basilica, prepareMagdalene } = createGethsemane(builder, detail, nativeLoader);
-await prepareMagdalene();
+const { magdalene, basilica, prepareMagdalene, prepareBasilica } = createGethsemane(detail, nativeLoader);
+await Promise.all([prepareMagdalene(), prepareBasilica()]);
 const { dormition, hurva, setHurvaYear, scopus } = createCityLandmarks(builder);
 const { cemetery } = createCemetery(builder, detail);
 const { estate } = createScopus(builder, detail);

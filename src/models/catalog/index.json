@@ -112,6 +112,7 @@
     "all-nations": {
       "form": "gethsemane",
       "count": 12,
+      "distant": "distant",
       "scenes": {
         "representative": ["20-ce:36", "20-ce:37", "20-ce:42"],
         "byzantine": ["04-ce:3", "08-ce:9"],

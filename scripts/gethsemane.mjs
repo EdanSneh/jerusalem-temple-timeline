@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { createModelBuilder } from '../src/core/modeling.js';
 import { terrainHeight } from '../src/core/background.js';
-import { churchPad, mary, maryGround } from '../src/models/gethsemane-churches.js';
+import { churchPad, mary, maryGround, nations, nationsGround } from '../src/models/gethsemane-churches.js';
 
 export function churchScene(id, phase) {
   const scene = new THREE.Scene();
@@ -9,7 +9,7 @@ export function churchScene(id, phase) {
   scene.userData = { landmark: id, reconstruction: true };
   const detailed = phase === 'representative';
   const builder = createModelBuilder();
-  const [site, y] = [mary, maryGround];
+  const [site, y] = id === 'mary-magdalene' ? [mary, maryGround] : [nations, nationsGround];
   const { use, box, cylinder, part, solid, column, flushParts, material, limestone, marble, ashlar, recess, gold } = builder;
   const cream = material(0xe4ccb2);
   const trim = material(0xf0e3d0);
@@ -71,6 +71,31 @@ export function churchScene(id, phase) {
           part(inset, recess, side * 11.49, 3.32, dz, 0.96, 2.82, 1, -side * Math.PI / 2);
         }
       }
+    }
+  } else {
+    box(limestone, 0, 5.9, 2.9, 28, 11.8, 44);
+    box(cream, 0, 12, 2.9, 28.75, 0.66, 44.55);
+    box(trim, 0, 1.1, -21.1, 28.8, 2.2, 8.2);
+    box(cream, 0, 9.15, -22.2, 29, 1.72, 5.4);
+    part(gable, marble, 0, 9.7, -25.15, 29.2, 7.05, 1.6);
+    part(gable, mosaic, 0, 10.33, -25.3, 23.4, 5.5, 0.17);
+    const cupola = new THREE.SphereGeometry(1, detailed ? 18 : 8, detailed ? 9 : 4, 0, Math.PI * 2, 0, Math.PI / 2);
+    for (const dx of [-9.4, 0, 9.4]) {
+      for (const dz of [-13.12, -2.95, 7.22, 17.39]) {
+        cylinder(cream, dx, 12.44, dz, 8.54, 0.89);
+        part(cupola, gray, dx, 12.81, dz, 4.28, 2.1, 4.26);
+      }
+    }
+    for (const dx of [-12, -6, 6, 12]) column(dx, 2.2, -24.4, 6.35, 1.25);
+    if (detailed) {
+      for (const dx of [-9, 0, 9]) part(inset, violet, dx, 2.35, -19.16, 3.68, 4.48, 1);
+      for (const side of [-1, 1]) {
+        for (const dz of [-10, -2, 6, 14, 21]) {
+          part(inset, violet, side * 14.04, 6.49, dz, 1.5, 2.78, 1, -side * Math.PI / 2);
+        }
+      }
+      box(rust, 0, 17.31, -24.16, 0.25, 1.45, 0.23);
+      box(rust, 0, 17.53, -24.16, 1.04, 0.16, 0.23);
     }
   }
   flushParts();
