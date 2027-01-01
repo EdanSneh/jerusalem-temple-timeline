@@ -1,37 +1,19 @@
+import { loadScenes } from './landmark.js';
 import { bench } from './ground.js';
 import { Group } from 'three';
-import { terrainHeight } from '../core/background.js';
 
 const x = 795;
 const z = -1500;
-const pad = bench(x - 18, z - 24, 37, 32);
+export const pad = bench(x - 18, z - 24, 37, 32);
 const y = pad.top;
 export { x, y, z };
 
-export function createScopus(builder, detail) {
+export function createScopus(builder, detail, loader) {
   const { use, box, part, material, flushParts, limestone, ashlar, marble, recess, unitBox, boxBetween } = builder;
-  const redRoof = material(0x9b6850);
   const cloth = material(0xc8b38b);
   const estate = new Group();
   estate.name = 'Gray Hill estate and cornerstones';
-  use(estate);
-  box(ashlar, x - 18, pad.center, z - 24, 37, pad.height, 32);
-  box(limestone, x - 18, y + 3.6, z - 24, 30, 7.2, 23);
-  box(redRoof, x - 18, y + 7.32, z - 24, 31.5, 0.6, 24.3);
-  box(limestone, x - 18, y + 7.92, z - 24, 31.3, 0.7, 24.18);
-  box(marble, x - 18, y + 0.56, z - 10, 28, 1.1, 6.1);
-  for (const side of [-1, 1]) {
-    for (let i = -2; i <= 2; i++) {
-      box(recess, x - 18 + i * 5, y + 4.32, z - 24 + 11.54 * side, 1.58, 2.68, 0.11);
-    }
-  }
-  for (let i = 0; i < 12; i++) {
-    const cx = x - 36 + i % 6 * 4.05;
-    const cz = z + 1 + Math.floor(i / 6) * 3.8;
-    box(marble, cx, terrainHeight(cx, cz) + 0.21, cz, 2.5, 0.74, 1.52, -0.055);
-  }
-  flushParts();
-
+  const prepareEstate = loadScenes('hebrew-university', loader, get => estate.add(get('cornerstone')));
   const opening = new Group();
   opening.name = 'Hebrew University opening';
   const variants = [240, Infinity].map((distance, level) => {
@@ -71,5 +53,5 @@ export function createScopus(builder, detail) {
     return [distance, model];
   });
   detail.add(opening, [x + 29, y, z], variants);
-  return { estate, opening };
+  return { estate, opening, prepareEstate };
 }

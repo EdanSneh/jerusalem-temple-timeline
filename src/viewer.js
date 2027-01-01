@@ -160,7 +160,7 @@ export async function buildViewer(stage) {
   const { burialCaves, cemetery, prepareCemetery } = createCemetery(detail);
   const { russian, augusta, prepareRussian, prepareAugusta } = createAscension(detail);
   const { magdalene, basilica, prepareMagdalene, prepareBasilica } = createGethsemane(detail);
-  const { estate, opening } = createScopus(builder, detail);
+  const { estate, opening, prepareEstate } = createScopus(builder, detail);
   const layers = {
     burialCaves,
     cemetery,
@@ -569,6 +569,7 @@ export async function buildViewer(stage) {
         year >= dates.russian ? prepareRussian() : null,
         year >= dates.magdalene ? prepareMagdalene() : null,
         year >= dates.nations ? prepareBasilica() : null,
+        year >= dates.cornerstones && year < 1967 ? prepareEstate() : null,
         year >= dates.augusta && (year < 1967 || year >= 1988) ? prepareAugusta() : null,
       ]);
       if (pendingStage !== request) return;

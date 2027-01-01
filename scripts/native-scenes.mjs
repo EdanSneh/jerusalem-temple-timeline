@@ -3,7 +3,10 @@ import { augustaScene } from './augusta-victoria.mjs';
 import { burialCaveScene, cemeteryScene } from './cemetery.mjs';
 import { churchScene } from './gethsemane.mjs';
 
+import { scopusScene } from './scopus.mjs';
+
 export const nativeScenes = {
+  'hebrew-university': phase => phase === 'cornerstone' ? scopusScene(phase) : null,
   'olives-cemetery': phase => phase === 'burial-caves' ? burialCaveScene() : cemeteryScene(phase),
   'all-nations': phase => ['representative', 'distant'].includes(phase) ? churchScene('all-nations', phase) : null,
   'mary-magdalene': phase => churchScene('mary-magdalene', phase),
