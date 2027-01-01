@@ -90,6 +90,7 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
   const sites = new Map(map.sites.map((site) => [site.id, site]));
   const glow = createGlow(renderer, scene, camera);
   let selected,
+    keyboardSelection = false,
     pointer,
     request = 0;
   function clear() {
@@ -121,9 +122,17 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
     return !tap || tap.pointerId !== e.pointerId ||
       Math.hypot(e.clientX - tap.clientX, e.clientY - tap.clientY) > 5;
   }
+  // After changing periods, a select can still own keyboard input. Hand
+  // control back only when the user deliberately points into the scene.
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || e.buttons) return;
+    if (e.target !== canvas && !e.target.closest('.label[data-site]')) return;
+    if (document.activeElement.matches('#period-picker, #find-site, #building-info select'))
+      canvas.focus({ preventScroll: true });
+  });
   canvas.addEventListener('pointermove', e => {
     if (moved(e)) tap = null;
-    pointer = coordinates(e);
+    pointer = e.pointerType === 'touch' || (human() && e.buttons) ? null : coordinates(e);
   });
   canvas.addEventListener('pointercancel', () => { tap = null; });
   canvas.addEventListener('pointerup', e => {
@@ -132,21 +141,31 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
   });
   canvas.addEventListener('pointerleave', () => (pointer = null));
 
-  function inspectAt(point, toggle = true) {
+  function inspectAt(point, keyboard = true) {
     const hit = pick(scene, camera, point);
-    const target = hit?.userData?.landmark ?? hit;
-    if (!toggle && !target) return close();
+    activate(hit?.userData?.landmark ?? hit, keyboard);
+  }
+
+  function activate(target, keyboard) {
+    if (!keyboard && !target) return close();
     if (selected && target === selected) {
-      if (toggle) close();
-      return;
+      if (!keyboard) return;
+      if (keyboardSelection) return close();
+      // A timeline jump or click already opened the card. Keep its site
+      // picker and show the records on the first E instead of dismissing it.
+      const notes = body.querySelector('details');
+      if (notes) notes.open = true;
+    } else {
+      void inspect(target);
     }
-    void inspect(target);
+    keyboardSelection = keyboard;
   }
 
   // A catalogue ID also works for a small, hidden or removed site that has
   // records for a timeline event but no exposed triangle to click.
   async function inspect(target, choices = []) {
     const ticket = ++request;
+    keyboardSelection = false;
     selected = target;
     panel.hidden = false;
     body.scrollTop = 0;
@@ -154,7 +173,7 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
     if (!target) {
       title.textContent = 'No building selected';
       body.textContent = human()
-        ? 'Center a building in view and press E.'
+        ? 'Point at a building or center it in view and press E.'
         : 'Point at a building and press E.';
       return;
     }
@@ -219,6 +238,11 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
         records.textContent = 'Historical notes unavailable. Press E to clear and try again.';
     }
   }
+  // Movement consumes these keys before the inspection handler runs.
+  document.addEventListener('keydown', event => {
+    if (event.code === 'Space' || (human() && /^(Key[WASD]|Arrow)/.test(event.code)))
+      pointer = null;
+  }, true);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !panel.hidden && !event.target.closest('dialog')) return close();
     if (
@@ -232,13 +256,11 @@ export function bindInspection({ scene, camera, renderer, map, year, draw, human
       event.target.closest('dialog,select,textarea,input:not([type=range])')
     )
       return;
-    if (event.code === 'KeyE') {
+    if (event.code === 'KeyE' || event.key.toLowerCase() === 'e') {
       event.preventDefault();
       const label = document.querySelector('.label[data-site]:hover');
-      if (!human() && label) {
-        if (selected === label.dataset.site) close();
-        else void inspect(label.dataset.site);
-      } else inspectAt(!human() && pointer ? pointer : { x: 0, y: 0 });
+      if (label) activate(label.dataset.site, true);
+      else inspectAt(pointer ?? { x: 0, y: 0 });
     }
   });
   return {
