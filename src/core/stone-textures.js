@@ -86,8 +86,27 @@ export function asphaltTexture() {
   }, true, { grain: 26, anisotropy: 12 });
 }
 
+export function pavingMaterial(parameters) {
+  const material = new THREE.MeshStandardMaterial(parameters);
+  material.onBeforeCompile = shader => {
+    // The map repeats three columns by four rows. Fade toward its average
+    // as a pixel starts to cover a tile, including at grazing angles.
+    const filteredMap = THREE.ShaderChunk.map_fragment.replace(
+      'diffuseColor *= sampledDiffuseColor;',
+      `vec2 tileFootprint = fwidth(vMapUv) * vec2(3.0, 4.0);
+      float fade = smoothstep(0.20, 0.58, max(tileFootprint.x, tileFootprint.y));
+      if (fade > 0.0) {
+        sampledDiffuseColor = mix(sampledDiffuseColor, textureLod(map, vMapUv, 8.0), fade);
+      }
+      diffuseColor *= sampledDiffuseColor;`,
+    );
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', filteredMap);
+  };
+  return material;
+}
+
 export function pavedSlab(builder, outline, height, depth, sides, color, map, spacing) {
-  const top = new THREE.MeshStandardMaterial({ color, map, roughness: 0.95 });
+  const top = pavingMaterial({ color, map, roughness: 0.95 });
   builder.slab(outline, height, depth, sides, { top, spacing });
 }
 

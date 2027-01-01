@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { terrain, modernTerrainHeight } from '../core/background.js';
-import { asphaltTexture, pavingTexture } from '../core/stone-textures.js';
+import { asphaltTexture, pavingMaterial, pavingTexture } from '../core/stone-textures.js';
 import { roadSurfaces } from '../data/modern-road-surfaces.js';
 import { cityGrid } from './ground.js';
 import { pointsFrom } from './site-plan.js';
@@ -162,7 +162,9 @@ export function* buildModernRoads(parent, floor) {
     geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     geometry.computeVertexNormals();
     const side = name === 'curb' ? THREE.DoubleSide : THREE.FrontSide;
-    const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color, map, roughness: 0.96, side }));
+    const parameters = { color, map, roughness: 0.96, side };
+    const material = map === paving ? pavingMaterial(parameters) : new THREE.MeshStandardMaterial(parameters);
+    const mesh = new THREE.Mesh(geometry, material);
     mesh.name = name;
     mesh.receiveShadow = true;
     group.add(mesh);
