@@ -1,3 +1,4 @@
+import { assetURL } from './asset-url.js';
 import { descriptions } from '../data/site-descriptions.js';
 import * as THREE from 'three';
 import { formatYear } from './calendar.js';
@@ -75,7 +76,7 @@ const centuries = new Map();
 async function record(ref) {
   const [century, index] = ref.split(':');
   if (!centuries.has(century)) {
-    const url = new URL('../../research/historical-facts/' + century + '.json', import.meta.url);
+    const url = assetURL('../../research/historical-facts/' + century + '.json', import.meta.url);
     centuries.set(
       century,
       fetch(url)
