@@ -7,7 +7,7 @@ import { events } from './timeline.js';
 import { createMapLandmarks } from './core/map-landmarks.js';
 import { chapters as dates, stageAt, formatYear } from './core/calendar.js';
 import { createModelBuilder } from './core/modeling.js';
-import { createPeopleBuilder } from './core/actors.js';
+import { createPeopleBuilder } from './models/actors/index.js';
 import { addLandscape, landscapeLabels, sharedViews } from './core/background.js';
 import { createEffects } from './core/effects.js';
 import { createPerformancePanel } from './core/performance.js';

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { ease } from './motion.js';
+import { ease } from '../../core/motion.js';
 
 export function createPeopleBuilder({ material, unitBox, tunic, skin, marble, mosaicGold, scaffoldWood }) {
   // Actors share one mesh per body part. Their poses use the same world coordinates as the architecture.
