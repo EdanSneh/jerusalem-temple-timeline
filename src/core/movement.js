@@ -1,5 +1,6 @@
 import { Vector3 } from 'three';
 
+const doubleTapMs = 320;
 const movementKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight']);
 
 // WASD follows the camera heading. Vertical travel stays aligned with world up.
@@ -142,16 +143,22 @@ export function bindMovement(controls, scene, draw) {
     event.preventDefault();
     if (event.repeat || held.has(event.code)) return;
     if (event.code === 'Space') {
-      // Resolve the gesture before applying any vertical displacement.
       if (pendingSpace) return void toggle();
+      if (walker) {
+        // Start the jump now. A second press can switch to flight mid-jump.
+        pendingSpace = setTimeout(() => { pendingSpace = null; }, doubleTapMs);
+        walker.jump();
+        wake();
+        return;
+      }
+      // In flight, wait so double Space can start walking without rising.
       spaceDown = true;
       pendingSpace = setTimeout(() => {
         pendingSpace = null;
-        if (walker) walker.jump();
-        else if (spaceDown) held.add('Space');
+        if (spaceDown) held.add('Space');
         else moveCamera(controls, new Set(['Space']), 1 / 60);
         wake();
-      }, 320);
+      }, doubleTapMs);
       return;
     }
     held.add(event.code);
