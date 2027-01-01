@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { bindInspection } from './core/inspection.js';
-import { bindMovement } from './core/movement.js';
+import { bindMovement } from './core/movement.js?v=4';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createDetailLevels } from './core/detail.js';
 import { events } from './timeline.js';
@@ -11,7 +11,7 @@ import { createPeopleBuilder } from './core/actors.js';
 import { addLandscape, landscapeLabels, sharedViews } from './core/background.js';
 import { createEffects } from './core/effects.js';
 import { createPerformancePanel } from './core/performance.js';
-import { createViewerUI } from './core/ui.js';
+import { createViewerUI } from './core/ui.js?v=3';
 import { createTemple, templeLabels, templeViews } from './scenes/temple.js';
 import { createDestruction, destructionLabels, destructionViews } from './scenes/destruction.js';
 import { createDome, domeLabels, domeViews } from './scenes/dome.js';
@@ -202,7 +202,7 @@ export async function buildViewer(stage) {
   controls.target.set(...initialView.focus);
   controls.update();
   controls.enablePan = false;
-  controls.maxPolarAngle = Math.PI * 0.487;
+  controls.enableRotate = false;
   controls.minDistance = 24;
   controls.maxDistance = 1900;
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -280,7 +280,6 @@ export async function buildViewer(stage) {
   function setView(name, defer = false) {
     inspection.clear();
     movement.fly();
-    controls.maxPolarAngle = Math.PI * 0.487;
     activeView = name;
     if (name !== siteView) selectedSite = null;
     ui.selectView(name);
@@ -654,18 +653,15 @@ export async function buildViewer(stage) {
     scene, camera, renderer, map, year: () => activeYear, draw, human: () => movement.human,
   });
   const rotate = {
-    ArrowLeft: () => controls.rotateLeft(0.12),
-    ArrowRight: () => controls.rotateLeft(-0.12),
-    ArrowUp: () => controls.rotateUp(-0.12),
-    ArrowDown: () => controls.rotateUp(0.12),
+    ArrowLeft: [0.12, 0],
+    ArrowRight: [-0.12, 0],
+    ArrowUp: [0, 0.12],
+    ArrowDown: [0, -0.12],
   };
   renderer.domElement.addEventListener('keydown', (event) => {
     if (Object.hasOwn(rotate, event.key)) {
       event.preventDefault();
-      if (movement.human) {
-        const dx = event.key === 'ArrowLeft' ? .12 : event.key === 'ArrowRight' ? -.12 : 0;
-        movement.look(dx, dx ? 0 : event.key === 'ArrowUp' ? .12 : -.12);
-      } else rotate[event.key]();
+      movement.look(...rotate[event.key]);
     } else if (['+', '=', '-'].includes(event.key)) {
       event.preventDefault();
       if (movement.human) return;
@@ -674,7 +670,7 @@ export async function buildViewer(stage) {
     }
   });
   controls.addEventListener('change', () => {
-    if (!transition && !settingView) draw();
+    if (!movement.human && !transition && !settingView) draw();
   });
   motionPreference.addEventListener('change', (event) => {
     if (event.matches && transition) settle();

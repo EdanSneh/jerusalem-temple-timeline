@@ -47,7 +47,7 @@ Double-tap **Space** within 320 ms or click the **Fly / Human** button to toggle
 
 Press **E** to inspect the building under the cursor in flight, or at the center dot in human mode. A blue glow marks the selection. The panel gives the site’s name and a brief explanation. Expand **Historical facts** for dated records. Historical notes are ordered by proximity to the displayed year and can cover other periods. Ordinary mapped houses show estimated model height instead. Press **Esc** or E over the same building to close.
 
-In flight, hold **W** or **S** to move forward or backward across the map. **A** and **D** move sideways. Hold **Space** to rise or either **Shift** key to descend. Combine them with WASD to move diagonally. Movement follows the direction you face and slows down as you zoom in. Use **Recenter** to return to the selected view.
+In both modes, drag or use the arrow keys on the map to turn in place. In flight, hold **W** or **S** to move forward or backward across the map. **A** and **D** move sideways. Hold **Space** to rise or either **Shift** key to descend. Combine them with WASD to move diagonally. Movement follows the direction you face and slows down as you zoom in. Use **Recenter** to return to the selected view.
 
 Press **Tab** or click **Stats** to see frame rate, meshes in view, peak count, active meshes, draw calls, and triangles. Terrain tiles keep shared edges while reducing their triangle counts at a distance. Trees batch by grove and switch to fewer canopy clusters and polygons. Masonry, buildings, and cemetery terraces use simplified distant models. Counts reflect the active level of detail and include components such as paving stones and figures.
 
