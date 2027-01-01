@@ -4,8 +4,8 @@
   "scripts": {
     "models": "node scripts/build-models.mjs",
     "start": "node scripts/serve.mjs",
-    "test": "node --test scripts/check-*.mjs",
-    "test:research": "node scripts/check-research.mjs"
+    "test": "node --test tests/check-*.mjs",
+    "test:research": "node tests/check-research.mjs"
   },
   "devDependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

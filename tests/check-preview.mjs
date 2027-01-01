@@ -4,7 +4,7 @@ import { copyFile, mkdir, mkdtemp, rm, stat, utimes, writeFile } from 'node:fs/p
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { createPreviewServer } from './serve.mjs';
+import { createPreviewServer } from '../scripts/serve.mjs';
 
 test('Map and gallery revisions track same-size, same-timestamp edits', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'jerusalem-preview-'));

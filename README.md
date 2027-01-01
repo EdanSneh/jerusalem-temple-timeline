@@ -52,7 +52,7 @@ Press **Tab** or click **Stats** to see frame rate, meshes in view, peak count, 
 
 Use Node 22 or later. Run `npm ci` to install dependencies, then `npm start` and open [127.0.0.1:8000](http://127.0.0.1:8000/) in a WebGL 2 browser. Use `npm start -- 8080` to choose another port. Reload after edits. The preview server versions modules, styles, models and historical records together based on their contents. The map and gallery share a local Three.js bundle. Run `sh scripts/vendor-three.sh` to regenerate it when the pinned dependency changes.
 
-Run `npm test` in a Git checkout to run all checks in parallel. Node discovers every `scripts/check-*.mjs` file. To run a single check, use `node --test scripts/check-preview.mjs` or substitute another filename. The research check compares reference numbers with `HEAD` by default.
+Run `npm test` in a Git checkout to run all checks in parallel. Node discovers every `tests/check-*.mjs` file. To run a single check, use `node --test tests/check-preview.mjs` or substitute another filename. The research check compares reference numbers with `HEAD` by default.
 
 The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one URL. Opening, reopening, or updating a pull request targeting `main` from a branch in this repository requests a deployment of that commit. Pushing to `main` publishes the main-branch version to the same URL.
 
@@ -83,7 +83,7 @@ The map fits each catalogue scene to the terrain triangles beneath its footprint
 
 The [Haram al-Sharif site description](https://www.archnet.org/sites/4348) informs the distinction between the enclosure, elevated shrine terrace and surrounding slopes. The [Israel Nature and Parks Authority](https://en.parks.org.il/reserve-park/jerusalem-walls-city-of-david-national-park) describes the City of David slopes and the relationship between Gihon and Siloam. A [Library of Congress photograph](https://www.loc.gov/item/2014706109/) shows the Jaffa Gate clock tower in its setting. The map uses its own elevation grid and the mapped outlines below. The level areas at Siloam, Sultan’s Pool and Acra, the positions of the two northern pools, and the foundation depths are illustrative. Underground features appear as visible studies.
 
-Run `npm test` for the dated animation sweep, or `node scripts/check-ground.mjs --report` for a diagnostic table. The tests check foundation contact, selected native mesh positions, final animation positions, interruption and the gate and tower moving together. They do not establish historical elevations or rule out overlaps between neighboring buildings.
+Run `npm test` for the dated animation sweep, or `node tests/check-ground.mjs --report` for a diagnostic table. The tests check foundation contact, selected native mesh positions, final animation positions, interruption and the gate and tower moving together. They do not establish historical elevations or rule out overlaps between neighboring buildings.
 
 ## 2011–2026 map data
 
