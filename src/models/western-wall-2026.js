@@ -96,6 +96,11 @@ export function buildModernWesternWall(builder, group, { face, angle }) {
     box(ashlar, x, (prayerY + ground) / 2, z - 1.1, 4.3, prayerY - ground, 2.8, entryAngle);
   }
 
+  flushParts();
+  const walkway = new THREE.Group();
+  walkway.userData.landmark = 'mughrabi-bridge';
+  group.add(walkway);
+  use(walkway);
   // Share cross-sections at every turn so the deck and roof meet on the same grade.
   const bridge = pointsFrom(mughrabiPath);
   const heights = [-19.65, -19.2, -18.8, -16.9, -15.8, -14.6, -12.3,
@@ -161,7 +166,7 @@ export function buildModernWesternWall(builder, group, { face, angle }) {
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), vector.clone().normalize());
     mesh.scale.set(width, thickness, vector.length());
     mesh.castShadow = mesh.receiveShadow = true;
-    group.add(mesh);
+    walkway.add(mesh);
   }
   for (let i = 1; i < crossSections.length; i++) {
     const from = crossSections[i - 1];
@@ -193,6 +198,8 @@ export function buildModernWesternWall(builder, group, { face, angle }) {
     box(wood, post.x, post.y + 1.455, post.z, 0.16, 2.91, 0.16);
   }
 
+  flushParts();
+  use(group);
   // The lower archaeological area and southern access remain distinct from the upper plaza.
   slab(excavation, excavationY, foundationDepth(excavation, excavationY, 7.25), joints);
   for (const [x, z, width, depth, height] of [

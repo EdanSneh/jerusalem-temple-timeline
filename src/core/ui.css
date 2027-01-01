@@ -145,3 +145,12 @@ body[data-view]:not([data-view="mount"]) header { text-shadow: 0 1px 10px #13262
   .mouse-hint { display: none; }
   .touch-hint { display: inline; }
 }
+
+#aim { display:none; position:fixed; top:50%; left:50%; translate:-50% -50%; width:6px; height:6px; border-radius:50%; background:white; box-shadow:0 0 3px 1px #14262d; pointer-events:none; }
+body:has(#movement-mode[aria-pressed="true"]) #aim { display:block; z-index:1; }
+#building-info { position:fixed; z-index:2; top:24%; right:clamp(12px,4vw,58px); width:min(330px,calc(100vw - 24px)); padding:16px; color:#f4edda; background:#102633f5; border:1px solid #75bfffaa; border-radius:9px; box-shadow:0 5px 22px #10263355; }
+#building-info button { float:right; margin:-4px -4px 0 6px; padding:0 7px; font-size:20px; }
+#building-info h2 { font:normal 23px Georgia,serif; margin:0 0 12px; }
+#building-info div { max-height:30dvh; overflow:auto; overscroll-behavior:contain; font-size:13px; line-height:1.5; padding-right:5px; }
+#building-info article + article { margin-top:12px; border-top:1px solid #ffffff24; padding-top:12px; }
+#building-info small { display:block; color:#90ceff; font-weight:600; letter-spacing:.05em; margin-bottom:4px; }

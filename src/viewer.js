@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { bindInspection } from './core/inspection.js';
 import { bindMovement } from './core/movement.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createDetailLevels } from './core/detail.js';
@@ -111,7 +112,7 @@ export async function buildViewer(stage) {
   renderer.domElement.tabIndex = 0;
   renderer.domElement.setAttribute(
     'aria-label',
-    '3D map. Double Space toggles flight and human mode. WASD moves, Space rises or jumps, Shift descends or sprints. Arrow keys rotate.',
+    '3D map. E inspects a building. Double Space toggles flight and human mode. WASD moves, Space rises or jumps, Shift descends or sprints. Arrow keys rotate.',
   );
   stage.appendChild(renderer.domElement);
 
@@ -241,6 +242,7 @@ export async function buildViewer(stage) {
     const { changed, pending } = detail.update(camera);
     if (changed) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
+    inspection.render();
     recordStatsFrame();
     const stageViews = events[activeStage];
     const labelView =
@@ -276,6 +278,7 @@ export async function buildViewer(stage) {
   }
 
   function setView(name, defer = false) {
+    inspection.clear();
     movement.fly();
     controls.maxPolarAngle = Math.PI * 0.487;
     activeView = name;
@@ -341,6 +344,7 @@ export async function buildViewer(stage) {
     const event = events[stageName];
     if (event.layers.includes('modern') && !layers.modern) {
       layers.modern = createModernJerusalem(builder, westernWall);
+      layers.modern.userData.landmark = 'western-plaza';
       scene.add(layers.modern);
     }
     const cutaway = !transition && activeView === 'foundations' && event.views.includes('foundations');
@@ -486,6 +490,7 @@ export async function buildViewer(stage) {
 
   function animateYear(animation) {
     stopAnimation();
+    inspection.clear();
     lastAnimation = animation;
     if (!animation || motionPreference.matches) {
       settle();
@@ -625,6 +630,22 @@ export async function buildViewer(stage) {
   }
 
   const movement = bindMovement(controls, scene, draw);
+  // A nested building takes precedence over the surrounding compound.
+  for (const [group, id] of [
+    [platform, 'temple-mount'], [westernWall.wall, 'western-wall'], [section, 'temple-mount'],
+    [temple.group, 'second-temple'], [temple.enclosures, 'second-temple'], [destruction.group, 'second-temple'],
+    [dome.group, 'dome-of-the-rock'], [dome.aqsa, 'al-aqsa'],
+    [laterTempleMount.group, 'temple-mount'], [laterTempleMount.qibli, 'al-aqsa'],
+    [hurva, 'hurva'], [dormition, 'dormition'], [scopus, 'scopus-water-tower'],
+    [cemetery, 'olives-cemetery'], [burialCaves, 'olives-cemetery'],
+    [russian, 'russian-ascension'], [augusta, 'augusta-victoria'],
+    [magdalene, 'mary-magdalene'], [basilica, 'all-nations'],
+    [opening, 'hebrew-university'], [estate, 'hebrew-university'],
+    [plaza, 'western-plaza'], [oldCity.lane, 'western-wall'], [oldCity.mughrabi, 'mughrabi-quarter'],
+  ]) group.userData.landmark = id;
+  const inspection = bindInspection({
+    scene, camera, renderer, map, year: () => activeYear, draw, human: () => movement.human,
+  });
   const rotate = {
     ArrowLeft: () => controls.rotateLeft(0.12),
     ArrowRight: () => controls.rotateLeft(-0.12),

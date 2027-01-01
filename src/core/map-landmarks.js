@@ -123,7 +123,7 @@ export async function createMapLandmarks(scene, assets) {
               );
               const group = batch(model);
               group.name = site.id;
-              group.userData = { ...info, name };
+              group.userData = { ...info, name, landmark: site.id };
               variants.set(key, group);
             }
             return variants.get(key);
@@ -208,5 +208,5 @@ export async function createMapLandmarks(scene, assets) {
     };
   }
   for (const site of sites) site.title = title(site.id);
-  return { root, sites, prepare, view };
+  return { root, sites, models, prepare, view };
 }
