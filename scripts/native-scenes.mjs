@@ -6,7 +6,7 @@ import { churchScene } from './gethsemane.mjs';
 import { scopusScene } from './scopus.mjs';
 
 export const nativeScenes = {
-  'hebrew-university': phase => phase === 'cornerstone' ? scopusScene(phase) : null,
+  'hebrew-university': phase => phase === 'representative' ? null : scopusScene(phase),
   'olives-cemetery': phase => phase === 'burial-caves' ? burialCaveScene() : cemeteryScene(phase),
   'all-nations': phase => ['representative', 'distant'].includes(phase) ? churchScene('all-nations', phase) : null,
   'mary-magdalene': phase => churchScene('mary-magdalene', phase),

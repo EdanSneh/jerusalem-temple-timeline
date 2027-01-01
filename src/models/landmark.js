@@ -14,7 +14,14 @@ export function loadScenes(id, loader = new GLTFLoader(), assemble) {
           const model = scenes.find(scene => scene.name === name);
           if (!model) throw new Error('Missing ' + id + ' scene: ' + name);
           model.traverse(mesh => {
-            if (mesh.isMesh) mesh.castShadow = mesh.receiveShadow = true;
+            if (!mesh.isMesh) return;
+            mesh.castShadow = mesh.receiveShadow = true;
+            mesh.renderOrder = mesh.userData.renderOrder ?? 0;
+            const matrix = mesh.geometry.getAttribute('_MATRIX');
+            if (matrix) {
+              mesh.instanceMatrix.array.set(matrix.array);
+              mesh.geometry.deleteAttribute('_MATRIX');
+            }
           });
           return model;
         }

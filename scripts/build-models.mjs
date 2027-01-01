@@ -658,6 +658,19 @@ function study(id, { form, count: n }, phase) {
   return scene;
 }
 
+// Keep exact float32 transforms for rotated batches alongside standard glTF TRS.
+// This avoids rounding at shared edges when Three.js recomposes a rotation.
+const exporter = new GLTFExporter();
+exporter.register(writer => ({
+  writeNode(mesh, node) {
+    if (!mesh.isInstancedMesh) return;
+    const matrix = mesh.instanceMatrix.array;
+    if (!matrix.some((value, i) => i % 16 === 2 && value !== 0)) return;
+    const attributes = node.extensions.EXT_mesh_gpu_instancing.attributes;
+    attributes._MATRIX = writer.processAccessor(mesh.instanceMatrix);
+  },
+}));
+
 for (const [id, model] of Object.entries(models)) {
   const names = new Set(Object.keys(model.scenes));
   for (const { before, after } of model.losses ?? []) {
@@ -669,6 +682,15 @@ for (const [id, model] of Object.entries(models)) {
   const scenes = Array.from(names, (name) =>
     nativeScenes[id]?.(name) ?? study(id, model, name),
   );
-  const bytes = await new GLTFExporter().parseAsync(scenes, { binary: true, trs: true });
+  // Material IDs determine which of two coincident surfaces Three.js draws first.
+  // Retain that order when the loader recreates the materials asynchronously.
+  for (const scene of scenes) {
+    if (!scene.userData.reconstruction) continue;
+    const meshes = [];
+    scene.traverse(mesh => { if (mesh.isMesh) meshes.push(mesh); });
+    const first = Math.min(...meshes.map(mesh => mesh.material.id));
+    for (const mesh of meshes) mesh.userData.renderOrder = mesh.material.id - first;
+  }
+  const bytes = await exporter.parseAsync(scenes, { binary: true, trs: true });
   await writeFile(new URL(id + '.glb', dir), new Uint8Array(bytes));
 }

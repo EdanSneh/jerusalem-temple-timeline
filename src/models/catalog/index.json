@@ -1006,6 +1006,7 @@
     "hebrew-university": {
       "form": "campus",
       "count": 5,
+      "mapScenes": ["opening", "opening-distant"],
       "scenes": {
         "representative": ["20-ce:154"],
         "cornerstone": ["20-ce:33"]
