@@ -141,7 +141,7 @@ export function createWalker(scene) {
     if (!seconds) return eyePosition();
     const forward = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
     const right = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
-    const speed = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 24 : 3;
+    const speed = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 36 : 9;
     const dtTotal = Math.min(0.1, seconds);
     const steps = Math.max(1, Math.ceil(dtTotal * 90));
     const dt = dtTotal / steps,

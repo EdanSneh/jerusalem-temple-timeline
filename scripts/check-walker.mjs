@@ -16,9 +16,9 @@ function advance(keys, frames = 60) {
 }
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.1, actual + ' vs ' + expected);
 near(spawn().y, 1.725);
-near(advance(['KeyW']).z, -3);
+near(advance(['KeyW']).z, -9);
 spawn();
-assert.ok(advance(['KeyW', 'ShiftLeft']).z < -23);
+assert.ok(advance(['KeyW', 'ShiftLeft']).z < -35);
 spawn();
 walker.jump();
 const apex = advance([], 24);
