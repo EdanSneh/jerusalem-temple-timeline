@@ -1,15 +1,16 @@
+import { createLandmark } from './landmark.js';
 import { bench } from './ground.js';
 import * as THREE from 'three';
 import { churchSites, terrainHeight } from '../core/background.js';
 
 const { mary, nations } = churchSites;
-const churchPad = site => bench(site.x, site.z, site.length + 2.3, site.width + 2.5);
+export const churchPad = site => bench(site.x, site.z, site.length + 2.3, site.width + 2.5);
 const maryGround = churchPad(mary).top;
 const nationsGround = churchPad(nations).top;
 export { mary, nations, maryGround, nationsGround };
 
-export function createGethsemane(builder, detail) {
-  const { use, box, cylinder, part, solid, column, flushParts, material, limestone, marble, ashlar, recess, gold } = builder;
+export function createGethsemane(builder, detail, loader) {
+  const { use, box, cylinder, part, column, flushParts, material, limestone, marble, ashlar } = builder;
   const cream = material(0xe4ccb2);
   const trim = material(0xf0e3d0);
   const rust = material(0x9a6651);
@@ -53,40 +54,9 @@ export function createGethsemane(builder, detail) {
     return group;
   }
 
-  const magdalene = churchLevels(mary, maryGround, detailed => {
-    box(cream, 0, 5.3, 0, 22.8, 10.6, 30);
-    box(cream, 0, 8.25, -0.5, 12.4, 16.5, 17);
-    box(marble, 0, 2.15, -15.5, 8.9, 4.3, 3.9);
-    box(trim, 0, 10.34, 0, 23.48, 0.52, 30.46);
-    box(trim, 0, 16.42, -0.5, 12.83, 0.48, 17.54);
-    const profile = [[0, 0], [0.48, 0], [0.77, 0.17], [1, 0.4], [0.9, 0.65], [0.58, 0.83], [0.23, 0.94], [0, 1]];
-    const domes = new THREE.LatheGeometry(profile.map(([r, h]) => new THREE.Vector2(r, h)), detailed ? 24 : 9);
-    const towers = [[0, -0.5, 16.65, 3.15], [-8, -8.6, 10.54, 2.12], [8, -8.6, 10.54, 2.12],
-      [-8, 7.5, 10.54, 2.12], [8, 7.5, 10.54, 2.12], [0, -15.5, 4.35, 1.65], [0, 12.1, 10.59, 1.88]];
-    for (const [dx, dz, base, radius] of towers) {
-      const drumHeight = radius * 1.49;
-      cylinder(cream, dx, base + drumHeight / 2, dz, radius * 1.38, drumHeight);
-      part(domes, gold, dx, base + drumHeight, dz, radius, radius * 1.38, radius);
-      if (detailed) {
-        const tip = base + drumHeight + radius * 1.38;
-        box(gold, dx, tip + 0.82, dz, 0.109, 1.65, 0.115);
-        box(gold, dx, tip + 1.14, dz, 0.92, 0.105, 0.115);
-        for (const sign of [-1, 1]) {
-          part(inset, recess, dx, base + 0.92, dz + sign * radius * 0.66, 0.69, radius * 0.81, 1, sign > 0 ? Math.PI : 0);
-        }
-      }
-    }
-    if (detailed) {
-      part(inset, recess, 0, 0.25, -17.51, 2.75, 3.35, 1);
-      for (const side of [-1, 1]) {
-        for (const dz of [-11, -5, 1, 7, 12]) {
-          part(inset, trim, side * 11.45, 3.12, dz, 1.52, 3.3, 1, -side * Math.PI / 2);
-          part(inset, recess, side * 11.49, 3.32, dz, 0.96, 2.82, 1, -side * Math.PI / 2);
-        }
-      }
-    }
-  });
-  magdalene.name = 'Church of St. Mary Magdalene';
+  const { group: magdalene, prepare: prepareMagdalene } = createLandmark(
+    'mary-magdalene', 'Church of St. Mary Magdalene', [mary.x, maryGround, mary.z], detail, 220, 8, loader, Math.PI / 2,
+  );
 
   const basilica = churchLevels(nations, nationsGround, detailed => {
     box(limestone, 0, 5.9, 2.9, 28, 11.8, 44);
@@ -115,5 +85,5 @@ export function createGethsemane(builder, detail) {
     }
   });
   basilica.name = 'Church of All Nations';
-  return { magdalene, basilica };
+  return { magdalene, basilica, prepareMagdalene };
 }

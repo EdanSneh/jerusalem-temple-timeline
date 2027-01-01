@@ -1492,6 +1492,7 @@
     "mary-magdalene": {
       "form": "onion",
       "count": 7,
+      "distant": "distant",
       "scenes": {
         "representative": ["19-ce:95", "20-ce:81", "20-ce:210"]
       }

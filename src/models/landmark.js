@@ -4,7 +4,7 @@ import { assetURL } from '../core/asset-url.js';
 
 const catalog = new URL('./catalog/', import.meta.url);
 
-export function createLandmark(id, title, position, detail, distance, height, loader = new GLTFLoader()) {
+export function createLandmark(id, title, position, detail, distance, height, loader = new GLTFLoader(), rotation = 0) {
   const group = new Group();
   group.name = title;
   let loading;
@@ -16,6 +16,7 @@ export function createLandmark(id, title, position, detail, distance, height, lo
           const model = scenes.find(scene => scene.name === name);
           if (!model) throw new Error('Missing ' + id + ' scene: ' + name);
           model.position.set(...position);
+          model.rotation.y = rotation;
           model.traverse(mesh => {
             if (mesh.isMesh) mesh.castShadow = mesh.receiveShadow = true;
           });

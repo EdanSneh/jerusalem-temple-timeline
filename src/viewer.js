@@ -159,7 +159,7 @@ export async function buildViewer(stage) {
   const section = createFoundationSection(builder);
   const { burialCaves, cemetery } = createCemetery(builder, detail);
   const { russian, augusta, prepareRussian, prepareAugusta } = createAscension(detail);
-  const { magdalene, basilica } = createGethsemane(builder, detail);
+  const { magdalene, basilica, prepareMagdalene } = createGethsemane(builder, detail);
   const { estate, opening } = createScopus(builder, detail);
   const layers = {
     burialCaves,
@@ -566,6 +566,7 @@ export async function buildViewer(stage) {
         map.prepare(year, () => pendingStage !== request, play, progress),
         needsCity ? prepareCityscape() : null,
         year >= dates.russian ? prepareRussian() : null,
+        year >= dates.magdalene ? prepareMagdalene() : null,
         year >= dates.augusta && (year < 1967 || year >= 1988) ? prepareAugusta() : null,
       ]);
       if (pendingStage !== request) return;
