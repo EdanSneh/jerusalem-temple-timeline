@@ -207,7 +207,7 @@ export async function buildViewer(stage) {
   controls.maxDistance = 1900;
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dateTags = new Set();
-  let presentCity;
+  let setModernCity;
   let cityBuild;
   let pendingStage;
   let activeStage = 'temple';
@@ -317,10 +317,10 @@ export async function buildViewer(stage) {
           do {
             const result = steps.next();
             if (result.done) {
-              const { group, present } = result.value;
+              const { group, setModern } = result.value;
               for (const level of levels) detail.add(...level);
               layers.cityFabric = group;
-              presentCity = present;
+              setModernCity = setModern;
               cityBuildings = result.value.buildings;
               scene.add(group);
               resolve();
@@ -342,21 +342,19 @@ export async function buildViewer(stage) {
 
   function syncScene(stageName) {
     const event = events[stageName];
-    if (event.layers.includes('modern') && !layers.modern) {
-      layers.modern = createModernJerusalem(builder, westernWall);
-      layers.modern.userData.landmark = 'western-plaza';
-      scene.add(layers.modern);
-    }
     const cutaway = !transition && activeView === 'foundations' && event.views.includes('foundations');
-    if (presentCity) presentCity.visible = event.layers.includes('modern');
+    const modern = event.layers.includes('modern');
+    setModernCity?.(modern);
+    westernWall.wall.visible = !modern;
     platform.visible = activeYear >= -20 && !cutaway;
     map.root.visible = !cutaway;
-    westernWall.notes.visible = event.layers.includes('prayerNotes');
+    westernWall.notes.visible = !modern && event.layers.includes('prayerNotes');
     section.visible = cutaway;
     for (const [name, model] of Object.entries(layers)) {
       model.visible =
         event.layers.includes(name) && !(cutaway && (name === 'lateMount' || name === 'cityFabric'));
     }
+    if (modern) plaza.visible = false;
     // The calendar is finer than the original chapter presets.
     layers.burialCaves.visible = activeYear >= dates.burials;
     layers.hurva.visible = (activeYear >= 1864 && activeYear < 1948) || activeYear >= 2010;
@@ -561,6 +559,15 @@ export async function buildViewer(stage) {
         needsCity ? prepareCityscape() : null,
       ]);
       if (pendingStage !== request) return;
+      // Construct the modern layer before committing the year. A failed build
+      // must leave the current map and its date intact so a retry can succeed.
+      if (events[to].layers.includes('modern') && !layers.modern) {
+        const modern = createModernJerusalem(createModelBuilder());
+        modern.userData.landmark = 'western-plaza';
+        modern.visible = false;
+        scene.add(modern);
+        layers.modern = modern;
+      }
       const previous = activeYear;
       const oldLayers = new Set(Object.keys(layers).filter((key) => layers[key].visible));
       const targets = commit();

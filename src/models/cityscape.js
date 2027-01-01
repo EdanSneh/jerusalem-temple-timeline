@@ -3,7 +3,7 @@ import { footprints, streets, cityWalls, parks, mappedTrees, oldCityOutline, cem
 import { bench, cityGrid, footprint, grade, substrateHeight } from './ground.js';
 import { masonryTexture } from '../core/stone-textures.js';
 import { cityHeight, inside, isOnTempleMount, pointsFrom } from './site-plan.js';
-import { courtHeight } from './western-wall.js';
+import { courtHeight, prayerY, upperCourt, upperCourtY } from './western-wall.js';
 
 const oldCity = pointsFrom(oldCityOutline);
 
@@ -33,7 +33,27 @@ export function* createCityscape(builder, detail, clearings = []) {
     substratePosition.setY(i, substrateHeight(x, z));
   }
   substrate.computeVertexNormals();
-  solid(substrate, material(0xa69a7b), 0, 0, 0);
+  // The city grid spans the cut into the slope. Keep its original grade for
+  // earlier dates and tuck the modern version under both terrace slabs.
+  const graded = substrate.clone();
+  const floor = graded.attributes.position;
+  const [, [northX, northZ], [southX, southZ]] = upperCourt;
+  const cellWidth = cityGrid.width / cityGrid.columns;
+  for (let i = 0; i < floor.count; i++) {
+    const x = floor.getX(i), z = floor.getZ(i);
+    if (x < -251 || x > -143 || z < 85 || z > 213) continue;
+    const edge = THREE.MathUtils.lerp(northX, southX, (z - northZ) / (southZ - northZ));
+    const height = x < edge - cellWidth ? upperCourtY : prayerY;
+    floor.setY(i, Math.min(floor.getY(i), height - 0.3));
+  }
+  graded.computeVertexNormals();
+  const base = new THREE.Mesh(substrate, material(0xa69a7b));
+  base.castShadow = base.receiveShadow = true;
+  group.add(base);
+  function setModern(enabled) {
+    present.visible = enabled;
+    base.geometry = enabled ? graded : substrate;
+  }
 
   const paving = material(0xbab2a0);
   const roadway = material(0x73716b);
@@ -314,5 +334,5 @@ export function* createCityscape(builder, detail, clearings = []) {
     detail.add(present, anchor, [[253, () => buildGrove(0)], [Infinity, buildGrove(1)]]);
     yield;
   }
-  return { group, present, buildings };
+  return { group, buildings, setModern };
 }

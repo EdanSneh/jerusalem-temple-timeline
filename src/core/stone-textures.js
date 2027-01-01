@@ -182,3 +182,23 @@ export function domeMetalTexture() {
   map.repeat.set(5, 1);
   return map;
 }
+
+// Mottled limestone, with small pockets of erosion concentrated along the beds.
+export function wornLimestoneTexture() {
+  return texture(context => {
+    context.fillStyle = '#ede7dc';
+    context.fillRect(0, 0, 256, 256);
+    let seed = 321;
+    const noise = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
+    for (let i = 0; i < 2400; i++) {
+      const x = noise() * 256, y = noise() * 256;
+      const r = i < 350 ? 2 + noise() * 15 : 0.25 + noise() * 1.6;
+      const edge = Math.min(x, y, 256 - x, 256 - y);
+      const opacity = r > 2 ? 0.047 : edge < 20 ? 0.33 : 0.14;
+      context.fillStyle = `rgba(94,75,54,${opacity})`;
+      context.beginPath();
+      context.ellipse(x, y, r, r * (0.4 + noise()), noise(), 0, 2 * Math.PI);
+      context.fill();
+    }
+  }, false);
+}
