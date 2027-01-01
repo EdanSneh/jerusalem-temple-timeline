@@ -102,7 +102,9 @@ export async function buildViewer(stage) {
   const context = canvas.getContext('webgl2', { antialias: true, alpha: true })
     ?? canvas.getContext('webgl2', { antialias: false, alpha: true });
   if (!context) throw new Error('WebGL 2 is unavailable. Enable graphics acceleration or try another browser.');
-  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true });
+  // Human mode needs a close near plane even when entered from the aerial
+  // camera. Keep depth precision across the full landscape during the drop.
+  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, logarithmicDepthBuffer: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -142,7 +144,7 @@ export async function buildViewer(stage) {
   herodianFrame.add(temple.group, destruction.group, temple.enclosures, destruction.romans.group);
   scene.add(platform, herodianFrame, dome.group, effects.group);
   const map = await createMapLandmarks(scene);
-  addLandscape(scene, builder, detail, [
+  const setModernTerrain = addLandscape(scene, builder, detail, [
     cemeterySite,
     ...churchClearings,
     ...ascensionClearings,
@@ -345,6 +347,7 @@ export async function buildViewer(stage) {
     const cutaway = !transition && activeView === 'foundations' && event.views.includes('foundations');
     const modern = event.layers.includes('modern');
     setModernCity?.(modern);
+    setModernTerrain(modern);
     westernWall.wall.visible = !modern;
     platform.visible = activeYear >= -20 && !cutaway;
     map.root.visible = !cutaway;

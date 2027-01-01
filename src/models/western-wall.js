@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { ashlarTexture, pavedSurface, pavingTexture, wornLimestoneTexture } from '../core/stone-textures.js';
+import { ashlarTexture, pavedSlab, pavingTexture, wornLimestoneTexture } from '../core/stone-textures.js';
+import boundaries from '../data/paving-boundaries.js';
 import { plazaOutline } from '../data/jerusalem-2026.js';
 import { terrainHeight } from '../core/background.js';
 import { inside, pointsFrom } from './site-plan.js';
@@ -7,7 +8,7 @@ import { inside, pointsFrom } from './site-plan.js';
 export const prayerY = -19.82;
 export const upperCourtY = -17.08;
 export const lowerCourt = pointsFrom(plazaOutline);
-export const upperCourt = [[-280, 106], [-228, 102], [-211, 189], [-228, 208], [-264, 208], [-282, 190]];
+export const upperCourt = boundaries.upperPrayerCourt;
 
 const prayerWall = [[-144.6, 85.8], [-138.9, 122.6], [-134.4, 144.1]];
 export const westernFace = [prayerWall[0], prayerWall.at(-1)];
@@ -161,7 +162,7 @@ export function createWesternWall(builder, modern = false) {
 }
 
 export function createPrayerCourts(builder, modern = false) {
-  const { use, material, box, slab, joints, flushParts } = builder;
+  const { use, material, box, joints, flushParts } = builder;
   const group = new THREE.Group();
   group.name = 'Western Wall Plaza stone courts';
   use(group);
@@ -172,10 +173,8 @@ export function createPrayerCourts(builder, modern = false) {
     pavers.repeat.set(1.25, 1.85);
   }
   // The two courts are retained above the natural slope.
-  slab(lowerCourt, prayerY - 0.06, foundationDepth(lowerCourt, prayerY, 8.8), joints);
-  slab(upperCourt, upperCourtY - 0.04, foundationDepth(upperCourt, upperCourtY, 7.0), joints);
-  pavedSurface(group, lowerCourt, prayerY + 0.009, 0xd9d3c6, pavers, 4.6);
-  pavedSurface(group, upperCourt, upperCourtY + 0.007, 0xcac3b8, pavers, 6.2);
+  pavedSlab(builder, lowerCourt, prayerY + 0.009, foundationDepth(lowerCourt, prayerY, 8.8) + 0.069, joints, 0xd9d3c6, pavers, 4.6);
+  pavedSlab(builder, upperCourt, upperCourtY + 0.007, foundationDepth(upperCourt, upperCourtY, 7.0) + 0.047, joints, 0xcac3b8, pavers, 6.2);
   if (modern) {
     const [a, b] = upperCourt.slice(1, 3);
     const angle = Math.atan2(b[0] - a[0], b[1] - a[1]);

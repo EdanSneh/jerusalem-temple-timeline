@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { furnishPrayerArea } from './prayer-area.js';
 import { mughrabiPath, wilsonFootprint } from '../data/jerusalem-2026.js';
-import { ashlarTexture, masonryTexture, pavedSurface, pavingTexture } from '../core/stone-textures.js';
+import { ashlarTexture, masonryTexture, pavedSlab, pavingTexture } from '../core/stone-textures.js';
 import { terrainHeight } from '../core/background.js';
 import { cityHeight, inside, pointsFrom } from './site-plan.js';
 import { courtHeight, foundationDepth, lowerCourt, prayerY } from './western-wall.js';
@@ -40,8 +40,7 @@ export function buildModernWesternWall(builder, group, { face, angle }) {
   const entryZ = (west[1] + east[1]) / 2;
   const opening = 5.45;
   const entryTop = roofY - roofDepth - prayerY + 0.15;
-  slab(hall, roofY, roofDepth, ashlar);
-  pavedSurface(group, hall, roofY + 0.012, 0xc4b391, pavingTexture(), 7.2);
+  pavedSlab(builder, hall, roofY + 0.012, roofDepth + 0.012, ashlar, 0xc4b391, pavingTexture(), 7.2);
 
   const entry = new THREE.Shape();
   entry.moveTo(-span / 2, -0.5);

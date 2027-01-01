@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { mountBedrock, terrainHeight } from '../core/background.js';
-import { pavedSurface, pavingTexture } from '../core/stone-textures.js';
+import { pavedSlab, pavingTexture } from '../core/stone-textures.js';
 import { templeMountOutline } from './site-plan.js';
 
 export function createFoundationSection(builder) {
-  const { use, box, solid, slab, boxBetween, material, flushParts, limestone } = builder;
+  const { use, box, solid, boxBetween, material, flushParts, limestone } = builder;
   const section = new THREE.Group();
   section.name = 'Interpretive Temple Mount bedrock section';
   use(section);
@@ -24,8 +24,7 @@ export function createFoundationSection(builder) {
     }
     if (bx >= cutX) remainingDeck.push(b);
   }
-  slab(remainingDeck, 0, 2.35, limestone);
-  pavedSurface(section, remainingDeck, 0.012, 0xd0c3aa, pavingTexture(), 9.7);
+  pavedSlab(builder, remainingDeck, 0.012, 2.362, limestone, 0xd0c3aa, pavingTexture(), 9.7);
   const north = Math.min(...cutEnds);
   const south = Math.max(...cutEnds);
   const contour = [];

@@ -40,16 +40,21 @@ export function createEffects({ random, fragment, paleRubble }) {
       attribute float opacityAt;
       uniform float pixelHeight;
       varying float alpha;
+      #include <common>
+      #include <logdepthbuf_pars_vertex>
       void main() {
         vec4 atView = modelViewMatrix * vec4(position, 1.0);
         gl_Position = projectionMatrix * atView;
+        #include <logdepthbuf_vertex>
         gl_PointSize = clamp(diameter * pixelHeight * projectionMatrix[1][1] / max(-atView.z * 2.0, 1.0), 1.0, 190.0);
         alpha = opacityAt;
       }`,
     fragmentShader: `
       uniform vec3 dustColor;
       varying float alpha;
+      #include <logdepthbuf_pars_fragment>
       void main() {
+        #include <logdepthbuf_fragment>
         float distanceToCenter = length(gl_PointCoord - vec2(0.5));
         float falloff = 1.0 - smoothstep(0.03, 0.5, distanceToCenter);
         gl_FragColor = vec4(dustColor, falloff * falloff * alpha);

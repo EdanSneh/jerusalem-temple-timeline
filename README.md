@@ -16,7 +16,7 @@ Explore the Temple Mount, the Mount of Olives, Mount Scopus, and the eastern edg
 | 1924 | The Church of All Nations at Gethsemane |
 | April 1925 | The opening of the Hebrew University on Mount Scopus |
 | After June 1967 | The Western Wall Plaza and the adjacent edges of the Jewish and Muslim quarters |
-| 2011–2025 | [Old City walking guide](OLD-CITY.md) with seven gates, holy sites, pedestrian courts and trilingual street plaques |
+| 2011–2025 | [Old City walking guide](OLD-CITY.md) with seven gates, holy sites, pedestrian courts, trilingual street plaques and two roundabouts |
 | 2026 | A present-day baseline with mapped Old City blocks, perimeter landmarks, the Western Wall Plaza, Mount of Olives, and Mount Scopus |
 
 ![The Temple Mount and the surrounding hills](preview.png)
@@ -88,6 +88,8 @@ Run `npm test` for the dated animation sweep, or `node scripts/check-ground.mjs 
 
 ## 2011–2026 map data
 
-The 2011–2026 streetscape uses a snapshot of OpenStreetMap building footprints, paths, streets, walls, and mapped trees. The derived data in `src/data/jerusalem-2026.js` is licensed under the Open Database License 1.0. Model heights, roof shapes, facade details, and terrain are estimates where reference data is limited. OpenStreetMap way IDs in the footprint records make it possible to attach verified construction dates later. [OpenStreetMap contributors and license](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+The 2011–2026 streetscape uses a snapshot of OpenStreetMap building footprints, paths, streets, walls, and mapped trees. The derived data in `src/data/jerusalem-2026.js` and `src/data/modern-road-surfaces.js` is licensed under the Open Database License 1.0. Model heights, roof shapes, facade details, and terrain are estimates where reference data is limited. OpenStreetMap way IDs in the footprint records make it possible to attach verified construction dates later. [OpenStreetMap contributors and license](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
 
 To regenerate the snapshot, use the [Old City extract](https://api.openstreetmap.org/api/0.6/map?bbox=35.2259,31.7724,35.2411,31.7841) and [Mount Scopus extract](https://api.openstreetmap.org/api/0.6/map?bbox=35.2430,31.7900,35.2493,31.7955) with `python3 scripts/import-modern-map.py old-city.osm mount-scopus.osm src/data/jerusalem-2026.js`.
+
+Road and court data are regenerated separately. See the [road references and import command](OLD-CITY.md#roads-and-traffic-circles).

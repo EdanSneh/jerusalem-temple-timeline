@@ -1,19 +1,12 @@
 import * as THREE from 'three';
-import { courts, retainingWalls } from '../data/old-city-courts.js';
+import { retainingWalls } from '../data/old-city-courts.js';
+import boundaries from '../data/paving-boundaries.js';
 import { cityHeight, pointsFrom } from './site-plan.js';
-import { masonryTexture, pavingTexture } from '../core/stone-textures.js';
+import { masonryTexture } from '../core/stone-textures.js';
 
 // OSM entrance thresholds (east, south), exterior bearing from +Z, frontage,
 // passage depth, parapet and opening width in metres. Dimensions are approximate.
-export const gates = {
-  'damascus-gate': [-524.7, -437.2, -2.42, 41, 9, 12, 4.6],
-  'jaffa-gate': [-790.3, 121, -2.38, 12, 10, 11, 4.4],
-  'new-gate': [-918.5, -175.8, -2.56, 15, 3, 8, 5.4],
-  'herods-gate': [-210.4, -586.6, -2.87, 11, 10, 10, 3.5],
-  'lions-gate': [102.8, -347, 1.75, 14, 10, 11, 4],
-  'dung-gate': [-162.7, 320.9, 0.157, 19, 3, 8, 6],
-  'zion-gate': [-592, 539.3, -0.36, 16, 12, 10, 4],
-};
+export const gates = boundaries.gates;
 
 export function approach(id) {
   if (id === 'al-kas') return { position: [-42, 5, 98], focus: [-31, -3, 73], fov: 49 };
@@ -281,7 +274,7 @@ export function buildSites(parent, b) {
   for (const [id, data] of Object.entries(gates)) gate(parent, b, id, data, stone);
   sepulchre(parent, b, stone);
   fountain(parent, b);
-  buildCourts(parent, b);
+  buildRetainingWalls(parent, b);
 }
 
 // OSM ways 291836683, 291836781 and 291836782 give the centre and
@@ -327,52 +320,8 @@ function fountain(parent, b) {
   b.flushParts();
 }
 
-function buildCourts(parent, b) {
-  const positions = [],
-    uv = [];
-  // Subdivide long triangles to follow the hillside and keep the paving
-  // scale continuous across the original edges of each mapped polygon.
-  function pave(a, c, d) {
-    const length = (u, v) => Math.hypot(u.x - v.x, u.y - v.y);
-    const longest = Math.max(length(a, c), length(c, d), length(d, a));
-    if (longest > 4) {
-      if (length(c, d) === longest) [a, c, d] = [c, d, a];
-      else if (length(d, a) === longest) [a, c, d] = [d, a, c];
-      const mid = a.clone().lerp(c, 0.5);
-      pave(a, mid, d);
-      pave(mid, c, d);
-      return;
-    }
-    for (const { x, y: z } of [a, d, c]) {
-      positions.push(x, cityHeight(x, z) + 0.235, z);
-      uv.push(x / 2.65, z / 2.2);
-    }
-  }
-  for (const [, flat] of courts) {
-    const ring = pointsFrom(flat).map((p) => new THREE.Vector2(...p));
-    for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(ring, [])) pave(ring[i], ring[j], ring[k]);
-  }
-  // Continue the stone floor under the arch even where the route is split
-  // at the threshold. These triangles meet the pedestrian court at v=0.
-  for (const [id, [x, z, a, , depth, , width]] of Object.entries(gates)) {
-    if (id === 'dung-gate' || id === 'new-gate') continue;
-    const at = (u, v) =>
-      new THREE.Vector2(x + u * Math.cos(a) + v * Math.sin(a), z - u * Math.sin(a) + v * Math.cos(a));
-    const r = width / 2;
-    const left = at(-r, 0),
-      right = at(r, 0);
-    const back = id === 'jaffa-gate' ? -depth + 1 : -depth;
-    pave(right, left, at(-r, back));
-    pave(right, at(-r, back), at(r, back));
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  geometry.computeVertexNormals();
-  const paving = b.material(0xe0d4bd);
-  paving.map = pavingTexture();
+function buildRetainingWalls(parent, b) {
   b.use(parent);
-  b.solid(geometry, paving, 0, 0, 0);
   const iron = b.material(0x394443);
   for (const flat of retainingWalls) {
     const line = pointsFrom(flat);
