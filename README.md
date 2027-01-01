@@ -34,11 +34,7 @@ Use the named views to look at a landmark or **Recenter** to restore the selecte
 Use **Under the platform** to see a schematic cutaway of the limestone ridge, retained fill, and southern vaulting. At the early twentieth-century stops, **Western Wall** shows the narrow prayer lane beside the Mughrabi Quarter. **Old City streets** shows its relation to the Jewish and Muslim quarter edges. The 1967 stop shows the later plaza in its place. Choose **2026** and **Western Wall** for the present plaza levels, stonework, prayer areas, and covered Mughrabi Bridge. **Dome of the Rock** gives a close view of its geometric tilework, marble facing, and ribbed dome.
 
 <details>
-<summary>Western Wall Plaza in 2026, from above and on foot</summary>
-
-![The two courts, north arcade, prayer sections, and covered Mughrabi Bridge](previews/western-plaza.jpg)
-
-![Limestone courses, prayer stands, and divider looking toward the Western Wall](previews/western-wall.jpg)
+<summary>Western Wall Plaza in 2026</summary>
 
 The plaza uses the mapped site outline. The stone relief, furnishings, and architectural details are illustrative. The adjoining arcade and the prayer areas draw on a Google Maps panorama and a [wide view across the plaza](https://commons.wikimedia.org/wiki/File:Dome_of_the_rock-Wailing_wall.jpg).
 
