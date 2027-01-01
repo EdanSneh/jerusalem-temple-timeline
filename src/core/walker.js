@@ -184,7 +184,9 @@ export function createWalker(scene) {
     const x = (right * Math.cos(yaw) - forward * Math.sin(yaw)) * distance;
     const z = (-right * Math.sin(yaw) - forward * Math.cos(yaw)) * distance;
     for (let i = 0; i < steps; i++) {
-      velocity = Math.max(-52, velocity - 16 * dt);
+      // Keep the jump arc up to its apex, then accelerate the descent.
+      const gravity = velocity > 0 ? 16 : 48;
+      velocity = Math.max(-104, velocity - gravity * dt);
       const y = velocity * dt;
       controller.computeColliderMovement(body, { x, y, z });
       const delta = controller.computedMovement();
