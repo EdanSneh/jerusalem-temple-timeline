@@ -163,12 +163,97 @@ body[data-view]:not([data-view="mount"]) header { text-shadow: 0 1px 10px #13262
 
 #aim { display:none; position:fixed; top:50%; left:50%; translate:-50% -50%; width:6px; height:6px; border-radius:50%; background:white; box-shadow:0 0 3px 1px #14262d; pointer-events:none; }
 body:has(#movement-mode[aria-pressed="true"]) #aim { display:block; z-index:1; }
-#building-info { position:fixed; z-index:2; top:24%; right:clamp(12px,4vw,58px); width:min(330px,calc(100vw - 24px)); padding:16px; color:#f4edda; background:#102633f5; border:1px solid #75bfffaa; border-radius:9px; box-shadow:0 5px 22px #10263355; }
-#building-info button { float:right; margin:-4px -4px 0 6px; padding:0 7px; font-size:20px; }
-#building-info h2 { font:normal 23px Georgia,serif; margin:0 0 12px; }
-#building-info div { max-height:30dvh; overflow:auto; overscroll-behavior:contain; font-size:13px; line-height:1.5; padding-right:5px; }
-#building-info article + article { margin-top:12px; border-top:1px solid #ffffff24; padding-top:12px; }
-#building-info small { display:block; color:#90ceff; font-weight:600; letter-spacing:.05em; margin-bottom:4px; }
-#building-info p { margin:0 0 12px; font-size:14px; line-height:1.55; }
-#building-info summary { cursor:pointer; color:#90ceff; font-weight:600; border-top:1px solid #ffffff24; padding-top:10px; }
-#building-info section { padding-top:12px; }
+
+#building-info {
+  position: fixed;
+  z-index: 2;
+  top: calc(clamp(20px, 5vh, 48px) + 48px);
+  right: clamp(18px, 4vw, 58px);
+  width: min(316px, calc(100vw - 36px));
+  max-height: calc(100dvh - 310px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  padding: 17px 18px 15px;
+  color: #f6f5ed;
+  background: linear-gradient(130deg, #122b32e0, #11232bc9);
+  backdrop-filter: blur(16px) saturate(80%);
+  border: 1px solid #fff7df38;
+  border-radius: 15px;
+  box-shadow: 0 8px 28px #071d272b;
+}
+#building-info .site-pin { grid-area: 1 / 1; color: #f1d39b; margin-top: 3px; }
+#building-info h2 {
+  grid-area: 1 / 2;
+  margin: 0;
+  color: #fff1d6;
+  font: 400 22px/1.18 Georgia, serif;
+  text-wrap: balance;
+}
+#building-info button {
+  grid-area: 1 / 3;
+  display: grid;
+  place-items: center;
+  margin: -3px -5px 0 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff12;
+}
+#building-info button:hover { background: #ffffff2e; }
+#building-info div {
+  grid-column: 1 / -1;
+  align-self: stretch;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff4d transparent;
+  font-size: 13px;
+  line-height: 1.55;
+}
+#building-info p { margin: 0; text-wrap: pretty; }
+#building-info summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f1d39b;
+  cursor: pointer;
+  list-style: none;
+}
+#building-info summary::-webkit-details-marker { display: none; }
+#building-info summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#building-info details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+#building-info summary:hover { color: white; }
+#building-info article { margin-top: 12px; border-top: 1px solid #ffffff24; padding-top: 12px; }
+#building-info small { display: block; color: #f1d39b; font-weight: 600; letter-spacing: .05em; margin-bottom: 4px; }
+@media (min-width: 831px) {
+  body:has(#performance-panel:not([hidden])) #building-info { right: calc(clamp(18px, 4vw, 58px) + 203px); }
+}
+@media (max-width: 830px) {
+  #building-info { top: auto; bottom: 196px; max-height: 38dvh; }
+}
+@media (max-width: 520px) {
+  #building-info { inset-inline: 0; margin-inline: auto; width: calc(100vw - 36px); }
+}
+@media (max-width: 700px) {
+  body:has(#period-picker) #building-info { bottom: 228px; }
+}
+@media (max-height: 560px) {
+  #building-info { top: 66px; bottom: auto; max-height: 48dvh; padding: 12px 14px; }
+  #building-info h2 { font-size: 19px; }
+}
