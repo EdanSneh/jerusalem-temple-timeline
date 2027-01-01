@@ -111,7 +111,7 @@ export async function buildViewer(stage) {
   renderer.domElement.tabIndex = 0;
   renderer.domElement.setAttribute(
     'aria-label',
-    '3D model. Use WASD to move, arrow keys to rotate and plus or minus to zoom.',
+    '3D model. Use WASD to move, Space to rise, Shift to descend, arrow keys to rotate and plus or minus to zoom.',
   );
   stage.appendChild(renderer.domElement);
 
