@@ -242,3 +242,17 @@ body:has(#movement-mode[aria-pressed="true"]) #aim { display:block; z-index:1; }
   #building-info { top: 66px; bottom: auto; max-height: 48dvh; padding: 12px 14px; }
   #building-info h2 { font-size: 19px; }
 }
+
+button.label { pointer-events: auto; font-weight: 500; }
+button.label:hover, button.label:focus-visible { border-color: #f1d39b; background: #193d4c; }
+#building-info select {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 6px;
+  color: inherit;
+  background: #14262d;
+  border: 1px solid #ffffff40;
+  border-radius: 5px;
+}
+#building-info a { display: inline-block; margin-top: 12px; font-size: 12px; color: #c2e7ff; }

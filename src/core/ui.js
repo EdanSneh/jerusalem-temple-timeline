@@ -8,6 +8,7 @@ export function createViewerUI({
   sites,
   onYear,
   onFind,
+  onInspect,
   onView,
   onRecenter,
   onSkip,
@@ -67,7 +68,10 @@ export function createViewerUI({
   }
   finder.onchange = () => {
     const site = sites.find((site) => site.id === finder.value);
-    if (site) onFind(site);
+    if (site) {
+      slider.focus({ preventScroll: true });
+      onFind(site);
+    }
     finder.value = '';
   };
   let committed;
@@ -124,8 +128,13 @@ export function createViewerUI({
   const summary = document.querySelector('#stage-summary');
   const point = new Vector3();
 
-  const labels = labelSpecs.map(([name, p, stageName, modes]) => {
-    const element = document.createElement('span');
+  const labels = labelSpecs.map(([name, p, stageName, modes, id]) => {
+    const element = document.createElement(id ? 'button' : 'span');
+    if (id) {
+      element.type = 'button';
+      element.dataset.site = id;
+      element.onclick = () => onInspect(id);
+    }
     element.className = 'label';
     element.textContent = name;
     labelContainer.appendChild(element);

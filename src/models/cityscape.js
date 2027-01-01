@@ -242,6 +242,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   for (let start = Math.min(...cemeteryZ); start <= Math.max(...cemeteryZ); start += 39) {
     const buildMemorials = level => {
       const model = new THREE.Group();
+      model.userData.landmark = 'olives-cemetery';
       use(model);
       const interval = level === 0 ? 1.4 : 5.6;
       for (let z = start; z < Math.min(start + 39, Math.max(...cemeteryZ)); z += interval) {
