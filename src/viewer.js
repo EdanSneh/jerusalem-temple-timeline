@@ -258,7 +258,7 @@ export async function buildViewer(stage) {
     camera.aspect = stage.clientWidth / stage.clientHeight;
     const halfAngle = THREE.MathUtils.degToRad(fov / 2);
     const framing = Math.min(1, camera.aspect * 0.87);
-    camera.fov = movement.human ? 72 : THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(halfAngle) / framing));
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(halfAngle) / framing));
     camera.updateProjectionMatrix();
   }
 
@@ -277,6 +277,7 @@ export async function buildViewer(stage) {
 
   function setView(name, defer = false) {
     movement.fly();
+    controls.maxPolarAngle = Math.PI * 0.487;
     activeView = name;
     if (name !== siteView) selectedSite = null;
     ui.selectView(name);
@@ -623,7 +624,7 @@ export async function buildViewer(stage) {
     ui.focusTimeline();
   }
 
-  const movement = bindMovement(controls, scene, draw, () => applyLens(views[activeView].fov));
+  const movement = bindMovement(controls, scene, draw);
   const rotate = {
     ArrowLeft: () => controls.rotateLeft(0.12),
     ArrowRight: () => controls.rotateLeft(-0.12),

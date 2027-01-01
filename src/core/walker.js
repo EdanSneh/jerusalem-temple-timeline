@@ -1,4 +1,4 @@
-import { Box3, Matrix4, Vector3 } from 'three';
+import { Box3, Matrix4, Ray, Vector3 } from 'three';
 import R from '../vendor/rapier.js';
 
 await R.init();
@@ -78,31 +78,66 @@ export function createWalker(scene) {
   const solids = [];
   let grounded = false,
     velocity = 0;
+  // From inside a closed solid the first upward crossing is an exit.
+  // A downward-facing underside (e.g. a bridge) leaves the camera below it.
+  function exitHeight(groups) {
+    const feet = position.clone();
+    feet.y -= halfHeight;
+    const ray = new Ray(feet, new Vector3(0, 1, 0));
+    const a = new Vector3(),
+      b = new Vector3(),
+      c = new Vector3(),
+      hit = new Vector3();
+    let nearest = Infinity,
+      exit = false;
+    for (const vertices of groups.values()) {
+      for (let i = 0; i < vertices.length; i += 9) {
+        a.fromArray(vertices, i);
+        b.fromArray(vertices, i + 3);
+        c.fromArray(vertices, i + 6);
+        if (!ray.intersectTriangle(a, b, c, false, hit) || hit.y >= nearest) continue;
+        nearest = hit.y;
+        exit = b.sub(a).cross(c.sub(a)).y > 0;
+      }
+    }
+    return exit ? nearest : null;
+  }
   function rebuild() {
     center.copy(position);
     for (const { collider } of solids) world.removeCollider(collider, false);
     solids.length = 0;
-    for (const [motion, vertices] of nearbyGeometry(scene, center)) {
+    const groups = nearbyGeometry(scene, center);
+    for (const [motion, vertices] of groups) {
       const indices = new Uint32Array(vertices.length / 3);
       for (let i = 0; i < indices.length; i++) indices[i] = i;
       const collider = world.createCollider(R.ColliderDesc.trimesh(new Float32Array(vertices), indices));
       solids.push({ collider, motion, start: motion?.y, offset: 0 });
     }
     world.step();
+    return groups;
   }
   function place(eye) {
     position.copy(eye);
-    position.x = Math.max(-2698, Math.min(2698, position.x));
-    position.z = Math.max(-2648, Math.min(2648, position.z));
-    rebuild();
-    const ray = new R.Ray(position, down);
-    let hit = world.castRay(ray, 2000, true, undefined, undefined, body);
-    if (!hit) {
-      ray.origin.y = 1000;
-      hit = world.castRay(ray, 2000, true, undefined, undefined, body);
+    position.y -= eyeHeight - halfHeight;
+    const groups = rebuild();
+    const exit = exitHeight(groups);
+    if (exit !== null) position.y = exit + halfHeight + skin;
+    // A solid can also intersect the side of the capsule. Move up just
+    // enough to find clearance, leaving unobstructed camera poses intact.
+    const rotation = body.rotation();
+    for (let i = 0; i < 600; i++) {
+      if (!world.intersectionWithShape(position, rotation, body.shape, undefined, undefined, body)) break;
+      position.y += 0.15;
     }
-    if (hit) position.y = ray.origin.y - hit.timeOfImpact + halfHeight + skin;
-    grounded = Boolean(hit);
+    const floor = world.castRay(
+      new R.Ray(position, down),
+      halfHeight + skin + 0.01,
+      true,
+      undefined,
+      undefined,
+      body,
+    );
+    grounded = Boolean(floor);
     velocity = 0;
     body.setTranslation(position);
     return eyePosition();
@@ -172,8 +207,8 @@ export function createWalker(scene) {
         }
       }
       position.add(delta);
-      position.x = Math.max(-2698, Math.min(2698, position.x));
-      position.z = Math.max(-2648, Math.min(2648, position.z));
+      position.x = Math.max(Math.min(-2698, center.x), Math.min(Math.max(2698, center.x), position.x));
+      position.z = Math.max(Math.min(-2648, center.z), Math.min(Math.max(2648, center.z), position.z));
       body.setTranslation(position);
       grounded = (landed || controller.computedGrounded()) && velocity <= 0;
       if (grounded || (velocity > 0 && delta.y < y * 0.5)) velocity = 0;

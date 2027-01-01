@@ -19,7 +19,7 @@ export function moveCamera(controls, keys, seconds) {
   controls.update();
 }
 
-export function bindMovement(controls, scene, draw, restoreLens) {
+export function bindMovement(controls, scene, draw) {
   const held = new Set();
   const camera = controls.object,
     canvas = controls.domElement;
@@ -27,14 +27,7 @@ export function bindMovement(controls, scene, draw, restoreLens) {
   const hint = document.querySelector('.mouse-hint');
   const flyHint = hint.textContent,
     near = camera.near;
-  let walker,
-    frame,
-    last,
-    previous = -Infinity,
-    drag,
-    yaw,
-    pitch,
-    distance;
+  let walker, frame, last, pendingSpace, spaceDown, drag, yaw, pitch, distance;
   function wake() {
     if (frame) return;
     last = performance.now();
@@ -52,7 +45,9 @@ export function bindMovement(controls, scene, draw, restoreLens) {
   }
   function stop() {
     held.clear();
-    previous = -Infinity;
+    clearTimeout(pendingSpace);
+    pendingSpace = null;
+    spaceDown = false;
     drag = null;
     if (!walker || walker.grounded) {
       cancelAnimationFrame(frame);
@@ -71,8 +66,8 @@ export function bindMovement(controls, scene, draw, restoreLens) {
     walker = null;
     stop();
     camera.near = near;
-    restoreLens();
-    camera.rotation.set(Math.min(-0.05, pitch), yaw, 0, 'YXZ');
+    camera.updateProjectionMatrix();
+    controls.maxPolarAngle = Math.max(Math.PI * 0.487, Math.PI / 2 + pitch);
     controls.target.copy(camera.position).addScaledVector(camera.getWorldDirection(new Vector3()), distance);
     controls.enabled = true;
     controls.update();
@@ -92,18 +87,17 @@ export function bindMovement(controls, scene, draw, restoreLens) {
       const { createWalker } = await import('./walker.js');
       distance = controls.getDistance();
       yaw = controls.getAzimuthalAngle();
-      pitch = -0.07;
+      pitch = Math.asin(camera.getWorldDirection(new Vector3()).y);
       walker = createWalker(scene);
       camera.position.copy(walker.place(camera.position));
       controls.enabled = false;
       camera.near = 0.08;
-      camera.fov = 72;
       camera.updateProjectionMatrix();
       button.textContent = 'Human';
       button.setAttribute('aria-pressed', 'true');
       hint.textContent = 'Double Space to fly · WASD walk · Space jump · Shift sprint · Drag to look';
-      look(0, 0);
-      wake();
+      // Hold the entry pose, even in midair, until movement starts.
+      draw();
     } catch (error) {
       console.error(error);
       fly();
@@ -136,9 +130,17 @@ export function bindMovement(controls, scene, draw, restoreLens) {
     event.preventDefault();
     if (event.repeat || held.has(event.code)) return;
     if (event.code === 'Space') {
-      if (event.timeStamp - previous <= 320) return void toggle();
-      previous = event.timeStamp;
-      walker?.jump();
+      // Resolve the gesture before applying any vertical displacement.
+      if (pendingSpace) return void toggle();
+      spaceDown = true;
+      pendingSpace = setTimeout(() => {
+        pendingSpace = null;
+        if (walker) walker.jump();
+        else if (spaceDown) held.add('Space');
+        else moveCamera(controls, new Set(['Space']), 1 / 60);
+        wake();
+      }, 320);
+      return;
     }
     held.add(event.code);
     if (!frame) {
@@ -147,7 +149,10 @@ export function bindMovement(controls, scene, draw, restoreLens) {
       wake();
     }
   });
-  document.addEventListener('keyup', (event) => held.delete(event.code));
+  document.addEventListener('keyup', (event) => {
+    if (event.code === 'Space') spaceDown = false;
+    held.delete(event.code);
+  });
   document.addEventListener('focusin', (event) => {
     if (blocked(event.target)) stop();
   });

@@ -8,13 +8,16 @@ const floor = new Mesh(new BoxGeometry(150, 2, 150));
 floor.position.y = -1;
 scene.add(floor);
 const walker = createWalker(scene);
-const spawn = () => walker.place(new Vector3(0, 20, 0));
+const spawn = () => walker.place(new Vector3(0, 1.725, 0));
 function advance(keys, frames = 60) {
   let p;
   for (let i = 0; i < frames; i++) p = walker.step(new Set(keys), 0, 1 / 60);
   return p;
 }
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.1, actual + ' vs ' + expected);
+const air = new Vector3(3, 20, -4);
+assert.ok(walker.place(air).distanceTo(air) < 1e-8);
+near(advance([], 120).y, 1.725);
 near(spawn().y, 1.725);
 near(advance(['KeyW']).z, -9);
 spawn();
@@ -34,6 +37,10 @@ scene.remove(wall);
 const roof = new Mesh(new BoxGeometry(10, 4, 10));
 roof.position.y = 2;
 scene.add(roof);
+near(walker.place(new Vector3(0, 2, 0)).y, 5.725);
+roof.position.y = 8;
+near(spawn().y, 1.725);
+roof.position.y = 2;
 const animation = createLandmarkTransition([{ group: roof, depth: 4 }]);
 animation.animate(0);
 spawn();
