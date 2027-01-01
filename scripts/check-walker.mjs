@@ -17,7 +17,13 @@ function advance(keys, frames = 60) {
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.1, actual + ' vs ' + expected);
 const air = new Vector3(3, 20, -4);
 assert.ok(walker.place(air).distanceTo(air) < 1e-8);
-near(advance([], 120).y, 1.725);
+near(advance([], 30).y, 13.9);
+near(advance([], 24).y, 1.725);
+// A long fall reaches the speed cap and still lands on the surface.
+walker.place(new Vector3(0, 400, 0));
+const high = advance([], 150);
+near(high.y - advance([], 60).y, 104);
+near(advance([], 90).y, 1.725);
 near(spawn().y, 1.725);
 near(advance(['KeyW']).z, -9);
 spawn();
@@ -27,7 +33,7 @@ walker.jump();
 const apex = advance([], 24);
 assert.ok(apex.y > 2.9);
 walker.jump();
-near(advance([], 36).y, 1.725);
+near(advance([], 18).y, 1.725);
 const wall = new Mesh(new BoxGeometry(6, 4, 0.2));
 wall.position.set(0, 2, -4);
 scene.add(wall);
