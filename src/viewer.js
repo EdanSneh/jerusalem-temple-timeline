@@ -131,7 +131,7 @@ export async function buildViewer(stage) {
   const builder = createModelBuilder();
   const createPeople = await createPeopleBuilder();
   const detail = createDetailLevels();
-  const { group: platform, westernWall } = createTempleMount(builder, detail);
+  const { group: platform, westernWall } = await createTempleMount(builder, detail);
   const temple = await createTemple();
   const destruction = createDestruction(temple.ruins, createPeople);
   const dome = await createDome(createPeople);

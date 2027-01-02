@@ -40,7 +40,7 @@ export const modernLabels = [
 export async function createModernJerusalem(builder, loader) {
   const group = new THREE.Group();
   group.name = 'Jerusalem in 2026';
-  const wall = createWesternWall(builder, true);
+  const wall = await createWesternWall(loader, true);
   wall.wall.userData.landmark = wall.notes.userData.landmark = 'western-wall';
   group.add(wall.wall, wall.notes, await createPrayerCourts(loader, true));
   buildModernWesternWall(builder, group, wall);

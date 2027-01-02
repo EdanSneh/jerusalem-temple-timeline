@@ -4,7 +4,7 @@ import { templeMountDeckY, templeMountOutline } from './site-plan.js';
 import { bench } from './ground.js';
 import { createWesternWall, westernFace } from './western-wall.js';
 
-export function createTempleMount(builder, detail) {
+export async function createTempleMount(builder, detail, loader) {
   const group = new THREE.Group();
   group.name = 'Temple Mount platform and retaining walls';
   const { use, boxBetween, slab, solid, material, flushParts, brightStone, random } = builder;
@@ -68,7 +68,7 @@ export function createTempleMount(builder, detail) {
   }
   use(group);
 
-  const westernWall = createWesternWall(builder);
+  const westernWall = await createWesternWall(loader);
   group.add(westernWall.wall, westernWall.notes);
   return { group, westernWall };
 }

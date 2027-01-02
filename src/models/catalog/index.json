@@ -2762,6 +2762,7 @@
     "western-wall": {
       "form": "wall",
       "count": 10,
+      "mapScenes": ["wall", "wall-2026"],
       "scenes": {
         "representative": ["01-bce:42", "01-bce:44", "01-bce:45", "01-ce:64", "08-ce:1", "12-ce:27", "13-ce:27", "21-ce:15", "21-ce:35"],
         "lane": ["19-ce:18", "19-ce:77", "20-ce:39", "20-ce:45", "20-ce:66", "20-ce:70", "20-ce:136"]

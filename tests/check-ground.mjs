@@ -159,7 +159,7 @@ const { cemetery, prepareCemetery } = createCemetery(detail, nativeLoader);
 await prepareCemetery();
 const { estate, prepareScopus } = createScopus(detail, nativeLoader);
 await prepareScopus();
-const { group: platform } = createTempleMount(builder, detail);
+const { group: platform } = await createTempleMount(builder, detail, nativeLoader);
 const plaza = await createPrayerCourts(nativeLoader);
 const temple = await createTemple(nativeLoader);
 const frame = createHerodianFrame();
