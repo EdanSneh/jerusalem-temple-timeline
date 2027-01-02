@@ -79,6 +79,12 @@ for (const year of [...years].sort((a, b) => a - b)) {
     }
     assert.ok(Number.isFinite(height) && height > 0, group.name);
     assert.ok(Math.abs(bounds.max.y - group.position.y - height) < 0.002, group.name + ' top');
+    if (group.userData.underground) {
+      const size=bounds.getSize(new Vector3());
+      assert.ok(group.userData.noCollision && !pads.length && size.x<=1 && size.z<=1 && height<.2,group.name+' underground marker');
+      results.set(group.name,{id:group.name,year,relief:0,height,baseY,y:group.position.y});
+      continue;
+    }
     for (const { rect, low, floor } of pads) {
       const { minX, maxX, minZ, maxZ } = rect;
       for (let i = 0; i <= 4; i++)

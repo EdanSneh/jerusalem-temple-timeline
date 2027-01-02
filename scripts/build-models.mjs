@@ -4,6 +4,7 @@ import * as T from 'three';
 import { texture, surface } from './model-textures.mjs';
 import { actorScenes } from './actors.mjs';
 import { nativeScenes } from './native-scenes.mjs';
+import { passageScene } from './passage-scenes.mjs';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
@@ -673,7 +674,10 @@ exporter.register(writer => ({
   },
 }));
 
+const onlyFlag = process.argv.find(arg=>arg.startsWith('--only='));
+const only = onlyFlag ? new Set(onlyFlag.slice(7).split(',')) : null;
 for (const [id, model] of Object.entries(models)) {
+  if (only && !only.has(id)) continue;
   const names = new Set(Object.keys(model.scenes));
   if (model.distant) names.add(model.distant);
   for (const name of model.mapScenes ?? []) names.add(name);
@@ -682,7 +686,7 @@ for (const [id, model] of Object.entries(models)) {
     if (after) names.add(after);
   }
   const scenes = Array.from(names, (name) =>
-    nativeScenes[id]?.(name) ?? study(id, model, name),
+    passageScene(id,name) ?? nativeScenes[id]?.(name) ?? study(id, model, name),
   );
   for (const [i, scene] of scenes.entries()) {
     if (scene.userData.landmark) continue;
@@ -713,7 +717,7 @@ for (const [id, model] of Object.entries(models)) {
   await writeFile(target, new Uint8Array(bytes));
 }
 
-for (const role of ['workers', 'romans']) {
+for (const role of only ? [] : ['workers', 'romans']) {
   const folder = new URL('../src/models/actors/', import.meta.url);
   const bytes = await exporter.parseAsync(actorScenes(role), { binary: true, trs: true });
   await writeFile(new URL(role + '.glb', folder), new Uint8Array(bytes));

@@ -9,6 +9,7 @@ import { fitStudy } from './foundations.js';
 import { hurvaView } from '../models/hurva.js';
 import { gates, approach } from '../models/old-city-sites.js';
 import { calendar } from './calendar.js';
+import { passages } from '../data/passage-studies.js';
 
 const folder = new URL('../models/catalog/', import.meta.url);
 const loader = new GLTFLoader();
@@ -101,15 +102,73 @@ export async function createMapLandmarks(scene, assets) {
   const root = new THREE.Group();
   scene.add(root);
   const cache = new Map();
+  // Symbolic surface guide only; subterranean cutaway models belong in the
+  // gallery, not as giant above-ground arches on an invented foundation.
+  const passageGuide = new THREE.Group();
+  passageGuide.userData.noCollision = true;
+  passageGuide.name = 'Schematic underground passage route';
+  scene.add(passageGuide);
+  let guideKey;
+  function showPassage(id,year) {
+    const spec=passages[id];
+    const site=sites.find(s=>s.id===id);
+    const enabled=spec?.route && (spec.routeFrom===undefined||year>=spec.routeFrom) && site?.at(year);
+    const key=enabled?id+':'+year:'';
+    if(guideKey===key)return;
+    guideKey=key;
+    for(const object of [...passageGuide.children]){
+      object.geometry.dispose();object.material.dispose();passageGuide.remove(object);
+    }
+    if(!enabled)return;
+    const vertices=spec.route.map(([x,z])=>new THREE.Vector3(x,grade(footprint(x,z,.2,.2),year).high+.25,z));
+    const geometry=new THREE.BufferGeometry().setFromPoints(vertices);
+    const material=new THREE.LineBasicMaterial({color:0x21b7c7,depthTest:false,transparent:true,opacity:.98});
+    const trace=new THREE.Line(geometry,material);
+    trace.renderOrder=100;
+    passageGuide.add(trace);
+    for(const v of [vertices[0],vertices.at(-1)]){
+      const marker=new THREE.Mesh(new THREE.SphereGeometry(.85,12,8),
+        new THREE.MeshBasicMaterial({color:0x21b7c7,depthTest:false}));
+      marker.position.copy(v);marker.renderOrder=101;passageGuide.add(marker);
+    }
+  }
+  function undergroundStudy(site) {
+    const variants=new Map();
+    return (name,year)=>{
+      const epoch=[-20,1301,1886,1967,2026].findLast(y=>year>=y);
+      const key=name+':'+epoch;
+      if(!variants.has(key)){
+        // A small cyan survey-location symbol, not a reconstruction of an
+        // entrance or a terrain cut. Interaction remains available by finder
+        // and inspection; the true-scale section is in the linked gallery.
+        const group=new THREE.Group();
+        group.name=site.id;
+        const size=.9, height=.12;
+        const baseY=grade(footprint(site.x,site.z,size,size),year).high+.025;
+        const symbol=new THREE.Mesh(new THREE.CylinderGeometry(size/2,size/2,height,16),
+          new THREE.MeshBasicMaterial({color:0x298f9d}));
+        symbol.position.y=height/2;symbol.name='Approximate underground site marker';
+        group.add(symbol);
+        group.userData={landmark:site.id,name,baseY,height,pads:[],underground:true,noCollision:true};
+        variants.set(key,group);
+      }
+      return variants.get(key);
+    };
+  }
   const mounted = new Map();
   function load(site) {
     if (!cache.has(site.id)) {
+      const spec=passages[site.id];
+      if(spec && spec.kind!=='trough'){
+        cache.set(site.id,Promise.resolve(undergroundStudy(site)));
+        return cache.get(site.id);
+      }
       const asset = (assets ? assets.load(site.id) : loader.loadAsync(assetURL(modelPath(site.id, models[site.id]), folder)))
         .then((file) => {
           // The water tower uses a fitted study before the 2026 reconstruction.
-          const study = site.id === 'scopus-water-tower' ? file.scenes.find(s => s.name === 'study') : file.scene;
+          const study = spec ? file.scenes.find(s => s.name === 'section') : site.id === 'scopus-water-tower' ? file.scenes.find(s => s.name === 'study') : file.scene;
           const size = new THREE.Box3().setFromObject(study).getSize(new THREE.Vector3());
-          const scale = site.span / Math.max(size.x, size.z);
+          const scale = spec ? 1 : site.span / Math.max(size.x, size.z);
           const variants = new Map();
           return (name, year) => {
             // Only cache a new mesh when a supporting surface can change here.
@@ -198,6 +257,15 @@ export async function createMapLandmarks(scene, assets) {
     };
   }
   function view(site, year) {
+    const spec=passages[site.id];
+    if(spec?.route && (spec.routeFrom===undefined||year>=spec.routeFrom) && site.at(year)){
+      const xs=spec.route.map(p=>p[0]),zs=spec.route.map(p=>p[1]);
+      const x=(Math.min(...xs)+Math.max(...xs))/2,z=(Math.min(...zs)+Math.max(...zs))/2;
+      const span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs));
+      const y=grade(footprint(x,z,.2,.2),year).high;
+      const distance=span*1.7;
+      return {title:title(site.id),position:[x+distance*.32,y+distance*.9,z+distance*.4],focus:[x,y,z],fov:42};
+    }
     if (year >= 2010 && site.id === 'hurva') return hurvaView;
     const entrance = year >= 2011 && approach(site.id);
     if (entrance) return { title: title(site.id), ...entrance };
@@ -220,5 +288,5 @@ export async function createMapLandmarks(scene, assets) {
     };
   }
   for (const site of sites) site.title = title(site.id);
-  return { root, sites, models, prepare, view };
+  return { root, sites, models, prepare, view, showPassage };
 }

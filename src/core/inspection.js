@@ -1,5 +1,6 @@
 import { assetURL } from './asset-url.js';
 import { descriptions } from '../data/site-descriptions.js';
+import { passages } from '../data/passage-studies.js';
 import * as THREE from 'three';
 import { formatYear } from './calendar.js';
 
@@ -204,6 +205,16 @@ export function bindInspection({ scene, camera, renderer, map, year, draw }) {
     gallery.rel = 'noopener';
     gallery.textContent = 'View in model gallery ↗';
     body.append(gallery);
+    if(passages[id]){
+      const dimensions=document.createElement('p');
+      dimensions.textContent=passages[id].summary+' The map marker and cyan line are symbolic; actual cross-section and covers are shown in the metric gallery.';
+      body.prepend(dimensions);
+      const section=document.createElement('a');
+      section.href='./models.html#'+id+'/section';
+      section.target='_blank';section.rel='noopener';
+      section.textContent='View covered cross-section at human scale ↗';
+      body.append(document.createElement('br'),section);
+    }
     try {
       const refs = references(map.models[id], phase);
       const rows = await Promise.all(refs.map(record));

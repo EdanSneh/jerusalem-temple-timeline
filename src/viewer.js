@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createDetailLevels } from './core/detail.js';
 import { events } from './timeline.js';
 import { createMapLandmarks } from './core/map-landmarks.js';
+import { passages } from './data/passage-studies.js';
 import { chapters as dates, stageAt, formatYear } from './core/calendar.js';
 import { createModelBuilder } from './core/modeling.js';
 import { createPeopleBuilder } from './models/actors/index.js';
@@ -349,6 +350,7 @@ export async function buildViewer(stage) {
     westernWall.wall.visible = !modern;
     platform.visible = activeYear >= -20 && !cutaway;
     map.root.visible = !cutaway;
+    map.showPassage(cutaway ? null : selectedSite?.id, activeYear);
     westernWall.notes.visible = !modern && event.layers.includes('prayerNotes');
     section.visible = cutaway;
     for (const [name, model] of Object.entries(layers)) {
@@ -428,7 +430,8 @@ export async function buildViewer(stage) {
         title: selectedSite.title,
         summary: !selectedSite.at(activeYear)
           ? 'Not shown in this year'
-          : ['kathisma', 'sanhedrin', 'solomons-pools', 'arrub-aqueduct'].includes(selectedSite.id)
+          : passages[selectedSite.id] ? passages[selectedSite.id].summary
+          : ['kathisma', 'sanhedrin', 'solomons-pools'].includes(selectedSite.id)
             ? 'Off-map study placed at the landscape edge'
             : 'Schematic placement · estimated proportions',
       };

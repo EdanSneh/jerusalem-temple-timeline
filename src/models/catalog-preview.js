@@ -1,4 +1,5 @@
 import { modelPath } from './catalog/path.js';
+import { passages } from '../data/passage-studies.js';
 import { restoreSurfaces } from './landmark.js';
 import { assetURL } from '../core/asset-url.js';
 import * as T from 'three';
@@ -161,8 +162,17 @@ async function show() {
       card.append(heading, row.information);
       return card;
     });
+    if(passages[id]){
+      const heading=document.createElement('article');
+      const small=document.createElement('small');
+      small.textContent='Metric passage study';
+      heading.append(small,passages[id].summary+' '+(name==='section'?'Covered close section.':'Roof opened for inspection; outline illustrative, not a survey.'));
+      rows.unshift(heading);
+    }
     el('facts').replaceChildren(...rows);
-    el('status').textContent = rows.length
+    el('status').textContent = passages[id] && name !== null
+      ? (name==='section'?'Covered section':'Metric length study')+' · '+(name==='section'?passages[id].sectionLength:passages[id].modelLength)+' m represented'
+      : rows.length
       ? rows.length + ' linked record' + (rows.length === 1 ? '' : 's')
       : 'Map reconstruction';
   } catch (error) {
