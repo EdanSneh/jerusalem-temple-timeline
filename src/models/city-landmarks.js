@@ -1,3 +1,5 @@
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { detailDemand, worldBounds } from '../core/distance-lod.js';
 import { loadScenes } from './landmark.js';
 import { placeHurva } from './hurva.js';
 import { bench } from './ground.js';
@@ -5,7 +7,7 @@ import * as THREE from 'three';
 import { ashlarTexture } from '../textures/stone-textures.js';
 import { cityHeight } from './site-plan.js';
 
-export function createCityLandmarks(builder, loader) {
+export function createCityLandmarks(builder, loader, lodEnabled=!loader) {
   const { use, box, boxBetween, cylinder, slab, solid, part, material, flushParts,
     limestone, ashlar, marble, recess, brightStone } = builder;
   const landmarks = new THREE.Group();
@@ -51,7 +53,28 @@ export function createCityLandmarks(builder, loader) {
   const prepareHurva = loadScenes('hurva', loader, get => {
     original.add(get('original'));
     rebuilt.add(get('representative'));
-  });
+  },lodEnabled?'../lod/hurva.glb':'hurva/model.glb');
+  let hurvaFull,hurvaPending,hurvaWanted=false,hurvaBounds;
+  function updateHurvaLOD(camera,selected,human,onChange){
+    if(!lodEnabled||!hurva.visible||!original.children.length||!rebuilt.children.length)return;
+    hurvaBounds??=worldBounds(rebuilt);
+    hurvaWanted=detailDemand(camera,hurvaBounds,36,selected==='hurva',Boolean(hurvaFull),human);
+    if(!hurvaWanted&&hurvaFull){
+      for(const [parent,full] of [[original,hurvaFull[0]],[rebuilt,hurvaFull[1]]]){
+        parent.remove(full);parent.children[0].visible=true;full.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
+      }
+      hurvaFull=null;onChange(false);
+    }
+    if(!hurvaWanted||hurvaFull||hurvaPending)return;
+    hurvaPending=loadScenes('hurva',new GLTFLoader(),get=>{
+      if(!hurvaWanted)return;
+      hurvaFull=[get('original'),get('representative')];
+      for(const [parent,full] of [[original,hurvaFull[0]],[rebuilt,hurvaFull[1]]]){
+        parent.children[0].visible=false;parent.add(full);
+      }
+      onChange(true);
+    })().catch(error=>console.warn('Detailed Hurva unavailable',error)).finally(()=>{hurvaPending=null;});
+  }
   use(landmarks);
 
   // Visible non-residential structures reinforce the perimeter silhouette.
@@ -106,5 +129,5 @@ export function createCityLandmarks(builder, loader) {
   part(vault, marble, 48, annY + 14.6, -415, 5.2, 4.58, 5.2);
   flushParts();
   const prepareWaterTower = loadScenes('scopus-water-tower', loader, get => scopus.add(get('representative')));
-  return { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva };
+  return { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva, updateHurvaLOD };
 }

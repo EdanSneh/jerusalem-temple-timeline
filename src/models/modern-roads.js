@@ -157,18 +157,31 @@ export function* buildModernRoads(parent, floor) {
 
   for (const [name, positions] of vertices) {
     const [color, map, scale] = styles[name];
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-    const uv = [];
-    for (let i = 0; i < positions.length; i += 3) uv.push(positions[i] / scale, positions[i + 2] / scale);
-    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    geometry.computeVertexNormals();
     const side = name === 'curb' ? THREE.DoubleSide : THREE.FrontSide;
     const parameters = { color, map, roughness: 0.96, side };
     const material = map === paving ? pavingMaterial(parameters) : new THREE.MeshStandardMaterial(parameters);
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.name = name;
-    mesh.receiveShadow = true;
-    group.add(mesh);
+    // The three largest road meshes formerly covered all Jerusalem and were
+    // submitted even for street-level scenes on the opposite side of town.
+    // Partition by triangle centroid; preserve every vertex/UV and use
+    // actual chunk bounds for the renderer and walking collision broadphase.
+    const chunks=new Map();
+    const large=['asphalt','stone','setts'].includes(name);
+    for(let i=0;i<positions.length;i+=9){
+      const key=large?Math.floor((positions[i]+positions[i+3]+positions[i+6])/3/256)+','+Math.floor((positions[i+2]+positions[i+5]+positions[i+8])/3/256):'all';
+      if(!chunks.has(key))chunks.set(key,[]);
+      chunks.get(key).push(...positions.slice(i,i+9));
+    }
+    for(const points of chunks.values()){
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+      const uv = [];
+      for (let i = 0; i < points.length; i += 3) uv.push(points[i] / scale, points[i + 2] / scale);
+      geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      geometry.computeVertexNormals();
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.name = name;
+      mesh.receiveShadow = true;
+      group.add(mesh);
+    }
   }
 }

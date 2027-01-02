@@ -4,6 +4,7 @@ import { hurvaView } from '../models/hurva.js';
 import { approach, gates } from '../models/old-city-sites.js';
 import { jerichoCircle, modernTerrainHeight } from '../core/background.js';
 import { cityHeight } from '../models/site-plan.js';
+import { registerWesternWallDetails } from '../models/western-wall-detail-lod.js';
 import { buildModernWesternWall } from '../models/western-wall-2026.js';
 
 const scopusY = cityHeight(980, -1563);
@@ -46,11 +47,12 @@ export const modernLabels = [
   ['Mount Scopus campus', [980, scopusY + 38, -1563], 'modern', ['scopus2026'], 'hebrew-university'],
 ];
 
-export async function createModernJerusalem(builder, loader) {
+export async function createModernJerusalem(builder, loader, detail) {
   const group = new THREE.Group();
   group.name = 'Jerusalem in 2026';
   const wall = await createWesternWall(loader, true);
   wall.wall.userData.landmark = wall.notes.userData.landmark = 'western-wall';
+  if(detail)registerWesternWallDetails(wall.wall,detail);
   group.add(wall.wall, wall.notes, await createPrayerCourts(loader, true));
   buildModernWesternWall(builder, group, wall);
   return group;

@@ -163,7 +163,7 @@ export async function buildViewer(stage) {
   const historicalWalls = createHistoricalWalls(undefined, detail);
   scene.add(historicalWalls.group);
   const oldCity = createOldCity(createModelBuilder(2916326988), detail);
-  const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva } = createCityLandmarks(builder);
+  const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva, updateHurvaLOD } = createCityLandmarks(builder);
   const { burialCaves, cemetery, prepareCemetery } = createCemetery(detail);
   const { russian, augusta, prepareRussian, prepareAugusta } = createAscension(detail);
   const { magdalene, basilica, prepareMagdalene, prepareBasilica } = createGethsemane(detail);
@@ -230,6 +230,7 @@ export async function buildViewer(stage) {
   let frameRequest = 0;
   let detailFrame = 0;
   let settingView = false;
+  let movement, inspection;
   const recordStatsFrame = createPerformancePanel(scene, camera, renderer);
   const ui = createViewerUI({
     events,
@@ -260,7 +261,22 @@ export async function buildViewer(stage) {
     onLabels: draw,
   });
 
+  let lodFrame=0, lodCollision=false;
+  function lodChanged(near){
+    lodCollision ||= near;
+    if(lodFrame)return;
+    lodFrame=requestAnimationFrame(()=>{
+      lodFrame=0;renderer.shadowMap.needsUpdate=true;
+      if(lodCollision&&movement?.human)movement.refresh();
+      lodCollision=false;draw();
+    });
+  }
   function draw() {
+    if(!transition&&!pendingStage){
+      const selected=inspection?.selectedId??selectedSite?.id;
+      map.updateLOD(camera,activeYear,selected,movement?.human,lodChanged,activeYear>=2011?cityOccluded:undefined,()=>!transition&&!pendingStage);
+      updateHurvaLOD(camera,selected,movement?.human,lodChanged);
+    }
     const { changed, pending } = detail.update(camera);
     if (changed) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
@@ -323,7 +339,7 @@ export async function buildViewer(stage) {
     temple.enclosures.visible = stageName === 'temple';
   }
 
-  let cityBuildings;
+  let cityBuildings, cityOccluded;
   function prepareCityscape() {
     if (cityBuild) return cityBuild;
     // Keep unfinished geometry and its detail levels out of the active scene.
@@ -345,6 +361,7 @@ export async function buildViewer(stage) {
               layers.cityFabric = group;
               setModernCity = setModern;
               cityBuildings = result.value.buildings;
+              cityOccluded = result.value.occluded;
               scene.add(group);
               resolve();
               return;
@@ -613,7 +630,7 @@ export async function buildViewer(stage) {
       // Construct the modern layer before committing the year. A failed build
       // must leave the current map and its date intact so a retry can succeed.
       if (events[to].layers.includes('modern') && !layers.modern) {
-        const modern = await createModernJerusalem(createModelBuilder());
+        const modern = await createModernJerusalem(createModelBuilder(),undefined,detail);
         if (pendingStage !== request) return;
         modern.userData.landmark = 'western-plaza';
         modern.visible = false;
@@ -672,6 +689,7 @@ export async function buildViewer(stage) {
       pendingStage = undefined;
       if (focus) inspection.show(focus.id);
       else if (play) inspection.showEvent(year);
+      if (!transition) draw();
     } catch (error) {
       if (pendingStage !== request) return;
       pendingStage = undefined;
@@ -691,7 +709,7 @@ export async function buildViewer(stage) {
     ui.focusTimeline();
   }
 
-  const movement = bindMovement(controls, scene, draw);
+  movement = bindMovement(controls, scene, draw);
   // A nested building takes precedence over the surrounding compound.
   for (const [group, id] of [
     [platform, 'temple-mount'], [westernWall.wall, 'western-wall'], [westernWall.notes, 'western-wall'], [section, 'temple-mount'],
@@ -705,7 +723,7 @@ export async function buildViewer(stage) {
     [opening, 'hebrew-university'], [estate, 'hebrew-university'],
     [plaza, 'western-plaza'], [oldCity.lane, 'western-wall'], [oldCity.mughrabi, 'mughrabi-quarter'],
   ]) group.userData.landmark = id;
-  const inspection = bindInspection({
+  inspection = bindInspection({
     scene, camera, renderer, map, year: () => activeYear, draw,
   });
   const rotate = {

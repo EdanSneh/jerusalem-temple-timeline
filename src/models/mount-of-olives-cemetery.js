@@ -14,7 +14,7 @@ export function createCemetery(detail, loader) {
   cemetery.name = 'Mount of Olives Jewish cemetery';
   const prepareCemetery = loadScenes('olives-cemetery', loader, get => {
     burialCaves.add(get('burial-caves'));
-    detail.add(cemetery, [x, ground, z], [[325, get('representative')], [Infinity, get('distant')]]);
+    detail.add(cemetery, [x, ground, z], [[155, get('representative')], [Infinity, get('distant')]]);
   });
   return { burialCaves, cemetery, prepareCemetery };
 }
