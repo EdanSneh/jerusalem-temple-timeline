@@ -3,14 +3,14 @@ import { createModelBuilder } from '../src/core/modeling.js';
 import { bench } from '../src/models/ground.js';
 
 // A projecting archivolt with a clear centre. Local +Z faces the plaza.
-function archivolt(radius, thickness, depth) {
+function archivolt(radius, thickness, depth, coarse = false) {
   const outline = new THREE.Shape();
   outline.absarc(0, 0, radius + thickness, 0, Math.PI, false);
   outline.absarc(0, 0, radius, Math.PI, 0, true);
-  return new THREE.ExtrudeGeometry(outline, { depth, bevelEnabled: false, curveSegments: 24 });
+  return new THREE.ExtrudeGeometry(outline, { depth, bevelEnabled: false, curveSegments: coarse?8:24 });
 }
 
-export function rebuiltHurvaScene() {
+export function rebuiltHurvaScene({coarse=false}={}) {
   const b = createModelBuilder();
   const { use, box, cylinder, part, material, flushParts } = b;
   const hall = new THREE.Scene();
@@ -31,15 +31,15 @@ export function rebuiltHurvaScene() {
   const oak = material(0x634632);
   const ruby = material(0x983a36);
   const blue = material(0x334e88);
-  const disc = new THREE.CircleGeometry(1, 24);
+  const disc = new THREE.CircleGeometry(1, coarse?8:24);
   const opening = new THREE.Shape();
   opening.moveTo(-1, 0);
   opening.lineTo(1, 0);
   opening.absarc(0, 0, 1, 0, Math.PI, false);
-  const fan = new THREE.ShapeGeometry(opening);
-  const hood = archivolt(1, 0.14, 0.12);
-  const bay = archivolt(7.05, 0.64, 0.82);
-  const bead = archivolt(7.68, 0.15, 0.91);
+  const fan = new THREE.ShapeGeometry(opening,coarse?8:12);
+  const hood = archivolt(1, 0.14, 0.12,coarse);
+  const bay = archivolt(7.05, 0.64, 0.82,coarse);
+  const bead = archivolt(7.68, 0.15, 0.91,coarse);
 
   // Transform the window details into the same instancing batches on all sides.
   function windowAt(x, y, z, a, r, h, door = false) {
@@ -52,6 +52,7 @@ export function rebuiltHurvaScene() {
     detail(b.unitBox, fill, 0, h / 2, 0.03, 2 * r, h, 0.08);
     detail(fan, fill, 0, h, 0.075, r, r, 1);
     detail(hood, trim, 0, h, 0.08, r, r, 1);
+    if(coarse)return;
     for (const side of [-1, 1]) {
       detail(b.unitBox, trim, side * 1.07 * r, h / 2, 0.11, 0.14 * r, h, 0.18);
       detail(b.unitBox, iron, side * r * 0.38, h / 2, 0.09, 0.042, h, 0.045);
@@ -98,7 +99,7 @@ export function rebuiltHurvaScene() {
   infill.lineTo(7.2, 7.2);
   infill.lineTo(-7.2, 7.2);
   infill.closePath();
-  const spandrel = new THREE.ExtrudeGeometry(infill, { depth: 0.08, bevelEnabled: false, curveSegments: 24 });
+  const spandrel = new THREE.ExtrudeGeometry(infill, { depth: 0.08, bevelEnabled: false, curveSegments: coarse?8:24 });
   for (let i = 0; i < 3; i++) {
     const a = (i * Math.PI) / 2;
 
@@ -131,7 +132,7 @@ export function rebuiltHurvaScene() {
         z = -s * u + c * 10.96;
       part(disc, trim, x, v, z, 0.52, 0.52, 1, a);
       part(disc, glass, x + s * 0.02, v, z + c * 0.02, 0.43, 0.43, 1, a);
-      for (let j = 0; j < 6; j++) {
+      for (let j = 0; !coarse&&j < 6; j++) {
         const t = (j * Math.PI) / 3;
         part(
           disc,
@@ -155,7 +156,7 @@ export function rebuiltHurvaScene() {
   retaining.userData.masonry = [4, 1.25];
   box(retaining, 12.03, -2.2, 0, 2.4, 4.4, 21.96);
   box(trim, 12.1, 0.035, 0, 2.45, 0.15, 22);
-  for (let i = 0; i <= 52; i++) {
+  for (let i = 0; i <= 52; i+=coarse?6:1) {
     const z = -10.9 + i * 0.35;
     box(iron, 13.18, 0.59, z, 0.045, 0.96, 0.045);
   }
@@ -176,7 +177,7 @@ export function rebuiltHurvaScene() {
       box(iron, x, y + 0.49, z, 0.052, 0.98, 0.052);
     }
   }
-  const round = new THREE.CylinderGeometry(1, 1, 1, 72);
+  const round = new THREE.CylinderGeometry(1, 1, 1, coarse?32:72);
   const ring = (surface, y, r, h) => part(round, surface, 0, y, 0, r, h, r);
   ring(trim, 14.55, 8.75, 4.3);
   ring(ledge, 13.13, 9.76, 0.32);
@@ -189,18 +190,18 @@ export function rebuiltHurvaScene() {
     box(trim, 8.75 * Math.sin(rib), 14.96, 8.75 * Math.cos(rib), 0.29, 3.3, 0.24, rib);
     windowAt(8.77 * Math.sin(a), 13.35, 8.77 * Math.cos(a), a, 0.56, 2.04);
   }
-  const rail = new THREE.TorusGeometry(9.6, 0.036, 6, 144);
+  const rail = new THREE.TorusGeometry(9.6, 0.036, coarse?4:6, coarse?32:144);
   rail.rotateX(Math.PI / 2);
   for (const y of [13.46, 14.26]) part(rail, iron, 0, y, 0, 1, 1, 1);
   const loop = new THREE.TorusGeometry(0.155, 0.015, 5, 12);
-  for (let i = 0; i < 144; i++) {
+  for (let i = 0; i < 144; i+=coarse?6:1) {
     const a = (i * Math.PI) / 72,
       mid = a + Math.PI / 144;
     cylinder(iron, 9.6 * Math.sin(a), 13.82, 9.6 * Math.cos(a), 0.035, 1);
-    part(loop, iron, 9.6 * Math.sin(mid), 13.87, 9.6 * Math.cos(mid), 1, 1.85, 1, mid);
+    if(!coarse)part(loop, iron, 9.6 * Math.sin(mid), 13.87, 9.6 * Math.cos(mid), 1, 1.85, 1, mid);
     if (i % 6 === 0) box(ledge, 9.12 * Math.sin(a), 12.84, 9.12 * Math.cos(a), 0.16, 0.51, 1.03, a);
   }
-  const dome = new THREE.SphereGeometry(1, 72, 32, 0, Math.PI * 2, 0, Math.PI / 2);
+  const dome = new THREE.SphereGeometry(1, coarse?32:72, coarse?16:32, 0, Math.PI * 2, 0, Math.PI / 2);
   part(dome, material(0xfaf8ed), 0, 16.76, 0, 8.78, 7.32, 8.78);
   flushParts();
   return hall;

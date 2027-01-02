@@ -7,6 +7,10 @@ import { MeshoptSimplifier } from 'three/addons/libs/meshopt_simplifier.module.j
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { modelPath } from '../src/models/catalog/path.js';
 import { distantLandmarks } from '../src/data/distant-landmarks.js';
+import { marketScene } from './mamluk-markets.mjs';
+import { rebuiltHurvaScene } from './hurva.mjs';
+import { pilgrimageChurchScene } from './pilgrimage-churches.mjs';
+import { mergeGeometries,mergeVertices,toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const root=new URL('../src/models/catalog/',import.meta.url);
 const {models}=JSON.parse(await readFile(new URL('index.json',root)));
@@ -15,6 +19,33 @@ globalThis.FileReader ??= class {async readAsArrayBuffer(blob){this.result=await
 await MeshoptSimplifier.ready;
 await mkdir(new URL('../lod/',root),{recursive:true});
 const v=new T.Vector3(), instance=new T.Matrix4(), matrix=new T.Matrix4();
+const authoredMarkets=new Set(['muristan-bazaar','cotton-market','khan-sultan']);
+const authoredChurches=new Set(['dominican-saint-stephen','kidane-mehret']);
+function stripDetailedMaterials(model){
+ const materials=new Map();
+ model.traverse(o=>{
+  if(!o.isMesh)return;
+  if(!materials.has(o.material))materials.set(o.material,new T.MeshStandardMaterial({color:o.material.color,roughness:o.material.roughness}));
+  o.material=materials.get(o.material);
+  const matrix=o.geometry.getAttribute('_MATRIX');if(matrix){o.instanceMatrix.array.set(matrix.array);o.geometry.deleteAttribute('_MATRIX');}
+  o.geometry.deleteAttribute('uv');
+ });
+ return model;
+}
+// Smooth gently curved surfaces but never across hard architectural edges.
+// Precisely horizontal faces take their geometric normal, even if adjacent
+// simplification triangles slope slightly: flat roof caps cannot shade like domes.
+function creaseNormals(geometry){
+ const geo=toCreasedNormals(geometry,Math.PI/7);
+ const p=geo.attributes.position,n=geo.attributes.normal;
+ const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),normal=new T.Vector3();
+ for(let i=0;i<p.count;i+=3){
+  a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,i+1).sub(a);c.fromBufferAttribute(p,i+2).sub(a);
+  normal.crossVectors(b,c).normalize();
+  if(Math.abs(normal.y)>.99999)for(let j=0;j<3;j++)n.setXYZ(i+j,normal.x,normal.y,normal.z);
+ }
+ return mergeVertices(geo);
+}
 const onlyFlag=process.argv.find(arg=>arg.startsWith('--only='));
 const only=onlyFlag?new Set(onlyFlag.slice(7).split(',')):null;
 for(const id of distantLandmarks){
@@ -24,8 +55,28 @@ for(const id of distantLandmarks){
  const scenes=[];let original=0, reduced=0;
  for(const source of file.scenes){
   source.updateMatrixWorld(true);
-  const out=new T.Scene();out.name=source.name;out.userData={...source.userData,distantLOD:true};
+  const authored=authoredMarkets.has(id)||authoredChurches.has(id)||id==='hurva';
+  const out=authoredMarkets.has(id)?marketScene(id,source.name,{coarse:true}):
+   authoredChurches.has(id)?pilgrimageChurchScene(id,source.name,{coarse:true}):
+   id==='hurva'?stripDetailedMaterials(source.name==='representative'?rebuiltHurvaScene({coarse:true}):source):new T.Scene();
+  out.name=source.name;out.userData={...source.userData,distantLOD:true,...(authored?{authoredProxy:true}:{})};
   const bounds=new T.Box3().setFromObject(source);const size=bounds.getSize(new T.Vector3());
+  if(authored){
+   const triangles=o=>{let n=0;o.traverse(m=>{if(m.isMesh)n+=(m.geometry.index?.count??m.geometry.attributes.position.count)/3*(m.isInstancedMesh?m.count:1);});return n;};
+   original+=triangles(source);reduced+=triangles(out);
+   // Preserve the shared surveyed registration exactly; both variants use
+   // the same parcel and roof height functions. Only small facade detail and
+   // pavement tessellation differ; the original minimum floor is retained.
+   const coarseBounds=new T.Box3().setFromObject(out);
+   const scale=size.clone().divide(coarseBounds.getSize(new T.Vector3()));
+   const shift=bounds.min.clone().sub(coarseBounds.min.clone().multiply(scale));
+   if(id==='hurva'){
+    const wrapped=new T.Scene(),group=new T.Group();wrapped.name=out.name;wrapped.userData=out.userData;
+    while(out.children.length)group.add(out.children[0]);
+    group.scale.copy(scale);group.position.copy(shift);wrapped.add(group);scenes.push(wrapped);
+   }else{for(const m of out.children){m.geometry.scale(...scale);m.geometry.translate(...shift);}scenes.push(out);}
+   continue;
+  }
   const groups=new Map();
   source.traverse(o=>{
    if(!o.isMesh)return;
@@ -80,7 +131,7 @@ for(const id of distantLandmarks){
   if(size.x>0&&size.y>0&&size.z>0&&coarseSize.x>0&&coarseSize.y>0&&coarseSize.z>0){
    const scale=size.clone().divide(coarseSize);
    const shift=bounds.min.clone().sub(coarseBounds.min.clone().multiply(scale));
-   for(const m of out.children){m.geometry.scale(...scale);m.geometry.translate(...shift);m.geometry.computeVertexNormals();}
+   for(const m of out.children){m.geometry.scale(...scale);m.geometry.translate(...shift);m.geometry=creaseNormals(m.geometry);}
   }
   scenes.push(out);
  }

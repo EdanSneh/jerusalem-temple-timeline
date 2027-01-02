@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries,mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { texture } from './model-textures.mjs';
 import { grade, footprint } from '../src/models/ground.js';
 import { pilgrimageChurches } from '../src/data/pilgrimage-churches.js';
@@ -17,8 +17,8 @@ const area=pts=>pts.reduce((a,p,i)=>a+p[0]*pts[(i+1)%pts.length][1]-p[1]*pts[(i+
 const rect=(x,z,w,d)=>[[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]];
 const inset=(pts,f)=>{const [x,z]=center(pts);return pts.map(([a,b])=>[x+(a-x)*f,z+(b-z)*f]);};
 
-export function pilgrimageChurchScene(id,phase){
-  const site=pilgrimageChurches[id], modern=phase!=='earlier', far=phase==='distant';
+export function pilgrimageChurchScene(id,phase,{coarse=false}={}){
+  const site=pilgrimageChurches[id], modern=phase!=='earlier', far=phase==='distant', simple=far||coarse;
   const scene=new T.Scene();scene.name=phase;
   scene.userData={landmark:id,metricBuilding:true,registeredMetres:true,reconstruction:true,
     interpretation:'Mapped extant exterior envelope; architectural elevations and historical phases are source-informed estimates.'};
@@ -42,9 +42,9 @@ export function pilgrimageChurchScene(id,phase){
     const shape=new T.Shape(pts.map(([x,z])=>new T.Vector2(x,-z)));
     add(new T.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false,curveSegments:2}).rotateX(-Math.PI/2),m,0,y,0);
   }
-  function cylinder(x,y,z,r,h,m=masonry,rTop=r,n=far?12:28){add(new T.CylinderGeometry(rTop,r,h,n),m,x,y+h/2,z);}
+  function cylinder(x,y,z,r,h,m=masonry,rTop=r,n=coarse?16:far?12:28){add(new T.CylinderGeometry(rTop,r,h,n),m,x,y+h/2,z);}
   function dome(x,y,z,r,h,m){
-    add(new T.SphereGeometry(1,far?14:32,far?6:12,0,TAU,0,Math.PI/2).scale(r,h,r),m,x,y,z);
+    add(new T.SphereGeometry(1,coarse?20:far?14:32,coarse?10:far?6:12,0,TAU,0,Math.PI/2).scale(r,h,r),m,x,y,z);
   }
   function cross(x,y,z,h=1.3){box(x,y,z,.13,h,.13,gold);box(x,y+h*.63,z,h*.62,.13,.13,gold);}
   function edge(a,b){
@@ -55,8 +55,8 @@ export function pilgrimageChurchScene(id,phase){
   function arch(x,y,z,w,h,angle,door=false,face=shade){
     const outline=new T.Shape();outline.moveTo(-w/2,0);outline.lineTo(w/2,0);outline.lineTo(w/2,h-w/2);
     outline.absarc(0,h-w/2,w/2,0,Math.PI,false);outline.lineTo(-w/2,0);
-    add(new T.ExtrudeGeometry(outline,{depth:.035,bevelEnabled:false,curveSegments:8}),face,x,y,z,angle);
-    if(far)return;
+    add(new T.ExtrudeGeometry(outline,{depth:.035,bevelEnabled:false,curveSegments:coarse?4:8}),face,x,y,z,angle);
+    if(simple)return;
     const q=w*.5+.10,spring=h-w*.5;
     for(let i=0;i<8;i++){let t=(i+.5)*Math.PI/8;let v=q*Math.cos(t),u=spring+q*Math.sin(t);
       box(x+v*Math.cos(angle),y+u-.065,z-v*Math.sin(angle),.17,.13,.09,dress,angle);}
@@ -111,7 +111,7 @@ export function pilgrimageChurchScene(id,phase){
     for(const sx of [-1,1])box(x+sx*(w-pier)/2,y+h-rise,z,pier,rise,d,dress);
     for(const sz of [-1,1])box(x,y+h-rise,z+sz*(d-pier)/2,w,rise,pier,dress);
     slab(rect(x,z,w,d),y+h,.24,dress);
-    if(!far)for(const sx of [-1,1])for(const sz of [-1,1])box(x+sx*(w-pier)/2,y+h-.48,z+sz*(d-pier)/2,pier,.45,pier,masonry);
+    if(!simple)for(const sx of [-1,1])for(const sz of [-1,1])box(x+sx*(w-pier)/2,y+h-.48,z+sz*(d-pier)/2,pier,.45,pier,masonry);
     cylinder(x,y+.2,z,w*.14,h*.5,gold,w*.095,12);
     if(cap){dome(x,y+h+.24,z,Math.min(w,d)*.45,Math.min(w,d)*.42,roofMat);
     cross(x,y+h+.24+Math.min(w,d)*.42,z,1.0);}
@@ -128,7 +128,7 @@ export function pilgrimageChurchScene(id,phase){
     for(let i=0;i<p.length;i++){
       const {P,L,angle}=edge(p[i],p[(i+1)%p.length]);const [x,z]=P(L/2,(ccw?1:-1)*1.5);
       box(x,low,z,L+.03,8-low,3,masonry,angle);box(x,8,z,L,.32,3,dress,angle);
-      if(!far)for(let j=1;j<L/10;j++){let [a,b]=P(j*10,(ccw?-1:1)*.12);arch(a,4.4,b,.75,1.4,angle+(ccw?Math.PI:0));}
+      if(!simple)for(let j=1;j<L/10;j++){let [a,b]=P(j*10,(ccw?-1:1)*.12);arch(a,4.4,b,.75,1.4,angle+(ccw?Math.PI:0));}
     }
     // Narrow perimeter wings; courtyard between the wings and sanctuary.
     for(const [x,z,w,d] of [[-19,-7,10,47],[0,-29,26,10],[13,29,19,15]]){
@@ -162,14 +162,14 @@ export function pilgrimageChurchScene(id,phase){
         const [tx,tz]=center(p.slice(3,6));
         const tower=rect(tx,tz,4.5,4.5);
         slab(tower,0,modern?25:17,masonry);
-        if(modern&&!far){
+        if(modern&&!simple){
           for(let a of [0,Math.PI/2,Math.PI,3*Math.PI/2]){const r=2.27;add(new T.CylinderGeometry(.64,.64,.08,18).rotateX(Math.PI/2),dress,tx+r*Math.sin(a),22.3,tz+r*Math.cos(a),a);}
         }
         belfry(tx,tz,4.2,4.2,modern?25:17,4.0);
         break;}
       case 'holy-archangels':
         slab(p,H,.3,dress);dome(cx,H+.3,cz,3.0,1.7,clay);cross(cx,H+2,cz,.9);
-        if(modern&&!far){
+        if(modern&&!simple){
           const {P,L,angle}=edge(p[3],p[0]);const [x,z]=P(L/2,-.05);box(x,2.2,z,1.8,.48,.10,tile,angle);
         }break;
       case 'dominican-saint-stephen':
@@ -197,7 +197,7 @@ export function pilgrimageChurchScene(id,phase){
         break;
     }
   }
-  for(const [mat,gs] of parts){const merged=mergeGeometries(gs);const mesh=new T.Mesh(merged,mat);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);}
+  for(const [mat,gs] of parts){let merged=mergeGeometries(gs);const material=coarse?new T.MeshStandardMaterial({name:mat.name,color:mat.color,roughness:mat.roughness}):mat;if(coarse){merged.deleteAttribute('uv');merged=mergeVertices(merged);}const mesh=new T.Mesh(merged,material);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);}
   const b=new T.Box3().setFromObject(scene);scene.userData.baseY=y0+b.min.y;
   for(const mesh of scene.children)mesh.geometry.translate(0,-b.min.y,0);
   return scene;
