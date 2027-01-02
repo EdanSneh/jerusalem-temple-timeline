@@ -195,12 +195,23 @@ export function buildWesternStreetArt(group,street,sectionFor,gradeAt){
    // The referenced street is open to sky; only wall-fixed shop canopies
    // with opposing church/garden edge. Do not duplicate Muristan's fountain.
    for(const offset of [-8,-5,-2]){
-     const root=wallRoot(group,sec(offset),gradeAt,'Muristan narrow shop canopy',1,2.8,false);if(root)curvedAwning(root,2.0,.78,2.8);
+     const root=wallRoot(group,sec(offset),gradeAt,'Muristan narrow shop canopy',-1,2.8,true);if(root)curvedAwning(root,2.0,.78,2.8);
    }
+   // The opposite side is a photographed low masonry garden boundary
+   // topped by iron fencing, not another high continuous shop facade.
+   const edge=new T.Group();edge.name='Muristan garden-side stone and iron boundary';edge.userData.noCollision=true;
+   for(let q=-7;q<9;q+=2){const s=sec(q);if(!s)continue;
+     const d=s.left+.19,p=[s.p[0]+s.normal[0]*d,s.p[1]+s.normal[1]*d];
+     const root=new T.Group();root.position.set(p[0],gradeAt(...p),p[1]);root.rotation.y=Math.atan2(s.dir[0],s.dir[1]);
+     box(root,stone,0,.34,0,.26,.68,2.03);box(root,cut,0,.71,0,.34,.07,2.04);
+     for(let k=0;k<8;k++)box(root,iron,0,1.02,-.88+k*.25,.041,.60,.045);
+     box(root,iron,0,1.33,0,.055,.07,2.04);edge.add(root);
+   }
+   group.add(edge);
  }else if(id==='casa-nova'){
    const r=wallRoot(group,sec(3),gradeAt,'Casa Nova photographed portal surround',1);if(r){ornateDoor(r,'casa');wallLantern(r,2.4);}
  }else if(id==='st-dimitri'){
-   const r=wallRoot(group,sec(4),gradeAt,'Saint Dimitri wall-mounted canopy and lamp',1,2.9,false);if(r){curvedAwning(r,1.9,.65,2.8);wallLantern(r,2.6);}
+   const r=wallRoot(group,sec(4),gradeAt,'Saint Dimitri wall-mounted canopy and lamp',1,2.9,true);if(r){curvedAwning(r,1.9,.65,2.8);wallLantern(r,2.6);}
  }else if(id==='maronite'){
    // The door photograph is explicitly #20 and geo-located on this route.
    const r=wallRoot(group,sec(1),gradeAt,'Maronite carved reddish door',1);if(r)ornateDoor(r,'maronite');

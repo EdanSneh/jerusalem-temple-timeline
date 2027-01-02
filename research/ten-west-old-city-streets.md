@@ -21,6 +21,8 @@ The source photographs were inspected as named street views, including exact geo
 
 The precise transformations and source-aligned coordinates are in src/data/ten-west-old-city-streets.js. For generic facade treatment, candidates are source-mapped unlabelled buildings only. This is not a survey of every shop, full-scale replica of historic stone sculpture, or authorization to enter private/religious property. Roadside fixtures and small ornaments have no unnecessary blocking collider; structural roof undersides and masonry supports remain physical.
 
+**Total: 1,624.3 m of mapped named corridors.** The actual walker was tested near all ten study views and through both generic overhead hosts: 24 sampled steps through Maronite 1550439740 and 26 through Misgav 290725362. Batei Mahase retains asphalt rather than a duplicating stone ribbon.
+
 ## Review
 
 Use the main map **Find a landmark** menu to inspect a named western street at human scale. Model selection jumps to modern date; older city layers retain their previous content. The existing walk mode exercises the real capsule and street surface; targeted verification near each study point is not a claim that every gate or junction is navigable from end to end.

@@ -63,8 +63,9 @@ export const tenWestOldCityStreets = [
         3.0
       ],
       "look": -1,
-      "backingRadius": 0,
-      "details": []
+      "backingRadius": 15,
+      "details": [],
+      "backingSide": -1
     },
     "junctions": [
       [
@@ -350,7 +351,7 @@ export const tenWestOldCityStreets = [
         25
       ],
       "look": -1,
-      "backingRadius": 0,
+      "backingRadius": 13,
       "details": [
         {
           "type": "grille",
@@ -367,7 +368,8 @@ export const tenWestOldCityStreets = [
             "ST. DIMITRI’S RD."
           ]
         }
-      ]
+      ],
+      "backingSide": 1
     },
     "junctions": [
       [
