@@ -1,6 +1,7 @@
 // Contemporary public paths from the same ODbL OpenStreetMap extract as
 // the city. See research/kotel-pedestrian-route.md for documented access.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { footprints } from '../data/jerusalem-2026.js';
 import { pointsFrom, inside, cityHeight } from './site-plan.js';
 import { masonryTexture, pavingTexture, pavingMaterial } from '../textures/stone-textures.js';
@@ -152,6 +153,45 @@ function buildPublicPortal(parent,b,gradeAt,stone,tread) {
   b.solid(arc,tread,start[0],floor+2.55,start[1],a);
   b.flushParts();return entry;
 }
+// Galicia is a rooftop over historic market fabric, not a freestanding
+// elevated plaza. Represent the otherwise unmapped supporting masonry only
+// between known public lanes. The unseen rooms/ownership are not inferred.
+function roofSupportMasonry(b,roofY,gradeAt,stone) {
+  const roads=[marketRoutes[0].points,jewishQuarterConnector.points,rooftopApproach.points,galiciaStairs.points,
+    [[-468.1,12.6],[-467.5,24.5],[-463.9,98],[-463.7,102.8]],
+    [[-463.5,-16.1],[-458.1,102.8],[-457.9,111.3],[-457.9,113.9],[-457.1,120]],
+    [[-446,81.8],[-448.3,85],[-448.1,102.3],[-448.1,103.6],[-445.5,111.9]],
+    [[-437.4,79.7],[-436.7,84.2],[-434,101.7],[-432.6,110.7]]];
+  function distance(x,z,a,c){
+    const dx=c[0]-a[0],dz=c[1]-a[1],k=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));
+    return Math.hypot(x-a[0]-dx*k,z-a[1]-dz*k);
+  }
+  const clear=(x,z)=>roads.every(r=>r.slice(1).every((c,i)=>distance(x,z,r[i],c)>2.0));
+  const size=1.15,parts=[];
+  for(let z=84.5;z<114.9;z+=size){
+    let start=null;
+    for(let x=-469;x<=-432.2+size;x+=size){
+      const corners=[[x,z],[x+size,z],[x,z+size],[x+size,z+size]];
+      const valid=x<=-432.2&&corners.every(p=>inside(...p,galiciaRoof.outline)&&clear(...p)&&!mapped.some(block=>inside(...p,block.points)));
+      if(valid&&start===null)start=x;
+      if(!valid&&start!==null){
+        const w=x-start,px=start+w/2,pz=z+size/2,y=gradeAt(px,pz)-.3,h=roofY-.34-y;
+        if(h>.15){
+          const geometry=new THREE.BoxGeometry(w,h,size+.006).toNonIndexed();geometry.translate(px,y+h/2,pz);
+          const {position,normal,uv}=geometry.attributes;
+          for(let i=0;i<position.count;i++){
+            const x=position.getX(i),yy=position.getY(i),z=position.getZ(i);
+            uv.setXY(i,(Math.abs(normal.getX(i))>.9?z:x)/3.1,(Math.abs(normal.getY(i))>.9?z:yy)/2.3);
+          }
+          parts.push(geometry);
+        }
+        start=null;
+      }
+    }
+  }
+  if(parts.length)b.solid(mergeGeometries(parts),stone,0,0,0);
+}
+
 export function buildKotelRoute(parent,b,gradeAt) {
   const stone=b.material(0xcdbda0);stone.map=masonryTexture();
   const tread=b.material(0xcbbfa8,.96),metal=b.material(0x626762,.74,.42);
@@ -176,6 +216,7 @@ export function buildKotelRoute(parent,b,gradeAt) {
   // The actual public polygon belongs on the roof level over the narrow
   // souks. It is a thin masonry deck, not an obstructive extruded building.
   b.slab(galiciaRoof.outline,roofY,.34,stone,{top:roofPaving,spacing:2.2});
+  roofSupportMasonry(b,roofY,gradeAt,stone);
   // Keep low parapets around the public perimeter with an opening exactly
   // where the mapped stair meets the deck. No other private stair accesses.
   for(let i=0;i<galiciaRoof.outline.length;i++){
