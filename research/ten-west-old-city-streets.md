@@ -27,4 +27,4 @@ The precise transformations and source-aligned coordinates are in src/data/ten-w
 
 Use the main map **Find a landmark** menu to inspect a named western street at human scale. Model selection jumps to modern date; older city layers retain their previous content. The existing walk mode exercises the real capsule and street surface; targeted verification near each study point is not a claim that every gate or junction is navigable from end to end.
 
-Combined walking regression: the prior Armenian route hugged the southern upper prayer-court retaining wall. Three approach points now stay within the public upper court and rejoin the established path around Beit Haliba and the existing staircase; 1,424.7 m continuous walk, not a path through the wall.
+Combined walking regression: the prior Armenian route hugged the southern upper prayer-court retaining wall. Approach points now stay within the public upper court and rejoin the established path around Beit Haliba and the existing staircase; 1,424.7 m continuous walk, not a path through the wall.
