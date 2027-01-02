@@ -14,10 +14,12 @@ import { prayerCourtsScene, westernWallScene } from './western-wall.mjs';
 import { rockShrineScene } from './rock-shrine.mjs';
 import { qibliScene, chainScene, arcadeScene } from './later-mount.mjs';
 
+import { jaffaRoadScene } from './jaffa-road.mjs';
 import { romanStreetScene } from './roman-streets.mjs';
 import { towerOfDavidScene } from './tower-of-david.mjs';
 
 export const nativeScenes = {
+  'jaffa-road': jaffaRoadScene,
   'tower-of-david': towerOfDavidScene,
   'western-cardo': phase => romanStreetScene('western-cardo', phase),
   'eastern-cardo': phase => romanStreetScene('eastern-cardo', phase),
