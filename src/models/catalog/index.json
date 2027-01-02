@@ -2729,7 +2729,8 @@
       "form": "street",
       "count": 10,
       "scenes": {
-        "representative": ["02-ce:12", "06-ce:3"]
+        "representative": ["02-ce:12"],
+        "byzantine": ["06-ce:3"]
       }
     },
     "western-market": {
