@@ -199,7 +199,14 @@ export function bindInspection({ scene, camera, renderer, map, year, draw }) {
       body.prepend(picker);
     }
     const phase = site.at(date);
-    if(passages[id]){
+    if(site.referenceLocations){
+      const location=site.referenceLocations.findLast(entry=>entry.year<=date);
+      if(location){
+        const host=document.createElement('p');
+        host.textContent='Hosted in '+location.host+'. '+location.note+' The map uses a location marker rather than an imaginary standalone museum building.';
+        body.prepend(host);
+      }
+    } else if(passages[id]){
       const dimensions=document.createElement('p');
       dimensions.textContent=passages[id].summary+' The selected map cutaway is a raised, true-scale study, not an exposed tunnel at this location. The blue figure stands on the passage floor and is 1.75 m tall. Switch to Route overview for the schematic guide.';
       body.prepend(dimensions);

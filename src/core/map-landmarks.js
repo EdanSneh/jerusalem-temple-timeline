@@ -16,6 +16,7 @@ const folder = new URL('../models/catalog/', import.meta.url);
 const loader = new GLTFLoader();
 const labels = {
   'dome-of-the-rock': 'Dome of the Rock',
+  'terra-sancta': 'Terra Sancta Museum',
   'al-aqsa': 'Al-Aqsa Mosque',
   hurva: 'Hurva Synagogue',
   'all-nations': 'Church of All Nations',
@@ -56,7 +57,7 @@ function native(id, year) {
 
 // The clock rests on the gate, and the earlier temple on its contemporary platform.
 function positionStudy(site, group, next) {
-  const { x, z } = site;
+  const { x, z } = group.userData.referenceLocation ?? site;
   let y = group.userData.baseY;
   const parent = { 'jaffa-clock': 'jaffa-gate', 'second-temple': 'temple-mount' }[site.id];
   let support;
@@ -169,20 +170,23 @@ export async function createMapLandmarks(scene, assets) {
     const variants=new Map();
     return (name,year)=>{
       const epoch=[-20,1301,1886,1967,2026].findLast(y=>year>=y);
-      const key=name+':'+epoch;
+      const referenceLocation=site.referenceLocations?.findLast(location=>location.year<=year);
+      const key=name+':'+epoch+':'+(referenceLocation?.year??'');
       if(!variants.has(key)){
         // A small cyan survey-location symbol, not a reconstruction of an
         // entrance or a terrain cut. Interaction remains available by finder
         // and inspection; the true-scale section is in the linked gallery.
         const group=new THREE.Group();
         group.name=site.id;
-        const size=.9, height=.12;
-        const baseY=grade(footprint(site.x,site.z,size,size),year).high+.025;
+        const size=referenceLocation?1.8:.9, height=.12;
+        const {x,z}=referenceLocation??site;
+        const baseY=grade(footprint(x,z,size,size),year).high+.025;
         const symbol=new THREE.Mesh(new THREE.CylinderGeometry(size/2,size/2,height,16),
-          new THREE.MeshBasicMaterial({color:0x298f9d}));
-        symbol.position.y=height/2;symbol.name=mapped?'Mapped district reference marker':'Approximate underground site marker';
+          new THREE.MeshBasicMaterial({color:0x298f9d,depthTest:!referenceLocation,depthWrite:!referenceLocation}));
+        symbol.position.y=height/2;symbol.name=referenceLocation?'Institution location marker':mapped?'Mapped district reference marker':'Approximate underground site marker';
+        if(referenceLocation)symbol.renderOrder=101;
         group.add(symbol);
-        group.userData={landmark:site.id,name,baseY,height,pads:[],underground:!mapped,mappedSite:mapped,noCollision:true};
+        group.userData={landmark:site.id,name,baseY,height,pads:[],underground:!mapped&&!referenceLocation,mappedSite:mapped,referenceSite:Boolean(referenceLocation),referenceLocation,noCollision:true};
         variants.set(key,group);
       }
       return variants.get(key);
@@ -192,7 +196,7 @@ export async function createMapLandmarks(scene, assets) {
   function load(site) {
     if (!cache.has(site.id)) {
       const spec=passages[site.id];
-      if((spec && spec.kind!=='trough')||(site.subsurfaceFrom!==undefined&&site.subsurfaceFrom<=site.steps[0].year)){
+      if(site.referenceLocations||(spec && spec.kind!=='trough')||(site.subsurfaceFrom!==undefined&&site.subsurfaceFrom<=site.steps[0].year)){
         cache.set(site.id,Promise.resolve(undergroundStudy(site)));
         return cache.get(site.id);
       }
@@ -298,7 +302,10 @@ export async function createMapLandmarks(scene, assets) {
     return () => {
       root.clear();
       const targets = [];
-      for (const [site, group] of next) group.position.set(site.x, group.userData.baseY, site.z);
+      for (const [site, group] of next) {
+        const {x,z}=group.userData.referenceLocation??site;
+        group.position.set(x,group.userData.baseY,z);
+      }
       for (const [site, group] of next) {
         const support = positionStudy(site, group, next);
         root.add(group);
@@ -321,6 +328,14 @@ export async function createMapLandmarks(scene, assets) {
   }
   function view(site, year,mode='route') {
     const spec=passages[site.id];
+    const referenceLocation=site.referenceLocations?.findLast(location=>location.year<=year);
+    if(referenceLocation){
+      const {x,z}=referenceLocation;
+      const y=grade(footprint(x,z,105,70),year).high;
+      // Frame the existing convent and neighboring chapels from above,
+      // rather than looking through terrain-height walls at the room marker.
+      return {title:title(site.id),position:[x+28,y+104,z+66],focus:[x,y+4,z],fov:43};
+    }
     if(spec&&mode==='cutaway'){
       const x=site.x,z=site.z,y=studyBase(site,year),d=Math.max(11,spec.sectionLength*1.3,spec.width*2.1);
       return {title:title(site.id),position:[x+d*.43,y+spec.height+d*.65,z+d*1.45],focus:[x,y+spec.height*.17,z],fov:38};

@@ -7,7 +7,7 @@ import {modelPath} from '../src/models/catalog/path.js';
 import {createMapLandmarks} from '../src/core/map-landmarks.js';
 import {chapters} from '../src/core/calendar.js';
 import {placements} from '../src/data/landmark-years.js';
-import {duplicateFootprints,modernOnlyFootprints} from '../src/data/overlap-replacements.js';
+import {duplicateFootprints,modernOnlyFootprints,retainedHostFootprints} from '../src/data/overlap-replacements.js';
 import {footprints,oldCityOutline} from '../src/data/jerusalem-2026.js';
 import {inside,isOnTempleMount,pointsFrom,cityHeight} from '../src/models/site-plan.js';
 import {grade} from '../src/models/ground.js';
@@ -38,6 +38,7 @@ const load=async id=>{
 };
 if(baseline){
   const changes=JSON.parse(await readFile(new URL('../research/collision-transformations.json',import.meta.url)));
+  changes.push(...JSON.parse(await readFile(new URL('../research/terra-sancta-host.json',import.meta.url))));
   for(const {id,old} of changes){
     const site=placements.find(s=>s.id===id);
     for(const [key,value] of Object.entries(old)){
@@ -145,7 +146,7 @@ function record(target,ids,year,hit,other={}){
   if(prev){prev.last=year;prev.sampleYears++;if(prev.volume<hit.volume)Object.assign(prev,hit,{peak:year},other);}
   else target.set(k,{ids,first:year,last:year,sampleYears:1,peak:year,...hit,...other});
 }
-const clearings=map.sites.filter(s=>s.at(2026)&&s.span<100&&(!(s.subsurfaceFrom<=2026)||s.retainClearing)&&!(s.mappedFrom<=2026));
+const clearings=map.sites.filter(s=>s.at(2026)&&s.span<100&&!s.referenceLocations&&(!(s.subsurfaceFrom<=2026)||s.retainClearing)&&!(s.mappedFrom<=2026));
 const oldCity=pointsFrom(oldCityOutline),gateBlocks=new Set([290671706,291746174,1393450805,1545285986]);
 const city=[];
 for(const [id,height,style,flat] of footprints){
@@ -153,7 +154,7 @@ for(const [id,height,style,flat] of footprints){
   const points=pointsFrom(flat),xs=points.map(p=>p[0]),zs=points.map(p=>p[1]),r={minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs)};
   const x=(r.minX+r.maxX)/2,z=(r.minZ+r.maxZ)/2;
   if(z>80&&z<232&&x>-228&&x<-136&&!isOnTempleMount(x,z))continue;
-  if(clearings.some(s=>s.clearing?Math.abs(x-s.x)<s.clearing[0]/2&&Math.abs(z-s.z)<s.clearing[1]/2:Math.hypot(x-s.x,z-s.z)<s.span*.48))continue;
+  if((baseline||!retainedHostFootprints.has(id))&&clearings.some(s=>s.clearing?Math.abs(x-s.x)<s.clearing[0]/2&&Math.abs(z-s.z)<s.clearing[1]/2:Math.hypot(x-s.x,z-s.z)<s.span*.48))continue;
   const historic=inside(x,z,oldCity)&&!isOnTempleMount(x,z);
   if(gateBlocks.has(id)&&!historic)continue;
   const land=grade(r,2026,historic?undefined:modernTerrainHeight);
@@ -167,7 +168,7 @@ const years=[...new Set([...Object.values(chapters),...map.sites.flatMap(s=>s.st
 const checked=new Set();
 for(const year of years){
   (await map.prepare(year,()=>false,false))();map.root.updateMatrixWorld(true);
-  const groups=map.root.children.filter(g=>!g.userData.underground&&!g.userData.mappedSite&&!g.userData.metricRoute&&g.visible);
+  const groups=map.root.children.filter(g=>!g.userData.underground&&!g.userData.mappedSite&&!g.userData.referenceSite&&!g.userData.metricRoute&&g.visible);
   for(const entry of nativeEntries)if(entry.when(year)){
     entry.group.updateWorldMatrix(true,true);groups.push(entry.group);
   }

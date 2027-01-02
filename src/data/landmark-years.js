@@ -10,9 +10,11 @@
  * @property {number} x - Eastward offset from the map origin in metres.
  * @property {number} z - Southward offset from the map origin in metres.
  * @property {number} span - Approximate display width in metres.
+ * @property {[number,number]} [planSize] - Mapped oriented footprint width and depth, for documented non-square plans.
  * @property {number} [heading] - Explicit yaw in radians for fitted models (optional).
  * @property {number} [subsurfaceFrom] - First year a structure is buried or entirely below grade; show a location marker instead of an aboveground shell.
  * @property {boolean} [retainClearing] - Retain the existing mapped-fabric clearing for a subordinate site whose parent is modelled.
+ * @property {{year:number,x:number,z:number,host:string,note:string}[]} [referenceLocations] - Date-specific locations of an institution housed within an existing building. Render a symbolic marker, not a separate building.
  * @property {number} [mappedFrom] - First year mapped modern fabric supersedes this generic regional study.
  * @property {boolean} [metricRoute] - A pre-oriented, terrain-graded model in real metres.
  * @property {LandmarkStep[]} steps - Changes in chronological order.
@@ -438,9 +440,11 @@ export const placements = [
   },
   {
     id: 'condemnation',
-    x: -191,
-    z: -309,
-    span: 18,
+    x: -204.99,
+    z: -295.50,
+    span: 16,
+    heading: 0.19,
+    planSize: [14.93, 11.22],
     steps: [{ year: 1904, name: 'representative' }],
   },
   {
@@ -672,9 +676,11 @@ export const placements = [
   },
   {
     id: 'flagellation',
-    x: -165,
-    z: -314,
+    x: -160.36,
+    z: -305.04,
     span: 22,
+    heading: 0.24,
+    planSize: [21.78, 10.06],
     steps: [{ year: 1839, name: 'representative' }],
   },
   {
@@ -2103,10 +2109,20 @@ export const placements = [
   },
   {
     id: 'terra-sancta',
-    x: -672,
-    z: -174,
+    x: -185,
+    z: -315,
     span: 38,
-    steps: [{ year: 1902, name: 'representative' }],
+    // The museum's own history identifies the host convents, not an
+    // independent 38 m building. The first room is not precisely identified.
+    referenceLocations: [
+      { year: 1902, x: -800, z: -107, host: 'St Saviour’s Convent', note: 'Original museum room; its exact position within the convent is unknown.' },
+      { year: 1931, x: -185, z: -315, host: 'Convent of the Flagellation', note: 'Museum reopened on the ground floor of the existing convent. The archaeological museum still occupies this complex.' },
+    ],
+    steps: [
+      { year: 1902, name: 'representative' },
+      { year: 1927, name: null },
+      { year: 1931, name: 'representative' },
+    ],
   },
   {
     id: 'tetrapylon',

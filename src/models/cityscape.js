@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { duplicateFootprints, modernOnlyFootprints } from '../data/overlap-replacements.js';
+import { duplicateFootprints, modernOnlyFootprints, retainedHostFootprints } from '../data/overlap-replacements.js';
 import { footprints, cityWalls, parks, mappedTrees, oldCityOutline, cemeteryOutline } from '../data/jerusalem-2026.js';
 import { bench, cityGrid, footprint, grade, substrateHeight } from './ground.js';
 import { buildSites, atGate } from './old-city-sites.js';
@@ -148,7 +148,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     const z = (Math.min(...zs) + Math.max(...zs)) / 2;
     if (z > 80 && z < 232 && x > -228 && x < -136 && !isOnTempleMount(x, z)) continue;
     // Leave space for dated landmarks in the otherwise undated city blocks.
-    if (clearings.some(site => site.clearing ? Math.abs(x-site.x)<site.clearing[0]/2 && Math.abs(z-site.z)<site.clearing[1]/2 : Math.hypot(x-site.x,z-site.z) < site.span*.48)) {
+    if (!retainedHostFootprints.has(id) && clearings.some(site => site.clearing ? Math.abs(x-site.x)<site.clearing[0]/2 && Math.abs(z-site.z)<site.clearing[1]/2 : Math.hypot(x-site.x,z-site.z) < site.span*.48)) {
       if (clearings.some(site => site.metricBuilding && Math.abs(x-site.x)<site.clearing[0]/2 && Math.abs(z-site.z)<site.clearing[1]/2)) coveredSignHosts.push({id, points:vertices});
       continue;
     }

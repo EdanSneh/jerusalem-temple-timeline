@@ -10,3 +10,7 @@ export const duplicateFootprints = new Map([
 export const modernOnlyFootprints = new Map([
   [195100862, 'tiferet'],
 ]);
+
+// The named museum polygon is the actual host convent, not a duplicate
+// museum shell. Keep it even when nearby chapel clearings touch its centre.
+export const retainedHostFootprints = new Set([744674896]);

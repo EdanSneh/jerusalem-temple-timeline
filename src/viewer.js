@@ -158,7 +158,7 @@ export async function buildViewer(stage) {
     ...ascensionClearings,
     scopusSite,
     cityClearing,
-    ...map.sites.filter(site => !site.metricRoute && !site.metricBuilding).map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
+    ...map.sites.filter(site => !site.metricRoute && !site.referenceLocations && !site.metricBuilding).map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
   ]);
   const historicalWalls = createHistoricalWalls(undefined, detail);
   scene.add(historicalWalls.group);
@@ -331,7 +331,7 @@ export async function buildViewer(stage) {
     const steps = createCityscape(
       createModelBuilder(),
       { add: (...level) => levels.push(level) },
-      map.sites.filter((site) => site.at(2026) && site.span < 100 && (!(site.subsurfaceFrom<=2026)||site.retainClearing) && !(site.mappedFrom<=2026)),
+      map.sites.filter((site) => site.at(2026) && site.span < 100 && !site.referenceLocations && (!(site.subsurfaceFrom<=2026)||site.retainClearing) && !(site.mappedFrom<=2026)),
     );
     cityBuild = new Promise((resolve, reject) => {
       function buildBatch() {
@@ -458,6 +458,7 @@ export async function buildViewer(stage) {
         title: selectedSite.title,
         summary: !selectedSite.at(activeYear)
           ? 'Not shown in this year'
+          : selectedSite.referenceLocations ? 'Hosted in '+selectedSite.referenceLocations.findLast(location=>location.year<=activeYear).host+' · location marker, not an independent building'
           : selectedSite.subsurfaceFrom<=activeYear ? 'Below-ground site · surface location marker; model preserved in catalogue'
           : selectedSite.mappedFrom<=activeYear ? 'Modern mapped fabric · location marker for the historic regional study'
           : passages[selectedSite.id] ? passages[selectedSite.id].summary+(passageMode==='cutaway'?' · Raised 1:1 illustrative cutaway':' · Schematic surface guide')
