@@ -1,9 +1,10 @@
 import { loadScenes } from './landmark.js';
 
 export async function createTemple(loader) {
-  let group, enclosures;
+  let group, enclosures, ruins;
   await loadScenes('second-temple', loader, get => {
     const scene = get('herodian');
+    ruins = get('ruins-70');
     group = scene.getObjectByName('court');
     enclosures = scene.getObjectByName('enclosures');
   })();
@@ -22,5 +23,5 @@ export async function createTemple(loader) {
     }
   }
 
-  return { group, enclosures, wallSections, hallPivot, sanctuaryBase, reset };
+  return { group, ruins, enclosures, wallSections, hallPivot, sanctuaryBase, reset };
 }
