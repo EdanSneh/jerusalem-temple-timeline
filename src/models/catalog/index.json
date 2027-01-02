@@ -2589,20 +2589,25 @@
       "form": "citadel",
       "count": 3,
       "scenes": {
-        "representative": ["01-bce:13", "01-ce:50", "04-ce:1", "05-ce:3", "11-ce:29", "14-ce:8", "16-ce:12", "17-ce:5", "20-ce:126", "20-ce:218", "21-ce:52"],
+        "representative": ["17-ce:5", "20-ce:126", "20-ce:218", "21-ce:52"],
+        "herodian": ["01-bce:13"],
+        "roman": ["01-ce:50", "04-ce:1", "05-ce:3"],
+        "medieval": ["11-ce:29"],
+        "mamluk": ["14-ce:8"],
+        "ottoman": ["16-ce:12"],
         "ruins": ["13-ce:17", "13-ce:31"]
       },
       "losses": [
         {
           "fact": "13-ce:17",
-          "before": "representative",
+          "before": "medieval",
           "after": "ruins",
           "destructionYear": 1239,
           "scope": "citadel"
         },
         {
           "fact": "13-ce:31",
-          "before": "representative",
+          "before": "medieval",
           "after": "ruins",
           "destructionYear": 1260,
           "scope": "fortifications"
