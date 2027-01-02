@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { Group, Box3, Vector3, Raycaster } from 'three';
+import { Group, Box3, Vector3, Raycaster, PerspectiveCamera } from 'three';
+import {createDetailLevels} from '../src/core/detail.js';
 import { createModelBuilder } from '../src/core/modeling.js';
 import { modernTerrainHeight, terrainHeight } from '../src/core/background.js';
 import { createWalker } from '../src/core/camera/walker.js';
@@ -82,3 +83,19 @@ for(let i=0;i<Math.round(approachDistance/.15);i++)fromCamera=approachWalker.ste
 assert.ok(church.worldToLocal(fromCamera.clone()).z< -2.8,'Forward from the Holy Sepulchre view enters the vestibule');
 approachWalker.free();
 console.log('Walk through main entrance to Anastasis, Aedicule, Catholicon and back, without roof collision or teleportation, passed');
+
+// Distant native shell is cheap and never carries the high-poly indoor
+// geometry. Near demand is distance based, not gaze dependent.
+const lodRoot=new Group(), lod=createDetailLevels();
+const lodChurch=buildHolySepulchreParvis(lodRoot,createModelBuilder(),lod).church;
+const close=lodChurch.getObjectByName('Holy Sepulchre walkable geometry');
+const far=lodChurch.getObjectByName('Holy Sepulchre distant silhouette');
+let cost=o=>{let triangles=0;o.traverse(mesh=>{if(mesh.isMesh)triangles+=(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3*(mesh.isInstancedMesh?mesh.count:1)});return triangles;};
+assert.ok(close&&!close.visible&&far.visible);
+assert.ok(cost(far)<cost(close)/8,'Distant church must be substantially cheaper than the walkable interior');
+const camera=new PerspectiveCamera();
+camera.position.set(-575,parvisFloor+2,-40);lod.update(camera);
+assert.ok(close.visible&&!far.visible,'Collision-capable detail appears before entering the church');
+camera.position.set(-575,parvisFloor+400,-40);lod.update(camera);
+assert.ok(!close.visible&&far.visible,'Distant camera releases expensive interior');
+console.log('Native church detail: '+cost(close)+' near tris vs '+cost(far)+' far tris');

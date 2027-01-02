@@ -57,7 +57,7 @@ western (left) doorway now leads into the actual church, not a separate model.
   one buffer per mass, with repeated arches and lamps instanced. The modern
   detailed church currently has approximately 63,670 triangles/165 mesh
   draws including the pre-existing exterior; no additional remote asset
-  loading. Existing LOD can continue to use the native church group.
+  loading. A separate native far shell retains the mapped outer footprint and dome silhouettes without drawing carved rooms, lamps or galleries; detailed collision geometry switches in within 145m via the shared native detail controller.
 
 ## Validation
 The original parvis, left-open/right-closed gate and minaret tests remain.
