@@ -37,6 +37,31 @@ export function deirApproach(id){
  if(id==='deir-sultan')return {position:[deirEntry[0],parvisFloor+1.7,deirEntry[1]],focus:[-565.9,parvisFloor+1.7,-55.6],fov:71,minDistance:1.5};
 }
 const l=(a,c,t)=>[THREE.MathUtils.lerp(a[0],c[0],t),THREE.MathUtils.lerp(a[1],c[1],t)];
+// Original irregular weathered rock/plaster texture. Low-frequency stains
+// and chisel-like strata break up the regular masonry on the rock-hewn
+// cistern and centuries-old rooftop. No photographic pixels are copied.
+function weatheredRock({plaster=false,pebbles=false}={}){
+ const n=192,bytes=new Uint8Array(n*n*4);let seed=73921;
+ const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const u=x/n*Math.PI*2,v=y/n*Math.PI*2;
+  const macro=Math.sin(u*2+Math.sin(v*3)*.9)*Math.cos(v*2-Math.sin(u*3))
+    +.60*Math.sin(u*5+v*4)+.45*Math.cos(v*7-u*3);
+  const stratum=Math.sin(v*16+u*.9+Math.sin(u*5)*.8+Math.cos(u*8+v*2)*.8);
+  const mottling=Math.sin(u*8+v*11+Math.sin(u*3)*1.7);
+  const seam=Math.abs(Math.sin(v*7+u*.55+Math.sin(u*4)*.65))<.035;
+  const grain=(rnd()-.5)*(pebbles?76:plaster?24:39);
+  let tone=plaster?213:pebbles?158:193;
+  tone+=macro*(plaster?39:pebbles?19:24)+stratum*(plaster?5:8)+mottling*7+grain;
+  if(seam&&!pebbles)tone-=plaster?10:15;
+  const i=4*(y*n+x),v0=Math.round(Math.max(62,Math.min(249,tone)));
+  bytes.set([v0,Math.max(0,v0-3),Math.max(0,v0-8),255],i);
+ }
+ const map=new THREE.DataTexture(bytes,n,n,THREE.RGBAFormat);
+ map.name=pebbles?'Weathered rooftop pebbled dome':plaster?'Weathered monastic plaster':'Rock-cut cistern strata';
+ map.colorSpace=THREE.SRGBColorSpace;map.wrapS=map.wrapT=THREE.RepeatWrapping;map.generateMipmaps=true;
+ map.minFilter=THREE.LinearMipmapLinearFilter;map.magFilter=THREE.LinearFilter;map.anisotropy=6;map.needsUpdate=true;return map;
+}
 function configureUV(g,scale=2.3){
  const {position:p,normal:n,uv}=g.attributes;if(!uv)return g;
  for(let i=0;i<p.count;i++){
@@ -162,21 +187,32 @@ export function buildDeirComplex(parent,b,gradeAt,detail){
  // church. Residential rooms are not modeled as public access.
  const cells=pointsFrom(footprints.find(p=>p[0]===1392518631)[3]);
  carvedBlock(b,cells,[],gradeAt(-520,-88)-.4,deirRoofY+3.25-gradeAt(-520,-88)+.4,stone);
+ const plaster=b.material(0xd4cbb5,.98);plaster.map=weatheredRock({plaster:true});
+ const green=b.material(0x365747,.94);
  for(let i=0;i<4;i++){
   const z=-92.2+i*3.5;
-  b.box(stone,-524.25,deirRoofY+1.65,z,1.95,3.3,3.35);
-  b.box(wood,-525.28,deirRoofY+1.12,z,.08,2.15,1.24);
+  b.box(plaster,-524.25,deirRoofY+1.65,z,1.95,3.3,3.35);
+  b.box(green,-525.28,deirRoofY+1.12,z,.08,2.15,1.24);
+  b.box(dark,-525.47,deirRoofY+2.48,z,.72,.10,1.49);
   b.box(trim,-525.35,deirRoofY+2.28,z,.22,.20,1.5);
  }
  const lantern=[-536.4,-87.2], baseY=deirRoofY;
  b.part(new THREE.CylinderGeometry(2.36,2.62,.55,8),trim,lantern[0],baseY+.275,lantern[1],1,1,1);
- b.cylinder(stone,lantern[0],baseY+1.18,lantern[1],4.25,1.5);
+ const drumStone=b.material(0x9c9482,.99);drumStone.map=weatheredRock();
+ b.cylinder(drumStone,lantern[0],baseY+1.18,lantern[1],4.25,1.5);
+ const arch=new THREE.Shape();arch.moveTo(-.36,0);arch.lineTo(.36,0);arch.lineTo(.36,.51);arch.absellipse(0,.51,.36,.40,0,Math.PI,false);arch.closePath();
+ const archGeo=new THREE.ShapeGeometry(arch,12);
  for(let i=0;i<6;i++){
   const a=i*Math.PI/3,x=lantern[0]+2.13*Math.sin(a),z=lantern[1]+2.13*Math.cos(a);
-  b.box(dark,x,baseY+1.30,z,.62,1.01,.06,a);
+  b.part(archGeo,dark,x,baseY+.72,z,1,1,1,a);
+  for(let k=-2;k<=2;k++)b.box(dark,x+.043*Math.sin(a)+k*.12*Math.cos(a),baseY+1.12,z+.043*Math.cos(a)-k*.12*Math.sin(a),.018,.73,.025,a);
  }
  const dome=new THREE.SphereGeometry(2.28,28,12,0,Math.PI*2,0,Math.PI/2);
- b.solid(configureUV(dome),stone,lantern[0],baseY+1.94,lantern[1]);
+ const domeRock=b.material(0x7a756a,.99);domeRock.map=weatheredRock({pebbles:true});
+ const lanternWall=b.material(0x8c8575);lanternWall.map=weatheredRock();
+ // Continuous masonry coping bridges the dome and lantern drum; no slit.
+ b.part(new THREE.CylinderGeometry(2.34,2.23,.21,28),lanternWall,lantern[0],baseY+1.90,lantern[1],1,1,1);
+ b.solid(configureUV(dome),domeRock,lantern[0],baseY+1.94,lantern[1]);
  b.box(stone,lantern[0],baseY+4.44,lantern[1],.075,.63,.075);b.box(stone,lantern[0],baseY+4.55,lantern[1],.43,.075,.075);
  b.flushParts();
 
@@ -213,9 +249,9 @@ export function buildDeirComplex(parent,b,gradeAt,detail){
  // Rock-hewn stairs: 51 steps, including two turns and the final long flight
  // with a stone guard beside the main reservoir. The survey dimensions
  // and photos guide proportions; exact modern switchback plan is approximate.
- const rock=b.material(0xa49782,.99);rock.map=masonryTexture();rock.side=THREE.DoubleSide;
+ const rock=b.material(0xa49782,.99);rock.map=weatheredRock();rock.side=THREE.DoubleSide;
  const caveFloor=b.material(0x77756a,.99);caveFloor.map=pavingTexture({ground:true});
- const stairMat=b.material(0xa99d88);stairMat.map=ashlarTexture();
+ const stairMat=b.material(0xa99d88);stairMat.map=weatheredRock();
  for(const f of cisternFlights)stair(b,stairMat,f.a,f.c,f.y,f.y-f.count*.22,f.count,1.55,cisternFloor-.14);
  for(let i=0;i<2;i++){
   const f=cisternFlights[i], len=Math.hypot(f.c[0]-f.a[0],f.c[1]-f.a[1]), dx=(f.c[0]-f.a[0])/len,dz=(f.c[1]-f.a[1])/len;
@@ -235,6 +271,20 @@ export function buildDeirComplex(parent,b,gradeAt,detail){
  }
  b.slab(cisternOutline,cisternFloor,.30,rock,{top:caveFloor,spacing:2.1});
  makeVault(b,rock,[-520.1,-113.05],9.1,18.3,cisternFloor);
+ // The artificially open upper side of the modeled vault must not show
+ // blue sky. Build rock soffits around (never across) the real stair hatch.
+
+ b.flushParts();
+ const soffits=new THREE.Group();soffits.name='Overlapping upper rock soffits';
+ // These visual backing slabs overlap the existing opaque building
+ // envelope far above the stair's usable clearance, not a second floor
+ // surface or navigable volume. Keep the original exact wall collider.
+ soffits.userData.noCollision=true;coptic.add(soffits);b.use(soffits);
+ b.slab(rect(-522.69,-110.0,2.17,3.8),27.08,.32,rock);
+ // The two access flights ascend toward the chapel, with bounded overhead
+ // masonry at their actual heights, rather than a hole through the city.
+ b.slab(rect(-520.9,-106.65,6.0,2.19),30.30,.23,stone);
+ b.use(coptic);
  // Restrained low warm fixtures provide light without revealing private
  // rooms or inventing open channels. A dark sealed former inlet remains.
  const fixtures=new THREE.Group();fixtures.name='Cistern close light fixtures';
