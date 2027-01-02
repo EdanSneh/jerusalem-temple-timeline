@@ -5,10 +5,11 @@ import { churchScene } from './gethsemane.mjs';
 
 import { scopusScene } from './scopus.mjs';
 
-import { dormitionScene } from './city-landmarks.mjs';
+import { dormitionScene, waterTowerScene } from './city-landmarks.mjs';
 
 export const nativeScenes = {
   dormition: dormitionScene,
+  'scopus-water-tower': waterTowerScene,
   'hebrew-university': phase => phase === 'representative' ? null : scopusScene(phase),
   'olives-cemetery': phase => phase === 'burial-caves' ? burialCaveScene() : cemeteryScene(phase),
   'all-nations': phase => ['representative', 'distant'].includes(phase) ? churchScene('all-nations', phase) : null,

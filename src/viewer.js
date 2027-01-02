@@ -155,7 +155,7 @@ export async function buildViewer(stage) {
   const oldCity = createOldCity(builder, detail);
   const laterTempleMount = createLaterTempleMount(builder);
   const plaza = createPrayerCourts(builder);
-  const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition } = createCityLandmarks(builder);
+  const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower } = createCityLandmarks(builder);
   const section = createFoundationSection(builder);
   const { burialCaves, cemetery, prepareCemetery } = createCemetery(detail);
   const { russian, augusta, prepareRussian, prepareAugusta } = createAscension(detail);
@@ -568,6 +568,7 @@ export async function buildViewer(stage) {
         year >= dates.burials ? prepareCemetery() : null,
         year >= dates.russian ? prepareRussian() : null,
         year >= 1910 ? prepareDormition() : null,
+        year === dates.modern ? prepareWaterTower() : null,
         year >= dates.magdalene ? prepareMagdalene() : null,
         year >= dates.nations ? prepareBasilica() : null,
         year >= dates.cornerstones && year < 1967 ? prepareScopus() : null,

@@ -29,3 +29,24 @@ export function dormitionScene() {
   flushParts();
   return scene;
 }
+
+export function waterTowerScene() {
+  const scene = new THREE.Scene();
+  scene.name = 'representative';
+  scene.userData = { landmark: 'scopus-water-tower', reconstruction: true };
+  const { use, box, cylinder, material, flushParts, limestone, ashlar, brightStone } = createModelBuilder();
+  const gray = material(0x656d72);
+  use(scene);
+  const campusX = 980;
+  const campusZ = -1563;
+  const towerPad = bench(campusX, campusZ, 5.9, 5.9);
+  const campusY = towerPad.top;
+  cylinder(ashlar, campusX, towerPad.center, campusZ, 5.9, towerPad.height);
+  cylinder(ashlar, campusX, campusY + 13.8, campusZ, 5.9, 27.6);
+  cylinder(limestone, campusX, campusY + 29.5, campusZ, 9.75, 4.55);
+  cylinder(gray, campusX, campusY + 32.05, campusZ, 10.1, 0.76);
+  box(brightStone, campusX, campusY + 33.1, campusZ, 0.2, 1.5, 0.2);
+
+  flushParts();
+  return scene;
+}

@@ -118,17 +118,6 @@ export function createCityLandmarks(builder, loader) {
   box(gray, 50, annY + 14.25, -406, 24.2, 0.79, 32.8, -0.19);
   part(vault, marble, 48, annY + 14.6, -415, 5.2, 4.58, 5.2);
   flushParts();
-  use(scopus);
-  const campusX = 980;
-  const campusZ = -1563;
-  const towerPad = bench(campusX, campusZ, 5.9, 5.9);
-  const campusY = towerPad.top;
-  cylinder(ashlar, campusX, towerPad.center, campusZ, 5.9, towerPad.height);
-  cylinder(ashlar, campusX, campusY + 13.8, campusZ, 5.9, 27.6);
-  cylinder(limestone, campusX, campusY + 29.5, campusZ, 9.75, 4.55);
-  cylinder(gray, campusX, campusY + 32.05, campusZ, 10.1, 0.76);
-  box(brightStone, campusX, campusY + 33.1, campusZ, 0.2, 1.5, 0.2);
-
-  flushParts();
-  return { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition };
+  const prepareWaterTower = loadScenes('scopus-water-tower', loader, get => scopus.add(get('representative')));
+  return { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower };
 }
