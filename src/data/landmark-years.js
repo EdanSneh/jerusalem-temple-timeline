@@ -101,6 +101,7 @@ export const placements = [
     x: -339,
     z: -227,
     span: 38,
+    mappedFrom: 2011, // Actual modern street and Via Dolorosa pavement, not a solid generic colonnade.
     steps: [{ year: 1905, name: 'representative' }],
   },
   {
@@ -632,9 +633,10 @@ export const placements = [
   },
   {
     id: 'ecce-homo-church',
-    x: -256,
-    z: -287,
-    span: 27,
+    x: -251,
+    z: -286.5,
+    span: 25,
+    mappedFrom: 2011, // OSM 744676490 is the actual basilica footprint, north of the street.
     steps: [{ year: 1857, name: 'representative' }],
   },
   {

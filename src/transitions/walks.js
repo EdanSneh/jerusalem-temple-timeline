@@ -3,6 +3,10 @@ import { viaWalk } from '../data/via-dolorosa-route.js';
 import { kotelMainRoute,rooftopApproach,galiciaStairs } from '../models/kotel-route.js';
 
 const kotelWalk=kotelMainRoute.flatMap((r,i)=>i?r.points.slice(1):r.points);
+// Inside the public plaza, the mapped sidewalk line ends just north of the
+// 16 physical terrace steps. Walk a few metres south to their actual treads
+// rather than dropping vertically off the upper court's northern corner.
+kotelWalk.splice(kotelWalk.length-2,0,[-226.8,116.4],[-218.5,114.8]);
 const roofWalk=[...rooftopApproach.points,galiciaStairs.points[1],[-466.9,114.1],[-465,112],[-458.3,107.1]];
 const eyeHeight=1.7;
 const pace=6.2; // compressed time, eye-level throughout

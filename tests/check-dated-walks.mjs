@@ -48,14 +48,14 @@ for(const walk of datedWalks){
  assert.ok(supports.length>0,walk.id+' has no supports');
  let errors=0;const animation=createWalkAnimation(walk,{camera,controls,supports,applyLens:f=>{camera.fov=f},onError:()=>errors++});
  assert.ok(animation.duration>5);
- let last;
+ let last,maxRise=0;
  for(let t=0;t<animation.duration;t+=.08){
   const p=animation.sample(t);
   if(!Number.isFinite(p.y))console.log('missing support',walk.id,p.x,p.z);
   assert.ok(Number.isFinite(p.y),walk.id+' unsupported '+p.x+','+p.z);
   animation.animate(t);
   assert.ok(Math.abs(camera.position.y-p.y-1.7)<.21,'camera lost eye level');
-  if(last)assert.ok(Math.hypot(p.x-last.x,p.z-last.z)<.51,'jumped across a corner');
+  if(last){assert.ok(Math.hypot(p.x-last.x,p.z-last.z)<.51,'jumped across a corner');maxRise=Math.max(maxRise,Math.abs(p.y-last.y));}
   last=p;
  }
  animation.animate(animation.duration);
@@ -68,5 +68,7 @@ for(const walk of datedWalks){
   const dir=camera.getWorldDirection(new Vector3());assert.ok(dir.x>.8&&dir.z<0,'final rooftop view should face Temple Mount');
  }
  animation.reset();assert.equal(controls.minDistance,24);assert.equal(camera.near,.1);
+ console.log(walk.id,'max floor change per .08s',maxRise);
+ assert.ok(maxRise<.9,'camera route jumps across a level change: '+maxRise);
  console.log(walk.id,'duration',Math.round(animation.duration),'s, grounded camera and reset passed');
 }

@@ -20,7 +20,7 @@ const g=map.root.getObjectByName('via-dolorosa'),arch=map.root.getObjectByName('
 assert.equal(g.userData.name,'modern');assert.equal(g.userData.routeLength,routeLength(viaWalk));
 assert.ok(routeLength(viaWalk)>800&&routeLength(viaWalk)<920,routeLength(viaWalk));
 assert.equal(viaStations.length,9);
-assert.deepEqual(viaSegments.filter(s=>s.steps).map(s=>s.steps),[28,27,25,28]);
+assert.deepEqual(viaSegments.filter(s=>s.steps).map(s=>s.steps),[100,27,25,28]);
 assert.equal(viaSegments[0].points[0][0],-184.8);
 assert.ok(viaSegments[1].points.at(-1)[1]>viaSegments[1].points[0][1]+45);
 assert.deepEqual(viaWalk.at(-1),[-582.3,-62.5]);

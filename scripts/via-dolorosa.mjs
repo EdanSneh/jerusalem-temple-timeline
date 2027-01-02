@@ -42,12 +42,13 @@ function rows(route) {
 // The 28-step ascent uses the documented staircase instead of trying to put
 // 28 miniature risers on the schematic low-resolution terrain alone.
 const ixStart=ground(-470.4,-92.9);
-const ixRise=4.08;
+const ixRise=3.36;
 const ixEnd=ixStart+ixRise;
 function elevation(route,p){
  const base=Math.max(ground(p.x,p.z),ground(...p.left),ground(...p.right));
  if(route.name==='IX staircase')return Math.max(base,ixStart+ixRise*p.s/routeLength(route.points));
  if(route.name==='IX winding lane')return Math.max(base,ixEnd+(ground(-525.8,-98.4)-ixEnd)*p.s/routeLength(route.points));
+ if(route.name==='Suq al-Dabbagha and Saint Helena'&&p.x<-555)return Math.max(base,T.MathUtils.lerp(base,34.79,T.MathUtils.smoothstep(-p.x,555,565)));
  return base;
 }
 export function viaScene(phase){
@@ -70,7 +71,7 @@ export function viaScene(phase){
    const a=r[i-1],b=r[i],ay=elevation(route,a),by=elevation(route,b);
    const ya=route.steps?Math.max(ay,by):ay,yb=route.steps?ya:by;
    quad(stone,[p3(a.left,ya),p3(a.right,ya),p3(b.right,yb),p3(b.left,yb)]);
-   for(const side of ['left','right'])quad(riser,[p3(a[side],ground(...a[side])-.16),p3(b[side],ground(...b[side])-.16),p3(b[side],yb),p3(a[side],ya)]);
+   if(route.name!=='IX winding lane'||a.s>2)for(const side of ['left','right'])quad(riser,[p3(a[side],ground(...a[side])-.16),p3(b[side],ground(...b[side])-.16),p3(b[side],yb),p3(a[side],ya)]);
    if(route.steps&&i<r.length-1){
     const next=Math.max(by,elevation(route,r[i+1]));
     quad(riser,[p3(b.left,yb),p3(b.right,yb),p3(b.right,next),p3(b.left,next)]);
