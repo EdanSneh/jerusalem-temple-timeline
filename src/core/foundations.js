@@ -30,6 +30,23 @@ function foundation(rect, low, high, site, stone) {
 }
 
 export function fitStudy(source, site, form, year, scale, scaleY, stone) {
+  // Registered metric models encode their own polygonal bases and retain a
+  // consistent origin even when the visible footprint changes across periods.
+  if (source.userData.registeredMetres) {
+    const model = source.clone(true);
+    const baseY = grade({ minX: site.x - 2, maxX: site.x + 2, minZ: site.z - 2, maxZ: site.z + 2 }, year).high;
+    const bounds = new THREE.Box3().setFromObject(model);
+    // The retained keep is present in every variant. Its core has a small
+    // concealed ground pad, rather than a rectangular slab across the moat.
+    const rect = { minX: site.x - 1, maxX: site.x + 3, minZ: site.z - 29, maxZ: site.z - 25 };
+    const { low, high } = grade(rect, year);
+    const floor = high + 0.025;
+    const pad = foundation(rect, low, floor, site, stone);
+    pad.position.y -= baseY;
+    model.add(pad);
+    return { model, baseY, height: bounds.max.y, pads: [{ rect, low, floor }] };
+  }
+
   const turn = ['west-portico', 'western-arcade', 'western-wall', 'cotton-market', 'chain-street'].includes(
     site.id,
   );

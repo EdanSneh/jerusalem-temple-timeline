@@ -14,7 +14,10 @@ import { prayerCourtsScene, westernWallScene } from './western-wall.mjs';
 import { rockShrineScene } from './rock-shrine.mjs';
 import { qibliScene, chainScene, arcadeScene } from './later-mount.mjs';
 
+import { towerOfDavidScene } from './tower-of-david.mjs';
+
 export const nativeScenes = {
+  'tower-of-david': towerOfDavidScene,
   'western-arcade': phase => phase === 'later' ? arcadeScene() : null,
   'dome-of-the-chain': phase => phase === 'later' ? chainScene() : null,
   'western-wall': phase => phase.startsWith('wall') ? westernWallScene(phase) : null,

@@ -201,7 +201,7 @@ export async function createMapLandmarks(scene, assets) {
           // The water tower uses a fitted study before the 2026 reconstruction.
           const study = spec ? file.scenes.find(s => s.name === 'section') : site.id === 'scopus-water-tower' ? file.scenes.find(s => s.name === 'study') : file.scene;
           const size = new THREE.Box3().setFromObject(study).getSize(new THREE.Vector3());
-          const scale = spec ? 1 : site.span / Math.max(size.x, size.z);
+          const scale = spec || study.userData.registeredMetres ? 1 : site.span / Math.max(size.x, size.z);
           const variants = new Map();
           return (name, year) => {
             // Only cache a new mesh when a supporting surface can change here.
@@ -212,7 +212,7 @@ export async function createMapLandmarks(scene, assets) {
             const key = name + ':' + epoch;
             if (!variants.has(key)) {
               const source = name === 'representative' ? study : file.scenes.find((s) => s.name === name);
-              const scaleY = site.id === 'tower-of-david' ? Math.min(scale, 32 / size.y) : scale;
+              const scaleY = scale;
               const { model, ...info } = fitStudy(
                 source,
                 site,

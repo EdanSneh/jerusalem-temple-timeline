@@ -49,6 +49,10 @@ const shortSouth = [
   [-780, 146], [-770, 531], [-585, 542], [-490, 530], [-330, 477],
   [-320, 413], [-250, 381], [-221, 330], [-12, 296], [-9, 208], [157, 182],
 ];
+// The reconstructed citadel occupies the west side of this junction.
+// Keep the conjectural medieval circuit outside its courtyard and connect
+// at the perimeter, rather than traversing the fort with a straight chord.
+const citadelSouth = [[-780, 146], [-762, 160], [-769, 204], [-783, 232], ...shortSouth.slice(1)];
 const first = [
   [-780, 146], [-739, 102], [-667, 80], [-495, 83], [-370, 94],
   [-244, 28], [-161, 9],
@@ -99,7 +103,7 @@ export const wallRoutes = [
   { name: 'Eudocia’s wall', from: 450, until: 1033, proposed: true, sections: [[[-780, 146], ...south]] },
   { name: 'Eudocia’s wall · Mount Zion', from: 450, until: 1033, width: 2.5,
     sections: [[[-462, 943], [-367, 927]]] },
-  { name: 'Southern defenses', from: 1033, until: 1219, proposed: true, sections: [shortSouth] },
+  { name: 'Southern defenses', from: 1033, until: 1219, proposed: true, sections: [citadelSouth] },
   { name: 'Saladin’s outer wall', from: 1187, until: 1219, proposed: true, sections: [zion] },
   { name: 'Damascus Gate', from: 1099, until: 1219, width: 4,
     sections: [[[-487, -455], [-466, -472], [-441, -495]]] },
