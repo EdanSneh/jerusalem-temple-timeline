@@ -13,9 +13,10 @@ import { herodianScene } from './herodian-temple.mjs';
 
 import { ruinsScene } from './temple-ruins.mjs';
 
-import { shrineScene } from './umayyad.mjs';
+import { shrineScene, mosqueScene } from './umayyad.mjs';
 
 export const nativeScenes = {
+  'al-aqsa': phase => phase === 'umayyad' ? mosqueScene() : null,
   'dome-of-the-rock': phase => phase === 'umayyad' ? shrineScene() : null,
   'second-temple': phase => phase === 'herodian' ? herodianScene() : phase === 'ruins-70' ? ruinsScene() : null,
   hurva: phase => phase === 'original' ? originalHurvaScene() : phase === 'representative' ? rebuiltHurvaScene() : null,
