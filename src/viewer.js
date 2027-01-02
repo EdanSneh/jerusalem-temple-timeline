@@ -630,7 +630,7 @@ export async function buildViewer(stage) {
       // Construct the modern layer before committing the year. A failed build
       // must leave the current map and its date intact so a retry can succeed.
       if (events[to].layers.includes('modern') && !layers.modern) {
-        const modern = await createModernJerusalem(createModelBuilder());
+        const modern = await createModernJerusalem(createModelBuilder(),undefined,detail);
         if (pendingStage !== request) return;
         modern.userData.landmark = 'western-plaza';
         modern.visible = false;

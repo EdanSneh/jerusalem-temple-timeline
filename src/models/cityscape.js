@@ -331,28 +331,37 @@ export function* createCityscape(builder, detail, clearings = []) {
   const memorials = [material(0xe0d2ba), material(0xd2bfa4), material(0xe8deca)];
   const cemeteryX = cemetery.map(p => p[0]);
   const cemeteryZ = cemetery.map(p => p[1]);
-  for (let start = Math.min(...cemeteryZ); start <= Math.max(...cemeteryZ); start += 39) {
-    const buildMemorials = level => {
-      const model = new THREE.Group();
-      model.userData.landmark = 'olives-cemetery';
-      use(model);
-      const interval = level === 0 ? 1.4 : 5.6;
-      for (let z = start; z < Math.min(start + 39, Math.max(...cemeteryZ)); z += interval) {
-        for (let x = Math.min(...cemeteryX); x <= Math.max(...cemeteryX); x += 3.65) {
-          const px = x + Math.sin(z * 0.041 + x * 0.12) * 1.3;
-          if (!inside(px, z, cemetery) || Math.abs(z - 123 - Math.sin(px * 0.046) * 3) < 2.05) continue;
-          const pad = bench(px, z, 3.3, interval * 0.84 + 0.24);
-          const color = memorials[Math.abs(Math.round(x * 2 + z * 3)) % memorials.length];
-          box(color, px, pad.center + 0.27, z, 2.8, pad.height + 0.54, interval * 0.84, -0.08);
-          if (level === 0) box(color, px, pad.top + 0.59, z, 2.9, 0.17, 0.48, -0.08);
+  // Each old north/south strip covered the entire width of the cemetery.
+  // Spatially tile the same rows in both axes and retain full graves only
+  // near the camera; distant rows still convey the mapped burial density.
+  const minX=Math.min(...cemeteryX),maxX=Math.max(...cemeteryX),minZ=Math.min(...cemeteryZ),maxZ=Math.max(...cemeteryZ);
+  for (let start = minZ; start <= maxZ; start += 39) {
+    for(let west=minX;west<=maxX;west+=65.7){
+      const buildMemorials = level => {
+        const model = new THREE.Group();
+        model.userData.landmark = 'olives-cemetery';
+        model.name=level===0?'Cemetery individual graves':level===1?'Cemetery paired grave rows':'Cemetery distant grave rows';
+        use(model);
+        const interval = [1.4,2.8,5.6][level];
+        for (let z = start; z < Math.min(start + 39, maxZ); z += interval) {
+          for (let column=0;column<18;column++) {
+            const x=west+column*3.65;if(x>maxX+.0001)break;
+            const px = x + Math.sin(z * 0.041 + x * 0.12) * 1.3;
+            if (!inside(px, z, cemetery) || Math.abs(z - 123 - Math.sin(px * 0.046) * 3) < 2.05) continue;
+            const pad = bench(px, z, 3.3, interval * 0.84 + 0.24);
+            const color = memorials[Math.abs(Math.round(x * 2 + z * 3)) % memorials.length];
+            box(color, px, pad.center + 0.27, z, 2.8, pad.height + 0.54, interval * 0.84, -0.08);
+            if (level === 0) box(color, px, pad.top + 0.59, z, 2.9, 0.17, 0.48, -0.08);
+          }
         }
-      }
-      flushParts();
-      return model;
-    };
-    detail.add(present, [480, cityHeight(480, start), start + 18],
-      [[266, () => buildMemorials(0)], [Infinity, buildMemorials(1)]]);
-    yield;
+        flushParts();
+        return model;
+      };
+      const coarse=buildMemorials(2);
+      detail.add(present, [west+32.85,cityHeight(west+32.85,start+19.5),start+19.5],
+        [[95, () => buildMemorials(0)], [180, () => buildMemorials(1)], [Infinity, coarse]]);
+      yield;
+    }
   }
 
   use(group);
