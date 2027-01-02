@@ -2164,6 +2164,7 @@
     "second-temple": {
       "form": "temple",
       "count": 10,
+      "mapScenes": ["herodian"],
       "scenes": {
         "representative": ["01-bce:24", "01-bce:31", "01-bce:33", "01-ce:1", "01-ce:2", "01-ce:16", "01-ce:58", "19-ce:68"],
         "early": ["06-bce:4", "06-bce:5", "02-bce:8", "02-bce:13"],

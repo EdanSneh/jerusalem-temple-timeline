@@ -9,7 +9,10 @@ import { dormitionScene, waterTowerScene, originalHurvaScene } from './city-land
 
 import { rebuiltHurvaScene } from './hurva.mjs';
 
+import { herodianScene } from './herodian-temple.mjs';
+
 export const nativeScenes = {
+  'second-temple': phase => phase === 'herodian' ? herodianScene() : null,
   hurva: phase => phase === 'original' ? originalHurvaScene() : phase === 'representative' ? rebuiltHurvaScene() : null,
   dormition: dormitionScene,
   'scopus-water-tower': phase => phase === 'representative' ? waterTowerScene() : null,

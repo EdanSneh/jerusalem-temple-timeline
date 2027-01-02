@@ -132,19 +132,19 @@ export async function buildViewer(stage) {
   const createPeople = await createPeopleBuilder();
   const detail = createDetailLevels();
   const { group: platform, westernWall } = createTempleMount(builder, detail);
-  const temple = createTemple(builder);
-  const destruction = createDestruction(builder, createPeople);
-  const dome = createDome(builder, createPeople);
+  const temple = await createTemple();
+  const destruction = createDestruction(createModelBuilder(3063288683), createPeople);
+  const dome = createDome(createModelBuilder(126553601), createPeople);
   dome.reset();
   const chapters = { temple: temple.group, destruction: destruction.group, dome: dome.group };
-  const effects = createEffects(builder);
+  const effects = createEffects(createModelBuilder(3923937945));
   effects.group.userData.noCollision = true;
   effects.group.visible = false;
   const herodianFrame = createHerodianFrame();
   herodianFrame.add(temple.group, destruction.group, temple.enclosures, destruction.romans.group);
   scene.add(platform, herodianFrame, dome.group, effects.group);
   const map = await createMapLandmarks(scene);
-  const setModernTerrain = addLandscape(scene, builder, detail, [
+  const setModernTerrain = addLandscape(scene, createModelBuilder(720363739), detail, [
     cemeterySite,
     ...churchClearings,
     ...ascensionClearings,
@@ -152,8 +152,8 @@ export async function buildViewer(stage) {
     cityClearing,
     ...map.sites.map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
   ]);
-  const oldCity = createOldCity(builder, detail);
-  const laterTempleMount = createLaterTempleMount(builder);
+  const oldCity = createOldCity(createModelBuilder(2916326988), detail);
+  const laterTempleMount = createLaterTempleMount(createModelBuilder(713921700));
   const plaza = createPrayerCourts(builder);
   const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva } = createCityLandmarks(builder);
   const section = createFoundationSection(builder);

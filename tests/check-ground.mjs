@@ -160,7 +160,7 @@ const { estate, prepareScopus } = createScopus(detail, nativeLoader);
 await prepareScopus();
 const { group: platform } = createTempleMount(builder, detail);
 const plaza = createPrayerCourts(builder);
-const temple = createTemple(builder);
+const temple = await createTemple(nativeLoader);
 const frame = createHerodianFrame();
 frame.add(temple.enclosures);
 const nativeSites = new Set();
