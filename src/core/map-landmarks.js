@@ -6,6 +6,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { grade, footprint } from '../models/ground.js';
 import { masonryTexture } from '../textures/stone-textures.js';
 import { historicalJaffaPlaques } from '../models/jaffa-signs.js';
+import { restoreSurfaces } from '../models/landmark.js';
 import { fitStudy } from './foundations.js';
 import { hurvaView } from '../models/hurva.js';
 import { gates, approach } from '../models/old-city-sites.js';
@@ -217,6 +218,11 @@ export async function createMapLandmarks(scene, assets, options={}) {
           const size = new THREE.Box3().setFromObject(study).getSize(new THREE.Vector3());
           const scale = spec || study.userData.registeredMetres ? 1 : site.span / Math.max(size.x, size.z);
           const variants = new Map();
+          const preparedSurfaces=new WeakSet();
+          function prepareSurface(source){
+            if(!assets&&!coarse&&!preparedSurfaces.has(source)){restoreSurfaces(source);preparedSurfaces.add(source);}
+            return source;
+          }
           const below=site.subsurfaceFrom!==undefined?undergroundStudy(site):null;
           const mapped=site.mappedFrom!==undefined?undergroundStudy(site,true):null;
           return (name, year) => {
@@ -224,7 +230,7 @@ export async function createMapLandmarks(scene, assets, options={}) {
             if(mapped&&year>=site.mappedFrom)return mapped(name,year);
             if (site.metricRoute) {
               if (!variants.has(name)) {
-                const source = file.scenes.find(s => s.name === name);
+                const source = prepareSurface(file.scenes.find(s => s.name === name));
                 const height = new THREE.Box3().setFromObject(source).getSize(new THREE.Vector3()).y;
                 // Real route meshes already contain their own local heading,
                 // physical metre scale and graded elevation. Re-fitting them
@@ -246,7 +252,7 @@ export async function createMapLandmarks(scene, assets, options={}) {
             );
             const key = name + ':' + epoch;
             if (!variants.has(key)) {
-              const source = name === 'representative' ? study : file.scenes.find((s) => s.name === name);
+              const source = prepareSurface(name === 'representative' ? study : file.scenes.find((s) => s.name === name));
               if (site.metricBuilding) {
                 const group = batch(source);
                 const bounds = new THREE.Box3().setFromObject(group);
