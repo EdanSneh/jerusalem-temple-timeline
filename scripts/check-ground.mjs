@@ -2,6 +2,7 @@ import { createModelBuilder } from '../src/core/modeling.js';
 import { createDetailLevels } from '../src/core/detail.js';
 import { createAscension } from '../src/models/ascension-towers.js';
 import { createGethsemane } from '../src/models/gethsemane-churches.js';
+import { createHistoricalWalls } from '../src/models/historical-city-walls.js';
 import { createCityLandmarks } from '../src/models/city-landmarks.js';
 import { createCemetery } from '../src/models/mount-of-olives-cemetery.js';
 import { createScopus } from '../src/models/mount-scopus.js';
@@ -205,6 +206,17 @@ for (const x of [-129, -3, 123]) {
   const [east, , south] = alignHerodianPoint([x, 0, 219]);
   assert.ok(isOnTempleMount(east, south));
   contact('royal-stoa', frame, east, south, 0.057);
+}
+// Dated wall routes replace the former generic catalogue proxies.
+const historicalWalls = createHistoricalWalls();
+for (const [year, id, name] of [
+  [-1800, 'city-of-david-defences', 'Gihon passage'],
+  [-150, 'city-walls', 'First Wall · Citadel'],
+]) {
+  historicalWalls.setYear(year);
+  const route = historicalWalls.group.children.find(child => child.visible && child.name === name);
+  const { x, z } = route.children[0].position;
+  contact(id, route, x, z);
 }
 for (const { id } of map.sites) assert.ok(results.has(id) || nativeSites.has(id), id);
 console.log(nativeSites.size, 'native sites sampled,', map.sites.length, 'site groups covered');
