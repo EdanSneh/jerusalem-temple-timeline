@@ -659,6 +659,7 @@ export const placements = [
     x: -445,
     z: 293,
     span: 20,
+    mappedFrom: 2011, // Historic institution in Hurva complex, not a freestanding modern block across the public lane.
     steps: [{ year: 1857, name: 'representative' }],
   },
   {
@@ -1284,9 +1285,10 @@ export const placements = [
   },
   {
     id: 'mary-of-the-germans',
-    x: -323,
-    z: 245,
-    span: 23,
+    x: -279,
+    z: 237,
+    span: 25,
+    mappedFrom: 1968, // Archaeological ruins at actual footprint, not a complete medieval church.
     steps: [{ year: 1126, name: 'representative' }],
   },
   {

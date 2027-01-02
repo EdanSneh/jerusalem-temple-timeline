@@ -163,6 +163,17 @@ function gate(parent, b, id, [x, z, a, w, d, h, width], stone) {
   if (id === 'jaffa-gate') {
     // The passage turns northeast. Open its side and close its far end.
     box(stone, 0, 2, -d + 0.5, w, 16, 1);
+    // The eastern side exit is a real pointed arch rather than a rectangular
+    // gap. Its clear 4.4 m opening follows the existing mapped bent route.
+    const centre=-6.45, opening=2.2;
+    const flange=w/2-radius;
+    for(const [lo,hi] of [[-d+1,centre-opening],[centre+opening,-2]]) {
+      if(hi>lo)box(stone,-radius-flange/2,1.0,(lo+hi)/2,flange,14,hi-lo);
+    }
+    solid(arch(opening,rise,0,flange, false),limestone,-radius,spring,centre,-Math.PI/2);
+    solid(arch(opening,rise,.32,.19,false),brightStone,-w/2-.01,spring,centre,-Math.PI/2);
+    box(stone,-radius-flange/2,(h+crown)/2,centre,flange,h-crown,opening*2);
+
   }
   b.flushParts();
   if (damascus || id === 'jaffa-gate') {

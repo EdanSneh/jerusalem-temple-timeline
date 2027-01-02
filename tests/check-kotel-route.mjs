@@ -10,7 +10,7 @@ import { readFile } from 'node:fs/promises';
 import { modelPath } from '../src/models/catalog/path.js';
 import { eyeHeight, createWalker } from '../src/core/camera/walker.js';
 import { cityHeight } from '../src/models/site-plan.js';
-import { kotelMainRoute, routeLength, rooftopApproach, galiciaStairs, galiciaRoof } from '../src/models/kotel-route.js';
+import { kotelMainRoute, kotelArmenianRoute, routeLength, rooftopApproach, galiciaStairs, galiciaRoof } from '../src/models/kotel-route.js';
 import index from '../src/models/catalog/index.json' with {type:'json'};
 
 const context={fillRect(){},fillText(){},putImageData(){},getImageData:()=>({data:[]}),createLinearGradient:()=>({addColorStop(){}})};
@@ -33,6 +33,22 @@ function update(x,y,z) {
   for(let i=0;i<200;i++){const {pending,changed}=detail.update(camera);if(!pending&&!changed)break;}
   scene.updateMatrixWorld(true);
 }
+update(-739,cityHeight(-739,113)+eyeHeight,113);
+const plaza=[];let facadeInstances=0,ironInstances=0;
+group.traverseVisible(o=>{
+  if(o.userData.jaffaSquare)plaza.push(o);
+  if(o.isInstancedMesh&&o.material?.name==='Jaffa entry facade stone trim')facadeInstances+=o.count;
+  if(o.isInstancedMesh&&o.material?.name==='Jaffa entry balcony ironwork')ironInstances+=o.count;
+});
+assert.equal(plaza.length,1,'The actual mapped Jaffa Gate square has its own paving material');
+assert.ok(facadeInstances>12&&ironInstances>20,'Plaza hotel frontages and iron balconies visible at pedestrian height');
+console.log('Jaffa entry near-detail:',facadeInstances,'stone trim instances;',ironInstances,'ironwork instances');
+const moat=group.getObjectByName('Jaffa Gate citadel dry moat');
+assert.ok(moat,'Mapped dry moat retaining walls and guardrail');
+const moatHit=new Raycaster(new Vector3(-738,300,141),new Vector3(0,-1,0)).intersectObject(group,true)[0];
+assert.ok(moatHit&&moatHit.object.material.name==='Citadel dry moat floor', 'Open moat floor visible from above; got '+moatHit?.object.material.name);
+assert.ok(moatHit.point.y<cityHeight(-738,141)-4.5,'At least 4.5m visible dry moat excavation');
+console.log('Moat floor exposed', (cityHeight(-738,141)-moatHit.point.y).toFixed(2),'m below street grade');
 update(-600,30,110);
 const roof=group.getObjectByName('Galicia public rooftops');
 const stairs=group.getObjectByName('Kotel public stairs');
@@ -87,13 +103,25 @@ eye=walk(eye,route.slice(1),'Jaffa Gate→Kotel');
 assert.ok(Math.hypot(eye.x-end[0],eye.z-end[1])<.25&&Math.abs(eye.y-roadY(...end)-eyeHeight)<1.0,'Arrive on the prayer plaza rather than above or under it');
 console.log('Walked the continuous route through mapped stairs onto the plaza');
 
-const roofStart=rooftopApproach.points[0],roofSteps=galiciaStairs.points,roofTarget=[-458.3,107.1];
+const southern=kotelArmenianRoute.flatMap((r,i)=>i?r.points.slice(1):r.points);
+const southernLength=kotelArmenianRoute.reduce((s,r)=>s+routeLength(r),0);
+assert.ok(southernLength>1250&&southernLength<1500,'Route passes St James and Zion Gate on measured public streets');
+assert.ok(southern.some(p=>p[0]===-683.4&&p[1]===343.8),'Missing St James street gate');
+update(southern[0][0],roadY(...southern[0])+eyeHeight,southern[0][1]);
+eye=walker.place(new Vector3(southern[0][0],roadY(...southern[0])+eyeHeight+.04,southern[0][1]));
+eye=walk(eye,southern.slice(1),'Armenian Quarter to Kotel');
+assert.ok(Math.hypot(eye.x-southern.at(-1)[0],eye.z-southern.at(-1)[1])<.25&&Math.abs(eye.y-roadY(...southern.at(-1))-eyeHeight)<1,'Arrived on the lower prayer plaza');
+console.log('Walked continuous Armenian Quarter and Zion Gate route',southernLength.toFixed(1),'m');
+
+const roofStart=rooftopApproach.points[0],roofSteps=galiciaStairs.points,roofTarget=[-451,85.9];
+
+
 update(roofStart[0],roadY(...roofStart)+eyeHeight,roofStart[1]);
 eye=walker.place(new Vector3(roofStart[0],roadY(...roofStart)+eyeHeight+.04,roofStart[1]));
 eye=walk(eye,rooftopApproach.points.slice(1),'Chabad Street to iron stairs');
-eye=walk(eye,[roofSteps[1],[-466.9,114.1],[-465,112],roofTarget],'Iron stair ascent');
+eye=walk(eye,[roofSteps[1],[-466.9,114.1],[-465,112],[-460.3,107.1],[-460.3,100.2],[-450.2,99.9],roofTarget],'Iron stair ascent');
 assert.ok(Math.abs(eye.y-roof.userData.roofY-eyeHeight)<.4,'Standing on mapped Galicia roof '+eye.y+' vs '+roof.userData.roofY);
-eye=walk(eye,[[-465,112],[-466.9,114.1],roofSteps[1],roofSteps[0],...rooftopApproach.points.slice(0,-1).reverse()],'Return by iron staircase');
+eye=walk(eye,[[-450.2,99.9],[-460.3,100.2],[-460.3,107.1],[-465,112],[-466.9,114.1],roofSteps[1],roofSteps[0],...rooftopApproach.points.slice(0,-1).reverse()],'Return by iron staircase');
 assert.ok(Math.abs(eye.y-roadY(...roofStart)-eyeHeight)<.7,'Returned to street level');
 walker.free();
 console.log('Galicia roof: public street→mapped iron staircase→roof→same route return passed');

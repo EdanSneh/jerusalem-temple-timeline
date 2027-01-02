@@ -25,13 +25,47 @@ export const galiciaRoof={osm:655718796,outline:[[-451.9,98],[-463.9,98],[-468.8
   [-457.9,111.3],[-458.1,102.8],[-448.1,102.3],[-440.8,101.9],[-434,101.7],[-432.9,101.7],[-436.7,84.2],[-448.3,85],[-452.2,85.1],[-451.9,98]]};
 export const kotelNewRoutes=[gateApproachRoute,jewishQuarterConnector,chainRoute,kotelUpperStair,kotelApproach,kotelLowerStair,ravGetzStair,rooftopApproach];
 export const kotelMainRoute=[gateApproachRoute,marketRoutes[0],jewishQuarterConnector,chainRoute,kotelUpperStair,kotelApproach,kotelLowerStair,ravGetzStair,plazaApproach];
+// Southern Armenian Quarter alternative: pass the cathedral's street gate
+// on the way toward Zion Gate, then head north through the Jewish Quarter.
+export const armenianKotelRoutes=[
+  {name:'Armenian Patriarchate Road',osm:[265414845,26506007,44376249,44376240,290669005,26492736],halfWidth:2.65,
+   points:[[-693.7,118.2],[-693.4,118.4],[-690.2,122.2],[-686.3,127],[-683.6,131.2],[-681.7,135],[-679.1,142.2],[-677.6,152.6],[-677.1,156.7],[-677.4,162.2],[-678,167.2],[-678.9,172.1],[-679.7,178.1],[-682.2,199.4],[-677.2,204.4],[-674.6,209.7],[-673.7,211.3],[-673.1,213.2],[-671.1,228.1],[-670.3,240],[-671,253.9],[-673.5,278.5],[-677,303.9],[-682.2,332.2],[-683.4,343.8],[-684.5,377.2],[-684.6,380.1],[-683.9,386.2],[-683.4,414.1],[-682.1,459.7],[-682.1,466.6],[-682.2,480.5],[-681.6,493.5],[-681.3,506.3],[-680.8,513.5],[-679.3,519],[-677.1,522],[-676.1,522.9],[-673.1,525.5],[-668,527.1],[-618.2,529.1],[-612.1,528.6],[-604.5,527.6],[-594.3,524.5],[-588.2,524],[-580.8,526.5],[-569.8,530.8]]},
+  {name:'Zion Gate Street',osm:[496167694,1545832723,290677058],halfWidth:2.1,
+   points:[[-569.8,530.8],[-564.3,531.9],[-555.5,531.5],[-545.3,529.8],[-532.1,527.6],[-511.1,524.4],[-505.1,522.2],[-495.7,516],[-493.9,513.6],[-491.4,507.4],[-490.5,503.7],[-490.5,500.5],[-487.4,495.2],[-486.9,489.3],[-486.2,474.4],[-485.2,455.2],[-484.4,452],[-483.2,449.4],[-481.3,444.5]]},
+  {name:'Habad Street approach',osm:[290677070,1546610951,1546610950,1546610952],halfWidth:1.45,
+   points:[[-481.3,444.5],[-478.8,444.2],[-475.7,443.7],[-476.7,439.3],[-480,439.5],[-484.4,440],[-488.6,440.2]]},
+  {name:'Habad Street',osm:44376195,halfWidth:1.8,
+   points:[[-488.6,440.2],[-488.2,438.6],[-487.2,423],[-486.7,418.4],[-486.4,411.9],[-484.8,391.6],[-486.5,365.6],[-486.1,354.7],[-485.4,324.8],[-484.3,316.4],[-483.7,301.6],[-481.9,289.3]]},
+  {name:'Jewish Quarter connector steps',osm:120425139,halfWidth:1.35,steps:true,points:[[-481.9,289.3],[-462.4,290.7]]},
+  {name:'HaYehudim Street',osm:4710079,halfWidth:1.55,points:[[-462.4,290.7],[-462.4,296.3]]},
+  {name:'Hurva Square approach',osm:[254576591,290730185],halfWidth:1.9,points:[[-462.4,296.3],[-454,297.2],[-437.3,298.6],[-433.3,299],[-427.7,297.9],[-427,294],[-423,290.1],[-420,282],[-412,277.8],[-408,272],[-411.2,263.2],[-401,263.6],[-400.6,252.6],[-400.1,238.9]]},
+  {name:'Tiferet Israel Street',osm:[26612859,254576587],halfWidth:1.65,points:[[-400.1,238.9],[-390.6,243.3],[-377,245.6],[-373.7,246.2],[-365,247.5],[-349.5,247.9],[-329.9,246],[-323.5,249.7],[-316,255.1],[-313.7,256.7],[-311.9,259.7],[-293.8,258.4],[-287.1,255.6],[-286.5,256.6]]},
+  {name:'Jewish Quarter public descent',osm:[29388393,29388399,368474893],halfWidth:1.6,steps:true,
+   points:[[-286.5,256.6],[-276.4,256],[-275.4,263.1],[-252.4,261.3],[-230.5,258.8],[-233.7,227.4],[-228.7,226.4],[-231.2,208.6],[-227.1,207.7]]},
+  {name:'Public plaza walkway and terrace',osm:[44171712,288016687],halfWidth:1.35,points:[[-227.1,207.7],[-223.9,207.1],[-220.7,206.5],[-217.4,205.6],[-218.9,197.6]]}
+];
+// Follow the existing native public terrace's 16-step flight. The OSM
+// southern walkway is a 2.74m level drop in this model, not a walkable
+// continuous surface. Keep a path through the existing treads.
+export const southernPlazaTerrace={name:'Western Wall Plaza terrace',osm:26492734,halfWidth:1.35,
+  points:[[-218.9,197.6],[-216.5,191],[-213.25,185],[-215.6,173],[-217.6,163],[-219.5,153],[-219,148.1],[-211.1,146.56],[-203.2,145]]};
+export const kotelArmenianRoute=[gateApproachRoute,...armenianKotelRoutes,southernPlazaTerrace];
+export function nearArmenianRoute(x,z,radius=2.8) {
+  return armenianKotelRoutes.some(r=>r.points.slice(1).some((b,i)=>{
+    const a=r.points[i],dx=b[0]-a[0],dz=b[1]-a[1];
+    const t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));
+    return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<radius;
+  }));
+}
 export const routeLength=route=>route.points.reduce((sum,p,i)=>i?sum+Math.hypot(p[0]-route.points[i-1][0],p[1]-route.points[i-1][1]):sum,0);
 const mapped=footprints.map(([id,height,style,flat])=>({id,height,style,points:pointsFrom(flat)})).filter(b=>b.points.some(([x,z])=>x>-815&&x<-220&&z>70&&z<147));
 const chainShops=new Set([290733221,1393302728,1393310549,1393310559,1393310560,1393364241,1393371462,1393371463,1393371464,1393371471,1393371475,1393388461,
   1393391225,1393391228,1393391230,1393391231,1393391232,1393391238,1393966577]);
 export const kotelStairHost=394161631;
+export const armenianRoadHost=1392907903;
 export const planKotelBays=(block,gradeAt)=>planMarketBays(block,gradeAt,{routes:[chainRoute],candidates:chainShops,mappedBlocks:mapped});
-export const kotelPaving=()=>marketPaving(kotelNewRoutes,mapped,'kotel-setts');
+const armenianMapped=footprints.map(([id,height,style,flat])=>({id,height,style,points:pointsFrom(flat)})).filter(b=>b.points.some(([x,z])=>x>-730&&x<-200&&z>110&&z<550));
+export const kotelPaving=()=>[...marketPaving(kotelNewRoutes,mapped,'kotel-setts'),...marketPaving(armenianKotelRoutes,armenianMapped,'kotel-setts')];
 // Stone shoulders between the pedestrian core and neighboring mapped
 // facades. The detailed narrow sett lane remains distinct on top.
 export const kotelShoulders=()=>marketPaving([ {...chainRoute,halfWidth:3.45}, {...rooftopApproach,halfWidth:2.20}],mapped,'kotel-shoulder');
@@ -192,6 +226,48 @@ function roofSupportMasonry(b,roofY,gradeAt,stone) {
   if(parts.length)b.solid(mergeGeometries(parts),stone,0,0,0);
 }
 
+// OSM way 44376249 explicitly records a public road tunnel with 2.2m
+// width and 2.9m clearance. Keep mapped upper building and both flanking
+// masonry masses instead of representing the overhead block as a solid wall.
+function armenianCoveredRoad(parent,b,gradeAt,stone) {
+  const host=newGroup(parent,'Armenian Patriarchate covered road');b.use(host);
+  const outline=pointsFrom(footprints.find(p=>p[0]===armenianRoadHost)[3]);
+  const [a,c]=[[-677,303.9],[-682.2,332.2]],length=Math.hypot(c[0]-a[0],c[1]-a[1]);
+  const dx=(c[0]-a[0])/length,dz=(c[1]-a[1])/length,yaw=Math.atan2(dx,dz);
+  const bottom=Math.min(...outline.map(p=>gradeAt(...p)))-.2;
+  const ceiling=Math.max(gradeAt(...a),gradeAt(...c))+2.92;
+  b.slab(outline,ceiling+5.7,5.7,stone);
+  // End outlines remain exactly the mapped host. The narrow road tube
+  // follows the mapped centreline; sides are clipped by the host envelope.
+  for(const sign of [-1,1]){
+    const boundary=outline.map(p=>({p,offset:(p[0]-a[0])*dz-(p[1]-a[1])*dx}));
+    const outer=boundary.filter(v=>v.offset*sign>0).map(v=>v.p);
+    const u=[a[0]+dz*sign*1.15,a[1]-dx*sign*1.15],v=[c[0]+dz*sign*1.15,c[1]-dx*sign*1.15];
+    const proj=p=>(p[0]-a[0])*dx+(p[1]-a[1])*dz;
+    outer.sort((p,q)=>proj(p)-proj(q));
+    if(outer.length===2){
+      const insideStart=[u[0]+dx*proj(outer[0]),u[1]+dz*proj(outer[0])];
+      const insideEnd=[u[0]+dx*proj(outer[1]),u[1]+dz*proj(outer[1])];
+      b.slab([outer[0],outer[1],insideEnd,insideStart],ceiling,ceiling-bottom,stone);
+    }
+  }
+  b.flushParts();
+}
+
+// Modern archaeological enclosure: the surveyed exterior is extant in
+// fragments; exact surviving elevations along it are not documented here.
+function buildGermanChurchRemains(parent,b,gradeAt,stone) {
+  const g=newGroup(parent,'St Mary of the Germans archaeological remains');b.use(g);
+  const outline=pointsFrom(footprints.find(p=>p[0]===290733222)[3]);
+  const lowWalls=[[0,1,1.5],[1,2,1.0],[2,3,.75],[3,4,1.2],[4,5,1.7],[5,6,1.3],[6,7,.9],[8,9,2.2],[9,10,1.1],[10,11,1.4],[11,12,1.6],[12,0,1.2]];
+  for(const [i,j,h] of lowWalls){
+    const a=outline[i],c=outline[j],x=(a[0]+c[0])/2,z=(a[1]+c[1])/2;
+    const y=gradeAt(x,z)-.2,len=Math.hypot(c[0]-a[0],c[1]-a[1]);
+    b.box(stone,x,y+h/2,z,.7,h,len,Math.atan2(c[0]-a[0],c[1]-a[1]));
+  }
+  b.flushParts();
+}
+
 export function buildKotelRoute(parent,b,gradeAt) {
   const stone=b.material(0xcdbda0);stone.map=masonryTexture();
   const tread=b.material(0xcbbfa8,.96),metal=b.material(0x626762,.74,.42);
@@ -202,12 +278,14 @@ export function buildKotelRoute(parent,b,gradeAt) {
   // remains the shared street paving. No standing obstacle on the centerline.
   vault(b,[-444.3,111.8],[-438.5,111.25],gradeAt,stone);b.flushParts();b.use(stairs);
   let count=0;
-  for(const route of [kotelUpperStair,kotelLowerStair,ravGetzStair]){
+  for(const route of [kotelUpperStair,kotelLowerStair,ravGetzStair,...armenianKotelRoutes.filter(r=>r.steps)]){
     for(let i=1;i<route.points.length;i++)count+=stairSegment(b,route.points[i-1],route.points[i],route.halfWidth,gradeAt,tread,metal);
   }
   b.flushParts();
   stairs.userData.stepCount=count;
   buildPublicPortal(parent,b,gradeAt,stone,tread);
+  armenianCoveredRoad(parent,b,gradeAt,stone);
+  buildGermanChurchRemains(parent,b,gradeAt,stone);
   const roof=newGroup(parent,'Galicia public rooftops');b.use(roof);
   const [a,c]=galiciaStairs.points;
   const bottom=gradeAt(...a)+.12, high=Math.max(...galiciaRoof.outline.map(p=>gradeAt(...p)));
