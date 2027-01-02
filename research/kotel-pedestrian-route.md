@@ -1,0 +1,36 @@
+# Jaffa Gate to Western Wall and Galicia rooftop route
+Modern public walking geometry, not a real-world navigation or screening simulation. OpenStreetMap geometry © OpenStreetMap contributors, ODbL 1.0.
+
+## References
+- [Google Maps pedestrian directions](https://www.google.com/maps/dir/?api=1&origin=Jaffa+Gate+Jerusalem&destination=Western+Wall+Jerusalem&travelmode=walking) inspected directly: approximately 650 m, 11 minutes, largely downhill, via David Street, Jewish Quarter Street, Chain Street, HaKotel and Rav Getz steps. The September 2011 panorama at the Chain Street turn shows a vaulted market lane, limestone blocks, goods displayed in shallow shopfronts and worn narrow setts. Street View did not expose photos at several final step turns; these use OSM geometry and contemporary representative stone steps instead of inventing an exact tread count.
+- [Western Wall Heritage Foundation visitor service](https://thekotel.org/en/visitor-service/) confirms public foot access from Jaffa Gate and the need for walking shoes. [Ma'alot HaRav Getz](https://commons.wikimedia.org/wiki/Category:Ma%27alot_HaRav_Meir_Yehuda_Getz) identifies the public upper north entry; [public photograph in the Ghana Ministry of Finance 2020 ministry report](https://mofep.gov.gh/sites/default/files/pbb-estimates/2020/2020-PBB-MoCRA.pdf#page=17) shows its limestone archway. The reconstruction uses a simplified stone exterior portal at the mapped public approach where a generic solid previously blocked the stairs. It does not reconstruct the screening apparatus, operational layout, or any access-control function.
+- [Jerusalem Hotel Association Jewish Quarter tours](https://en.jerusalem-hotels.org.il/category/the-jewish-quarter) describes access to the rooftop viewpoint by iron stairs from Chabad Street. [Old City Roof Top Walk](https://israelinsideout.com/old-city-roof-top-walk/) explicitly describes the narrow metal staircase near the Chabad/St Mark intersection. OSM [stairs 1104187000](https://www.openstreetmap.org/way/1104187000), [Gagot Galizia polygon 655718796](https://www.openstreetmap.org/way/655718796) and [Chabad Street 26506011](https://www.openstreetmap.org/way/26506011) locate the public area and access. The roof height and tread dimensions are approximate; private roofs are not connected.
+- [Israel Antiquities Authority excavations, Jerusalem Western Wall Plaza Excavations I](https://www.jstor.org/content/oa_book_edited/j.ctvpb3vzw) identifies the visitor-centre excavation immediately south of the public staircase and north of Aish HaTorah. Existing Beit Haliba proxy was overlapping the stairs. The adjacent unnamed OSM building [1528632636](https://www.openstreetmap.org/way/1528632636) is a reasonable but unverified approximation of the site parcel; its exact building identity/outline was not asserted. Google Maps search did not resolve a distinct Core House pin.
+- The existing Chain Street and Khan models predate this change. The mapped [Silsileh way 277508275](https://www.openstreetmap.org/way/277508275) establishes the public street frontage; the Khan's southern facade is trimmed so that its existing courtyard route and the public street coexist.
+
+## Route lengths and scope
+
+| Modelled route segment | OSM ID(s) | Centreline metres |
+|---|---|---:|
+| Jaffa Gate approach | 472110707, 1550441533, 265414845 | 108.4 |
+| Existing David Street | 279685572 | 249.0 |
+| Jewish Quarter Street connector | 4710079 | 8.7 |
+| Chain Street to HaKotel turn | 277508275 | 175.6 |
+| HaKotel upper steps | 26493217 | 13.3 |
+| HaKotel lane | 508242247 | 17.6 |
+| HaKotel lower steps | 659765488 | 10.3 |
+| Rav Getz steps | 26493216 | 19.8 |
+| Western Wall Plaza approach | 288016683, 394161635 | 29.3 |
+| **Total** | | **631.9** |
+
+The last path reaches the public plaza, not the wall structure. Existing Western Wall terraces are used rather than duplicated. A distinct texture-batched, physically tiled procedural sett material is applied to the new ribbons, and the existing mapped-building storefront planner is generalized and reused for the Chain Street frontages only. The short vault at the market turn represents the observed architectural feature; the exact historical extent of the vaulted street is not known. Real step meshes follow the existing illustrative terrain; exact historical stair dimensions are not asserted. No photographic pixels are copied.
+
+Galicia public rooftop has a measured OSM outline of approximately 504.4 m². The mapped staircase centreline is 12.53 m, with an approximate 4.25 m vertical ascent, a real landing, narrow steps and handrails. The same physical stairs allow return to the street, no teleport required. The deck preserves the actual OSM polygon above the existing market lanes; no private-access connections are created.
+
+## Spatial corrections required for public walkability
+- Khan Sultan: anchor and rotation unchanged; first covered hall bay was 3.15 m long centred at local z=27, now 1.05 m at local z=25.95. South face moves from global z=109.575 to z=107.475. The connected hall→courtyard ramp is unchanged.
+- Generic OSM building 394161631 was modeled as a solid wall over mapped HaKotel steps. Historic generic shell is unchanged; modern exterior becomes an open stone portal and overhead mass preserving the mapped host.
+- Beit Haliba proxy: x −226, z 111, span 24, yaw 0 → x −236.7, z 144.2, span 46, yaw 0.18; approximate oriented plan 26×45 m. This puts the visitor centre south of the stairs according to IAA evidence, with the unnamed OSM parcel used as approximate registration rather than a claimed surveyed identification.
+- The modern generic 38m Chain Street catalogue proxy is suppressed in modern city periods only, replaced by the actual mapped pedestrian street and nearby architectural frontage. Earlier catalogue representation is retained.
+
+Tests exercise the real walking controller along each public waypoint and the round trip from Chabad Street to the Galicia viewpoint and back. The contemporary structures are hidden in older city phases.

@@ -124,7 +124,12 @@ export function marketScene(id, phase) {
     // Street entrance to the south; covered market and stable hall to the north,
     // then a separate open courtyard with two tiers of cells.
     const f=frame(0,0), entrance=27;
-    for(let i=0;i<8;i++){const v=entrance-i*3.15; marketBay(f,height(0,v),v,3.15,1.55,3.1,true);}
+    for(let i=0;i<8;i++){
+      // The southern half-bay ends just inside the mapped Chain Street
+      // frontage. The previous full bay blocked the pedestrian street.
+      const v=i===0?25.95:entrance-i*3.15,pitch=i===0?1.05:3.15;
+      marketBay(f,height(0,v),v,pitch,1.55,3.1,true);
+    }
     if(phase==='earlier') {
       // Only the earlier covered hall is represented before Barquq's documented renewal.
       scene.userData.interpretation='Earlier covered market, without reconstructed Mamluk courtyard';

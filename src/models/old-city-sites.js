@@ -11,6 +11,7 @@ import { masonryTexture } from '../textures/stone-textures.js';
 export const gates = boundaries.gates;
 
 export function approach(id) {
+  if(id==='chain-street')return {position:[-433.5,cityHeight(-433.5,110.7)+1.9,110.7],focus:[-412.4,cityHeight(-412.4,111.1)+1.8,111.1],fov:66};
   if (id === 'al-kas') return { position: [-42, 5, 98], focus: [-31, -3, 73], fov: 49 };
   const precinct = parvisApproach(id);
   if (precinct) return precinct;

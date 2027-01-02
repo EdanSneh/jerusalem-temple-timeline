@@ -261,9 +261,14 @@ export const placements = [
   },
   {
     id: 'beit-haliba',
-    x: -226,
-    z: 111,
-    span: 24,
+    // IAA: the plaza excavation/visitor-centre parcel is south of the stairs.
+    // The surrounding unnamed OSM parcel is an approximate registration.
+    x: -236.7,
+    z: 144.2,
+    span: 46,
+    planSize: [26,45],
+    heading: 0.18,
+    clearing: [5,5],
     steps: [{ year: 2021, name: 'representative' }],
   },
   {

@@ -11,6 +11,7 @@ import { buildModernRoads, roadGrade } from './modern-roads.js';
 import { buildSouthPavilion, southPavilionWay } from './south-pavilion.js';
 import { createBuildingOcclusion } from '../core/distance-lod.js';
 import { planMarketBays, marketMaterials, buildMarketBay } from './jaffa-market.js';
+import { buildKotelRoute, planKotelBays, kotelStairHost } from './kotel-route.js';
 import { buildSaintJamesApproach, saintJamesPortal, saintJamesHostPoints } from './saint-james-approach.js';
 import { saintJamesApproach } from '../data/saint-james.js';
 import { cityHeight, inside, isOnTempleMount, pointsFrom } from './site-plan.js';
@@ -98,6 +99,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   yield* buildModernRoads(present, floor);
   const marketGrade = roadGrade(floor);
   const marketMats = marketMaterials(builder);
+  buildKotelRoute(present,builder,marketGrade);
   present.add(buildSaintJamesApproach());
 
   const wallsGroup = new THREE.Group();
@@ -176,6 +178,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     const top = Math.max(cityHeight(x, z) + 0.1, land.high) + height;
     const block={ id, height, top, base: land.low - 0.35, style, points: vertices, x, z };
     const bays=planMarketBays(block, marketGrade);
+    for(const [edge,details] of planKotelBays(block,marketGrade))if(!bays.has(edge))bays.set(edge,details);
     function addCell(owner, market=false, passages=false) {
       const size=market?32:buildingCellSize, gx=market?Math.floor(x/size):cellX, gz=market?Math.floor(z/size):cellZ;
       const key = `${gx},${gz},${owner.id},${market},${passages}`;
@@ -184,7 +187,9 @@ export function* createCityscape(builder, detail, clearings = []) {
     }
     // Earlier cityscape retains its original undated building shells. Only the
     // modern layer shows the Street View–evidenced storefront alterations.
-    if(id===saintJamesApproach.host && parent===buildings){
+    if(id===kotelStairHost && parent===buildings){
+      addCell(earlier);
+    } else if(id===saintJamesApproach.host && parent===buildings){
       addCell(earlier); addCell(present,false,true);
     } else if (bays.size && parent===buildings) {
       addCell(earlier); addCell(present,true);

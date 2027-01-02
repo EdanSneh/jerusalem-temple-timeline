@@ -1,0 +1,198 @@
+// Contemporary public paths from the same ODbL OpenStreetMap extract as
+// the city. See research/kotel-pedestrian-route.md for documented access.
+import * as THREE from 'three';
+import { footprints } from '../data/jerusalem-2026.js';
+import { pointsFrom, inside, cityHeight } from './site-plan.js';
+import { masonryTexture, pavingTexture, pavingMaterial } from '../textures/stone-textures.js';
+import { marketPaving, marketRoutes, planMarketBays } from './jaffa-market.js';
+
+export const gateApproachRoute={name:'Jaffa Gate approach',osm:[472110707,1550441533,265414845],halfWidth:2.4,
+  points:[[-790.3,121],[-785.9,125.1],[-780.8,120.9],[-780.1,120.3],[-777.1,123],[-771.6,128.3],[-769.3,130.7],
+    [-765,128.6],[-742.5,121.2],[-731.9,117.3],[-725.1,115.3],[-720.9,113.8],[-714.9,112.4],[-708.4,112.6],
+    [-706,113],[-701.9,114.3],[-695.8,116.8],[-694.7,117.4],[-693.7,118.2]]};
+export const jewishQuarterConnector={name:'Jewish Quarter Street',osm:4710079,halfWidth:1.6,points:[[-448.1,103.6],[-445.5,111.9]]};
+export const chainRoute={name:'Chain Street',osm:277508275,halfWidth:2.1,points:[[-445.5,111.9],[-432.6,110.7],[-425.1,111],[-412.4,111.1],[-397.4,108.9],
+  [-373,104.4],[-336.3,98.8],[-321.7,96.3],[-304.6,93.7],[-271.7,89.1]]};
+export const kotelUpperStair={name:'HaKotel steps',osm:26493217,halfWidth:1.05,steps:true,points:[[-271.7,89.1],[-270.4,94.7],[-269.6,100.4],[-268.5,101.8]]};
+export const kotelApproach={name:'HaKotel lane',osm:508242247,halfWidth:1.25,points:[[-268.5,101.8],[-263.3,104.3],[-259.5,115.5]]};
+export const kotelLowerStair={name:'HaKotel lower steps',osm:659765488,halfWidth:1.08,steps:true,points:[[-259.5,115.5],[-258.6,118.3],[-257.4,118.1],[-252.4,117.1],[-251.4,117]]};
+export const ravGetzStair={name:'Rav Getz steps',osm:26493216,halfWidth:1.55,steps:true,points:[[-251.4,117],[-237.6,114.3],[-232,113.2]]};
+export const plazaApproach={name:'Western Wall Plaza',osm:[288016683,394161635],halfWidth:1.5,points:[[-232,113.2],[-227,112.3],[-210.8,109.2],[-203.2,107.7]]};
+export const rooftopApproach={name:'Chabad Street to Galicia stairs',osm:26506011,halfWidth:1.45,points:[[-474.9,102.6],[-473.6,121],[-473.2,125.8],[-472.2,126.7]]};
+export const galiciaStairs={osm:1104187000,points:[[-472.2,126.7],[-468.6,114.7]],width:1.32};
+export const galiciaRoof={osm:655718796,outline:[[-451.9,98],[-463.9,98],[-468.8,98.3],[-468.8,102.7],[-468.9,114.8],[-468.6,114.7],[-457.9,113.9],
+  [-457.9,111.3],[-458.1,102.8],[-448.1,102.3],[-440.8,101.9],[-434,101.7],[-432.9,101.7],[-436.7,84.2],[-448.3,85],[-452.2,85.1],[-451.9,98]]};
+export const kotelNewRoutes=[gateApproachRoute,jewishQuarterConnector,chainRoute,kotelUpperStair,kotelApproach,kotelLowerStair,ravGetzStair,rooftopApproach];
+export const kotelMainRoute=[gateApproachRoute,marketRoutes[0],jewishQuarterConnector,chainRoute,kotelUpperStair,kotelApproach,kotelLowerStair,ravGetzStair,plazaApproach];
+export const routeLength=route=>route.points.reduce((sum,p,i)=>i?sum+Math.hypot(p[0]-route.points[i-1][0],p[1]-route.points[i-1][1]):sum,0);
+const mapped=footprints.map(([id,height,style,flat])=>({id,height,style,points:pointsFrom(flat)})).filter(b=>b.points.some(([x,z])=>x>-815&&x<-220&&z>70&&z<147));
+const chainShops=new Set([290733221,1393302728,1393310549,1393310559,1393310560,1393364241,1393371462,1393371463,1393371464,1393371471,1393371475,1393388461,
+  1393391225,1393391228,1393391230,1393391231,1393391232,1393391238,1393966577]);
+export const kotelStairHost=394161631;
+export const planKotelBays=(block,gradeAt)=>planMarketBays(block,gradeAt,{routes:[chainRoute],candidates:chainShops,mappedBlocks:mapped});
+export const kotelPaving=()=>marketPaving(kotelNewRoutes,mapped,'kotel-setts');
+
+export function oldCitySettsTexture() {
+  // Weathered small Jerusalem limestone setts: physically tiled, procedural
+  // surface in measured street scale. No Google panorama pixels are used.
+  const size=192, bytes=new Uint8Array(size*size*4);
+  let seed=918;const rnd=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const row=Math.floor(y/27.43), offset=(row%2)*18.7;
+    const column=Math.floor((x+offset)/37.4);
+    const u=((x+offset)%37.4)/37.4,v=(y%27.43)/27.43;
+    const bevel=Math.min(u,1-u,v,1-v);
+    const tone=202+(Math.sin(column*48.1+row*39.3)+1)*10+8*Math.sin(x*.09+y*.15);
+    const colour=bevel<.032?133:Math.min(255,tone+(bevel<.066?14:0)+(rnd()-.5)*12);
+    const i=4*(y*size+x);bytes[i]=colour;bytes[i+1]=colour-4;bytes[i+2]=colour-10;bytes[i+3]=255;
+  }
+  const map=new THREE.DataTexture(bytes,size,size);map.name='Weathered limestone setts';map.colorSpace=THREE.SRGBColorSpace;
+  map.wrapS=map.wrapT=THREE.RepeatWrapping;map.generateMipmaps=true;map.minFilter=THREE.LinearMipmapLinearFilter;map.magFilter=THREE.LinearFilter;map.anisotropy=8;map.needsUpdate=true;return map;
+}
+
+const lerp=(a,c,t)=>[THREE.MathUtils.lerp(a[0],c[0],t),THREE.MathUtils.lerp(a[1],c[1],t)];
+function newGroup(parent,name){const g=new THREE.Group();g.name=name;parent.add(g);return g;}
+function stairSegment(b,a,c,half,gradeAt,stone,rail) {
+  // Step surfaces follow the existing terrain continuously and never tunnel
+  // through a raised native plaza. Tread count follows schematic elevation,
+  // not a claim that the historical survey listed an exact number.
+  const length=Math.hypot(c[0]-a[0],c[1]-a[1]);
+  const count=Math.max(1,Math.ceil(length/.28),Math.ceil(Math.abs(gradeAt(...c)-gradeAt(...a))/.17));
+  const dx=(c[0]-a[0])/length,dz=(c[1]-a[1])/length,yaw=Math.atan2(dx,dz);
+  let prev;
+  for(let i=0;i<count;i++){
+    const p=lerp(a,c,i/count),q=lerp(a,c,(i+1)/count),m=lerp(p,q,.5);
+    const edge=.80; // shoulders stay within the mapped path
+    const height=Math.max(...[p,m,q].flatMap(r=>[-1,0,1].map(side=>gradeAt(r[0]+dz*side*half*edge,r[1]-dx*side*half*edge))))+.13;
+    b.box(stone,m[0],height-.20,m[1],half*2,.40,length/count+.012,yaw);
+    if(i%6===0){for(const sign of [-1,1]){
+      const x=m[0]+dz*sign*(half-.12),z=m[1]-dx*sign*(half-.12);b.box(rail,x,height+.42,z,.052,.86,.052);
+    }}
+    if(prev!==undefined&&i%6===0){
+      for(const sign of [-1,1]){
+        const u=lerp(a,c,(i-5.5)/count),v=m,
+          ax=u[0]+dz*sign*(half-.12),az=u[1]-dx*sign*(half-.12),bx=v[0]+dz*sign*(half-.12),bz=v[1]-dx*sign*(half-.12);
+        const start=new THREE.Vector3(ax,gradeAt(...u)+.97,az),end=new THREE.Vector3(bx,height+.84,bz);
+        const bar=new THREE.CylinderGeometry(.025,.025,start.distanceTo(end),6);
+        bar.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),end.clone().sub(start).normalize()));
+        const mid=start.clone().lerp(end,.5);b.solid(bar,rail,mid.x,mid.y,mid.z);
+      }
+    }
+    prev=height;
+  }
+  return count;
+}
+function vault(b,a,c,gradeAt,stone) {
+  // The 2011 panorama at the western Chain Street turn shows a vaulted
+  // passage. Keep this short representative bay rather than inventing the
+  // unknown extent of its roof. The opening remains full-width and human-sized.
+  const dx=c[0]-a[0],dz=c[1]-a[1],length=Math.hypot(dx,dz),angle=Math.atan2(dx,dz);
+  const shape=new THREE.Shape(),r=1.62;
+  shape.moveTo(-r,0);shape.absellipse(0,0,r,r*.85,Math.PI,0,true);shape.lineTo(r+.32,0);
+  shape.absellipse(0,0,r+.32,r*.85+.32,0,Math.PI,false);shape.closePath();
+  const geom=new THREE.ExtrudeGeometry(shape,{depth:length,bevelEnabled:false,curveSegments:12});
+  const uv=geom.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/2.45,uv.getY(i)/2.1);
+  const level=Math.max(gradeAt(...a),gradeAt(...c))+2.35;
+  b.solid(geom,stone,a[0],level,a[1],angle);
+  // Two short masonry jambs only, outside the lane centre; neighboring
+  // mapped walls are the actual lateral supports.
+  for(const sign of [-1,1]){
+    const x=(a[0]+c[0])/2+Math.cos(angle)*sign*(r+.18),z=(a[1]+c[1])/2-Math.sin(angle)*sign*(r+.18);
+    b.box(stone,x,level-1.12,z,.28,2.24,length,angle);
+  }
+}
+
+// The mapped public approach intersects a small building polygon. Preserve
+// its upper masonry and model the pedestrian entrance as a simple covered
+// stone portal, not as a detailed screening facility. Its interior and any
+// access-control equipment are intentionally not reconstructed.
+function buildPublicPortal(parent,b,gradeAt,stone,tread) {
+  const entry=newGroup(parent,'Western Wall public approach portal');b.use(entry);
+  const outline=pointsFrom(footprints.find(p=>p[0]===kotelStairHost)[3]);
+  const start=[-257.4,118.1],end=[-251.4,117];
+  const floor=Math.max(...kotelLowerStair.points.map(p=>gradeAt(...p)));
+  const top=floor+4.5;
+  b.slab(outline,top,.65,stone);
+  // A broad shallow stone hood frames the public-facing entrance: visual
+  // interpretation from the documented archway, not a reconstruction of
+  // screening equipment or interior layout.
+  const dx=end[0]-start[0],dz=end[1]-start[1],len=Math.hypot(dx,dz),a=Math.atan2(dx,dz);
+  for(const sign of [-1,1]){
+    const x=start[0]+Math.cos(a)*sign*1.36,z=start[1]-Math.sin(a)*sign*1.36;
+    b.box(tread,x,floor+1.65,z,.43,3.3,.76,a);
+  }
+  const ring=new THREE.Shape(),r=1.12;
+  ring.moveTo(-r,0);ring.absellipse(0,0,r,.76,Math.PI,0,true);ring.lineTo(r+.26,0);ring.absellipse(0,0,r+.26,1.02,0,Math.PI,false);ring.closePath();
+  const arc=new THREE.ExtrudeGeometry(ring,{depth:.40,bevelEnabled:false,curveSegments:16});
+  b.solid(arc,tread,start[0],floor+2.55,start[1],a);
+  b.flushParts();return entry;
+}
+export function buildKotelRoute(parent,b,gradeAt) {
+  const stone=b.material(0xcdbda0);stone.map=masonryTexture();
+  const tread=b.material(0xcbbfa8,.96),metal=b.material(0x626762,.74,.42);
+  const roofPaving=pavingMaterial({color:0xc9bfaa,map:pavingTexture({ground:true}),roughness:.95});
+  const stairs=newGroup(parent,'Kotel public stairs'),chain=newGroup(parent,'chain-street');
+  chain.userData.landmark='chain-street';b.use(chain);
+  // Short arch near the precisely recorded market turn. Lower visible floor
+  // remains the shared street paving. No standing obstacle on the centerline.
+  vault(b,[-444.3,111.8],[-438.5,111.25],gradeAt,stone);b.flushParts();b.use(stairs);
+  let count=0;
+  for(const route of [kotelUpperStair,kotelLowerStair,ravGetzStair]){
+    for(let i=1;i<route.points.length;i++)count+=stairSegment(b,route.points[i-1],route.points[i],route.halfWidth,gradeAt,tread,metal);
+  }
+  b.flushParts();
+  stairs.userData.stepCount=count;
+  buildPublicPortal(parent,b,gradeAt,stone,tread);
+  const roof=newGroup(parent,'Galicia public rooftops');b.use(roof);
+  const [a,c]=galiciaStairs.points;
+  const bottom=gradeAt(...a)+.12, high=Math.max(...galiciaRoof.outline.map(p=>gradeAt(...p)));
+  const roofY=Math.max(bottom+4.25,high+3.6);
+  roof.userData.roofY=roofY;roof.userData.bottom=bottom;
+  // The actual public polygon belongs on the roof level over the narrow
+  // souks. It is a thin masonry deck, not an obstructive extruded building.
+  b.slab(galiciaRoof.outline,roofY,.34,stone,{top:roofPaving,spacing:2.2});
+  // Keep low parapets around the public perimeter with an opening exactly
+  // where the mapped stair meets the deck. No other private stair accesses.
+  for(let i=0;i<galiciaRoof.outline.length;i++){
+    let p=galiciaRoof.outline[i],q=galiciaRoof.outline[(i+1)%galiciaRoof.outline.length];
+    const length=Math.hypot(p[0]-q[0],p[1]-q[1]);
+    if(length<.30)continue;
+    const atStart=Math.hypot(p[0]-c[0],p[1]-c[1])<1.0,atEnd=Math.hypot(q[0]-c[0],q[1]-c[1])<1.0;
+    if((atStart||atEnd)&&length<1.5)continue;
+    if(atStart)p=lerp(p,q,Math.min(.8,1.07/length));
+    if(atEnd)q=lerp(q,p,Math.min(.8,1.07/length));
+    b.boxBetween(tread,p,q,roofY+.37,.74,.22);
+    b.boxBetween(tread,p,q,roofY+.78,.12,.30);
+  }
+  const length=Math.hypot(c[0]-a[0],c[1]-a[1]),dx=(c[0]-a[0])/length,dz=(c[1]-a[1])/length;
+  const yaw=Math.atan2(dx,dz),n=Math.ceil((roofY-bottom)/.17),run=length/n;
+  for(let i=0;i<n;i++){
+    const at=lerp(a,c,(i+.5)/n),y=bottom+(i+1)*(roofY-bottom)/n;
+    b.box(metal,at[0],y-.07,at[1],galiciaStairs.width,.14,run+.025,yaw);
+    if(i>=4&&(i%4===0||i===n-1))for(const sign of [-1,1]){
+      b.box(metal,at[0]+dz*sign*(galiciaStairs.width/2-.045),y+.45,at[1]-dx*sign*(galiciaStairs.width/2-.045),.05,.9,.05);
+    }
+  }
+  for(const sign of [-1,1]){
+    const first=lerp(a,c,4/n);
+    const s=new THREE.Vector3(first[0]+dz*sign*.61,bottom+(roofY-bottom)*4/n+.92,first[1]-dx*sign*.61);
+    const e=new THREE.Vector3(c[0]+dz*sign*.61,roofY+.92,c[1]-dx*sign*.61);
+    const rail=new THREE.CylinderGeometry(.035,.035,s.distanceTo(e),8);
+    rail.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),e.clone().sub(s).normalize()));
+    const m=s.clone().lerp(e,.5);b.solid(rail,metal,m.x,m.y,m.z);
+    const stringer=new THREE.BoxGeometry(.12,s.distanceTo(e),.18);
+    stringer.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),e.clone().sub(s).normalize()));
+    b.solid(stringer,metal,m.x,m.y-1.03,m.z);
+  }
+  b.box(metal,a[0],bottom-.065,a[1],1.75,.13,1.30,yaw);
+  b.box(metal,c[0],roofY-.06,c[1],galiciaStairs.width,.12,.82,yaw);
+  // Stone support piers at the outer roof perimeter, avoiding mapped street
+  // centres. They do not enclose invented private rooms or obstruct souks.
+  for(const [x,z] of [[-468.1,99.2],[-466.8,112.1],[-451.5,86.3],[-437.4,86.1],[-435.6,100.9]]){
+    if(!inside(x,z,galiciaRoof.outline))continue;
+    const y=gradeAt(x,z),h=roofY-y;
+    if(h>1)b.box(tread,x,y+h/2,z,.48,h,.48);
+  }
+  b.flushParts();
+  return {roof,stairs,chain,roofY,bottom};
+}
