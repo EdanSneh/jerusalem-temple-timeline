@@ -208,11 +208,11 @@ export function buildDeirComplex(parent,b,gradeAt,detail){
   for(let k=-2;k<=2;k++)b.box(dark,x+.043*Math.sin(a)+k*.12*Math.cos(a),baseY+1.12,z+.043*Math.cos(a)-k*.12*Math.sin(a),.018,.73,.025,a);
  }
  const dome=new THREE.SphereGeometry(2.28,28,12,0,Math.PI*2,0,Math.PI/2);
- const domeRock=b.material(0x7a756a,.99);domeRock.map=weatheredRock({pebbles:true});
+ const domeRock=b.material(0x7a756a,.99);domeRock.map=weatheredRock({pebbles:true});domeRock.map.repeat.set(4,2);
  const lanternWall=b.material(0x8c8575);lanternWall.map=weatheredRock();
  // Continuous masonry coping bridges the dome and lantern drum; no slit.
  b.part(new THREE.CylinderGeometry(2.34,2.23,.21,28),lanternWall,lantern[0],baseY+1.90,lantern[1],1,1,1);
- b.solid(configureUV(dome),domeRock,lantern[0],baseY+1.94,lantern[1]);
+ b.solid(dome,domeRock,lantern[0],baseY+1.94,lantern[1]);
  b.box(stone,lantern[0],baseY+4.44,lantern[1],.075,.63,.075);b.box(stone,lantern[0],baseY+4.55,lantern[1],.43,.075,.075);
  b.flushParts();
 
