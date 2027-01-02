@@ -9,7 +9,7 @@ const ascension = [...historicCity, 'augusta', 'dormition'];
 const campus = [...ascension, 'estate'];
 const basilica = [...campus, 'basilica'];
 
-const streetViews = ['aerial2026', 'jaffaMarket', 'jaffaSigns', 'saintJamesGate', 'misgav', 'damascus', 'eliaCircle', 'jerichoCircle', 'sepulchre', 'hurvaPlaza', 'wall2026', 'sanctuary2026', 'rock2026', 'cemetery', 'gethsemane', 'ascension', 'scopus2026'];
+const streetViews = ['aerial2026', 'jaffaMarket', 'jaffaSigns', 'chainMarket', 'galiciaStairs', 'saintJamesGate', 'misgav', 'damascus', 'eliaCircle', 'jerichoCircle', 'sepulchre', 'hurvaPlaza', 'wall2026', 'sanctuary2026', 'rock2026', 'cemetery', 'gethsemane', 'ascension', 'scopus2026'];
 
 export const events = {
   burials: {
@@ -85,7 +85,7 @@ export const events = {
     date: '2026', tick: '2026', title: 'Jerusalem in 2026',
     summary: 'The Old City, Western Wall Plaza, Mount of Olives, and Mount Scopus today',
     defaultView: 'aerial2026',
-    views: streetViews,
+    views: streetViews.filter(name=>!['misgav','eliaCircle','rock2026','cemetery','ascension','scopus2026'].includes(name)),
     shrineFinish: 'gold',
     layers: [...standingCity, 'modern', 'plaza', 'russian', 'augusta', 'magdalene', 'basilica', 'hurva', 'dormition', 'scopusTower'],
     instant: true,

@@ -20,6 +20,7 @@
  * @property {LandmarkStep[]} steps - Changes in chronological order.
  */
 
+import { viaAnchor,viaSpan } from "./via-dolorosa-route.js";
 import { jaffaRoadAnchor, jaffaRoadSpan } from "./jaffa-road.js";
 import { romanStreets } from "./roman-streets.js";
 import { muslimMarket } from "./muslim-market.js";
@@ -100,6 +101,7 @@ export const placements = [
     x: -339,
     z: -227,
     span: 38,
+    mappedFrom: 2011, // Actual modern street and Via Dolorosa pavement, not a solid generic colonnade.
     steps: [{ year: 1905, name: 'representative' }],
   },
   {
@@ -261,9 +263,14 @@ export const placements = [
   },
   {
     id: 'beit-haliba',
-    x: -226,
-    z: 111,
-    span: 24,
+    // IAA: the plaza excavation/visitor-centre parcel is south of the stairs.
+    // The surrounding unnamed OSM parcel is an approximate registration.
+    x: -236.7,
+    z: 144.2,
+    span: 46,
+    planSize: [26,45],
+    heading: 0.18,
+    clearing: [5,5],
     steps: [{ year: 2021, name: 'representative' }],
   },
   {
@@ -617,16 +624,19 @@ export const placements = [
   },
   {
     id: 'ecce-homo',
-    x: -254,
-    z: -257,
-    span: 20,
-    steps: [{ year: 135, name: 'representative' }],
+    x: -241,
+    z: -281.3,
+    span: 8,
+    metricBuilding: true,
+    clearing: [4,4],
+    steps: [{ year: 135, name: 'representative' }, { year: 1857, name: 'street-arch' }],
   },
   {
     id: 'ecce-homo-church',
-    x: -256,
-    z: -287,
-    span: 27,
+    x: -251,
+    z: -286.5,
+    span: 25,
+    mappedFrom: 2011, // OSM 744676490 is the actual basilica footprint, north of the street.
     steps: [{ year: 1857, name: 'representative' }],
   },
   {
@@ -648,6 +658,7 @@ export const placements = [
     x: -445,
     z: 293,
     span: 20,
+    mappedFrom: 2011, // Historic institution in Hurva complex, not a freestanding modern block across the public lane.
     steps: [{ year: 1857, name: 'representative' }],
   },
   {
@@ -1273,9 +1284,10 @@ export const placements = [
   },
   {
     id: 'mary-of-the-germans',
-    x: -323,
-    z: 245,
-    span: 23,
+    x: -279,
+    z: 237,
+    span: 25,
+    mappedFrom: 1968, // Archaeological ruins at actual footprint, not a complete medieval church.
     steps: [{ year: 1126, name: 'representative' }],
   },
   {
@@ -2270,10 +2282,11 @@ export const placements = [
   },
   {
     id: 'via-dolorosa',
-    x: -289,
-    z: -233,
-    span: 54,
-    steps: [{ year: 1875, name: 'representative' }],
+    x: viaAnchor[0],
+    z: viaAnchor[1],
+    span: viaSpan,
+    metricRoute: true,
+    steps: [{ year: 1875, name: 'representative' }, { year: 2000, name: 'modern' }],
   },
   {
     id: 'wall-chambers',

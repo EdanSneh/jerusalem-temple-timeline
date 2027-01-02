@@ -131,7 +131,7 @@ export function addLandscape(scene, builder, detail, clearings) {
   groundGeometry.setAttribute('color', new THREE.BufferAttribute(groundColors, 3));
   groundGeometry.computeVertexNormals();
   const setTerrainGrade = addTerrainTiles(landscape, groundGeometry, terrain.columns, terrain.rows, detail, {
-    regions: [{ ...jerichoCircle, radius: gradeRadius }, { x: -575, z: -48, radius: 76 }], height: modernGrade,
+    regions: [{ ...jerichoCircle, radius: gradeRadius }, { x: -575, z: -48, radius: 76 }, { x: -736, z: 152, radius: 72 }], height: modernGrade,
   });
   groundGeometry.dispose();
   use(landscape);

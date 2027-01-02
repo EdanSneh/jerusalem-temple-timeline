@@ -54,7 +54,7 @@ function native(id, year) {
   // The dated routes and the later mapped fabric replace the generic wall proxy.
   if (id === 'city-walls' || id === 'city-of-david-defences') return true;
   if ((id === 'broad-wall' || id === 'israelite-tower') && year >= -725 && year < -150) return true;
-  if (year >= 2011 && (Object.hasOwn(gates, id) || id === 'holy-sepulchre' || id === 'omar' || id === 'al-kas')) return true;
+  if (year >= 2011 && (Object.hasOwn(gates, id) || id === 'holy-sepulchre' || id === 'omar' || id === 'chain-street' || id === 'al-kas')) return true;
   if (id === 'mughrabi-bridge') return year >= 2012;
   if (id === 'scopus-water-tower') return year === 2026;
   return false;

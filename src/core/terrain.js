@@ -1,5 +1,6 @@
 import { placements } from '../data/landmark-years.js';
 import * as THREE from 'three';
+import {cutJaffaMoat} from '../models/jaffa-entry.js';
 
 export function addTerrainTiles(parent, reference, columns, rows, detail, grading) {
   const positions = reference.attributes.position;
@@ -71,7 +72,7 @@ export function addTerrainTiles(parent, reference, columns, rows, detail, gradin
     geometry.setAttribute('normal', new THREE.Float32BufferAttribute(directions, 3));
     geometry.setIndex(indices);
     if (height) geometry.computeVertexNormals();
-    const tile = new THREE.Mesh(geometry, surface);
+    const tile = new THREE.Mesh(height?cutJaffaMoat(geometry):geometry, surface);
     tile.receiveShadow = true;
     return tile;
   }

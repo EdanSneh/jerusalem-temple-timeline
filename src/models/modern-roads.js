@@ -3,8 +3,10 @@ import { terrain, modernTerrainHeight } from '../core/background.js';
 import { asphaltTexture, pavingMaterial, pavingTexture } from '../textures/stone-textures.js';
 import { roadSurfaces } from '../data/modern-road-surfaces.js';
 import { cityGrid } from './ground.js';
-import { pointsFrom } from './site-plan.js';
+import { pointsFrom, inside } from './site-plan.js';
 import { marketPaving } from './jaffa-market.js';
+import { jaffaSquareOutline } from './jaffa-entry.js';
+import { kotelPaving, kotelShoulders, oldCitySettsTexture } from './kotel-route.js';
 
 function grid({ width, depth, x = 0, z = 0, columns, rows }) {
   return { west: x - width / 2, north: z - depth / 2, dx: width / columns, dz: depth / rows };
@@ -90,6 +92,7 @@ export function* buildModernRoads(parent, floor) {
   const gradeAt = roadGrade(floor);
   const paving = pavingTexture({ ground: true });
   const asphalt = asphaltTexture();
+  const oldCitySetts=oldCitySettsTexture();
   const group = new THREE.Group();
   group.name = 'Modern carriageways and paving';
   parent.add(group);
@@ -101,19 +104,23 @@ export function* buildModernRoads(parent, floor) {
     sidewalk: [0xcfbea2, paving, 1.85, 0.12],
     stone: [0xd5cabb, paving, 2.15, 0],
     market: [0xbfb6a4, paving, 1.65, .022],
+    'jaffa-square':[0xd2c8b6,oldCitySetts,1.95,0],
+    'kotel-setts':[0xd2c8b6,oldCitySetts,1.55,.04],
+    'kotel-shoulder':[0xcec3ad,oldCitySetts,2.5,.028],
     earth: [0xa79a79, asphalt, 6.2, 0],
     island: [0xc1b196, paving, 1.65, 0.24],
     curb: [0xbcae96, null, 1, 0],
   };
   const vertices = new Map(Object.keys(styles).map(name => [name, []]));
   const lip = 0.085;
+  const jaffaSquare=pointsFrom(jaffaSquareOutline);
   function append(target, points, raise) {
     for (const { x, y: z } of points) {
       target.push(x, gradeAt(x, z) + lip + raise, z);
     }
   }
 
-  for (const [index, [kind, flatRings]] of [...roadSurfaces,...marketPaving()].entries()) {
+  for (const [index, [kind, flatRings]] of [...roadSurfaces,...marketPaving(),...kotelShoulders(),...kotelPaving()].entries()) {
     if (index % 32 === 0) yield;
     const [, , , raise] = styles[kind];
     const target = vertices.get(kind);
@@ -128,12 +135,14 @@ export function* buildModernRoads(parent, floor) {
           for (let i = 1; i < poly.length - 1; i++) {
             const [a, b, c] = [poly[0], poly[i], poly[i + 1]];
             if (Math.abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)) < 1e-7) continue;
-            append(target, [a, b, c], raise);
+            const cx=(a.x+b.x+c.x)/3,cz=(a.y+b.y+c.y)/3;
+            const entry=kind==='setts'&&cx>-785&&cx<-670&&cz>100&&cz<155&&inside(cx,cz,jaffaSquare);
+            append(entry?vertices.get('jaffa-square'):target, [a, b, c], raise);
           }
         }
       }
     }
-    if (raise && kind !== 'market') {
+    if (raise && kind !== 'market' && kind !== 'jaffa-square' && kind !== 'kotel-setts' && kind !== 'kotel-shoulder') {
       const sides = vertices.get('curb');
       for (const ring of [outline, ...holes]) {
         for (let i = 0; i < ring.length; i++) {
@@ -179,7 +188,8 @@ export function* buildModernRoads(parent, floor) {
       geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
       geometry.computeVertexNormals();
       const mesh = new THREE.Mesh(geometry, material);
-      mesh.name = name;
+      mesh.name = name==='jaffa-square'?'setts':name;
+      if(name==='jaffa-square')mesh.userData.jaffaSquare=true;
       mesh.receiveShadow = true;
       group.add(mesh);
     }

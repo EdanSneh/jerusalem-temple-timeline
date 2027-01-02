@@ -24,6 +24,8 @@ export const modernViews = {
   eliaCircle: { title: 'Elia Kahvedjian Square', position: [-579, 22, -493], focus: [-611, 0.6, -464], fov: 50 },
   jerichoCircle: { title: 'Jericho Road circle',
     position: [jerichoX - 20, jerichoY + 27, jerichoZ - 46], focus: [jerichoX, jerichoY, jerichoZ], fov: 48 },
+  chainMarket: { title: 'Chain Street', ...approach('chain-street') },
+  galiciaStairs: { title: 'Galicia roof stairs', position: [-473.9,cityHeight(-473.9,124)+1.8,124], focus: [-468.6,cityHeight(-468.6,114.7)+5,114.7], fov: 65, minDistance: 2 },
   jaffaMarket: { title: 'Jaffa Gate market', position: [-674, cityHeight(-674,111.8)+1.8, 111.8], focus: [-642,cityHeight(-642,112.6)+1.8,112.6], fov: 65 },
   saintJamesGate: { title: 'Saint James gate', position: [-682.2,26.3,344.0], focus: [-677.9,26.0,344.2], fov: 67, minDistance: 2 },
   misgav: { title: 'Misgav Ladakh', position: [-295.1, 11.53, 211.9], focus: [-268, 3.5, 204.6], fov: 62 },

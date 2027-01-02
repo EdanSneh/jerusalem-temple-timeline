@@ -182,6 +182,7 @@ export function bindMovement(controls, scene, draw) {
       return Boolean(walker);
     },
     fly,
+    stop,
     look,
     refresh() {
       if (!walker) return;
