@@ -20,6 +20,7 @@
  * @property {LandmarkStep[]} steps - Changes in chronological order.
  */
 
+import { jaffaRoadAnchor, jaffaRoadSpan } from "./jaffa-road.js";
 import { romanStreets } from "./roman-streets.js";
 import { muslimMarket } from "./muslim-market.js";
 import { saintJames } from "./saint-james.js";
@@ -1033,9 +1034,10 @@ export const placements = [
   },
   {
     id: 'jaffa-road',
-    x: -1120,
-    z: -237,
-    span: 75,
+    x: jaffaRoadAnchor[0],
+    z: jaffaRoadAnchor[1],
+    span: jaffaRoadSpan,
+    metricRoute: true,
     steps: [{ year: 2011, name: 'representative' }],
   },
   {

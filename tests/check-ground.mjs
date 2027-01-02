@@ -23,6 +23,7 @@ import { createMapLandmarks } from '../src/core/map-landmarks.js';
 import { createLandmarkTransition } from '../src/transitions/landmarks.js';
 import { terrainHeight } from '../src/core/background.js';
 import { chapters } from '../src/core/calendar.js';
+import { jaffaRoad } from '../src/data/jaffa-road.js';
 import { romanStreets, routeLength } from '../src/data/roman-streets.js';
 import { muslimMarket } from '../src/data/muslim-market.js';
 import { fitStudy } from '../src/core/foundations.js';
@@ -90,7 +91,8 @@ for (const year of [...years].sort((a, b) => a - b)) {
     }
     if (group.userData.metricRoute) {
       assert.equal(pads.length, 0, 'Real streets must not acquire bounding-box foundations');
-      const route = group.name === 'muslim-market' ? muslimMarket.route : romanStreets[group.name].scenes[group.userData.name];
+      const route = group.name === 'muslim-market' ? muslimMarket.route :
+        group.name === 'jaffa-road' ? jaffaRoad : romanStreets[group.name].scenes[group.userData.name];
       assert.equal(group.userData.routeLength, routeLength(route));
       results.set(group.name, { id: group.name, year, routeLength: group.userData.routeLength });
       continue;

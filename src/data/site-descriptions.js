@@ -572,7 +572,7 @@ export const descriptions = {
   'jaffa-road': {
     name: 'Jaffa Road',
     description:
-      'A major route from the Old City toward western Jerusalem that later became a light rail corridor.',
+      'The historic route to Jaffa became a pedestrian boulevard with the Red Line light rail in 2011. This model follows the mapped route from Tzahal Square to the western limit of the viewer.',
   },
   'jason-tomb': {
     name: 'Jason’s Tomb',

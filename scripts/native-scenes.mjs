@@ -18,6 +18,7 @@ import { rockShrineScene } from './rock-shrine.mjs';
 import { qibliScene, chainScene, arcadeScene } from './later-mount.mjs';
 
 import { marketScene, metricBuildings } from './mamluk-markets.mjs';
+import { jaffaRoadScene } from './jaffa-road.mjs';
 import { romanStreetScene } from './roman-streets.mjs';
 import { towerOfDavidScene } from './tower-of-david.mjs';
 import { hezekiahPoolScene } from './hezekiah-pool.mjs';
@@ -46,6 +47,7 @@ export const nativeScenes = {
     return scene;
   },
   ...Object.fromEntries(Object.keys(metricBuildings).map(id => [id, phase => marketScene(id, phase)])),
+  'jaffa-road': jaffaRoadScene,
   'tower-of-david': towerOfDavidScene,
   'hezekiah-pool': hezekiahPoolScene,
   'muslim-market': muslimMarketScene,
