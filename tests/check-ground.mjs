@@ -80,6 +80,12 @@ for (const year of [...years].sort((a, b) => a - b)) {
     }
     assert.ok(Number.isFinite(height) && height > 0, group.name);
     assert.ok(Math.abs(bounds.max.y - group.position.y - height) < 0.002, group.name + ' top');
+    if (group.userData.underground) {
+      const size=bounds.getSize(new Vector3());
+      assert.ok(group.userData.noCollision && !pads.length && size.x<=1 && size.z<=1 && height<.2,group.name+' underground marker');
+      results.set(group.name,{id:group.name,year,relief:0,height,baseY,y:group.position.y});
+      continue;
+    }
     for (const { rect, low, floor } of pads) {
       const { minX, maxX, minZ, maxZ } = rect;
       for (let i = 0; i <= 4; i++)
@@ -121,6 +127,29 @@ console.log(
   'entrances and exits',
 );
 
+// Selection must show an actual metre-scale raised model rather than only a map
+// marker; changing modes removes it without changing the normal site's size.
+await map.preparePassage('siloam-tunnel');
+(await map.prepare(2026, () => false, false))();
+const studyGroup=map.root.parent.getObjectByName('Selected metric passage cutaway');
+const guide=map.root.parent.getObjectByName('Schematic underground passage route');
+map.showPassage('siloam-tunnel',2026,'cutaway');
+assert.equal(studyGroup.children.length,2);
+assert.equal(guide.children.length,0);
+const sampleBounds=new Box3().setFromObject(studyGroup.children[0]).getSize(new Vector3());
+assert.ok(sampleBounds.x<1.85&&sampleBounds.y<3.1&&sampleBounds.z>7.5);
+assert.ok(studyGroup.userData.noCollision);
+const reference=studyGroup.children[1],model=studyGroup.children[0];
+assert.ok(Math.abs(reference.position.x-model.position.x)<.001,'human aligned on tunnel centreline');
+assert.ok(Math.abs(reference.position.y-model.position.y)<.05,'human anchored to tunnel floor');
+assert.ok(Math.abs(reference.position.z-model.position.z)<4,'human within passage length');
+assert.equal(map.root.getObjectByName('siloam-tunnel').visible,false);
+map.showPassage('siloam-tunnel',2026,'route');
+assert.equal(studyGroup.children.length,0);
+assert.equal(map.root.getObjectByName('siloam-tunnel').visible,true);
+assert.equal(guide.children.length,3);
+map.showPassage(null,2026);
+assert.equal(guide.children.length,0);
 // Jump across both construction dates. The roof and tower must move as one.
 (await map.prepare(-18, () => false, false))();
 const jump = createLandmarkTransition((await map.prepare(1910, () => false, false))());

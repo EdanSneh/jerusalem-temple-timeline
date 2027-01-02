@@ -14,6 +14,8 @@ The detailed Qibli scene embeds original limestone, lead roof and ribbed-dome, a
 
 The schematic studies embed procedural PNG textures for masonry, wood, glazed tiles, metal, terracotta, water and greenery. These patterns illustrate materials and do not reproduce measured historical finishes.
 
+The six tunnel/aqueduct studies use physical metres and independent route/section lengths; see [passage scale research](../../../research/passage-scale.md). Their extra section views are covered close-up cross-sections rather than inflated freestanding arches. Underground locations use markers and selected schematic route guides in the map.
+
 ## Research references
 
 Each scene lists references such as `20-ce:104`, the 104th record in [20-ce.json](../../../research/historical-facts/20-ce.json), counting from one. Records about people, uses, excavations, damage or unbuilt proposals link to a related structure or setting. A reference identifies the subject of the study. It does not guarantee that every detail or event is visible or establish the scene's date range.

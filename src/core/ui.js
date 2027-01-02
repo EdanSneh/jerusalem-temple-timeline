@@ -214,13 +214,13 @@ export function createViewerUI({
     showHeading(phase);
   }
 
-  function showViews(name) {
+  function showViews(name,passage=false) {
     viewControls.replaceChildren(
-      ...events[name].views.map((name) => {
+      ...[...events[name].views,...(passage?['passage-cutaway','passage-route']:[])].map((name) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.view = name;
-        button.textContent = views[name].title;
+        button.textContent = name==='passage-cutaway'?'3D passage cutaway':name==='passage-route'?'Route overview':views[name].title;
         button.setAttribute('aria-pressed', 'false');
         return button;
       }),
