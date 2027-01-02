@@ -1,12 +1,8 @@
 import { Box3,MathUtils,Raycaster,Vector3 } from 'three';
 import { viaWalk } from '../data/via-dolorosa-route.js';
-import { kotelMainRoute,rooftopApproach,galiciaStairs } from '../models/kotel-route.js';
+import { kotelArmenianRoute,rooftopApproach,galiciaStairs } from '../models/kotel-route.js';
 
-const kotelWalk=kotelMainRoute.flatMap((r,i)=>i?r.points.slice(1):r.points);
-// Inside the public plaza, the mapped sidewalk line ends just north of the
-// 16 physical terrace steps. Walk a few metres south to their actual treads
-// rather than dropping vertically off the upper court's northern corner.
-kotelWalk.splice(kotelWalk.length-2,0,[-226.8,116.4],[-218.5,114.8]);
+const kotelWalk=kotelArmenianRoute.flatMap((r,i)=>i?r.points.slice(1):r.points);
 // Continue along the public OSM rooftop's L-shaped deck to the exposed
 // northwest edge of its eastern section. The former landing-side endpoint
 // looked through the backs of adjacent houses instead of the real overlook.
@@ -23,7 +19,7 @@ export const datedWalks=[
   summary:'Traditional Stations of the Cross, from the school entrance to the Holy Sepulchre. A compressed street-level walk; the historical route of Jesus is uncertain.'},
  {id:'jaffa-kotel-walk',year:2026,title:'Walk from Jaffa Gate to the Kotel',points:kotelWalk,
   supportNames:['kotel-setts','market','Kotel public stairs','courts-2026'],arrivalTitle:'Arrived at the Western Wall Plaza',
-  summary:'From Jaffa Gate along David Street and Chain Street, down the public stairs to the Western Wall Plaza.'},
+  summary:'From Jaffa Gate past St James Cathedral, Zion Gate, the Cardo and Hurva Square, then down the terrace stairs to the Western Wall Plaza.'},
  {id:'galicia-rooftop-walk',year:2026,title:'Walk up to the Galicia rooftop',quickTitle:'Galicia rooftop',points:roofWalk,
   supportNames:['kotel-setts','market','Galicia public rooftops'],
   endYaw:Math.atan2(galiciaDomeFocus[0]-galiciaOverlook[0],galiciaOverlook[1]-galiciaDomeFocus[2]),endFocus:galiciaDomeFocus,endFov:48,endHold:6,arrivalTitle:'Arrived on the Galicia rooftop',
