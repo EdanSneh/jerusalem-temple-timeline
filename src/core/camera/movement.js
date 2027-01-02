@@ -182,6 +182,7 @@ export function bindMovement(controls, scene, draw) {
       return Boolean(walker);
     },
     fly,
+    walk:()=>walker?Promise.resolve():toggle(),
     stop,
     look,
     refresh() {

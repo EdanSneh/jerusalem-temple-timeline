@@ -1,5 +1,6 @@
 // Named map polygons that duplicate a separately modelled landmark.
 export const duplicateFootprints = new Map([
+  [375040918, 'redeemer'], // OSM bell tower building part replaced by the registered open-arcade model.
   [106249447, 'saint-saviour'],
   [166965387, 'saint-john-baptist'],
   [612045244, 'alexander-nevsky'],

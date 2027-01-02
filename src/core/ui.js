@@ -242,6 +242,8 @@ export function createViewerUI({
         button.dataset.view = name;
         button.textContent = name==='passage-tour'?'Explore public tunnel tour':name==='passage-cutaway'?'3D passage cutaway':name==='passage-route'?'Route overview':views[name].title;
         button.setAttribute('aria-pressed', 'false');
+        if(name==='redeemerTower')button.title='In-app fast travel up to the 40 m public viewing arcade; actual access is by stairs.';
+        if(name==='redeemerEntrance')button.title='In-app return to the walkable church entrance.';
         return button;
       }),
       ...(name==='modern'?walks.map(walk=>{
