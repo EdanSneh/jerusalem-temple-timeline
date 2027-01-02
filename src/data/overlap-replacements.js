@@ -1,5 +1,11 @@
 // Named map polygons that duplicate a separately modelled landmark.
 export const duplicateFootprints = new Map([
+  [106249447, 'saint-saviour'],
+  [166965387, 'saint-john-baptist'],
+  [612045244, 'alexander-nevsky'],
+  [290677052, 'holy-archangels'],
+  [280346237, 'greek-saint-stephen'],
+  [1550641736, 'greek-saint-stephen'], // mapped attached bell tower, represented inside the detailed church
   [280347366, 'mary-magdalene'], // OSM name: Church of Mary Magdalene
   [290821793, 'omar'], // OSM name: Mosque of Omar
   [1393158496, 'ecce-homo'], // OSM overhead arch replaced by open span rather than solid shell.

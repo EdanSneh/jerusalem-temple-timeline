@@ -1,5 +1,5 @@
 {
-  "researchSHA256": "6e2c449fe07c31104585b8d1b3d38bd1d3f7159bbb1e8cb8470851cb2dab418c",
+  "researchSHA256": "02378df8ceef74548efdad79c9959c44164ea2d5123cabba88ae2b47eb2dc0cb",
   "models": {
     "abbot-constantine": {
       "form": "court",
@@ -71,10 +71,10 @@
       "count": 7,
       "mapScenes": ["umayyad", "qibli"],
       "scenes": {
-        "representative": ["08-ce:5", "08-ce:6", "08-ce:7", "11-ce:14", "11-ce:19", "11-ce:22", "11-ce:23", "12-ce:8", "12-ce:14", "13-ce:11", "14-ce:17", "20-ce:44", "20-ce:50", "20-ce:51", "20-ce:52", "20-ce:59", "20-ce:85", "20-ce:180"],
+        "representative": ["08-ce:5", "08-ce:6", "08-ce:7", "11-ce:14", "11-ce:19", "11-ce:22", "11-ce:24", "12-ce:8", "12-ce:14", "13-ce:11", "14-ce:17", "20-ce:44", "20-ce:50", "20-ce:51", "20-ce:52", "20-ce:59", "20-ce:86", "20-ce:183"],
         "timber": ["07-ce:11", "07-ce:20"],
         "fifteen-aisles": ["08-ce:10", "09-ce:6", "09-ce:7"],
-        "expanded": ["14-ce:38", "19-ce:6", "19-ce:14"]
+        "expanded": ["14-ce:39", "19-ce:6", "19-ce:14"]
       },
       "losses": [
         {
@@ -117,7 +117,7 @@
       "scenes": {
         "representative": ["20-ce:36", "20-ce:37", "20-ce:42"],
         "byzantine": ["04-ce:3", "08-ce:9"],
-        "chapel": ["12-ce:2", "14-ce:39"]
+        "chapel": ["12-ce:2", "14-ce:40"]
       },
       "losses": [
         {
@@ -133,7 +133,7 @@
       "form": "court",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:108", "20-ce:1"]
+        "representative": ["19-ce:113", "20-ce:1"]
       }
     },
     "aminiyya": {
@@ -163,35 +163,35 @@
       "form": "terrace",
       "count": 6,
       "scenes": {
-        "representative": ["16-ce:13", "20-ce:172", "20-ce:173"]
+        "representative": ["16-ce:13", "20-ce:175", "20-ce:176"]
       }
     },
     "arghuniyya": {
       "form": "school",
       "count": 2,
       "scenes": {
-        "representative": ["14-ce:49"]
+        "representative": ["14-ce:50"]
       }
     },
     "armenian-patriarchate": {
       "form": "cloister",
       "count": 5,
       "scenes": {
-        "representative": ["17-ce:3", "18-ce:12", "19-ce:9", "19-ce:25"]
+        "representative": ["17-ce:3", "18-ce:13", "19-ce:9", "19-ce:26"]
       }
     },
     "armenian-quarter": {
       "form": "district",
       "count": 5,
       "scenes": {
-        "representative": ["12-ce:39", "14-ce:9", "15-ce:27", "19-ce:1", "19-ce:11", "19-ce:65", "20-ce:26", "20-ce:132", "20-ce:166"]
+        "representative": ["12-ce:39", "14-ce:9", "15-ce:27", "19-ce:1", "19-ce:11", "19-ce:67", "20-ce:26", "20-ce:133", "20-ce:168"]
       }
     },
     "armenians-mosaic": {
       "form": "tombs",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:107"]
+        "representative": ["19-ce:112"]
       }
     },
     "arrub-aqueduct": {
@@ -218,7 +218,7 @@
       "form": "shrine",
       "count": 8,
       "scenes": {
-        "representative": ["12-ce:1", "12-ce:41", "12-ce:51", "14-ce:14", "20-ce:224"],
+        "representative": ["12-ce:1", "12-ce:41", "12-ce:51", "14-ce:14", "20-ce:227"],
         "open": ["04-ce:12", "07-ce:6", "07-ce:21"]
       },
       "losses": [
@@ -262,13 +262,13 @@
       "count": 8,
       "distant": "distant",
       "scenes": {
-        "representative": ["20-ce:55", "20-ce:137", "20-ce:211"],
-        "tall-spire": ["19-ce:114", "20-ce:13", "20-ce:20", "20-ce:25", "20-ce:28", "20-ce:38"],
-        "reduced": ["20-ce:152"]
+        "representative": ["20-ce:55", "20-ce:138", "20-ce:214"],
+        "tall-spire": ["19-ce:120", "20-ce:13", "20-ce:20", "20-ce:25", "20-ce:28", "20-ce:38"],
+        "reduced": ["20-ce:154"]
       },
       "losses": [
         {
-          "fact": "20-ce:152",
+          "fact": "20-ce:154",
           "before": "representative",
           "after": "reduced",
           "destructionYear": 1967,
@@ -280,8 +280,8 @@
       "form": "hotel",
       "count": 3,
       "scenes": {
-        "representative": ["19-ce:30", "19-ce:51", "20-ce:2", "20-ce:5", "20-ce:15", "20-ce:27", "20-ce:35"],
-        "extended": ["20-ce:76", "20-ce:87", "20-ce:91", "20-ce:127", "20-ce:142", "20-ce:162", "20-ce:208", "20-ce:209", "21-ce:49"]
+        "representative": ["19-ce:31", "19-ce:53", "20-ce:2", "20-ce:5", "20-ce:15", "20-ce:27", "20-ce:35"],
+        "extended": ["20-ce:76", "20-ce:88", "20-ce:92", "20-ce:128", "20-ce:143", "20-ce:164", "20-ce:211", "20-ce:212", "21-ce:49"]
       }
     },
     "barclays-gate": {
@@ -318,11 +318,11 @@
       "form": "court",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:38", "19-ce:83", "20-ce:123"]
+        "representative": ["19-ce:39", "19-ce:85", "20-ce:124"]
       },
       "losses": [
         {
-          "fact": "20-ce:123",
+          "fact": "20-ce:124",
           "before": "representative",
           "after": "lost-wing",
           "destructionYear": 1948,
@@ -334,8 +334,8 @@
       "form": "synagogue",
       "count": 3,
       "scenes": {
-        "representative": ["18-ce:10", "20-ce:130"],
-        "extended": ["20-ce:61", "20-ce:195", "20-ce:226"]
+        "representative": ["18-ce:10", "20-ce:131"],
+        "extended": ["20-ce:61", "20-ce:198", "20-ce:229"]
       },
       "losses": [
         {
@@ -369,7 +369,7 @@
       "form": "pool",
       "count": 6,
       "scenes": {
-        "representative": ["08-bce:4", "02-bce:1", "01-bce:1", "01-ce:36", "02-ce:8", "20-ce:148"]
+        "representative": ["08-bce:4", "02-bce:1", "01-bce:1", "01-ce:36", "02-ce:8", "20-ce:150"]
       }
     },
     "bezalel-pavilion": {
@@ -409,14 +409,14 @@
       "form": "court",
       "count": 3,
       "scenes": {
-        "representative": ["19-ce:8", "19-ce:32", "19-ce:56", "20-ce:53"]
+        "representative": ["19-ce:8", "19-ce:33", "19-ce:58", "20-ce:53"]
       }
     },
     "botanic-garden": {
       "form": "garden",
       "count": 7,
       "scenes": {
-        "representative": ["20-ce:73", "20-ce:100", "20-ce:201"]
+        "representative": ["20-ce:73", "20-ce:101", "20-ce:204"]
       }
     },
     "broad-wall": {
@@ -430,7 +430,7 @@
       "form": "mosque",
       "count": 2,
       "scenes": {
-        "representative": ["10-ce:3", "18-ce:20"]
+        "representative": ["10-ce:3", "18-ce:21"]
       }
     },
     "burnt-house": {
@@ -438,7 +438,7 @@
       "count": 1,
       "scenes": {
         "representative": ["01-ce:5"],
-        "ruins": ["01-ce:52", "20-ce:182"]
+        "ruins": ["01-ce:52", "20-ce:185"]
       },
       "losses": [
         {
@@ -454,29 +454,29 @@
       "form": "campus",
       "count": 7,
       "scenes": {
-        "representative": ["20-ce:207"]
+        "representative": ["20-ce:210"]
       }
     },
     "cenacle": {
       "form": "hall",
       "count": 2,
       "scenes": {
-        "representative": ["12-ce:31", "14-ce:2", "14-ce:27", "16-ce:6", "16-ce:23", "16-ce:31", "19-ce:10"]
+        "representative": ["12-ce:31", "14-ce:2", "14-ce:28", "16-ce:6", "16-ce:23", "16-ce:31", "19-ce:10"]
       }
     },
     "central-post-office": {
       "form": "hall",
       "count": 7,
       "scenes": {
-        "representative": ["20-ce:78"]
+        "representative": ["20-ce:79"]
       }
     },
     "chain-gate": {
       "form": "gate",
       "count": 2,
       "scenes": {
-        "representative": ["12-ce:64", "20-ce:165"],
-        "one-closed": ["14-ce:40"]
+        "representative": ["12-ce:64", "20-ce:167"],
+        "one-closed": ["14-ce:41"]
       }
     },
     "chain-minaret": {
@@ -498,14 +498,14 @@
       "form": "church",
       "count": 3,
       "scenes": {
-        "representative": ["19-ce:24", "19-ce:47"]
+        "representative": ["19-ce:25", "19-ce:49"]
       }
     },
     "city-hall": {
       "form": "campus",
       "count": 3,
       "scenes": {
-        "representative": ["20-ce:69", "20-ce:212"]
+        "representative": ["20-ce:69", "20-ce:215"]
       }
     },
     "city-of-david": {
@@ -526,7 +526,7 @@
       "form": "wall",
       "count": 12,
       "scenes": {
-        "representative": ["02-bce:19", "01-ce:56", "03-ce:4", "05-ce:10", "11-ce:18", "11-ce:28", "13-ce:2", "13-ce:20", "13-ce:22", "16-ce:11", "20-ce:46", "20-ce:204"],
+        "representative": ["02-bce:19", "01-ce:56", "03-ce:4", "05-ce:10", "11-ce:18", "11-ce:30", "13-ce:2", "13-ce:20", "13-ce:22", "16-ce:11", "20-ce:46", "20-ce:207"],
         "ruins": ["11-ce:17", "13-ce:12", "16-ce:9"]
       },
       "losses": [
@@ -573,7 +573,7 @@
       "form": "gate",
       "count": 1,
       "scenes": {
-        "representative": ["14-ce:30", "14-ce:31"],
+        "representative": ["14-ce:31", "14-ce:32"],
         "blocked-window": ["20-ce:62"]
       }
     },
@@ -581,7 +581,7 @@
       "form": "market",
       "count": 10,
       "scenes": {
-        "representative": ["14-ce:29", "14-ce:32", "14-ce:33", "16-ce:20"],
+        "representative": ["14-ce:30", "14-ce:33", "14-ce:34", "16-ce:20"],
         "extended": ["16-ce:27"]
       }
     },
@@ -603,8 +603,8 @@
       "form": "gate",
       "count": 2,
       "scenes": {
-        "representative": ["16-ce:10", "20-ce:161", "21-ce:33"],
-        "roman": ["02-ce:5", "02-ce:13", "20-ce:147", "20-ce:200"],
+        "representative": ["16-ce:10", "20-ce:163", "21-ce:33"],
+        "roman": ["02-ce:5", "02-ce:13", "20-ce:149", "20-ce:203"],
         "outer-works": ["12-ce:4", "13-ce:13", "13-ce:18"]
       },
       "losses": [
@@ -638,7 +638,7 @@
       "form": "crypt",
       "count": 3,
       "scenes": {
-        "representative": ["09-ce:1", "13-ce:14", "15-ce:6", "20-ce:106"]
+        "representative": ["09-ce:1", "13-ce:14", "15-ce:6", "20-ce:107"]
       }
     },
     "davidson-center": {
@@ -659,7 +659,7 @@
       "form": "cloister",
       "count": 2,
       "scenes": {
-        "representative": ["17-ce:6", "20-ce:183"]
+        "representative": ["17-ce:6", "20-ce:186"]
       }
     },
     "dome-of-the-chain": {
@@ -667,7 +667,7 @@
       "count": 11,
       "mapScenes": ["later"],
       "scenes": {
-        "representative": ["07-ce:22", "09-ce:8", "11-ce:27", "12-ce:62", "13-ce:21", "16-ce:26", "18-ce:16", "20-ce:196"],
+        "representative": ["07-ce:22", "09-ce:8", "11-ce:29", "12-ce:62", "13-ce:21", "16-ce:26", "18-ce:17", "20-ce:199"],
         "twenty-columns": ["10-ce:2"]
       }
     },
@@ -676,9 +676,9 @@
       "count": 8,
       "mapScenes": ["umayyad", "later-shrine"],
       "scenes": {
-        "representative": ["20-ce:143", "20-ce:144", "20-ce:163", "20-ce:221"],
-        "mosaic": ["07-ce:23", "07-ce:24", "07-ce:25", "07-ce:27", "09-ce:2", "09-ce:5", "10-ce:4", "11-ce:7", "11-ce:9", "11-ce:11", "11-ce:15", "11-ce:24", "11-ce:26", "11-ce:38", "12-ce:32", "12-ce:52", "12-ce:61", "13-ce:29", "13-ce:32", "13-ce:43", "13-ce:46", "14-ce:12", "14-ce:16", "15-ce:9"],
-        "lead": ["16-ce:21", "16-ce:28", "18-ce:18", "19-ce:57", "19-ce:75", "19-ce:76", "20-ce:43", "20-ce:58"]
+        "representative": ["20-ce:145", "20-ce:146", "20-ce:165", "20-ce:224"],
+        "mosaic": ["07-ce:23", "07-ce:24", "07-ce:25", "07-ce:27", "09-ce:2", "09-ce:5", "10-ce:4", "11-ce:7", "11-ce:9", "11-ce:11", "11-ce:15", "11-ce:26", "11-ce:28", "11-ce:40", "12-ce:32", "12-ce:52", "12-ce:61", "13-ce:29", "13-ce:32", "13-ce:43", "13-ce:46", "14-ce:12", "14-ce:16", "15-ce:9"],
+        "lead": ["16-ce:21", "16-ce:28", "18-ce:19", "19-ce:59", "19-ce:77", "19-ce:78", "20-ce:43", "20-ce:58"]
       },
       "losses": [
         {
@@ -694,7 +694,7 @@
       "form": "rotunda",
       "count": 1,
       "scenes": {
-        "representative": ["02-bce:23", "03-ce:1", "20-ce:88", "20-ce:141"],
+        "representative": ["02-bce:23", "03-ce:1", "20-ce:89", "20-ce:142"],
         "byzantine": ["05-ce:4", "07-ce:1"]
       }
     },
@@ -702,14 +702,14 @@
       "form": "rotunda",
       "count": 4,
       "scenes": {
-        "representative": ["19-ce:115", "19-ce:118", "19-ce:121", "20-ce:11", "20-ce:34", "20-ce:54"]
+        "representative": ["19-ce:121", "19-ce:124", "19-ce:127", "20-ce:11", "20-ce:34", "20-ce:54"]
       }
     },
     "duhovnia": {
       "form": "court",
       "count": 3,
       "scenes": {
-        "representative": ["19-ce:49"]
+        "representative": ["19-ce:51"]
       }
     },
     "dung-gate": {
@@ -717,7 +717,7 @@
       "count": 1,
       "scenes": {
         "representative": ["16-ce:16"],
-        "widened": ["20-ce:139", "20-ce:206"]
+        "widened": ["20-ce:140", "20-ce:209"]
       }
     },
     "duwaydariyya": {
@@ -746,7 +746,7 @@
       "form": "basilica",
       "count": 3,
       "scenes": {
-        "representative": ["19-ce:39"]
+        "representative": ["19-ce:40"]
       }
     },
     "english-hospital": {
@@ -760,25 +760,25 @@
       "form": "house",
       "count": 3,
       "scenes": {
-        "representative": ["20-ce:17", "20-ce:49", "20-ce:118"]
+        "representative": ["20-ce:17", "20-ce:49", "20-ce:119"]
       }
     },
     "etz-chaim": {
       "form": "school",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:40"]
+        "representative": ["19-ce:41"]
       }
     },
     "fakhriyya": {
       "form": "school",
       "count": 3,
       "scenes": {
-        "representative": ["13-ce:39", "20-ce:177"]
+        "representative": ["13-ce:39", "20-ce:180"]
       },
       "losses": [
         {
-          "fact": "20-ce:177",
+          "fact": "20-ce:180",
           "before": "representative",
           "after": "lost-wing",
           "destructionYear": 1969,
@@ -797,7 +797,7 @@
       "form": "school",
       "count": 2,
       "scenes": {
-        "representative": ["14-ce:42"]
+        "representative": ["14-ce:43"]
       }
     },
     "first-temple": {
@@ -849,7 +849,7 @@
       "form": "synagogue",
       "count": 4,
       "scenes": {
-        "representative": ["16-ce:29", "17-ce:1", "18-ce:9", "18-ce:17", "19-ce:12", "20-ce:103", "20-ce:121", "20-ce:190"]
+        "representative": ["16-ce:29", "17-ce:1", "18-ce:9", "18-ce:18", "19-ce:12", "20-ce:104", "20-ce:122", "20-ce:193"]
       }
     },
     "gallicantu": {
@@ -875,14 +875,14 @@
       "form": "tombs",
       "count": 1,
       "scenes": {
-        "representative": ["08-bce:5", "19-ce:104"]
+        "representative": ["08-bce:5", "19-ce:108"]
       }
     },
     "generali": {
       "form": "hotel",
       "count": 3,
       "scenes": {
-        "representative": ["20-ce:79", "20-ce:96", "20-ce:119"]
+        "representative": ["20-ce:80", "20-ce:97", "20-ce:120"]
       }
     },
     "ghanim-gate": {
@@ -964,7 +964,7 @@
       "form": "campus",
       "count": 6,
       "scenes": {
-        "representative": ["20-ce:77", "20-ce:105", "20-ce:153", "21-ce:59"]
+        "representative": ["20-ce:78", "20-ce:106", "20-ce:155", "21-ce:59"]
       }
     },
     "hagia-zion": {
@@ -978,7 +978,7 @@
       "form": "school",
       "count": 4,
       "scenes": {
-        "representative": ["20-ce:164"]
+        "representative": ["20-ce:166"]
       }
     },
     "hananeel": {
@@ -1014,7 +1014,7 @@
       "count": 5,
       "mapScenes": ["opening", "opening-distant"],
       "scenes": {
-        "representative": ["20-ce:154"],
+        "representative": ["20-ce:156"],
         "cornerstone": ["20-ce:33"]
       }
     },
@@ -1036,7 +1036,7 @@
       "form": "gate",
       "count": 1,
       "scenes": {
-        "representative": ["19-ce:79"]
+        "representative": ["19-ce:81"]
       }
     },
     "herods-palace": {
@@ -1067,17 +1067,17 @@
       "form": "basilica",
       "count": 3,
       "scenes": {
-        "representative": ["19-ce:22"]
+        "representative": ["19-ce:23"]
       }
     },
     "holy-sepulchre": {
       "form": "sepulchre",
       "count": 2,
       "scenes": {
-        "representative": ["11-ce:12", "11-ce:21", "11-ce:41", "12-ce:17", "12-ce:20", "12-ce:36", "13-ce:16", "13-ce:24", "13-ce:40", "16-ce:22", "16-ce:25", "18-ce:3", "18-ce:4", "18-ce:7", "18-ce:14", "18-ce:15", "19-ce:3", "19-ce:4", "19-ce:5", "19-ce:28", "19-ce:64", "20-ce:101", "20-ce:184", "20-ce:222", "21-ce:46", "21-ce:54", "21-ce:55"],
+        "representative": ["11-ce:12", "11-ce:21", "11-ce:43", "12-ce:17", "12-ce:20", "12-ce:36", "13-ce:16", "13-ce:24", "13-ce:40", "16-ce:22", "16-ce:25", "18-ce:3", "18-ce:4", "18-ce:7", "18-ce:15", "18-ce:16", "19-ce:3", "19-ce:4", "19-ce:5", "19-ce:29", "19-ce:66", "20-ce:102", "20-ce:187", "20-ce:225", "21-ce:46", "21-ce:54", "21-ce:55"],
         "early": ["04-ce:8", "07-ce:4", "07-ce:10", "08-ce:8", "09-ce:4", "10-ce:5", "10-ce:7"],
         "ruins": ["11-ce:4"],
-        "high-belfry": ["11-ce:30", "12-ce:22"]
+        "high-belfry": ["11-ce:32", "12-ce:22"]
       },
       "losses": [
         {
@@ -1121,7 +1121,7 @@
       "form": "onion",
       "count": 5,
       "scenes": {
-        "representative": ["19-ce:44", "19-ce:71", "19-ce:109"]
+        "representative": ["19-ce:46", "19-ce:73", "19-ce:114"]
       }
     },
     "huldah-gates": {
@@ -1136,9 +1136,9 @@
       "count": 4,
       "mapScenes": ["original"],
       "scenes": {
-        "representative": ["18-ce:6", "19-ce:7", "19-ce:13", "19-ce:29", "19-ce:35", "19-ce:45", "19-ce:52", "21-ce:14", "21-ce:20"],
-        "ruins": ["20-ce:104", "20-ce:169"],
-        "memorial-arch": ["20-ce:197"]
+        "representative": ["18-ce:6", "19-ce:7", "19-ce:13", "19-ce:30", "19-ce:36", "19-ce:47", "19-ce:54", "21-ce:14", "21-ce:20"],
+        "ruins": ["20-ce:105", "20-ce:172"],
+        "memorial-arch": ["20-ce:200"]
       },
       "losses": [
         {
@@ -1152,7 +1152,7 @@
           "scope": "earlier synagogue"
         },
         {
-          "fact": "20-ce:104",
+          "fact": "20-ce:105",
           "before": "original",
           "after": "ruins",
           "destructionYear": 1948,
@@ -1172,21 +1172,21 @@
       "form": "house",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:58"]
+        "representative": ["19-ce:60"]
       }
     },
     "iron-gate": {
       "form": "gate",
       "count": 1,
       "scenes": {
-        "representative": ["14-ce:48"]
+        "representative": ["14-ce:49"]
       }
     },
     "isardiyya": {
       "form": "school",
       "count": 3,
       "scenes": {
-        "representative": ["14-ce:52"]
+        "representative": ["14-ce:53"]
       }
     },
     "israel-pool": {
@@ -1207,7 +1207,7 @@
       "form": "hospice",
       "count": 6,
       "scenes": {
-        "representative": ["20-ce:18", "20-ce:86"]
+        "representative": ["20-ce:18", "20-ce:87"]
       }
     },
     "jaffa-clock": {
@@ -1232,14 +1232,14 @@
       "count": 1,
       "scenes": {
         "representative": ["16-ce:14"],
-        "breach": ["19-ce:117", "20-ce:31", "21-ce:27"]
+        "breach": ["19-ce:123", "20-ce:31", "21-ce:27"]
       }
     },
     "jaffa-houses": {
       "form": "row",
       "count": 5,
       "scenes": {
-        "representative": ["20-ce:93"]
+        "representative": ["20-ce:94"]
       }
     },
     "jaffa-road": {
@@ -1267,7 +1267,7 @@
       "form": "district",
       "count": 5,
       "scenes": {
-        "representative": ["19-ce:69", "20-ce:128", "20-ce:171", "20-ce:178", "21-ce:31"]
+        "representative": ["19-ce:71", "20-ce:129", "20-ce:174", "20-ce:181", "21-ce:31"]
       }
     },
     "joseph-dome": {
@@ -1295,7 +1295,7 @@
       "form": "hall",
       "count": 2,
       "scenes": {
-        "representative": ["14-ce:58"]
+        "representative": ["14-ce:59"]
       }
     },
     "khalili": {
@@ -1309,22 +1309,22 @@
       "form": "market",
       "count": 8,
       "scenes": {
-        "representative": ["14-ce:56", "14-ce:57", "15-ce:2"],
-        "earlier": ["11-ce:39"]
+        "representative": ["14-ce:57", "14-ce:58", "15-ce:2"],
+        "earlier": ["11-ce:41"]
       }
     },
     "khan-tankiz": {
       "form": "court",
       "count": 3,
       "scenes": {
-        "representative": ["14-ce:35"]
+        "representative": ["14-ce:36"]
       }
     },
     "khatuniyya": {
       "form": "school",
       "count": 2,
       "scenes": {
-        "representative": ["14-ce:41", "14-ce:47"]
+        "representative": ["14-ce:42", "14-ce:48"]
       }
     },
     "khidr": {
@@ -1345,19 +1345,19 @@
       "form": "shrine",
       "count": 4,
       "scenes": {
-        "representative": ["14-ce:44", "14-ce:45", "14-ce:46"]
+        "representative": ["14-ce:45", "14-ce:46", "14-ce:47"]
       }
     },
     "king-david-hotel": {
       "form": "hotel",
       "count": 6,
       "scenes": {
-        "representative": ["20-ce:72", "20-ce:111", "20-ce:134"],
-        "damaged": ["20-ce:95"]
+        "representative": ["20-ce:72", "20-ce:112", "20-ce:135"],
+        "damaged": ["20-ce:96"]
       },
       "losses": [
         {
-          "fact": "20-ce:95",
+          "fact": "20-ce:96",
           "before": "representative",
           "after": "damaged",
           "destructionYear": 1946,
@@ -1390,11 +1390,11 @@
       "form": "wall",
       "count": 3,
       "scenes": {
-        "representative": ["20-ce:187"]
+        "representative": ["20-ce:190"]
       },
       "losses": [
         {
-          "fact": "20-ce:187",
+          "fact": "20-ce:190",
           "before": "representative",
           "after": "breach",
           "destructionYear": 1971,
@@ -1406,25 +1406,25 @@
       "form": "house",
       "count": 3,
       "scenes": {
-        "representative": ["19-ce:90"]
+        "representative": ["19-ce:94"]
       }
     },
     "malikiyya": {
       "form": "school",
       "count": 2,
       "scenes": {
-        "representative": ["14-ce:36"]
+        "representative": ["14-ce:37"]
       }
     },
     "mamilla": {
       "form": "district",
       "count": 6,
       "scenes": {
-        "representative": ["20-ce:99", "20-ce:116", "20-ce:181", "20-ce:189", "20-ce:213", "20-ce:217", "21-ce:16"]
+        "representative": ["20-ce:100", "20-ce:117", "20-ce:184", "20-ce:192", "20-ce:216", "20-ce:220", "21-ce:16"]
       },
       "losses": [
         {
-          "fact": "20-ce:99",
+          "fact": "20-ce:100",
           "before": "representative",
           "after": "lost-block",
           "destructionYear": 1947,
@@ -1444,7 +1444,7 @@
       "form": "cemetery",
       "count": 6,
       "scenes": {
-        "representative": ["11-ce:8", "13-ce:19", "13-ce:41", "20-ce:145", "21-ce:10", "21-ce:18"]
+        "representative": ["11-ce:8", "13-ce:19", "13-ce:41", "20-ce:147", "21-ce:10", "21-ce:18"]
       }
     },
     "mamilla-pool": {
@@ -1459,18 +1459,18 @@
       "count": 3,
       "scenes": {
         "representative": ["20-ce:57", "20-ce:67"],
-        "facade": ["20-ce:115", "20-ce:135", "20-ce:157"]
+        "facade": ["20-ce:116", "20-ce:136", "20-ce:159"]
       },
       "losses": [
         {
-          "fact": "20-ce:115",
+          "fact": "20-ce:116",
           "before": "representative",
           "after": "facade",
           "destructionYear": 1948,
           "scope": "house except gate and partial facade"
         },
         {
-          "fact": "20-ce:157",
+          "fact": "20-ce:159",
           "before": "facade",
           "after": null,
           "destructionYear": 1967,
@@ -1496,7 +1496,7 @@
       "form": "court",
       "count": 3,
       "scenes": {
-        "representative": ["19-ce:54", "20-ce:30", "20-ce:97", "20-ce:220"]
+        "representative": ["19-ce:56", "20-ce:30", "20-ce:98", "20-ce:223"]
       }
     },
     "mary-magdalene": {
@@ -1504,7 +1504,7 @@
       "count": 7,
       "distant": "distant",
       "scenes": {
-        "representative": ["19-ce:95", "20-ce:81", "20-ce:210"]
+        "representative": ["19-ce:99", "20-ce:82", "20-ce:213"]
       }
     },
     "mary-of-the-germans": {
@@ -1512,7 +1512,7 @@
       "count": 3,
       "scenes": {
         "representative": ["12-ce:16", "12-ce:21", "12-ce:45", "13-ce:15"],
-        "ruins": ["13-ce:23", "19-ce:73"]
+        "ruins": ["13-ce:23", "19-ce:75"]
       },
       "losses": [
         {
@@ -1528,29 +1528,29 @@
       "form": "court",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:33", "20-ce:131"]
+        "representative": ["19-ce:34", "20-ce:132"]
       }
     },
     "mishkenot": {
       "form": "row",
       "count": 8,
       "scenes": {
-        "representative": ["19-ce:43", "20-ce:109", "20-ce:193"]
+        "representative": ["19-ce:45", "20-ce:110", "20-ce:196"]
       }
     },
     "montefiore": {
       "form": "windmill",
       "count": 4,
       "scenes": {
-        "representative": ["19-ce:37", "20-ce:110", "21-ce:36"],
-        "idle": ["19-ce:82"]
+        "representative": ["19-ce:38", "20-ce:111", "21-ce:36"],
+        "idle": ["19-ce:84"]
       }
     },
     "moroccan-mosque": {
       "form": "mosque",
       "count": 3,
       "scenes": {
-        "representative": ["12-ce:15", "12-ce:48", "12-ce:60", "14-ce:37", "20-ce:47"]
+        "representative": ["12-ce:15", "12-ce:48", "12-ce:60", "14-ce:38", "20-ce:47"]
       }
     },
     "moses-dome": {
@@ -1604,11 +1604,11 @@
       "form": "district",
       "count": 4,
       "scenes": {
-        "representative": ["12-ce:57", "14-ce:4", "14-ce:13", "16-ce:7", "19-ce:94", "20-ce:149", "20-ce:151", "21-ce:57"]
+        "representative": ["12-ce:57", "14-ce:4", "14-ce:13", "16-ce:7", "19-ce:98", "20-ce:151", "20-ce:153", "21-ce:57"]
       },
       "losses": [
         {
-          "fact": "20-ce:151",
+          "fact": "20-ce:153",
           "before": "representative",
           "after": null,
           "destructionYear": 1967,
@@ -1620,7 +1620,7 @@
       "form": "hospice",
       "count": 4,
       "scenes": {
-        "representative": ["08-ce:11", "09-ce:9", "10-ce:10", "11-ce:3", "11-ce:10", "11-ce:25", "11-ce:31", "11-ce:40", "12-ce:11", "12-ce:12", "12-ce:24", "12-ce:37", "12-ce:49", "12-ce:50", "13-ce:10", "15-ce:11", "21-ce:38"]
+        "representative": ["08-ce:11", "09-ce:9", "10-ce:10", "11-ce:3", "11-ce:10", "11-ce:27", "11-ce:33", "11-ce:42", "12-ce:11", "12-ce:12", "12-ce:24", "12-ce:37", "12-ce:49", "12-ce:50", "13-ce:10", "15-ce:11", "21-ce:38"]
       },
       "losses": [
         {
@@ -1654,14 +1654,14 @@
       "form": "house",
       "count": 3,
       "scenes": {
-        "representative": ["20-ce:75", "20-ce:156", "20-ce:203", "21-ce:11"]
+        "representative": ["20-ce:75", "20-ce:158", "20-ce:206", "21-ce:11"]
       }
     },
     "muslim-market": {
       "form": "market",
       "count": 8,
       "scenes": {
-        "representative": ["20-ce:191"]
+        "representative": ["20-ce:194"]
       }
     },
     "nea": {
@@ -1682,22 +1682,22 @@
       "form": "gate",
       "count": 1,
       "scenes": {
-        "representative": ["19-ce:99", "20-ce:160"],
-        "barrier": ["20-ce:98"]
+        "representative": ["19-ce:103", "20-ce:162"],
+        "barrier": ["20-ce:99"]
       }
     },
     "nicanor": {
       "form": "cave",
       "count": 3,
       "scenes": {
-        "representative": ["01-ce:15", "01-ce:35", "04-ce:6", "20-ce:80", "20-ce:92"]
+        "representative": ["01-ce:15", "01-ce:35", "04-ce:6", "20-ce:81", "20-ce:93"]
       }
     },
     "nikolai-hospice": {
       "form": "court",
       "count": 4,
       "scenes": {
-        "representative": ["20-ce:4", "20-ce:94"]
+        "representative": ["20-ce:4", "20-ce:95"]
       }
     },
     "nisa-ribat": {
@@ -1725,40 +1725,40 @@
       "form": "arch",
       "count": 4,
       "scenes": {
-        "representative": ["14-ce:53"]
+        "representative": ["14-ce:54"]
       }
     },
     "notre-dame": {
       "form": "hospice",
       "count": 5,
       "scenes": {
-        "representative": ["19-ce:89", "19-ce:96", "19-ce:105", "19-ce:106", "19-ce:120", "20-ce:7", "20-ce:23", "20-ce:108", "20-ce:133", "20-ce:138", "20-ce:192"]
+        "representative": ["19-ce:93", "19-ce:100", "19-ce:109", "19-ce:111", "19-ce:126", "20-ce:7", "20-ce:23", "20-ce:109", "20-ce:134", "20-ce:139", "20-ce:195"]
       }
     },
     "ohel-yitzchak": {
       "form": "synagogue",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:78", "20-ce:8", "20-ce:84", "21-ce:21"],
-        "reduced": ["20-ce:159"]
+        "representative": ["19-ce:80", "20-ce:8", "20-ce:85", "21-ce:21"],
+        "reduced": ["20-ce:161"]
       }
     },
     "old-city": {
       "form": "district",
       "count": 7,
       "scenes": {
-        "representative": ["19-ce:19", "20-ce:185"]
+        "representative": ["19-ce:19", "20-ce:188"]
       }
     },
     "old-yishuv": {
       "form": "court",
       "count": 2,
       "scenes": {
-        "representative": ["20-ce:82", "20-ce:129", "20-ce:198"]
+        "representative": ["20-ce:83", "20-ce:130", "20-ce:201"]
       },
       "losses": [
         {
-          "fact": "20-ce:82",
+          "fact": "20-ce:83",
           "before": "representative",
           "after": "lost-wing",
           "destructionYear": 1936,
@@ -1794,21 +1794,21 @@
       "form": "house",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:113", "20-ce:140", "20-ce:158", "20-ce:205", "20-ce:214", "21-ce:1"]
+        "representative": ["19-ce:119", "20-ce:141", "20-ce:160", "20-ce:208", "20-ce:217", "21-ce:1"]
       }
     },
     "orson-hyde": {
       "form": "garden",
       "count": 6,
       "scenes": {
-        "representative": ["20-ce:199"]
+        "representative": ["20-ce:202"]
       }
     },
     "our-lady": {
       "form": "church",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:84"]
+        "representative": ["19-ce:86"]
       }
     },
     "palace-hotel": {
@@ -1824,7 +1824,7 @@
       "count": 2,
       "scenes": {
         "representative": ["01-bce:15", "01-bce:16", "01-bce:17", "01-bce:18"],
-        "ruins": ["01-ce:51", "20-ce:179", "20-ce:216", "21-ce:56"]
+        "ruins": ["01-ce:51", "20-ce:182", "20-ce:219", "21-ce:56"]
       },
       "losses": [
         {
@@ -1840,14 +1840,14 @@
       "form": "church",
       "count": 1,
       "scenes": {
-        "representative": ["11-ce:34"]
+        "representative": ["11-ce:36"]
       }
     },
     "pater-noster": {
       "form": "cloister",
       "count": 6,
       "scenes": {
-        "representative": ["19-ce:26", "19-ce:63", "19-ce:70", "20-ce:16", "20-ce:24"],
+        "representative": ["19-ce:27", "19-ce:65", "19-ce:72", "20-ce:16", "20-ce:24"],
         "byzantine": ["04-ce:7", "07-ce:5"],
         "chapel": ["12-ce:10", "12-ce:23", "12-ce:40"]
       },
@@ -1873,11 +1873,11 @@
       "form": "school",
       "count": 3,
       "scenes": {
-        "representative": ["20-ce:22", "20-ce:124"]
+        "representative": ["20-ce:22", "20-ce:125"]
       },
       "losses": [
         {
-          "fact": "20-ce:124",
+          "fact": "20-ce:125",
           "before": "representative",
           "after": null,
           "destructionYear": 1948,
@@ -1913,7 +1913,7 @@
       "form": "tombs",
       "count": 5,
       "scenes": {
-        "representative": ["01-bce:2", "04-ce:2", "19-ce:85", "19-ce:100"]
+        "representative": ["01-bce:2", "04-ce:2", "19-ce:87", "19-ce:104"]
       }
     },
     "public-latrines": {
@@ -1927,21 +1927,21 @@
       "form": "fountain",
       "count": 8,
       "scenes": {
-        "representative": ["16-ce:8", "20-ce:41", "20-ce:229"]
+        "representative": ["16-ce:8", "20-ce:41", "20-ce:232"]
       }
     },
     "qaytbay": {
       "form": "fountain",
       "count": 8,
       "scenes": {
-        "representative": ["15-ce:10", "15-ce:24", "15-ce:25", "19-ce:87"]
+        "representative": ["15-ce:10", "15-ce:24", "15-ce:25", "19-ce:89"]
       }
     },
     "ramban": {
       "form": "synagogue",
       "count": 2,
       "scenes": {
-        "representative": ["13-ce:34", "14-ce:62", "15-ce:18", "15-ce:26", "16-ce:30", "19-ce:21", "20-ce:122"]
+        "representative": ["13-ce:34", "14-ce:63", "15-ce:18", "15-ce:26", "16-ce:30", "19-ce:22", "20-ce:123"]
       },
       "losses": [
         {
@@ -1952,7 +1952,7 @@
           "scope": "structure"
         },
         {
-          "fact": "20-ce:122",
+          "fact": "20-ce:123",
           "before": "representative",
           "after": null,
           "destructionYear": 1948,
@@ -1964,7 +1964,7 @@
       "form": "church",
       "count": 6,
       "scenes": {
-        "representative": ["19-ce:103", "20-ce:89"]
+        "representative": ["19-ce:107", "20-ce:90"]
       }
     },
     "refuse-terrace": {
@@ -1979,7 +1979,7 @@
       "count": 1,
       "scenes": {
         "representative": ["01-ce:23", "01-ce:24", "01-ce:25", "01-ce:65"],
-        "ruins": ["01-ce:47", "04-ce:4", "19-ce:16", "19-ce:61", "20-ce:168", "20-ce:170", "20-ce:223", "21-ce:7", "21-ce:41"]
+        "ruins": ["01-ce:47", "04-ce:4", "19-ce:16", "19-ce:63", "20-ce:171", "20-ce:173", "20-ce:226", "21-ce:7", "21-ce:41"]
       },
       "losses": [
         {
@@ -1995,7 +1995,7 @@
       "form": "school",
       "count": 4,
       "scenes": {
-        "representative": ["20-ce:68", "20-ce:107", "20-ce:150", "20-ce:155"]
+        "representative": ["20-ce:68", "20-ce:108", "20-ce:152", "20-ce:157"]
       }
     },
     "roman-auditorium": {
@@ -2040,7 +2040,7 @@
       "form": "court",
       "count": 3,
       "scenes": {
-        "representative": ["19-ce:97"]
+        "representative": ["19-ce:101"]
       }
     },
     "royal-stoa": {
@@ -2064,49 +2064,49 @@
       "count": 7,
       "distant": "distant",
       "scenes": {
-        "representative": ["19-ce:67"]
+        "representative": ["19-ce:69"]
       }
     },
     "russian-compound": {
       "form": "campus",
       "count": 4,
       "scenes": {
-        "representative": ["19-ce:41", "19-ce:101", "20-ce:113", "20-ce:146"]
+        "representative": ["19-ce:43", "19-ce:105", "20-ce:114", "20-ce:148"]
       }
     },
     "russian-hospital": {
       "form": "court",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:50", "20-ce:114"]
+        "representative": ["19-ce:52", "20-ce:115"]
       }
     },
     "russian-hostel": {
       "form": "court",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:53"]
+        "representative": ["19-ce:55"]
       }
     },
     "saint-anne": {
       "form": "basilica",
       "count": 3,
       "scenes": {
-        "representative": ["12-ce:9", "12-ce:19", "12-ce:55", "15-ce:1", "19-ce:36", "19-ce:46", "19-ce:86"]
+        "representative": ["12-ce:9", "12-ce:19", "12-ce:55", "15-ce:1", "19-ce:37", "19-ce:48", "19-ce:88"]
       }
     },
     "saint-george": {
       "form": "church",
       "count": 5,
       "scenes": {
-        "representative": ["19-ce:119"]
+        "representative": ["19-ce:125"]
       }
     },
     "saint-helena": {
       "form": "crypt",
       "count": 4,
       "scenes": {
-        "representative": ["12-ce:18", "20-ce:194", "21-ce:48"]
+        "representative": ["12-ce:18", "20-ce:197", "21-ce:48"]
       }
     },
     "saint-james": {
@@ -2121,26 +2121,26 @@
       "form": "cloister",
       "count": 3,
       "scenes": {
-        "representative": ["05-ce:6", "11-ce:32", "15-ce:14", "16-ce:1", "18-ce:2", "18-ce:8", "18-ce:11", "18-ce:19", "19-ce:112", "20-ce:90", "20-ce:219", "21-ce:23"]
+        "representative": ["05-ce:6", "11-ce:34", "15-ce:14", "16-ce:1", "18-ce:2", "18-ce:8", "18-ce:12", "18-ce:20", "19-ce:117", "20-ce:91", "20-ce:222", "21-ce:23"]
       }
     },
     "saint-vincent": {
       "form": "cloister",
       "count": 4,
       "scenes": {
-        "representative": ["19-ce:92"]
+        "representative": ["19-ce:96"]
       }
     },
     "saladin-minbar": {
       "form": "pulpit",
       "count": 9,
       "scenes": {
-        "representative": ["12-ce:28", "12-ce:29", "12-ce:30", "12-ce:33", "14-ce:26", "20-ce:176"],
+        "representative": ["12-ce:28", "12-ce:29", "12-ce:30", "12-ce:33", "14-ce:26", "20-ce:179"],
         "replacement": ["21-ce:17"]
       },
       "losses": [
         {
-          "fact": "20-ce:176",
+          "fact": "20-ce:179",
           "before": "representative",
           "after": "replacement",
           "destructionYear": 1969,
@@ -2167,7 +2167,7 @@
       "count": 8,
       "mapScenes": ["study"],
       "scenes": {
-        "representative": ["20-ce:175"]
+        "representative": ["20-ce:178"]
       }
     },
     "second-temple": {
@@ -2175,7 +2175,7 @@
       "count": 10,
       "mapScenes": ["herodian", "ruins-70"],
       "scenes": {
-        "representative": ["01-bce:24", "01-bce:31", "01-bce:33", "01-ce:1", "01-ce:2", "01-ce:16", "01-ce:58", "19-ce:68"],
+        "representative": ["01-bce:24", "01-bce:31", "01-bce:33", "01-ce:1", "01-ce:2", "01-ce:16", "01-ce:58", "19-ce:70"],
         "early": ["06-bce:4", "06-bce:5", "02-bce:8", "02-bce:13"],
         "ruins": ["01-ce:45", "04-ce:5"]
       },
@@ -2222,7 +2222,7 @@
       "form": "hospice",
       "count": 3,
       "scenes": {
-        "representative": ["19-ce:98", "21-ce:19"]
+        "representative": ["19-ce:102", "21-ce:19"]
       }
     },
     "shebna": {
@@ -2236,7 +2236,7 @@
       "form": "mosque",
       "count": 1,
       "scenes": {
-        "representative": ["19-ce:110"]
+        "representative": ["19-ce:115"]
       }
     },
     "shroud-tomb": {
@@ -2363,8 +2363,8 @@
       "form": "vault",
       "count": 6,
       "scenes": {
-        "representative": ["07-ce:14", "11-ce:16", "12-ce:13", "20-ce:227"],
-        "exit": ["20-ce:230"]
+        "representative": ["07-ce:14", "11-ce:16", "12-ce:13", "20-ce:230"],
+        "exit": ["20-ce:233"]
       }
     },
     "southeast-arcade": {
@@ -2406,25 +2406,25 @@
       "form": "house",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:116", "20-ce:117"]
+        "representative": ["19-ce:122", "20-ce:118"]
       }
     },
     "struthion": {
       "form": "pool",
       "count": 3,
       "scenes": {
-        "representative": ["02-bce:10", "01-bce:14", "02-ce:7", "19-ce:62", "20-ce:228"]
+        "representative": ["02-bce:10", "01-bce:14", "02-ce:7", "19-ce:64", "20-ce:231"]
       }
     },
     "sultan-sabil": {
       "form": "fountain",
       "count": 4,
       "scenes": {
-        "representative": ["19-ce:122"]
+        "representative": ["19-ce:128"]
       },
       "losses": [
         {
-          "fact": "19-ce:122",
+          "fact": "19-ce:128",
           "before": "representative",
           "after": null,
           "destructionYear": 1921,
@@ -2444,7 +2444,7 @@
       "form": "pulpit",
       "count": 7,
       "scenes": {
-        "representative": ["14-ce:28"]
+        "representative": ["14-ce:29"]
       }
     },
     "tancred": {
@@ -2458,7 +2458,7 @@
       "form": "bath",
       "count": 2,
       "scenes": {
-        "representative": ["14-ce:34"]
+        "representative": ["14-ce:35"]
       }
     },
     "tankiziyya": {
@@ -2472,21 +2472,21 @@
       "form": "gate",
       "count": 1,
       "scenes": {
-        "representative": ["20-ce:225"]
+        "representative": ["20-ce:228"]
       }
     },
     "tanshaq": {
       "form": "court",
       "count": 3,
       "scenes": {
-        "representative": ["14-ce:59", "14-ce:60", "14-ce:61"]
+        "representative": ["14-ce:60", "14-ce:61", "14-ce:62"]
       }
     },
     "tashtamuriyya": {
       "form": "school",
       "count": 2,
       "scenes": {
-        "representative": ["14-ce:54", "14-ce:55"]
+        "representative": ["14-ce:55", "14-ce:56"]
       }
     },
     "temple-mount": {
@@ -2494,7 +2494,7 @@
       "count": 9,
       "mapScenes": ["foundations"],
       "scenes": {
-        "representative": ["03-bce:1", "02-bce:24", "01-bce:32", "01-bce:43", "01-ce:59", "04-ce:10", "04-ce:11", "20-ce:167"],
+        "representative": ["03-bce:1", "02-bce:24", "01-bce:32", "01-bce:43", "01-ce:59", "04-ce:10", "04-ce:11", "20-ce:169"],
         "fortified": ["02-bce:15", "02-bce:16", "02-bce:18"]
       },
       "losses": [
@@ -2542,11 +2542,11 @@
       "form": "synagogue",
       "count": 3,
       "scenes": {
-        "representative": ["19-ce:20", "19-ce:42", "19-ce:66", "19-ce:72", "20-ce:120", "21-ce:37"]
+        "representative": ["19-ce:21", "19-ce:44", "19-ce:68", "19-ce:74", "20-ce:121", "21-ce:37"]
       },
       "losses": [
         {
-          "fact": "20-ce:120",
+          "fact": "20-ce:121",
           "before": "representative",
           "after": null,
           "destructionYear": 1948,
@@ -2558,8 +2558,8 @@
       "form": "crypt",
       "count": 5,
       "scenes": {
-        "representative": ["01-ce:13", "05-ce:11", "07-ce:19", "11-ce:33", "12-ce:25", "14-ce:50", "18-ce:13"],
-        "crypt-only": ["11-ce:5", "12-ce:42", "20-ce:188"]
+        "representative": ["01-ce:13", "05-ce:11", "07-ce:19", "11-ce:35", "12-ce:25", "14-ce:51", "18-ce:14"],
+        "crypt-only": ["11-ce:5", "12-ce:42", "20-ce:191"]
       },
       "losses": [
         {
@@ -2582,24 +2582,24 @@
       "form": "tombs",
       "count": 7,
       "scenes": {
-        "representative": ["01-ce:9", "01-ce:10", "01-ce:11", "19-ce:23", "19-ce:48", "19-ce:91", "21-ce:25"]
+        "representative": ["01-ce:9", "01-ce:10", "01-ce:11", "19-ce:24", "19-ce:50", "19-ce:95", "21-ce:25"]
       }
     },
     "torat-chaim": {
       "form": "school",
       "count": 2,
       "scenes": {
-        "representative": ["19-ce:93", "20-ce:83", "20-ce:202"]
+        "representative": ["19-ce:97", "20-ce:84", "20-ce:205"]
       }
     },
     "tower-of-david": {
       "form": "citadel",
       "count": 3,
       "scenes": {
-        "representative": ["17-ce:5", "20-ce:126", "20-ce:218", "21-ce:52"],
+        "representative": ["17-ce:5", "20-ce:127", "20-ce:221", "21-ce:52"],
         "herodian": ["01-bce:13"],
         "roman": ["01-ce:50", "04-ce:1", "05-ce:3"],
-        "medieval": ["11-ce:29"],
+        "medieval": ["11-ce:31"],
         "mamluk": ["14-ce:8"],
         "ottoman": ["16-ce:12"],
         "ruins": ["13-ce:17", "13-ce:31"]
@@ -2632,7 +2632,7 @@
       "form": "minaret",
       "count": 5,
       "scenes": {
-        "representative": ["14-ce:51"],
+        "representative": ["14-ce:52"],
         "bulb": ["20-ce:60"]
       }
     },
@@ -2640,7 +2640,7 @@
       "form": "shrine",
       "count": 4,
       "scenes": {
-        "representative": ["14-ce:43"]
+        "representative": ["14-ce:44"]
       }
     },
     "tyropoeon-drain": {
@@ -2677,8 +2677,8 @@
       "form": "street",
       "count": 9,
       "scenes": {
-        "representative": ["19-ce:80", "19-ce:88", "19-ce:111", "20-ce:102"],
-        "modern": ["20-ce:231"]
+        "representative": ["19-ce:82", "19-ce:91", "19-ce:116", "20-ce:103"],
+        "modern": ["20-ce:234"]
       }
     },
     "wall-chambers": {
@@ -2693,7 +2693,7 @@
       "count": 6,
       "mapScenes": ["section", "cutaway"],
       "scenes": {
-        "representative": ["02-ce:2", "19-ce:55", "20-ce:186", "20-ce:215", "21-ce:26"]
+        "representative": ["02-ce:2", "19-ce:57", "20-ce:189", "20-ce:218", "21-ce:26"]
       }
     },
     "war-cemetery": {
@@ -2707,11 +2707,11 @@
       "form": "gate",
       "count": 1,
       "scenes": {
-        "representative": ["07-ce:12", "11-ce:35"]
+        "representative": ["07-ce:12", "11-ce:37"]
       },
       "losses": [
         {
-          "fact": "11-ce:35",
+          "fact": "11-ce:37",
           "before": "synagogue",
           "after": "sealed",
           "destructionYear": 1099,
@@ -2723,7 +2723,7 @@
       "form": "cave",
       "count": 1,
       "scenes": {
-        "representative": ["07-ce:26", "10-ce:1", "11-ce:36", "11-ce:37"]
+        "representative": ["07-ce:26", "10-ce:1", "11-ce:38", "11-ce:39"]
       }
     },
     "west-portico": {
@@ -2784,7 +2784,7 @@
       "mapScenes": ["wall", "wall-2026"],
       "scenes": {
         "representative": ["01-bce:42", "01-bce:44", "01-bce:45", "01-ce:64", "08-ce:1", "12-ce:27", "13-ce:27", "21-ce:15", "21-ce:35"],
-        "lane": ["19-ce:18", "19-ce:77", "20-ce:39", "20-ce:45", "20-ce:66", "20-ce:70", "20-ce:136"]
+        "lane": ["19-ce:18", "19-ce:79", "20-ce:39", "20-ce:45", "20-ce:66", "20-ce:70", "20-ce:137"]
       },
       "losses": [
         {
@@ -2808,7 +2808,7 @@
       "form": "arch",
       "count": 1,
       "scenes": {
-        "representative": ["01-bce:5", "01-bce:30", "01-bce:35", "01-ce:28", "01-ce:66", "03-ce:2", "05-ce:9", "07-ce:13", "14-ce:5", "19-ce:59", "19-ce:81", "20-ce:174", "21-ce:12", "21-ce:13", "21-ce:29", "21-ce:45"]
+        "representative": ["01-bce:5", "01-bce:30", "01-bce:35", "01-ce:28", "01-ce:66", "03-ce:2", "05-ce:9", "07-ce:13", "14-ce:5", "19-ce:61", "19-ce:83", "20-ce:177", "21-ce:12", "21-ce:13", "21-ce:29", "21-ce:45"]
       }
     },
     "womens-mosque": {
@@ -2822,14 +2822,14 @@
       "form": "district",
       "count": 5,
       "scenes": {
-        "representative": ["19-ce:34", "19-ce:60", "19-ce:102"]
+        "representative": ["19-ce:35", "19-ce:62", "19-ce:106"]
       }
     },
     "ymca": {
       "form": "hospice",
       "count": 7,
       "scenes": {
-        "representative": ["20-ce:63", "20-ce:112"]
+        "representative": ["20-ce:63", "20-ce:113"]
       }
     },
     "zechariah": {
@@ -2843,7 +2843,7 @@
       "form": "cave",
       "count": 6,
       "scenes": {
-        "representative": ["01-bce:41", "19-ce:31", "19-ce:74", "20-ce:14", "21-ce:34", "21-ce:50"]
+        "representative": ["01-bce:41", "19-ce:32", "19-ce:76", "20-ce:14", "21-ce:34", "21-ce:50"]
       }
     },
     "zion-abbey": {
@@ -2869,14 +2869,14 @@
       "form": "gate",
       "count": 1,
       "scenes": {
-        "representative": ["16-ce:18", "20-ce:125", "21-ce:22"]
+        "representative": ["16-ce:18", "20-ce:126", "21-ce:22"]
       }
     },
     "zion-shops": {
       "form": "market",
       "count": 4,
       "scenes": {
-        "representative": ["19-ce:27", "20-ce:32"]
+        "representative": ["19-ce:28", "20-ce:32"]
       },
       "losses": [
         {
@@ -2890,6 +2890,111 @@
           "scope": "shops"
         }
       ]
+    },
+    "monastery-cross": {
+      "form": "church",
+      "count": 1,
+      "scenes": {
+        "representative": [
+          "19-ce:42"
+        ],
+        "earlier": [
+          "11-ce:23"
+        ]
+      },
+      "distant": "distant"
+    },
+    "saint-john-baptist": {
+      "form": "church",
+      "count": 1,
+      "scenes": {
+        "representative": [
+          "19-ce:20"
+        ],
+        "earlier": [
+          "11-ce:25"
+        ]
+      },
+      "distant": "distant"
+    },
+    "saint-saviour": {
+      "form": "church",
+      "count": 1,
+      "scenes": {
+        "representative": [
+          "20-ce:77"
+        ],
+        "earlier": [
+          "19-ce:90"
+        ]
+      },
+      "distant": "distant"
+    },
+    "bethphage": {
+      "form": "church",
+      "count": 1,
+      "scenes": {
+        "representative": [
+          "20-ce:144"
+        ],
+        "earlier": [
+          "19-ce:92"
+        ]
+      },
+      "distant": "distant"
+    },
+    "kidane-mehret": {
+      "form": "church",
+      "count": 1,
+      "scenes": {
+        "representative": [
+          "19-ce:110"
+        ]
+      },
+      "distant": "distant"
+    },
+    "alexander-nevsky": {
+      "form": "church",
+      "count": 1,
+      "scenes": {
+        "representative": [
+          "19-ce:118"
+        ]
+      },
+      "distant": "distant"
+    },
+    "dominican-saint-stephen": {
+      "form": "church",
+      "count": 1,
+      "scenes": {
+        "representative": [
+          "19-ce:129"
+        ]
+      },
+      "distant": "distant"
+    },
+    "greek-saint-stephen": {
+      "form": "church",
+      "count": 1,
+      "scenes": {
+        "representative": [
+          "20-ce:170"
+        ]
+      },
+      "distant": "distant"
+    },
+    "holy-archangels": {
+      "form": "church",
+      "count": 1,
+      "scenes": {
+        "representative": [
+          "18-ce:11"
+        ],
+        "earlier": [
+          "14-ce:27"
+        ]
+      },
+      "distant": "distant"
     }
   }
 }

@@ -24,6 +24,7 @@ import { viaAnchor,viaSpan } from "./via-dolorosa-route.js";
 import { jaffaRoadAnchor, jaffaRoadSpan } from "./jaffa-road.js";
 import { romanStreets } from "./roman-streets.js";
 import { muslimMarket } from "./muslim-market.js";
+import { pilgrimageChurches } from "./pilgrimage-churches.js";
 import { saintJames } from "./saint-james.js";
 
 /** @type {LandmarkPlacement[]} */
@@ -2467,4 +2468,8 @@ export const placements = [
     span: 35,
     steps: [{ year: 1851, name: 'representative' }],
   },
+  ...Object.entries(pilgrimageChurches).map(([id, site]) => ({
+    id, x: site.anchor[0], z: site.anchor[1], span: site.span,
+    metricBuilding: true, clearing: [0, 0], steps: site.steps,
+  })),
 ];

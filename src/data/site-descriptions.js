@@ -1398,4 +1398,13 @@ export const descriptions = {
     name: 'Zion Gate Shops',
     description: 'A commercial area near Zion Gate where a livestock market and slaughterhouse operated.',
   },
+  'saint-john-baptist': { name: 'Church of Saint John the Baptist', description: 'A medieval Greek Orthodox church in the Muristan with a much older crypt and a distinctive dome.' },
+  'alexander-nevsky': { name: 'Church of Alexander Nevsky', description: 'A late Ottoman Russian Orthodox church inside the Alexander compound, above archaeological remains.' },
+  'saint-saviour': { name: 'Church of Saint Saviour', description: 'The church of the Franciscan Custody, consecrated in 1882, with its bell tower raised in 1932.' },
+  'holy-archangels': { name: 'Church of the Holy Archangels', description: 'An Armenian church documented in the medieval period, with eighteenth-century renovation and ceramic decoration.' },
+  'kidane-mehret': { name: 'Ethiopian Kidane Mehret Church', description: 'The circular Ethiopian Orthodox church in the Debre Genet compound, distinguished by its tall dark dome.' },
+  'dominican-saint-stephen': { name: 'Dominican Basilica of Saint Stephen', description: 'The modern Dominican church on the site of an earlier Byzantine basilica north of Damascus Gate.' },
+  'greek-saint-stephen': { name: 'Greek Orthodox Church of Saint Stephen', description: 'The twentieth-century Greek Orthodox commemorative church in the Kidron Valley, distinct from the Dominican basilica.' },
+  'bethphage': { name: 'Church of Bethphage', description: 'A Franciscan sanctuary commemorating Palm Sunday. Its building dimensions and early form are approximate.' },
+  'monastery-cross': { name: 'Monastery of the Cross', description: 'The fortified monastery in the Valley of the Cross, with its courtyard and central church.' },
 };

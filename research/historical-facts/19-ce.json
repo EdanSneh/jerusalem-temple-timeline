@@ -210,6 +210,17 @@
     ]
   },
   {
+    "startYear": 1842,
+    "endYear": 1842,
+    "information": "Jerusalem’s official tourism guide dates the rebuilding of the Church of Saint John the Baptist to 1842. Other accounts describe the medieval church as substantially surviving; the modeled modern facade and dome are shown from 1842 without inventing a complete disappearance between these dates.",
+    "sources": [
+      327
+    ],
+    "links": [
+      491
+    ]
+  },
+  {
     "startYear": 1843,
     "endYear": 1843,
     "information": "Nissan Bak acquired the site of the future Tiferet Yisrael Synagogue for Jerusalem’s Hasidic community.",
@@ -438,6 +449,17 @@
     ],
     "links": [
       37
+    ]
+  },
+  {
+    "startYear": 1857,
+    "endYear": 1857,
+    "information": "The monastery housed a theological school from 1857 to 1905. The modern reconstruction shows the extant fortified precinct and courtyard, basilica and bell tower; this school date is a modeling phase marker, not a claimed tower construction date.",
+    "sources": [
+      335
+    ],
+    "links": [
+      499
     ]
   },
   {
@@ -962,6 +984,17 @@
     ]
   },
   {
+    "startYear": 1882,
+    "endYear": 1882,
+    "information": "The Franciscan Custody consecrated the present Saint Saviour church on 29 November 1882; the earlier convent dates back to the sixteenth century. The modern church envelope appears from its consecration.",
+    "sources": [
+      329
+    ],
+    "links": [
+      493
+    ]
+  },
+  {
     "startYear": 1883,
     "endYear": 1883,
     "information": "Greek Catholics acquired twelfth-century ruins at the Sixth Station of the Via Dolorosa for the Church of the Holy Face and Saint Veronica.",
@@ -970,6 +1003,17 @@
     ],
     "links": [
       426
+    ]
+  },
+  {
+    "startYear": 1883,
+    "endYear": 1883,
+    "information": "In 1883 a Franciscan sanctuary was established at Bethphage to commemorate the Gospel account of Palm Sunday. The early scene is an interpretive small sanctuary, not a measured reconstruction.",
+    "sources": [
+      334
+    ],
+    "links": [
+      498
     ]
   },
   {
@@ -1165,6 +1209,17 @@
     ]
   },
   {
+    "startYear": 1893,
+    "endYear": 1893,
+    "information": "The Kidane Mehret Ethiopian Orthodox church (Debre Genet) dates to late nineteenth-century Jerusalem; its documented circular plan and dark high dome distinguish it from the Ethiopian roof monastery of the Old City. Building completion and dedication accounts vary between 1893 and 1901.",
+    "sources": [
+      331
+    ],
+    "links": [
+      495
+    ]
+  },
+  {
     "startYear": 1894,
     "endYear": 1896,
     "information": "A second building campaign added the south wing to Notre Dame de France.",
@@ -1239,6 +1294,17 @@
     ],
     "links": [
       281
+    ]
+  },
+  {
+    "startYear": 1896,
+    "endYear": 1896,
+    "information": "The Russian Orthodox Church of Alexander Nevsky was consecrated in 1896 inside the Alexander compound near the Holy Sepulchre, above archaeological remains. The narrow mapped church footprint, not the entire compound, is represented.",
+    "sources": [
+      328
+    ],
+    "links": [
+      492
     ]
   },
   {
@@ -1352,6 +1418,17 @@
     ],
     "links": [
       43
+    ]
+  },
+  {
+    "startYear": 1900,
+    "endYear": 1900,
+    "information": "The Dominican Basilica of Saint Stephen, on the site of an earlier Byzantine pilgrimage church, was rebuilt around 1900. The reconstruction represents the existing church only, rather than assuming the Byzantine building had the same shape.",
+    "sources": [
+      332
+    ],
+    "links": [
+      496
     ]
   }
 ]

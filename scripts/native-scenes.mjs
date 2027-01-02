@@ -26,7 +26,11 @@ import { muslimMarketScene } from './muslim-market.mjs';
 import { viaScene,ecceScene } from './via-dolorosa.mjs';
 import { saintJamesScene } from './saint-james.mjs';
 
+import { pilgrimageChurchScene } from './pilgrimage-churches.mjs';
+import { pilgrimageChurches } from '../src/data/pilgrimage-churches.js';
+
 export const nativeScenes = {
+  ...Object.fromEntries(Object.keys(pilgrimageChurches).map(id => [id, phase => pilgrimageChurchScene(id, phase)])),
   omar: phase => {
     const scene=new Scene();scene.name=phase;scene.userData={landmark:'omar',reconstruction:true};
     buildOmarMosque(scene,createModelBuilder(),phase,false);
