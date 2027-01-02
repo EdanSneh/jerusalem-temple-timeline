@@ -32,3 +32,21 @@ Profiling the exact Western Wall Plaza camera and the same camera looking east t
 The modern wall geometry test measured 295,680 → 46,984 triangles at distance (84.1% fewer); near the middle of the wall, original local detail restores a larger 185,932-triangle subset without loading distant ends in full. The paired 2026 Western Wall Plaza frustum reduced native modern plaza geometry 344,952 → 96,256 triangles; looking east 340,864 → 92,168. Other native geometry groups were much smaller: Temple Mount platform 51,968, landscape 49,428, later Temple Mount buildings 26,410, native cemetery 1,728 triangles in the plaza view. Including mapped city, catalogue, platform, later Mount, landscape and native cemetery (not every native scene or shadows), the corresponding views dropped 1,225,845 → 729,320 triangles (40.5%) and 1,058,975 → 567,406 (46.4%). The fine wall batching adds 88 draw calls to these views, a conscious geometry/submission tradeoff.
 
 Native cemetery grave geometry was already inexpensive at distance (1,728 triangles vs 12,960 detailed). The modern mapped cemetery's broad strips, however, reached 98,064 triangles when approaching the Burial Caves. The same mapped cemetery grid now uses 65.7×39m tiles, 95m full individual-grave detail, 180m paired rows, separate distant group rows. Distant mapped cemetery triangle count is unchanged (12,264) with 44 instead of 18 batches; cemetery view 45,432 → 12,264; Burial Caves 98,064 → 16,968. Actual close graves still retain their authored two-box stone bodies and caps.
+
+## Final stacked benchmark (9d223e1, with corrected Saint James entrance and Jaffa Road)
+
+The three newly large assets are also covered: Saint James 160,512 → 45,465 triangles and 15.56 → 1.15 MB; Jaffa Road 80,978 → 3,052 and 4.10 MB → 157 KB; Omar 11,716 → 3,014 and 1.13 MB → 78 KB. Phase names and exact registration are checked. Initial named asset bytes in the 2026 map are 46.27 → 13.93 MB (69.9% fewer) in the matched local profile.
+
+| Fixed view (same position/lens, mapped + named + profiled native groups) | Before | After | Triangle reduction | Calls before → after |
+|---|---:|---:|---:|---:|
+| Western Wall Plaza | 1,227,183 | 730,658 | 40.5% | 1,137 → 1,289 |
+| Western Wall looking east | 1,058,975 | 567,406 | 46.4% | 711 → 858 |
+| Temple Mount dense | 1,574,604 | 1,034,556 | 34.3% | 2,029 → 2,234 |
+| Old City aerial | 1,631,511 | 1,142,729 | 30.0% | 2,277 → 2,522 |
+| Jaffa market street | 1,581,319 | 1,061,771 | 32.9% | 1,771 → 2,055 |
+| Jericho Road circle | 491,642 | 126,397 | 74.3% | 77 → 78 |
+| Hurva Plaza | 1,085,407 | 556,656 | 48.7% | 773 → 762 |
+| Jewish cemetery | 526,668 | 142,236 | 73.0% | 141 → 175 |
+| Burial Caves | 581,874 | 145,860 | 74.9% | 136 → 168 |
+
+The profile includes the platform, later Temple Mount, landscape, western plaza and cemetery groups but not every other native site or shadow passes. Initial map parse/fit 519→502ms and city build 1,328→1,467ms. Jaffa walker placement 103→82ms; rebuild samples 39,38,35 → 39,14,14ms. Timing is local, uncompressed, CPU-only. **Same live browser 2026 Western Wall camera:** 2,051,004 → 1,167,735 rendered triangles (43.1%), 1,841 → 2,032 draw calls; transient Stats sample 40 → 60 FPS (not sustained controlled FPS). This validates recognizable textured masonry and greenery, bridge and plaza geometry, with fewer submitted triangles. The extra draw calls are the tradeoff introduced by smaller cullable chunks; future profiling can tune their sizes if draw submission becomes dominant.
