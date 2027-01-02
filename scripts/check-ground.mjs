@@ -15,7 +15,7 @@ import { alignHerodianPoint, createHerodianFrame } from '../src/models/herodian-
 import { isOnTempleMount } from '../src/models/site-plan.js';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { Box3, Scene, Raycaster, Vector3 } from 'three';
+import { Box3, Scene, Raycaster, Vector3, Matrix4 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import index from '../src/models/catalog/index.json' with { type: 'json' };
 import { createMapLandmarks } from '../src/core/map-landmarks.js';
@@ -215,7 +215,9 @@ for (const [year, id, name] of [
 ]) {
   historicalWalls.setYear(year);
   const route = historicalWalls.group.children.find(child => child.visible && child.name === name);
-  const { x, z } = route.children[0].position;
+  const matrix = new Matrix4();
+  route.getObjectByName('Masonry core').getMatrixAt(0, matrix);
+  const { x, z } = new Vector3().setFromMatrixPosition(matrix);
   contact(id, route, x, z);
 }
 for (const { id } of map.sites) assert.ok(results.has(id) || nativeSites.has(id), id);

@@ -158,7 +158,7 @@ export async function buildViewer(stage) {
     cityClearing,
     ...map.sites.map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
   ]);
-  const historicalWalls = createHistoricalWalls();
+  const historicalWalls = createHistoricalWalls(undefined, detail);
   scene.add(historicalWalls.group);
   const oldCity = createOldCity(builder, detail);
   const laterTempleMount = createLaterTempleMount(builder);
@@ -436,7 +436,7 @@ export async function buildViewer(stage) {
     const date = formatYear(activeYear);
     if (activeView === 'cityWalls') {
       const [, title, summary] = wallPeriodAt(activeYear);
-      return { date, title, summary: summary + ' · Pale stone: attested stretch; dashed brown: proposed route. Approximate reconstruction.' };
+      return { date, title, summary: summary + ' · Pale stone: attested stretch; muted stone: proposed route. Approximate reconstruction.' };
     }
     if (selectedSite)
       return {
