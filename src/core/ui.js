@@ -234,13 +234,13 @@ export function createViewerUI({
     showHeading(phase);
   }
 
-  function showViews(name,passage=false) {
+  function showViews(name,passage=false,publicTour=false) {
     viewControls.replaceChildren(
-      ...[...events[name].views,...(passage?['passage-cutaway','passage-route']:[])].map((name) => {
+      ...[...events[name].views,...(passage?['passage-cutaway','passage-route']:[]),...(publicTour?['passage-tour']:[])].map((name) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.view = name;
-        button.textContent = name==='passage-cutaway'?'3D passage cutaway':name==='passage-route'?'Route overview':views[name].title;
+        button.textContent = name==='passage-tour'?'Explore public tunnel tour':name==='passage-cutaway'?'3D passage cutaway':name==='passage-route'?'Route overview':views[name].title;
         button.setAttribute('aria-pressed', 'false');
         return button;
       }),

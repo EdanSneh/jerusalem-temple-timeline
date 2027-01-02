@@ -252,9 +252,9 @@ export async function buildViewer(stage) {
     onWalk: startWalk,
     onInspect: id => inspection.show(id),
     onView: name=>{
-      if(name==='passage-cutaway'||name==='passage-route'){
+      if(name==='passage-cutaway'||name==='passage-route'||name==='passage-tour'){
         if(!selectedSite)return;
-        passageMode=name==='passage-cutaway'?'cutaway':'route';
+        passageMode=name==='passage-tour'?'tour':name==='passage-cutaway'?'cutaway':'route';
         views[siteView]=map.view(selectedSite,activeYear,passageMode);
         setView(siteView);
         ui.showHeading(yearHeading());
@@ -341,7 +341,7 @@ export async function buildViewer(stage) {
     if (name !== siteView) { selectedSite = null; passageMode='route'; }
     const view = views[name];
     controls.minDistance=view.minDistance ?? (name===siteView&&passageMode==='cutaway'?2:24);
-    ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
+    ui.showViews(activeStage,Boolean(passages[selectedSite?.id]),selectedSite?.id==='wall-tunnels'&&activeYear>=1996);
     ui.selectView(name===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:name);
     if (!transition && !pendingStage) syncScene(activeStage);
     camera.position.set(...view.position);
@@ -503,7 +503,7 @@ export async function buildViewer(stage) {
           : selectedSite.referenceLocations ? 'Hosted in '+selectedSite.referenceLocations.findLast(location=>location.year<=activeYear).host+' · location marker, not an independent building'
           : selectedSite.subsurfaceFrom<=activeYear ? 'Below-ground site · surface location marker; model preserved in catalogue'
           : selectedSite.mappedFrom<=activeYear ? 'Modern mapped fabric · location marker for the historic regional study'
-          : passages[selectedSite.id] ? passages[selectedSite.id].summary+(passageMode==='cutaway'?' · Raised 1:1 illustrative cutaway':' · Schematic surface guide')
+          : selectedSite.id==='wilsons-arch'&&activeYear>=2011?'Covered prayer hall · 12.9m archaeologically measured span; walk in from the plaza.':passages[selectedSite.id] ? (passageMode==='tour'?'Walkable metric archaeological exhibit · public Great Bridge and Great Stone highlights, 80m water channel and pool. Not a surveyed modern visitor route.':passages[selectedSite.id].summary+(passageMode==='cutaway'?' · Raised 1:1 illustrative cutaway':' · Schematic surface guide'))
           : ['kathisma', 'sanhedrin', 'solomons-pools'].includes(selectedSite.id)
             ? 'Off-map study placed at the landscape edge'
             : 'Schematic placement · estimated proportions',
@@ -531,7 +531,7 @@ export async function buildViewer(stage) {
     ui.showStatus();
     ui.setPlaying(false, Boolean(lastAnimation) && !motionPreference.matches,activeWalk?.walk.id);
     ui.showEvent(activeStage, yearHeading());
-    ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
+    ui.showViews(activeStage,Boolean(passages[selectedSite?.id]),selectedSite?.id==='wall-tunnels'&&activeYear>=1996);
     ui.selectView(activeWalk?.walk.id??(activeView===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:activeView));
     syncScene(activeStage);
     movement.refresh();
@@ -595,7 +595,7 @@ export async function buildViewer(stage) {
     syncScene(activeStage);
     ui.showStatus();
     ui.showEvent(activeStage, phase);
-    ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
+    ui.showViews(activeStage,Boolean(passages[selectedSite?.id]),selectedSite?.id==='wall-tunnels'&&activeYear>=1996);
     ui.selectView(activeWalk?.walk.id??(activeView===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:activeView));
     ui.setPlaying(true,false,animation.walkId);
     frameRequest = requestAnimationFrame(playFrame);
@@ -707,7 +707,7 @@ export async function buildViewer(stage) {
         const changed = map.sites.find((site) => site.steps.some((s) => s.year === year));
         selectedSite = focus ?? (dates[to] === year || year === 715 ? null : changed);
         const view = selectedSite ? siteView : year === 715 ? 'mosque' : events[to].defaultView;
-        passageMode=focus&&passages[focus.id]?'cutaway':'route';
+        passageMode=focus?.id==='wall-tunnels'&&year>=1996?'tour':focus&&passages[focus.id]?'cutaway':'route';
         if (selectedSite) views[siteView] = map.view(selectedSite, year,passageMode);
         setView(view, true);
       }

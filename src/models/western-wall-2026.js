@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { furnishPrayerArea } from './prayer-area.js';
+import { buildWilsonPrayerHall } from './wilson-prayer-hall.js';
 import { mughrabiPath, wilsonFootprint } from '../data/jerusalem-2026.js';
 import { ashlarTexture, masonryTexture, pavedSlab, pavingTexture } from '../textures/stone-textures.js';
 import { terrainHeight } from '../core/background.js';
@@ -58,7 +59,7 @@ export function buildModernWesternWall(builder, group, { face, angle }) {
   coursed.map = masonryTexture();
   coursed.map.repeat.set(0.15, 0.26);
   solid(facade, coursed, entryX, prayerY, entryZ, entryAngle);
-  box(darker, entryX - 1.6, prayerY + 3.95, entryZ - 8.1, 12, 8.1, 0.88, entryAngle);
+
 
   const pierTop = roofY - roofDepth + 0.12;
   for (let i = 2; i < hall.length - 1; i++) {
@@ -124,6 +125,10 @@ export function buildModernWesternWall(builder, group, { face, angle }) {
   windows(-8, 5, 4, 12.1, 0);
   trim(cutStone, 0, 15.9, 0.16, span, 0.35, 0.68);
   trim(limestone, 0, 18.64, 0, span, 0.54, 0.62);
+
+  flushParts();
+  buildWilsonPrayerHall(builder,group,hall,{entryX,entryZ,entryAngle});
+  use(group);
 
   // Recessed gallery west of Wilson's Arch, with a railed terrace and shade roof.
   const pitch = 4.35;

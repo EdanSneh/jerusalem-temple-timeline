@@ -30,6 +30,7 @@ export const modernViews = {
   saintJamesGate: { title: 'Saint James gate', position: [-682.2,26.3,344.0], focus: [-677.9,26.0,344.2], fov: 67, minDistance: 2 },
   misgav: { title: 'Misgav Ladakh', position: [-295.1, 11.53, 211.9], focus: [-268, 3.5, 204.6], fov: 62 },
   aerial2026: { title: 'Old City aerial', position: [-292, 757, 1320], focus: [-281, -9, -105], fov: 47 },
+  wilsonHall: { title: 'Wilson’s Arch prayer hall',position:[-158.5,-18,91.7],focus:[-157,-18,78],fov:72,minDistance:2 },
   wall2026: { title: 'Western Wall', position: [-221, 22, 174], focus: [-169, -10, 119], fov: 56 },
   sanctuary2026: { title: 'Temple Mount', position: [526, 350, 522], focus: [-4, 1, -15], fov: 37 },
   rock2026: { title: 'Dome of the Rock', position: [45, 47, 51], focus: [-56, 16, -33], fov: 39 },
