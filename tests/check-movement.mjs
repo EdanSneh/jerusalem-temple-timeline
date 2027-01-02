@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { PerspectiveCamera, Vector3 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { moveCamera, turnInPlace } from '../src/core/movement.js';
+import { moveCamera, turnInPlace } from '../src/core/camera/movement.js';
 
 const camera = new PerspectiveCamera();
 const orbit = new OrbitControls(camera);

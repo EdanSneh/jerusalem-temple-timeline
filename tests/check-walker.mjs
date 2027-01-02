@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { Scene, Mesh, BoxGeometry, Vector3, PerspectiveCamera } from 'three';
-import { createWalker } from '../src/core/walker.js';
+import { createWalker } from '../src/core/camera/walker.js';
 import { createLandmarkTransition } from '../src/transitions/landmarks.js';
 
 const scene = new Scene();
@@ -62,7 +62,7 @@ walker.free();
 console.log('Human walk, sprint, jump, wall, moving roof and gravity passed');
 
 // Drive the real key handler and physics without letting any timers elapse.
-const { bindMovement } = await import('../src/core/movement.js');
+const { bindMovement } = await import('../src/core/camera/movement.js');
 const camera = new PerspectiveCamera();
 camera.position.set(0, 1.725, 0);
 const button = { addEventListener(_, handler) { this.toggle = handler; }, setAttribute() {} };

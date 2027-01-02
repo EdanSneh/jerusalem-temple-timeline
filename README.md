@@ -66,6 +66,7 @@ The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one
 - `src/textures/` generates stone, paving, asphalt, and shrine finishes.
 - `src/transitions/` implements the animated Temple Mount transitions and the shorter landmark entrances.
 - `src/core/` provides the landscape, distance-based detail, model batching, effects, and interface.
+- `src/core/camera/` handles flight, looking around, and walking with collision detection.
 - `src/viewer.js` applies the timeline state and connects the scenes to the camera and renderer.
 
 ## Historical scope
