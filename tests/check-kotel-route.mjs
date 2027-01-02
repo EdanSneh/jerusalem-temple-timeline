@@ -113,7 +113,8 @@ eye=walk(eye,southern.slice(1),'Armenian Quarter to Kotel');
 assert.ok(Math.hypot(eye.x-southern.at(-1)[0],eye.z-southern.at(-1)[1])<.25&&Math.abs(eye.y-roadY(...southern.at(-1))-eyeHeight)<1,'Arrived on the lower prayer plaza');
 console.log('Walked continuous Armenian Quarter and Zion Gate route',southernLength.toFixed(1),'m');
 
-const roofStart=rooftopApproach.points[0],roofSteps=galiciaStairs.points,roofTarget=[-450,87];
+const roofStart=rooftopApproach.points[0],roofSteps=galiciaStairs.points,roofTarget=[-451,85.9];
+
 
 update(roofStart[0],roadY(...roofStart)+eyeHeight,roofStart[1]);
 eye=walker.place(new Vector3(roofStart[0],roadY(...roofStart)+eyeHeight+.04,roofStart[1]));

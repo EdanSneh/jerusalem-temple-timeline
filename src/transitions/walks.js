@@ -10,7 +10,7 @@ kotelWalk.splice(kotelWalk.length-2,0,[-226.8,116.4],[-218.5,114.8]);
 // Continue along the public OSM rooftop's L-shaped deck to the exposed
 // northwest edge of its eastern section. The former landing-side endpoint
 // looked through the backs of adjacent houses instead of the real overlook.
-export const galiciaOverlook=[-450,87];
+export const galiciaOverlook=[-451,85.9];
 export const galiciaDomeFocus=[-56,34,-33];
 const roofWalk=[...rooftopApproach.points,galiciaStairs.points[1],[-466.9,114.1],[-465,112],[-460.3,107.1],[-460.3,100.2],[-450.2,99.9],galiciaOverlook];
 const eyeHeight=1.7;
