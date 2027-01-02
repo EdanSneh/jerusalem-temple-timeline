@@ -14,3 +14,16 @@ The gallery presents a metric, open-roof length study and a separate covered sec
 | Arrub aqueduct | Regional winding course c.39 km; 0.5 m wide and 0.7–0.9 m deep channel; metric 60 m length study and 8 m section. | [Hydrological study](https://www.mdpi.com/2071-1050/1/4/1106) reports the narrow channel dimensions. [Groundwater research](https://wires.onlinelibrary.wiley.com/doi/full/10.1111/gwat.70000) and [Roman Aqueducts database](https://romaq.org/the-project/aqueducts/327-ierusalem.html) document 39 km vs ~10 km direct distance. Surveys differ in total length; regional channel is not drawn in the Old City. |
 
 Other nearby water facilities are not all channels: the Siloam pool and dam and Gihon Spring Tower are genuinely large water/defensive structures. The Al-Muazzam cistern is a three-aisled vaulted chamber with three entrances, now used as a clinic ([PASSIA's guide, p.37](https://passia.org/wp-content/uploads/2016/12/al-aqsa_mosque_guide_PASSIA_Jerusalem.pdf)). No measured dimensions for that particular chamber were verified; it and other independent caves remain outside this targeted six-passage correction rather than replacing them with invented dimensions.
+
+## Catalogue completeness audit
+
+Compared every catalogue entry's ID and form, descriptions, map timeline, model files, generic mesh generator and historical facts referencing water or buried passages. All six currently modelled linear passage entries are covered: five tunnel models (Gihon, Siloam, Tyropoeon, Tzahal, Western Wall) and one aqueduct model (Arrub). The regression test asserts this coverage so another corridor cannot accidentally inherit the old generic arch and map-span scaling.
+
+Separate structures are intentionally not treated as these narrow corridors:
+
+- Warren’s Gate, Barclay’s Gate, Huldah Gates and the Single Gate are gateway/entrance studies, not standalone models of the associated passages. The Warren’s Gate historical facts mention a passage reused as a synagogue and later Cistern 30; the entry itself is a gateway.
+- Western Wall Chambers are underground rooms; Well of Souls, the Mamilla and Nicanor burial caves, and Zedekiah’s Cave are chambers or a quarry, not uniform tunnels. Their cave/room generator and map placement would need a separate subterranean-site audit, not tunnel dimensions.
+- Al-Muazzam Cistern, Struthion Pool, Sultan’s Pool and other reservoirs are distinct water storage structures, even where channels supply them. Solomon’s Stables and Western Vaults are large vaulted spaces.
+- The research corpus describes the Low-Level Aqueduct, Herod’s Wadi el-Byiar aqueduct, the passage beneath Christ Church, and nearby water-channel connections, but none have their own linear passage catalogue model today. Warren’s Shaft and standalone qanat/Upper Aqueduct models are likewise absent. Modelling these accurately would be new additions, not rescaling existing assets.
+
+No separate passage-type model is left on the generic tunnel/aqueduct generator.

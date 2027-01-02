@@ -6,6 +6,10 @@ import {passages,routeLength} from '../src/data/passage-studies.js';
 import {modelPath} from '../src/models/catalog/path.js';
 const dir=new URL('../src/models/catalog/',import.meta.url);
 const {models}=JSON.parse(await readFile(new URL('index.json',dir)));
+// Every existing tunnel/aqueduct generator entry must use metric studies;
+ // future additions may not silently fall back to the monumental arch.
+const catalogCorridors=Object.entries(models).filter(([,spec])=>['tunnel','aqueduct'].includes(spec.form)).map(([id])=>id).sort();
+assert.deepEqual(Object.keys(passages).sort(),catalogCorridors);
 const loader=new GLTFLoader().register(()=>({name:'geometry-only',loadTexture:()=>Promise.resolve(null)}));
 for(const [id,spec] of Object.entries(passages)){
   if(spec.route) assert.ok(Math.abs(routeLength(spec.route)-(id==='wall-tunnels'?500:spec.modelLength))<.005,id+' route length');
