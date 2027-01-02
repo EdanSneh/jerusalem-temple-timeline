@@ -5,6 +5,7 @@ import { createCityscape, flatRoofUV, pitchedRoofUV } from '../src/models/citysc
 import { createCityLandmarks } from '../src/models/city-landmarks.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { readFile } from 'node:fs/promises';
+import { plaqueSpecs } from '../src/models/jaffa-signs.js';
 import { gates } from '../src/models/old-city-sites.js';
 import { modernTerrainHeight, terrainHeight } from '../src/core/background.js';
 import { cityHeight } from '../src/models/site-plan.js';
@@ -88,7 +89,7 @@ for (let i = 0; i < slopedMesh.geometry.attributes.position.count; i += 3) {
 group.visible = true;
 group.updateMatrixWorld(true);
 assert.deepEqual(
-  lines,
+  lines.filter(text => !Object.values(plaqueSpecs).some(spec => spec.lines.includes(text))),
   streets.flatMap((s) => s.slice(0, 3)),
 );
 for (const year of [2010, 2011, 2018, 2025, 2026, 1917, 2026]) {
