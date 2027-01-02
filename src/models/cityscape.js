@@ -13,7 +13,7 @@ import { createBuildingOcclusion } from '../core/distance-lod.js';
 import { planViaBays } from './via-dolorosa-street.js';
 import { planMarketBays, marketMaterials, buildMarketBay } from './jaffa-market.js';
 import { jaffaEntryFrontages, entryMaterials, buildEntryFrontage, cutJaffaMoat, buildJaffaMoat } from './jaffa-entry.js';
-import { buildKotelRoute, planKotelBays, kotelStairHost, wornLimestoneTexture } from './kotel-route.js';
+import { buildKotelRoute, planKotelBays, kotelStairHost, armenianRoadHost, nearArmenianRoute, wornLimestoneTexture } from './kotel-route.js';
 import { buildSaintJamesApproach, saintJamesPortal, saintJamesHostPoints } from './saint-james-approach.js';
 import { saintJamesApproach } from '../data/saint-james.js';
 import { cityHeight, inside, isOnTempleMount, pointsFrom } from './site-plan.js';
@@ -194,7 +194,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     }
     // Earlier cityscape retains its original undated building shells. Only the
     // modern layer shows the Street View–evidenced storefront alterations.
-    if(id===kotelStairHost && parent===buildings){
+    if((id===kotelStairHost||id===armenianRoadHost) && parent===buildings){
       addCell(earlier);
     } else if(id===saintJamesApproach.host && parent===buildings){
       addCell(earlier); addCell(present,false,true);
@@ -411,17 +411,19 @@ export function* createCityscape(builder, detail, clearings = []) {
     const cellZ = Math.floor(z / groveSize);
     const key = `${cellX},${cellZ}`;
     if (!groves.has(key)) groves.set(key, { anchor: [(cellX + 0.5) * groveSize, cityHeight(x, z), (cellZ + 0.5) * groveSize], trees: [] });
-    groves.get(key).trees.push({ x, z, height: 3.2 + i % 7 * 0.54, y: cityHeight(x, z) + modernTerrainHeight(x, z) - terrainHeight(x, z), i });
+    if(i>=mappedTrees.length&&nearArmenianRoute(x,z))continue;
+    groves.get(key).trees.push({ x, z, height: 3.2 + i % 7 * 0.54, roadside:nearArmenianRoute(x,z), y: cityHeight(x, z) + modernTerrainHeight(x, z) - terrainHeight(x, z), i });
   }
   for (const { anchor, trees: grove } of groves.values()) {
     const buildGrove = level => {
       const model = new THREE.Group();
       use(model);
-      for (const { x, z, y, height, i } of grove) {
-        if (i % 4 === 0) part(crowns[level], cypress, x, y + height * 0.84, z, 1.9, height * 0.87, 1.9);
+      for (const { x, z, y, height, i, roadside } of grove) {
+        if (i % 4 === 0 && !roadside) part(crowns[level], cypress, x, y + height * 0.84, z, 1.9, height * 0.87, 1.9);
         else {
-          if (level === 0) box(ashlar, x, y + height * 0.28, z, 0.34, height * 0.56, 0.33);
-          part(canopies[level], level === 1 || i % 2 ? leaves : color, x, y + height * 0.82, z, height * 0.57,
+          const base=roadside?Math.max(2.8,height*.56):height*.56;
+          if (level === 0) box(ashlar, x, y + base*.5, z, 0.34, base, 0.33);
+          part(canopies[level], level === 1 || i % 2 ? leaves : color, x, y + (roadside?base+height*.53:height*.82), z, height * 0.57,
             height * 0.53, height * 0.56, 0, 0.79 + i % 6 * 0.05);
         }
       }

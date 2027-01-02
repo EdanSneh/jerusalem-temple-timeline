@@ -10,7 +10,7 @@ import { readFile } from 'node:fs/promises';
 import { modelPath } from '../src/models/catalog/path.js';
 import { eyeHeight, createWalker } from '../src/core/camera/walker.js';
 import { cityHeight } from '../src/models/site-plan.js';
-import { kotelMainRoute, routeLength, rooftopApproach, galiciaStairs, galiciaRoof } from '../src/models/kotel-route.js';
+import { kotelMainRoute, kotelArmenianRoute, routeLength, rooftopApproach, galiciaStairs, galiciaRoof } from '../src/models/kotel-route.js';
 import index from '../src/models/catalog/index.json' with {type:'json'};
 
 const context={fillRect(){},fillText(){},putImageData(){},getImageData:()=>({data:[]}),createLinearGradient:()=>({addColorStop(){}})};
@@ -103,7 +103,18 @@ eye=walk(eye,route.slice(1),'Jaffa Gate→Kotel');
 assert.ok(Math.hypot(eye.x-end[0],eye.z-end[1])<.25&&Math.abs(eye.y-roadY(...end)-eyeHeight)<1.0,'Arrive on the prayer plaza rather than above or under it');
 console.log('Walked the continuous route through mapped stairs onto the plaza');
 
+const southern=kotelArmenianRoute.flatMap((r,i)=>i?r.points.slice(1):r.points);
+const southernLength=kotelArmenianRoute.reduce((s,r)=>s+routeLength(r),0);
+assert.ok(southernLength>1250&&southernLength<1500,'Route passes St James and Zion Gate on measured public streets');
+assert.ok(southern.some(p=>p[0]===-683.4&&p[1]===343.8),'Missing St James street gate');
+update(southern[0][0],roadY(...southern[0])+eyeHeight,southern[0][1]);
+eye=walker.place(new Vector3(southern[0][0],roadY(...southern[0])+eyeHeight+.04,southern[0][1]));
+eye=walk(eye,southern.slice(1),'Armenian Quarter to Kotel');
+assert.ok(Math.hypot(eye.x-southern.at(-1)[0],eye.z-southern.at(-1)[1])<.25&&Math.abs(eye.y-roadY(...southern.at(-1))-eyeHeight)<1,'Arrived on the lower prayer plaza');
+console.log('Walked continuous Armenian Quarter and Zion Gate route',southernLength.toFixed(1),'m');
+
 const roofStart=rooftopApproach.points[0],roofSteps=galiciaStairs.points,roofTarget=[-450,87];
+
 update(roofStart[0],roadY(...roofStart)+eyeHeight,roofStart[1]);
 eye=walker.place(new Vector3(roofStart[0],roadY(...roofStart)+eyeHeight+.04,roofStart[1]));
 eye=walk(eye,rooftopApproach.points.slice(1),'Chabad Street to iron stairs');
