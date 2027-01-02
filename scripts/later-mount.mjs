@@ -1,0 +1,60 @@
+import * as THREE from 'three';
+import { createModelBuilder } from '../src/core/modeling.js';
+import { ashlarTexture } from '../src/textures/stone-textures.js';
+
+export function qibliScene() {
+  const { use, box, cylinder, solid, part, material, flushParts,
+    limestone, marble, recess } = createModelBuilder();
+  const scene = new THREE.Scene();
+  use(scene);
+  const ancientStone = material(0xc9b48d);
+  ancientStone.map = ashlarTexture();
+  const gray = material(0x656d72);
+  const bronze = material(0xb58239, 0.53, 0.45);
+  const vault = new THREE.SphereGeometry(1, 36, 16, 0, Math.PI * 2, 0, Math.PI / 2);
+  const roof = new THREE.BoxGeometry(1, 1, 1);
+  const arch = new THREE.Shape();
+  arch.moveTo(-0.5, 0);
+  arch.lineTo(0.5, 0);
+  arch.lineTo(0.5, 0.54);
+  arch.absarc(0, 0.54, 0.5, 0, Math.PI);
+  arch.closePath();
+  const window = new THREE.ShapeGeometry(arch, 12);
+  box(limestone, 0, 4.7, 2.1, 57.25, 9.4, 66.6);
+  box(limestone, -35.2, 4.1, 22.7, 20.4, 8.2, 22.1);
+  box(limestone, 38.1, 3.9, 24.8, 22.7, 7.8, 25.8);
+  box(gray, -35.2, 8.42, 22.7, 20.6, 0.63, 22.5);
+  box(gray, 38.1, 8.16, 24.8, 23.1, 0.57, 26.3);
+  for (const side of [-1, 1]) {
+    part(roof.clone().rotateZ(-side * 0.063), gray, 17.8 * side, 10.2, 3.0, 22.3, 0.66, 66.8);
+    part(roof.clone().rotateZ(-side * 0.14), gray, 4.83 * side, 13.15, 3.0, 10.1, 0.64, 67.2);
+    box(limestone, side * 9.7, 11.42, 3, 0.55, 2.25, 66.27);
+    for (let z = -25; z <= 29; z += 6.9) part(window, recess, side * 10, 10.65, z, 1.18, 1.38, 1, side * Math.PI / 2);
+  }
+  cylinder(limestone, 0, 13.98, 18.4, 13.4, 3.72);
+  part(vault, gray, 0, 15.79, 18.4, 6.85, 6.33, 6.85);
+  cylinder(bronze, 0, 22.55, 18.4, 0.16, 1.05);
+  box(marble, 0, 0.34, -35.6, 59.6, 0.68, 9.3);
+  for (let i = 0; i < 7; i++) {
+    const x = (i - 3) * 8.16;
+    const width = 8.16;
+    const half = i === 3 ? 2.8 : 2.47;
+    const arc = new THREE.Shape();
+    arc.moveTo(-width / 2, 0);
+    arc.lineTo(-half, 0);
+    arc.lineTo(-half, 3.0);
+    arc.absarc(0, 3.0, half, Math.PI, 0, true);
+    arc.lineTo(half, 0);
+    arc.lineTo(width / 2, 0);
+    arc.lineTo(width / 2, 6.39);
+    arc.lineTo(-width / 2, 6.39);
+    arc.closePath();
+    solid(new THREE.ExtrudeGeometry(arc, { depth: 0.94, bevelEnabled: false, curveSegments: 13 }),
+      ancientStone, x, 0.67, -37.97);
+    part(window, recess, x, 0.72, -31.24, 3.62, 4.25, 1, Math.PI);
+  }
+  box(gray, 0, 7.32, -34.4, 58.05, 0.49, 8.0);
+  flushParts();
+
+  return scene;
+}

@@ -22,11 +22,13 @@ import { prayerCourtsScene, westernWallScene } from './western-wall.mjs';
 
 import { rockShrineScene } from './rock-shrine.mjs';
 
+import { qibliScene } from './later-mount.mjs';
+
 export const nativeScenes = {
   'western-wall': phase => phase.startsWith('wall') ? westernWallScene(phase) : null,
   'western-plaza': phase => phase.startsWith('courts') ? prayerCourtsScene(phase) : null,
   'temple-mount': phase => phase === 'foundations' ? createFoundationSection(createModelBuilder()) : null,
-  'al-aqsa': phase => phase === 'umayyad' ? mosqueScene() : null,
+  'al-aqsa': phase => phase === 'umayyad' ? mosqueScene() : phase === 'qibli' ? qibliScene() : null,
   'dome-of-the-rock': phase => phase === 'umayyad' ? shrineScene() : phase === 'later-shrine' ? rockShrineScene() : null,
   'second-temple': phase => phase === 'herodian' ? herodianScene() : phase === 'ruins-70' ? ruinsScene() : null,
   hurva: phase => phase === 'original' ? originalHurvaScene() : phase === 'representative' ? rebuiltHurvaScene() : null,

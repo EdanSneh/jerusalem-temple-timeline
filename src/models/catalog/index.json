@@ -69,7 +69,7 @@
     "al-aqsa": {
       "form": "mosque",
       "count": 7,
-      "mapScenes": ["umayyad"],
+      "mapScenes": ["umayyad", "qibli"],
       "scenes": {
         "representative": ["08-ce:5", "08-ce:6", "08-ce:7", "11-ce:14", "11-ce:19", "11-ce:22", "11-ce:23", "12-ce:8", "12-ce:14", "13-ce:11", "14-ce:17", "20-ce:44", "20-ce:50", "20-ce:51", "20-ce:52", "20-ce:59", "20-ce:85", "20-ce:180"],
         "timber": ["07-ce:11", "07-ce:20"],
