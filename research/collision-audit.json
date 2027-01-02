@@ -54,7 +54,7 @@
     ]
   },
   "final": {
-    "catalogueSites": 275,
+    "catalogueSites": 274,
     "mappedBuildings": 2406,
     "nativeIds": [
       "al-aqsa",
@@ -87,6 +87,7 @@
       "decumanus",
       "eastern-cardo",
       "gihon-channel",
+      "jaffa-road",
       "muslim-market",
       "nicanor",
       "olives-cemetery",
