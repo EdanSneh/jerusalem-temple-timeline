@@ -256,8 +256,8 @@ export const eastTenOldCityStreets = [
     ],
     "photo": {
       "anchor": [
-        -580,
-        -360
+        -598,
+        -347
       ],
       "look": -1,
       "backingRadius": 18,

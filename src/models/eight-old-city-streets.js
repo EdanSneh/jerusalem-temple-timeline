@@ -663,7 +663,10 @@ export function eightStreetView(id){
   if(id==='ararat')want=[-548,232];
   if(id==='takiyyeh')want=[-436,-119];
   if(id==='latin-patriarchate')want=[-760,97.5];
-  const s=nearestStreetRoute(id,want),target=plus(s.p,times(s.dir,6*(street.street.photo?.look??(['st-francis','bab-hutta','greek-patriarchate'].includes(id)?-1:1))));
+  const s=nearestStreetRoute(id,want),look=street.street.photo?.look??(['st-francis','bab-hutta','greek-patriarchate'].includes(id)?-1:1);
+  // On a curving photographed lane, the eye looks at another point on the
+  // actual centerline, not at an extrapolated tangent through the wall.
+  const target=photographedStreetSection(id,look*6)?.p??plus(s.p,times(s.dir,6*look));
   const ground=p=>grade(footprint(...p,.1,.1),2026).high;
   return {title:street.street.name,position:[s.p[0],ground(s.p)+1.88,s.p[1]],focus:[target[0],ground(target)+1.77,target[1]],minDistance:1,fov:64};
 }
