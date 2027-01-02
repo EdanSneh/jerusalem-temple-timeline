@@ -10,13 +10,19 @@
  * @property {number} x - Eastward offset from the map origin in metres.
  * @property {number} z - Southward offset from the map origin in metres.
  * @property {number} span - Approximate display width in metres.
+ * @property {[number,number]} [planSize] - Mapped oriented footprint width and depth, for documented non-square plans.
  * @property {number} [heading] - Explicit yaw in radians for fitted models (optional).
+ * @property {number} [subsurfaceFrom] - First year a structure is buried or entirely below grade; show a location marker instead of an aboveground shell.
+ * @property {boolean} [retainClearing] - Retain the existing mapped-fabric clearing for a subordinate site whose parent is modelled.
+ * @property {{year:number,x:number,z:number,host:string,note:string}[]} [referenceLocations] - Date-specific locations of an institution housed within an existing building. Render a symbolic marker, not a separate building.
+ * @property {number} [mappedFrom] - First year mapped modern fabric supersedes this generic regional study.
  * @property {boolean} [metricRoute] - A pre-oriented, terrain-graded model in real metres.
  * @property {LandmarkStep[]} steps - Changes in chronological order.
  */
 
 import { jaffaRoadAnchor, jaffaRoadSpan } from "./jaffa-road.js";
 import { romanStreets } from "./roman-streets.js";
+import { muslimMarket } from "./muslim-market.js";
 
 /** @type {LandmarkPlacement[]} */
 export const placements = [
@@ -109,8 +115,8 @@ export const placements = [
   },
   {
     id: 'american-colony',
-    x: -393,
-    z: -1390,
+    x: -647,
+    z: -1313,
     span: 52,
     steps: [{ year: 1895, name: 'representative' }],
   },
@@ -301,6 +307,7 @@ export const placements = [
     x: 894,
     z: -1602,
     span: 70,
+    mappedFrom: 2011,
     steps: [{ year: 1931, name: 'representative' }],
   },
   {
@@ -322,6 +329,7 @@ export const placements = [
     x: -345,
     z: 213,
     span: 17,
+    subsurfaceFrom: 1970,
     steps: [
       { year: 1, name: 'representative' },
       { year: 135, name: null },
@@ -387,9 +395,10 @@ export const placements = [
   },
   {
     id: 'city-hall',
-    x: -951,
-    z: -312,
-    span: 75,
+    x: -1071,
+    z: -179,
+    span: 45,
+    heading: -0.42,
     steps: [{ year: 1930, name: 'representative' }],
   },
   {
@@ -433,9 +442,11 @@ export const placements = [
   },
   {
     id: 'condemnation',
-    x: -191,
-    z: -309,
-    span: 18,
+    x: -204.99,
+    z: -295.50,
+    span: 16,
+    heading: 0.19,
+    planSize: [14.93, 11.22],
     steps: [{ year: 1904, name: 'representative' }],
   },
   {
@@ -667,9 +678,11 @@ export const placements = [
   },
   {
     id: 'flagellation',
-    x: -165,
-    z: -314,
+    x: -160.36,
+    z: -305.04,
     span: 22,
+    heading: 0.24,
+    planSize: [21.78, 10.06],
     steps: [{ year: 1839, name: 'representative' }],
   },
   {
@@ -844,6 +857,7 @@ export const placements = [
     x: 795,
     z: -1500,
     span: 108,
+    mappedFrom: 2011,
     steps: [
       { year: 1918, name: 'cornerstone' },
       { year: 1925, name: 'representative' },
@@ -889,16 +903,18 @@ export const placements = [
   },
   {
     id: 'hezekiah-pool',
-    x: -676,
-    z: 30,
-    span: 54,
+    x: -651,
+    z: 60,
+    span: 76,
+    metricBuilding: true,
+    clearing: [0, 0], // preserve the buildings enclosing the mapped basin
     steps: [{ year: 1, name: 'representative' }],
   },
   {
     id: 'holy-name',
-    x: -836,
-    z: -115,
-    span: 35,
+    x: -841,
+    z: 3,
+    span: 29,
     steps: [{ year: 1872, name: 'representative' }],
   },
   {
@@ -1349,7 +1365,7 @@ export const placements = [
     z: 54,
     span: 98,
     metricBuilding: true,
-    clearing: [56, 88],
+    clearing: [71, 110],
     steps: [{ year: 1903, name: 'representative' }],
   },
   {
@@ -1361,9 +1377,10 @@ export const placements = [
   },
   {
     id: 'muslim-market',
-    x: -430,
-    z: -205,
-    span: 50,
+    x: muslimMarket.anchor[0],
+    z: muslimMarket.anchor[1],
+    span: muslimMarket.span,
+    metricRoute: true,
     steps: [{ year: 1972, name: 'representative' }],
   },
   {
@@ -1399,12 +1416,13 @@ export const placements = [
     x: 905,
     z: -1538,
     span: 14,
+    subsurfaceFrom: 1,
     steps: [{ year: 1, name: 'representative' }],
   },
   {
     id: 'nikolai-hospice',
-    x: -1231,
-    z: -619,
+    x: -1336,
+    z: -367,
     span: 49,
     steps: [{ year: 1903, name: 'representative' }],
   },
@@ -1438,8 +1456,8 @@ export const placements = [
   },
   {
     id: 'notre-dame',
-    x: -846,
-    z: -244,
+    x: -941.1,
+    z: -253.2,
     span: 65,
     steps: [{ year: 1884, name: 'representative' }],
   },
@@ -1511,9 +1529,9 @@ export const placements = [
   },
   {
     id: 'our-lady',
-    x: -335,
-    z: -177,
-    span: 21,
+    x: -325.6,
+    z: -246.1,
+    span: 28,
     steps: [{ year: 1881, name: 'representative' }],
   },
   {
@@ -1531,6 +1549,7 @@ export const placements = [
     x: -353,
     z: 271,
     span: 35,
+    subsurfaceFrom: 1988,
     steps: [
       { year: -37, name: 'representative' },
       { year: 135, name: null },
@@ -1760,6 +1779,8 @@ export const placements = [
     x: -529,
     z: -43,
     span: 14,
+    subsurfaceFrom: 1130,
+    retainClearing: true,
     steps: [{ year: 1130, name: 'representative' }],
   },
   {
@@ -1841,8 +1862,8 @@ export const placements = [
   },
   {
     id: 'sergei-hospice',
-    x: -1196,
-    z: -610,
+    x: -1309,
+    z: -523,
     span: 44,
     steps: [{ year: 1889, name: 'representative' }],
   },
@@ -1958,6 +1979,7 @@ export const placements = [
     x: 70,
     z: 156,
     span: 57,
+    subsurfaceFrom: 661,
     steps: [
       { year: 661, name: 'representative' },
       { year: 1999, name: 'exit' },
@@ -2010,6 +2032,7 @@ export const placements = [
     x: -149,
     z: -274,
     span: 24,
+    subsurfaceFrom: 135,
     steps: [{ year: -167, name: 'representative' }],
   },
   {
@@ -2090,10 +2113,20 @@ export const placements = [
   },
   {
     id: 'terra-sancta',
-    x: -672,
-    z: -174,
+    x: -185,
+    z: -315,
     span: 38,
-    steps: [{ year: 1902, name: 'representative' }],
+    // The museum's own history identifies the host convents, not an
+    // independent 38 m building. The first room is not precisely identified.
+    referenceLocations: [
+      { year: 1902, x: -800, z: -107, host: 'St Saviour’s Convent', note: 'Original museum room; its exact position within the convent is unknown.' },
+      { year: 1931, x: -185, z: -315, host: 'Convent of the Flagellation', note: 'Museum reopened on the ground floor of the existing convent. The archaeological museum still occupies this complex.' },
+    ],
+    steps: [
+      { year: 1902, name: 'representative' },
+      { year: 1927, name: null },
+      { year: 1931, name: 'representative' },
+    ],
   },
   {
     id: 'tetrapylon',
@@ -2127,9 +2160,9 @@ export const placements = [
   },
   {
     id: 'tiferet',
-    x: -371,
-    z: 218,
-    span: 26,
+    x: -338,
+    z: 259.4,
+    span: 22,
     steps: [{ year: 1872, name: 'representative' }],
   },
   {
@@ -2144,8 +2177,8 @@ export const placements = [
   },
   {
     id: 'tombs-of-the-kings',
-    x: -362,
-    z: -1389,
+    x: -636,
+    z: -1192,
     span: 62,
     steps: [{ year: 1, name: 'representative' }],
   },
@@ -2266,6 +2299,7 @@ export const placements = [
     x: -48,
     z: -24,
     span: 10,
+    subsurfaceFrom: 685,
     steps: [{ year: 685, name: 'representative' }],
   },
   {
@@ -2387,6 +2421,7 @@ export const placements = [
     x: -390,
     z: -511,
     span: 48,
+    subsurfaceFrom: -20,
     steps: [{ year: -20, name: 'representative' }],
   },
   {

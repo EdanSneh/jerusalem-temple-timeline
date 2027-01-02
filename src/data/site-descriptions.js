@@ -498,7 +498,7 @@ export const descriptions = {
   },
   'hezekiah-pool': {
     name: 'Hezekiah’s Pool',
-    description: 'A large reservoir in the Old City that became enclosed on all sides by later buildings.',
+    description: 'A former reservoir enclosed by buildings in the Christian Quarter. The model follows the mapped, mostly dry modern basin; its original excavated depth and ancient footprint are uncertain.',
   },
   'holy-name': {
     name: 'Co-Cathedral of the Most Holy Name of Jesus',
@@ -776,7 +776,7 @@ export const descriptions = {
   'muslim-market': {
     name: 'Muslim Quarter Market',
     description:
-      'A network of shops and market lanes in the Muslim Quarter where later improvements included new drainage.',
+      'The existing historic souk along Beit HaBad (Khan al-Zeit), not a single building. The 1972–78 project improved utilities and shopfronts; the narrow rebuilt street is shown within its surrounding mapped buildings.',
   },
   nea: {
     name: 'Nea Church',

@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { texture, surface } from './model-textures.mjs';
 import { cityHeight, templeMountDeckY } from '../src/models/site-plan.js';
 import { terrainHeight } from '../src/core/background.js';
@@ -174,28 +174,196 @@ export function marketScene(id, phase) {
     f.arch(0,y+2.6,north,1.5,1.55,.34,.65);
     }
   } else if(id==='muristan-bazaar'){
-    // Open pedestrian square and short intersecting streets. Based on the
-    // existing OSM Muristan polygon and Aftimos centerline network.
-    const squareY=height(-3,-25); slab(-3,squareY,-25,19,17);
-    cylinder(-3,squareY+.35,-25,2.6,.65);cylinder(-3,squareY+1.05,-25,.52,1.5);cylinder(-3,squareY+1.7,-25,1.25,.25);
-    const rows=[[-23,-9,0,6], [18,-8,0,7],[-20,24,0,5], [14,28,0,5],[-1,-43,Math.PI/2,6],[-3,-6,Math.PI/2,4], [-19,37,Math.PI/2,4]];
-    for(const [x,z,a,n] of rows){
-      for(let j=0;j<n;j++){
-        const offset=(j-(n-1)/2)*3.7,[u,v]=rotate(0,offset,a);
-        const cx=x+u,cz=z+v,y=height(cx,cz),f=frame(cx,cz,a);
-        slab(cx,y,cz,7,3.7,a);
-        f.box(-3,y+2.8,0,.4,5.6,3.7);
-        f.box(0,y+2.8,-1.85,6,5.6,.35);
-        f.box(0,y+5.65,0,6,.3,3.7);
-        f.box(3,y+4.2,0,.45,2.9,3.7);
-        for(const k of [-1,1])f.box(3,y+1.4,k*1.5,.5,2.8,.7,pale);
-        f.box(3.2,y+2.8,0,1.75,.15,3.4,j%2?dark:green);
+    // Modern mapped market parcel, connected Aftimos footways, and shop
+    // footprints. Coordinates use the existing viewer's metre projection.
+    // Retain the actual lane network and open space rather than scattering
+    // individual square shop and pavement slabs across the terrain.
+    const local = ([x,z]) => [x-anchor.x,z-anchor.z];
+    const parcel=[
+      [-592.2,2.1],[-525.5,1.4],[-522.1,63.4],[-521.9,105],
+      [-584.6,108.3],[-579.5,81.6],[-582,63.5],[-591,65.2],
+    ].map(local);
+    const blocks=[
+      [[-571.7,16.2],[-562.5,16],[-557.3,5.5],[-579,5.6]],
+      [[-590.1,5.8],[-589.5,58.9],[-586.7,58.9],[-575.9,38.7],[-576.3,18.6],[-582.8,5.8]],
+      [[-577.7,59.5],[-575.4,60.7],[-558,60.5],[-558,56.2],[-564.9,46],[-570.8,45.9]],
+      [[-552.1,64],[-552,72.9],[-574.2,73.4],[-576.9,72.9],[-578.5,71.3],[-578.6,70],[-578.6,67.3],[-577.3,65.7],[-575.4,64.5]],
+      [[-555.8,28.1],[-530.6,27.7],[-530.6,29.2],[-527.2,29.2],[-527.2,33.4],[-529,33.6],[-528.2,59.5],[-531.6,61.2],[-537.2,61.6],[-542.2,60.6],[-544.1,58.5],[-557.3,38.7],[-555.5,38.5]],
+      [[-547.9,4.2],[-531.2,4],[-530.9,20.8],[-556.2,21.1],[-556,18.1]],
+      [[-546.5,66],[-531.7,65.7],[-531.7,68.5],[-526.5,68.3],[-526.4,72.7],[-531.7,72.8],[-531.6,78.8],[-543.2,79],[-543.3,73.1],[-546.4,73.2]],
+      [[-577.9,78.1],[-578.3,83.6],[-559.3,83.4],[-559.5,76.4],[-574.9,76.3],[-576.5,77.1]],
+      [[-576.7,85.1],[-558.4,84.2],[-557.6,104.9],[-576.1,106.2]],
+      [[-556.2,84.3],[-549.2,83.8],[-548.3,95.1],[-555.3,95.7]],
+      [[-554.9,97.1],[-548.2,96.5],[-547.8,102.6],[-554.5,103.1]],
+      [[-579.5,88.4],[-577.1,88.2],[-577.3,106.4],[-583,106.6]],
+      [[-548.2,83.3],[-543.4,83.1],[-543.2,89.6],[-548,89.8]],
+      [[-534.5,86.9],[-529.1,86.9],[-528.2,102.4],[-533.7,102.7]],
+      [[-527.7,87.4],[-523.2,87.1],[-522.5,102.4],[-527.1,102.6]],
+      [[-541.2,89],[-535.8,88.8],[-535.3,98.6],[-540.7,99.3]],
+      [[-546.6,99.5],[-542,98.9],[-541.6,102.2],[-546.2,102.7]],
+    ].map(poly=>poly.map(local));
+    const lanes=[
+      [[-561.9,25.2],[-560.7,22.8],[-557.7,16.5],[-550.7,2.2]],
+      [[-582,63.5],[-579.6,74.2],[-577.9,75.7],[-579.5,81.6],[-584.6,108.3]],
+      [[-562.9,34.1],[-560.5,38.7],[-548.4,57.4],[-547.1,63],[-523.2,62.9]],
+      [[-560.7,22.8],[-557.5,22.8],[-525.7,22.9]],
+      [[-549.4,77.9],[-548.9,73.3],[-547.1,63]],
+      [[-577.9,75.7],[-558.8,75.3],[-552.4,75.7],[-549.4,77.9],[-546.4,80.8],[-536.2,82.9],[-522.5,82.7]],
+      [[-582,63.5],[-547.1,63]],
+      [[-566,25.6],[-573.2,16.8],[-583.4,3.4]],
+      [[-591.8,64.4],[-582,63.5],[-568,38.6],[-565.5,33.9]],
+      [[-526.1,2.2],[-550.7,2.2],[-583.4,3.4],[-593,3.4]],
+      // The public street boundaries are also shop-facing, not blank backs.
+      [[-526.1,2.2],[-525.7,22.9],[-523.2,62.9],[-522.5,82.7],[-521.9,105]],
+      [[-597.5,108],[-584.6,108.3],[-578.6,108],[-555.5,107.7],[-546.7,107.2],[-521.9,105]],
+    ].map(poly=>poly.map(local));
+    const ground=(x,z)=>height(x,z)+.1;
+    const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    const metricPatch=(polygon,level,material,subdivision=0,upward=true)=>{
+      const triangles=T.ShapeUtils.triangulateShape(polygon.map(p=>new T.Vector2(...p)),[]);
+      const positions=[],uv=[];
+      function triangle(a,b,c,depth){
+        if(depth){
+          const ab=mid(a,b),bc=mid(b,c),ca=mid(c,a);
+          triangle(a,ab,ca,depth-1);triangle(ab,b,bc,depth-1);
+          triangle(ca,bc,c,depth-1);triangle(ab,bc,ca,depth-1);
+          return;
+        }
+        const ny=(b[1]-a[1])*(c[0]-a[0])-(b[0]-a[0])*(c[1]-a[1]);
+        const order=(upward?ny<0:ny>0)?[a,c,b]:[a,b,c];
+        for(const p of order){positions.push(p[0],level(...p),p[1]);uv.push(p[0]/4,p[1]/4);}
       }
+      for(const [a,b,c] of triangles)triangle(polygon[a],polygon[b],polygon[c],subdivision);
+      const geo=new T.BufferGeometry();
+      geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+      geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();
+      add(geo,material);
+    };
+    // One continuous terrain-conforming stone surface under all buildings
+    // and lanes. Shared triangle subdivision prevents sliver gaps at joins.
+    metricPatch(parcel,ground,paving,5);
+    const [fx,fz]=local([-563.7,29.5]),fy=ground(fx,fz)+.06;
+    cylinder(fx,fy+.35,fz,2.6,.65);
+    cylinder(fx,fy+1.05,fz,.52,1.5);
+    cylinder(fx,fy+1.7,fz,1.25,.25);
+    function distanceToLane(p){
+      let best=Infinity;
+      for(const line of lanes)for(let i=1;i<line.length;i++){
+        const a=line[i-1],b=line[i],dx=b[0]-a[0],dz=b[1]-a[1];
+        const t=T.MathUtils.clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dz)/(dx*dx+dz*dz),0,1);
+        best=Math.min(best,Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dz));
+      }
+      return best;
     }
-    // Approaches from Muristan Street, David Street and the Christian Quarter.
-    for(const [x,z,a,l] of [[14,-30,Math.PI/2,30],[-3,11,0,54],[-14,-42,.5,24]]){
-      const f=frame(x,z,a);
-      for(let i=0;i<Math.ceil(l/3);i++){const v=i*3-l/2,[u,w]=rotate(0,v,a);f.box(0,height(x+u,z+w)-.1,v,3.6,.2,3,paving);}
+    // Thickness is real geometry: extrude horizontal edges toward the
+    // building interior, rather than painting portals onto a double-sided sheet.
+    function extrudeProfile(profile, origin, angle, depth, mat=stone, inset=0) {
+      const sh=new T.Shape();
+      profile.forEach(([u,y],i)=>i===0?sh.moveTo(u,y):sh.lineTo(u,y));
+      sh.closePath();
+      const g=new T.ExtrudeGeometry(sh,{depth,bevelEnabled:false});
+      const uv=g.attributes.uv;
+      for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/4,uv.getY(i)/2);
+      g.translate(0,0,inset).rotateY(angle).translate(origin[0],0,origin[1]);
+      add(g,mat);
+    }
+    function wall(a,b,bottom,top,mat=stone,depth=.42,inset=0) {
+      const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);
+      if(l<.01)return;
+      extrudeProfile([[0,bottom(...a)],[l,bottom(...b)],[l,top(...b)],[0,top(...a)]],
+        a,Math.atan2(-dz,dx),depth,mat,inset);
+    }
+    function insideBlock(p,poly) {
+      let hit=false;
+      for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+        const a=poly[i],b=poly[j];
+        if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])hit=!hit;
+      }
+      return hit;
+    }
+    for(const [blockIndex,footprint] of blocks.entries()){
+      // Normalize edge winding so the +depth direction always points
+      // into the mapped building, never out onto the mapped alleys.
+      const area=footprint.reduce((sum,a,i)=>{const b=footprint[(i+1)%footprint.length];return sum+a[0]*b[1]-b[0]*a[1];},0);
+      const poly=area>0?footprint:[...footprint].reverse();
+      const roof=Math.max(...poly.map(p=>ground(...p)))+5.5;
+      const under=(x,z)=>ground(x,z)-.3, top=()=>roof;
+      metricPatch(poly,top,pale,0);
+      // Give the roof a real underside and a raised masonry cornice.
+      metricPatch(poly,()=>roof-.24,stone,0,false);
+      for(let i=0;i<poly.length;i++){
+        const a=poly[i],b=poly[(i+1)%poly.length],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);
+        const angle=Math.atan2(-dz,dx);
+        const street=distanceToLane(mid(a,b))<5&&l>3;
+        wall(a,b,()=>roof-.18,()=>roof+.13,pale,.55,-.07);
+        if(!street){wall(a,b,under,()=>roof-.13);continue;}
+        // Full-height back and end walls remain where the polygon has no
+        // street-facing shop frontage. Each facade is divided into broad
+        // masonry bays with real arched openings and thick stone reveals.
+        const n=Math.max(1,Math.round(l/3.45));
+        const along=t=>[T.MathUtils.lerp(a[0],b[0],t),T.MathUtils.lerp(a[1],b[1],t)];
+        for(let j=0;j<n;j++){
+          const left=along(j/n),right=along((j+1)/n),m=mid(left,right);
+          const f=frame(m[0],m[1],angle),bay=l/n;
+          const half=Math.min(1.13,bay*.32),ring=.2,outer=half+ring,base=ground(...m);
+          const spring=base+1.94,rise=.61;
+          const center=(j+.5)/n;
+          // The two side piers extend all the way through the wall. A
+          // separate voussoir ring and matching vaulted spandrel leave an
+          // actual keyhole-free opening across the full masonry thickness.
+          wall(left,along(center-half/l),under,()=>spring,stone);
+          wall(along(center+half/l),right,under,()=>spring,stone);
+          const profile=[[-bay/2,spring],[-outer,spring]];
+          for(let v=0;v<=14;v++){const t=Math.PI*(1-v/14);profile.push([Math.cos(t)*outer,spring+Math.sin(t)*(rise+ring)]);}
+          profile.push([bay/2,spring],[bay/2,roof-.13],[-bay/2,roof-.13]);
+          extrudeProfile(profile,m,angle,.42,stone);
+          f.arch(0,spring,.16,rise,half,ring,.55,(blockIndex+i+j)%3===0);
+          for(const side of [-1,1]) {
+            // Real dressed-stone jamb blocks and a proud springing course.
+            for(let course=0;course<4;course++)f.box(side*(half+.115),base+.25+course*.47,-.015,.23,.45,.56,pale);
+            f.box(side*(half+.13),spring-.035,-.045,.3,.14,.61,pale);
+          }
+          // Measure a safe depth inside the actual footprint before
+          // creating recessed shop bays. Nothing protrudes into an alley.
+          const inwards=[-dz/l,dx/l];
+          let recess=.56;
+          for(let d=.8;d<=2.5;d+=.15){
+            if(![-1,0,1].every(side=>insideBlock([m[0]+inwards[0]*d+side*dx/l*half*.85,m[1]+inwards[1]*d+side*dz/l*half*.85],poly)))break;
+            recess=d;
+          }
+          if(recess>.65){
+            // Thick threshold, side reveals and interior back wall: not a
+            // transparent plane or dark door texture laid over masonry.
+            f.box(0,base+.025,recess/2,2*half,.11,recess,pale);
+            for(const side of [-1,1])f.box(side*(half+.07),base+1.28,recess/2,.14,2.5,recess,stone);
+            f.box(0,base+1.25,recess+.12,half*2,2.5,.24,stone);
+            const shutter=(blockIndex+j)%2?timber:green;
+            // The two solid door leaves sit at the back of the reveal.
+            // Individual raised rails, battens and metal handles catch
+            // actual light at human scale. Some bays remain visually open.
+            if((blockIndex+i+j)%4!==1){
+              for(const side of [-1,1]){
+                const u=side*half*.48;
+                f.box(u,base+1.02,recess-.1,half*.94,1.98,.10,shutter);
+                for(let k=0;k<4;k++)f.box(u-half*.35+k*half*.23,base+1.02,recess-.168,.045,1.91,.035,shutter);
+                for(const h of [.32,1.6])f.box(u,base+h,recess-.18,half*.9,.10,.045,shutter);
+                f.box(side*.13,base+1.06,recess-.205,.065,.17,.095,bronze);
+              }
+            }else{
+              // Open bays still have a substantial stone recess; two
+              // shallow timber shelves model a simple market display.
+              f.box(0,base+.85,recess-.22,half*1.8,.10,.38,timber);
+              f.box(0,base+.32,recess-.22,half*1.8,.10,.38,timber);
+            }
+            // A small, projecting iron lintel detail where the shop
+            // frontage uses a documented ornamental metal beam.
+            if((blockIndex+i+j)%5===0){
+              f.box(0,base+2.73,-.055,half*2,.085,.11,bronze);
+              f.box(0,base+2.68,-.105,.17,.17,.09,bronze);
+            }
+          }
+        }
+      }
     }
   } else if(id==='austrian-hospice'){
     // Mapped main building footprint approx. 46 x 23 m, not the whole property.
@@ -219,7 +387,7 @@ export function marketScene(id, phase) {
       for(const s of [-1,1]) f.box(s*15,y+h+.7,-3,5,1.1,4,stone);
     }
   }
-  const meshes=[...parts].map(([m,g])=>new T.Mesh(mergeGeometries(g),m));
+  const meshes=[...parts].map(([m,g])=>new T.Mesh(id==="muristan-bazaar"?mergeVertices(mergeGeometries(g)):mergeGeometries(g),m));
   scene.add(...meshes);
   const bounds=new T.Box3().setFromObject(scene);
   scene.userData.baseY=bounds.min.y;

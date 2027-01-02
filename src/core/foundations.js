@@ -54,9 +54,15 @@ export function fitStudy(source, site, form, year, scale, scaleY, stone) {
   const hillside = ['orson-hyde', 'givati'].includes(site.id);
   const bounds = new THREE.Box3().setFromObject(source);
   const center = bounds.getCenter(new THREE.Vector3());
+  const size = bounds.getSize(new THREE.Vector3());
+  const scaleX=site.planSize?site.planSize[0]/size.x:scale;
+  const scaleZ=site.planSize?site.planSize[1]/size.z:scale;
+  // Keep unmeasured vertical geometry proportional to the narrower axis
+  // rather than magnifying it to the full length of a narrow actual chapel.
+  const heightScale=site.planSize?Math.min(scaleY,scaleX,scaleZ):scaleY;
   const transform = new THREE.Matrix4()
     .makeRotationY(site.heading ?? (hillside ? -Math.PI / 2 : turn ? Math.PI / 2 : 0))
-    .scale(new THREE.Vector3(scale, scaleY, scale))
+    .scale(new THREE.Vector3(scaleX, heightScale, scaleZ))
     .multiply(new THREE.Matrix4().makeTranslation(-center.x, -bounds.min.y, -center.z));
   const sections = new Map();
   const rowHeight = new Map();

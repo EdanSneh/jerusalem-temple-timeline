@@ -98,6 +98,7 @@ for (const year of [2010, 2011, 2018, 2025, 2026, 1917, 2026]) {
   for (const [, , name, anchors] of streets)
     assert.equal(names.filter((n) => n === name).length, year >= 2011 ? anchors.length : 0, name);
   assert.equal(names.includes('Modern carriageways and paving'), year >= 2011);
+  assert.equal(names.includes('Southern Wall archaeological garden shade pavilion'), year >= 2011);
   for (const id of [...Object.keys(gates), 'holy-sepulchre', 'al-kas'])
     assert.equal(names.includes(id), year >= 2011, id);
 }

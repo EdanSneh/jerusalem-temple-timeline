@@ -25,6 +25,7 @@ import { terrainHeight } from '../src/core/background.js';
 import { chapters } from '../src/core/calendar.js';
 import { jaffaRoad } from '../src/data/jaffa-road.js';
 import { romanStreets, routeLength } from '../src/data/roman-streets.js';
+import { muslimMarket } from '../src/data/muslim-market.js';
 import { fitStudy } from '../src/core/foundations.js';
 
 // Load real meshes without decoding the embedded PNGs in Node.
@@ -90,13 +91,15 @@ for (const year of [...years].sort((a, b) => a - b)) {
     }
     if (group.userData.metricRoute) {
       assert.equal(pads.length, 0, 'Real streets must not acquire bounding-box foundations');
-      assert.equal(group.userData.routeLength, routeLength(group.name==='jaffa-road'?jaffaRoad:romanStreets[group.name].scenes[group.userData.name]));
+      const route = group.name === 'muslim-market' ? muslimMarket.route :
+        group.name === 'jaffa-road' ? jaffaRoad : romanStreets[group.name].scenes[group.userData.name];
+      assert.equal(group.userData.routeLength, routeLength(route));
       results.set(group.name, { id: group.name, year, routeLength: group.userData.routeLength });
       continue;
     }
-    if (group.userData.underground) {
+    if (group.userData.underground||group.userData.mappedSite||group.userData.referenceSite) {
       const size=bounds.getSize(new Vector3());
-      assert.ok(group.userData.noCollision && !pads.length && size.x<=1 && size.z<=1 && height<.2,group.name+' underground marker');
+      assert.ok(group.userData.noCollision && !pads.length && size.x<=(group.userData.referenceSite?1.81:1) && size.z<=(group.userData.referenceSite?1.81:1) && height<.2,group.name+' underground marker');
       results.set(group.name,{id:group.name,year,relief:0,height,baseY,y:group.position.y});
       continue;
     }
@@ -221,6 +224,18 @@ assert.equal(map.root.getObjectByName('siloam-tunnel').visible,true);
 assert.equal(guide.children.length,3);
 map.showPassage(null,2026);
 assert.equal(guide.children.length,0);
+// An institution occupies its host convent; it must not become a second building.
+for(const [year,x,z,host] of [[1902,-800,-107,'St Saviour’s Convent'],[1931,-185,-315,'Convent of the Flagellation'],[2026,-185,-315,'Convent of the Flagellation']]){
+  (await map.prepare(year,()=>false,false))();
+  const museum=map.root.getObjectByName('terra-sancta');
+  assert.ok(museum?.userData.referenceSite&&museum.userData.noCollision);
+  assert.deepEqual([museum.position.x,museum.position.z],[x,z]);
+  assert.equal(museum.userData.referenceLocation.host,host);
+  assert.equal(map.view(map.sites.find(site=>site.id==='terra-sancta'),year).focus[0],x);
+}
+(await map.prepare(1927,()=>false,false))();
+assert.equal(map.root.getObjectByName('terra-sancta'),undefined,'Museum closed for relocation');
+
 // Jump across both construction dates. The roof and tower must move as one.
 (await map.prepare(-18, () => false, false))();
 const jump = createLandmarkTransition((await map.prepare(1910, () => false, false))());

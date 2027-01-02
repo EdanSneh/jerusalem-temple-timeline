@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { duplicateFootprints, modernOnlyFootprints, retainedHostFootprints } from '../data/overlap-replacements.js';
 import { footprints, cityWalls, parks, mappedTrees, oldCityOutline, cemeteryOutline } from '../data/jerusalem-2026.js';
 import { bench, cityGrid, footprint, grade, substrateHeight } from './ground.js';
 import { buildSites, atGate } from './old-city-sites.js';
@@ -6,6 +7,7 @@ import { addStreetSigns } from './street-signs.js';
 import { modernTerrainHeight, terrainHeight } from '../core/background.js';
 import { masonryTexture, pavingTexture, roofTileTexture } from '../textures/stone-textures.js';
 import { buildModernRoads } from './modern-roads.js';
+import { buildSouthPavilion, southPavilionWay } from './south-pavilion.js';
 import { cityHeight, inside, isOnTempleMount, pointsFrom } from './site-plan.js';
 import { prayerY, upperCourt, upperCourtY } from './western-wall.js';
 
@@ -77,6 +79,8 @@ export function* createCityscape(builder, detail, clearings = []) {
   const base = new THREE.Mesh(substrate, material(0xa69a7b));
   base.castShadow = base.receiveShadow = true;
   group.add(base);
+  const pavilion = buildSouthPavilion();
+  present.add(pavilion);
   function setModern(enabled) {
     present.visible = enabled;
     earlier.visible = !enabled;
@@ -139,6 +143,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   const buildingCellSize = 128;
   for (const [index, [id, height, style, flat]] of footprints.entries()) {
     if (index % 100 === 0) yield;
+    if(duplicateFootprints.has(id) || id === southPavilionWay)continue;
     const vertices = pointsFrom(flat);
     const xs = vertices.map(point => point[0]);
     const zs = vertices.map(point => point[1]);
@@ -146,7 +151,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     const z = (Math.min(...zs) + Math.max(...zs)) / 2;
     if (z > 80 && z < 232 && x > -228 && x < -136 && !isOnTempleMount(x, z)) continue;
     // Leave space for dated landmarks in the otherwise undated city blocks.
-    if (clearings.some(site => site.clearing ? Math.abs(x-site.x)<site.clearing[0]/2 && Math.abs(z-site.z)<site.clearing[1]/2 : Math.hypot(x-site.x,z-site.z) < site.span*.48)) {
+    if (!retainedHostFootprints.has(id) && clearings.some(site => site.clearing ? Math.abs(x-site.x)<site.clearing[0]/2 && Math.abs(z-site.z)<site.clearing[1]/2 : Math.hypot(x-site.x,z-site.z) < site.span*.48)) {
       if (clearings.some(site => site.metricBuilding && Math.abs(x-site.x)<site.clearing[0]/2 && Math.abs(z-site.z)<site.clearing[1]/2)) coveredSignHosts.push({id, points:vertices});
       continue;
     }
@@ -157,7 +162,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     // A generic block outside the historical layer should never appear in
     // earlier years just because its modern replacement has a passage.
     if (gateBlocks.has(id) && !historicBlock) continue;
-    const parent = gateBlocks.has(id) ? earlier : historicBlock ? buildings : present;
+    const parent = gateBlocks.has(id) ? earlier : historicBlock && !modernOnlyFootprints.has(id) ? buildings : present;
     const key = `${cellX},${cellZ},${parent.id}`;
     if (!cells.has(key)) {
       cells.set(key, { parent, anchor: [(cellX + 0.5) * buildingCellSize, cityHeight(x, z), (cellZ + 0.5) * buildingCellSize], buildings: [] });

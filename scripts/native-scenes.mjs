@@ -18,11 +18,15 @@ import { marketScene, metricBuildings } from './mamluk-markets.mjs';
 import { jaffaRoadScene } from './jaffa-road.mjs';
 import { romanStreetScene } from './roman-streets.mjs';
 import { towerOfDavidScene } from './tower-of-david.mjs';
+import { hezekiahPoolScene } from './hezekiah-pool.mjs';
+import { muslimMarketScene } from './muslim-market.mjs';
 
 export const nativeScenes = {
   ...Object.fromEntries(Object.keys(metricBuildings).map(id => [id, phase => marketScene(id, phase)])),
   'jaffa-road': jaffaRoadScene,
   'tower-of-david': towerOfDavidScene,
+  'hezekiah-pool': hezekiahPoolScene,
+  'muslim-market': muslimMarketScene,
   'western-cardo': phase => romanStreetScene('western-cardo', phase),
   'eastern-cardo': phase => romanStreetScene('eastern-cardo', phase),
   decumanus: phase => romanStreetScene('decumanus', phase),
