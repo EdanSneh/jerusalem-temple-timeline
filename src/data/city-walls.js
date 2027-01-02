@@ -6,9 +6,9 @@ export const wallPeriods = [
   [-1000, 'Ophel fortification', 'A proposed 10th-century BCE date for the Ophel wall remains disputed.'],
   [-750, 'Eastern slope', 'Mid-8th century BCE · Excavations trace about 200 m of wall above the Gihon Spring; the older fortified passage had ceased operating.'],
   [-725, 'Broad Wall', 'Late 8th century BCE · The Broad Wall and Israelite Tower protected the Western Hill.'],
-  [-586, 'Babylonian conquest', '586 BCE · Jerusalem fell. A complete defensive circuit can no longer be traced.'],
-  [-445, 'Nehemiah’s repairs', '5th century BCE · The account describes rebuilt gates and walls. Their route is uncertain.'],
-  [-332, 'Early Hellenistic city', 'The settlement centered on the Eastern Hill. The extent of its defenses is uncertain.'],
+  [-586, 'Babylonian conquest', '586 BCE · Jerusalem fell and its defenses were breached. Eastern masonry survived; the other modeled alignments are shown as illustrative ruins.'],
+  [-445, 'Nehemiah’s repairs', '5th century BCE · Nehemiah describes repairs; their alignment is uncertain. Earlier masonry and illustrative broken remains are retained.'],
+  [-332, 'Early Hellenistic city', 'The settlement centered on the Eastern Hill. Earlier remains persist in this study, but their use and the extent of defenses are uncertain.'],
   [-150, 'First Wall', 'Mid-2nd century BCE · Hasmonean defenses enclosed the Southwestern Hill and City of David.'],
   [-37, 'Second Wall', 'Late 1st century BCE · A northern extension ran from Gennath Gate to Antonia. An earlier date is possible.'],
   [41, 'Third Wall foundations', '41–44 CE · Agrippa I began a northern wall. Work stopped at the foundations.'],
@@ -21,10 +21,10 @@ export const wallPeriods = [
   [1099, 'Crusader defenses', '1099–1187 · The Crusaders inherited the smaller perimeter and repaired its defenses.'],
   [1187, 'Saladin’s defenses', 'After 1187 · An outer southern wall brought Mount Zion back inside the defenses.'],
   [1202, 'Ayyubid towers', '1202–1217 · New towers reinforced the shorter southern line. The outer wall is retained provisionally until the 1219 dismantling.'],
-  [1219, 'Dismantled defenses', '1219–1220 · Al-Muʿazzam ʿIsa ordered the walls dismantled. Sections and the citadel survived.'],
-  [1239, 'Frankish repairs', '1239–1244 · Records describe renewed work and repairs. The extent of rebuilding is unclear.'],
-  [1244, 'Breached perimeter', 'The city remained open or breached through the Mamluk period. The citadel was rebuilt separately.'],
-  [1537, 'Ottoman rebuilding', '1537–1541 · Suleiman’s builders repaired and rebuilt the circuit in stages.'],
+  [1219, 'Dismantled defenses', '1219–1220 · Al-Muʿazzam ʿIsa ordered the walls dismantled. Broken illustrative remnants persist; the citadel initially survived.'],
+  [1239, 'Frankish repairs', '1239 saw renewed destruction; after Frankish reoccupation in 1241, limited repairs are shown near the north gate. Their exact extent is uncertain.'],
+  [1244, 'Breached perimeter', 'The city remained breached through the Mamluk period. Illustrative low ruins remain until Ottoman rebuilding; the citadel is separate.'],
+  [1537, 'Ottoman rebuilding', '1537–1541 · Suleiman’s builders repaired and rebuilt the circuit in stages, replacing the illustrative medieval ruin layer.'],
   [1541, 'Ottoman circuit', '1541 · The completed circuit enclosed the Old City. Mount Zion and the City of David lay outside.'],
   [1889, 'New Gate', '1889 · A new entrance opened in the northwest wall.'],
   [1898, 'Jaffa Gate breach', '1898 · A carriage road opened between Jaffa Gate and the citadel.'],
@@ -106,6 +106,37 @@ export const wallRoutes = [
   { name: 'Southern tower', from: 1202, until: 1219, width: 4,
     sections: [[[-571, 540], [-548, 536]]] },
 ];
+
+// The 2020–2025 IAA excavations establish that eastern masonry survived
+// the conquest and was partly cut/reused in the Hellenistic period. Model a
+// representative c. 30 m surviving link (approximate position in this frame).
+// Other old alignments are illustrative low ruins, not a known functioning circuit.
+const easternRemnant = [[12,512],[8.7,542]];
+const ironAgeRuins = wallRoutes.filter(route => route.until === -586).map(route => ({
+  ...route, name: route.name + ' · ruins', built: route.from,
+  from: -586, until: -150, ruined: true, height: route.name === 'Broad Wall' ? 3.3 : 2.5,
+  sections: route.name === 'Eastern slope'
+    ? [[[29,437],[17,463],[12,512]],[[8.7,542],[5,575],[6,628]]]
+    : route.sections,
+}));
+// Medieval city walls were dismantled in 1219 and breached again in 1239
+// and 1244. Retain broken sections until the Ottoman rebuilding. Published
+// scholarship describes limited Frankish repairs to the northern gate's
+// barbican and the citadel in 1229–1244; model a clearly schematic partial
+// north-gate repair from the reoccupation in 1241, not a renewed entire circuit.
+const medievalRuins = wallRoutes.filter(route => route.until === 1219).map(route => ({
+  ...route,name:route.name+' · ruins',built:route.from,from:1219,until:1537,ruined:true,height:2.5,
+}));
+const gateRuins = medievalRuins.find(route => route.name.startsWith('Damascus Gate'));
+gateRuins.until=1241;
+wallRoutes.push(...medievalRuins,
+  {...gateRuins,from:1244,until:1537},
+  {...gateRuins,name:'Damascus Gate · partial repair',from:1241,until:1244,repaired:true,height:4.5},
+);
+wallRoutes.push(...ironAgeRuins, {
+  name:'Eastern slope · surviving masonry', built:-750, from:-586, until:2027,
+  remnant:true, width:4.5, height:2.5, sections:[easternRemnant],
+});
 
 export function wallsAt(year) {
   return wallRoutes.filter(({ from, until }) => year >= from && year < until);

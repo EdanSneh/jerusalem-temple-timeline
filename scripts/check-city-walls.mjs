@@ -20,6 +20,19 @@ assert.ok(visible('Broad Wall'));
 assert.ok(visible('Western Hill').userData.proposed);
 setYear(-586);
 assert.ok(!visible('Broad Wall'));
+const remnantName = 'Eastern slope · surviving masonry';
+assert.ok(visible(remnantName).userData.remnant);
+assert.ok(!visible(remnantName).getObjectByName('Wall crown'));
+assert.ok(visible('Western Hill · ruins').userData.ruined);
+assert.ok(visible('Western Hill · ruins').getObjectByName('Illustrative rubble').count > 0);
+assert.ok(visible('Western Hill · ruins').getObjectByName('Masonry core').count <
+  group.children.find(child=>child.name==='Western Hill').getObjectByName('Masonry core').count);
+for (const year of [-586,-445,-332,-151]) {
+  setYear(year);
+  assert.ok(group.children.filter(child=>child.visible).every(child=>child.userData.ruined || child.userData.remnant));
+}
+setYear(-150);
+assert.ok(visible('First Wall') && visible(remnantName) && !visible('Western Hill · ruins'));
 setYear(41);
 assert.ok(Math.abs(coreHeight('Third Wall') - 1.45) < 1e-6);
 assert.ok(!visible('Third Wall').getObjectByName('Wall crown'));
@@ -54,13 +67,25 @@ setYear(1202);
 assert.ok(visible('Saladin’s outer wall') && visible('Southern tower'));
 setYear(1218);
 assert.ok(visible('Saladin’s outer wall'));
-setYear(1219);
-assert.equal(group.children.filter(child => child.visible).length, 0);
+for (const year of [1219,1239,1244,1536]) {
+  setYear(year);
+  assert.ok(visible('Northern defenses · ruins'));
+  assert.ok(visible('Damascus Gate · ruins'));
+  assert.ok(!visible('Damascus Gate · partial repair'));
+  assert.ok(group.children.filter(child=>child.visible).every(child=>child.userData.ruined || child.userData.remnant));
+}
+setYear(1241);
+assert.ok(visible('Northern defenses · ruins') && visible('Damascus Gate · partial repair').userData.repaired);
+assert.ok(!visible('Damascus Gate · ruins'));
+setYear(1537);
+assert.ok(visible('Ottoman rebuilding') && visible(remnantName) && !visible('Northern defenses · ruins'));
 setYear(1541);
 assert.ok(visible('Ottoman city walls'));
 assert.ok(visible('Ottoman city walls').getObjectByName('Wall crown').count > visible('Ottoman city walls').getObjectByName('Masonry core').count);
 setYear(1886);
-assert.equal(group.children.filter(child => child.visible).length, 0);
+assert.deepEqual(group.children.filter(child => child.visible).map(child=>child.name),[remnantName]);
+setYear(2026);
+assert.ok(visible(remnantName));
 setYear(-1800);
 assert.ok(visible('Gihon passage'));
 setYear(-751);

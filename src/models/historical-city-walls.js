@@ -8,11 +8,12 @@ import { masonryTexture } from '../core/stone-textures.js';
 
 // Approximate historic masonry profiles. No one design is carried through every era.
 function profile(route) {
-  if (route.from < -1000) return { color: 0xc6b89d, row: 1.0, block: 2.5, variation: .34, relief: .17 };
-  if (route.from < -586) return { color: 0xd1bc99, row: .75, block: 1.55, variation: .28, relief: .12 };
-  if (route.from < 300) return { color: 0xd9c7a5, row: .65, block: 1.6, variation: .13, relief: .10 };
-  if (route.from < 1033) return { color: 0xd4c2a4, row: .64, block: 1.25, variation: .18, relief: .11 };
-  if (route.from < 1537) return { color: 0xcebd9e, row: .65, block: 1.25, variation: .17, relief: .12 };
+  const era = route.built ?? route.from;
+  if (era < -1000) return { color: 0xc6b89d, row: 1.0, block: 2.5, variation: .34, relief: .17 };
+  if (era < -586) return { color: 0xd1bc99, row: .75, block: 1.55, variation: .28, relief: .12 };
+  if (era < 300) return { color: 0xd9c7a5, row: .65, block: 1.6, variation: .13, relief: .10 };
+  if (era < 1033) return { color: 0xd4c2a4, row: .64, block: 1.25, variation: .18, relief: .11 };
+  if (era < 1537) return { color: 0xcebd9e, row: .65, block: 1.25, variation: .17, relief: .12 };
   return { color: 0xe0ccac, row: .58, block: 1.15, variation: .12, relief: .10 };
 }
 
@@ -54,6 +55,9 @@ export function createHistoricalWalls(heightAt = terrainHeight, detail = null) {
     const root = new THREE.Group();
     root.name = route.name;
     root.userData.proposed = Boolean(route.proposed);
+    root.userData.ruined = Boolean(route.ruined);
+    root.userData.remnant = Boolean(route.remnant);
+    root.userData.repaired = Boolean(route.repaired);
     const width = route.width ?? 3;
     const height = foundations ? 1.1 : route.height ?? 7;
     const { color, row, block, variation, relief } = profile(route);
@@ -68,6 +72,7 @@ export function createHistoricalWalls(heightAt = terrainHeight, detail = null) {
     if (detail) applyWallMasonry(core, block, row);
     const face = material(stone, .96);
     const crown = material(stone.clone().multiplyScalar(.91));
+    const rubble = material(stone.clone().multiplyScalar(.83));
     use(root);
     const faceCells = new Map();
     function facing(x,y,z,w,h,d,angle,tint) {
@@ -98,8 +103,26 @@ export function createHistoricalWalls(heightAt = terrainHeight, detail = null) {
           for (const [x,z] of [[x1,z1],[cx,cz],[x2,z2]]) {
             for (const offset of [-width/2,0,width/2]) samples.push(heightAt(x+nx*offset,z+nz*offset));
           }
-          const low = Math.min(...samples) - .35, high = Math.max(...samples) + height;
+          const low = Math.min(...samples) - .35;
           const span = d2-d1;
+          // Rough, clustered breaches are a visual hypothesis for damaged
+          // destroyed Iron Age and medieval alignments. Do not carry forward an intact perimeter.
+          const wear = .51+.32*Math.sin((distance+d1)*.081+1.3)+.17*Math.cos((distance+d1)*.027+2.1);
+          const broken = route.ruined && wear < (route.repaired?.18:.31);
+          const minimum = route.repaired ? 1.5 : .5;
+          const pieceHeight = route.ruined ? minimum+(height-minimum)*Math.min(1,Math.max(0,wear)) : height;
+          const high = Math.max(...samples) + pieceHeight;
+          if (route.ruined) {
+            const count = Math.max(2,Math.ceil(span/(broken?1.8:3.4)));
+            for (let q=0;q<count;q++) {
+              const d=d1+(q+.5)*span/count;
+              const offset=(random()-.5)*width*(broken?1.2:2);
+              const x=ax+ux*d+nx*offset,z=az+uz*d+nz*offset;
+              const h=.15+random()*.48;
+              box(rubble,x,heightAt(x,z)+h*.5,z,.45+random()*.55,h,.35+random()*.7,angle+random()*2,.83+random()*.27);
+            }
+            if (broken) continue;
+          }
           // Extend into the internal bend to seal corners. Never extend across
           // the ends of distinct source paths, which may represent real openings.
           const prev = k === 0 && i === 1 ? 0 : k === 0 ? width/2 : .08;
@@ -132,7 +155,7 @@ export function createHistoricalWalls(heightAt = terrainHeight, detail = null) {
               cursor += step;
             }
           }
-          if (!foundations) {
+          if (!foundations && !route.ruined && !route.remnant) {
             // A modest coping course, not a claimed reconstruction of an
             // undocumented crown. Raised Ottoman merlons follow the current
             // Old City model; they are not projected backward into antiquity.
@@ -151,7 +174,7 @@ export function createHistoricalWalls(heightAt = terrainHeight, detail = null) {
     }
     flushParts();
     for (const mesh of root.children) {
-      mesh.name = mesh.material === core ? 'Masonry core' : mesh.material === face ? 'Masonry faces' : 'Wall crown';
+      mesh.name = mesh.material === core ? 'Masonry core' : mesh.material === face ? 'Masonry faces' : mesh.material === rubble ? 'Illustrative rubble' : 'Wall crown';
     }
     for (const cell of faceCells.values()) {
       const anchor = [cell.x,heightAt(cell.x,cell.z),cell.z];

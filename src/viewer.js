@@ -360,7 +360,7 @@ export async function buildViewer(stage) {
     platform.visible = activeYear >= -20 && !cutaway;
     map.root.visible = !cutaway;
     historicalWalls.setYear(activeYear);
-    historicalWalls.group.visible = !cutaway && activeYear < 1886;
+    historicalWalls.group.visible = !cutaway;
     westernWall.notes.visible = !modern && event.layers.includes('prayerNotes');
     section.visible = cutaway;
     for (const [name, model] of Object.entries(layers)) {
@@ -436,7 +436,7 @@ export async function buildViewer(stage) {
     const date = formatYear(activeYear);
     if (activeView === 'cityWalls') {
       const [, title, summary] = wallPeriodAt(activeYear);
-      return { date, title, summary: summary + ' · Pale stone: attested stretch; muted stone: proposed route. Approximate reconstruction.' };
+      return { date, title, summary: summary + ' · Pale stone: attested stretch; muted stone: proposed route; broken or low masonry: illustrative ruins or surviving remains. Approximate reconstruction.' };
     }
     if (selectedSite)
       return {
