@@ -93,7 +93,7 @@ for (const year of [...years].sort((a, b) => a - b)) {
       results.set(group.name, { id: group.name, year, routeLength: group.userData.routeLength });
       continue;
     }
-    if (group.userData.underground) {
+    if (group.userData.underground||group.userData.mappedSite) {
       const size=bounds.getSize(new Vector3());
       assert.ok(group.userData.noCollision && !pads.length && size.x<=1 && size.z<=1 && height<.2,group.name+' underground marker');
       results.set(group.name,{id:group.name,year,relief:0,height,baseY,y:group.position.y});

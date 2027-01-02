@@ -1,0 +1,407 @@
+[
+  {
+    "id": "american-colony",
+    "old": {
+      "x": -393,
+      "z": -1390,
+      "span": 52,
+      "heading": null
+    },
+    "new": {
+      "x": -647,
+      "z": -1313,
+      "span": 52,
+      "heading": null
+    },
+    "rationale": "Separate hotel from Tombs of the Kings; Google Maps Plus Code Q6QH+RJ at 1 Louis Vincent Street.",
+    "sources": [
+      "https://www.google.com/maps/search/American+Colony+Hotel+Jerusalem",
+      "https://www.americancolony.com/contact-location"
+    ]
+  },
+  {
+    "id": "tombs-of-the-kings",
+    "old": {
+      "x": -362,
+      "z": -1389,
+      "span": 62,
+      "heading": null
+    },
+    "new": {
+      "x": -636,
+      "z": -1192,
+      "span": 62,
+      "heading": null
+    },
+    "rationale": "Distinct rock-cut burial complex at documented archaeological coordinate 31.788469, 35.229176.",
+    "sources": [
+      "https://www.google.com/maps/search/Tombs+of+the+Kings+Jerusalem",
+      "https://cja.huji.ac.il/browser.php?id=1910&mode=alone"
+    ]
+  },
+  {
+    "id": "sergei-hospice",
+    "old": {
+      "x": -1196,
+      "z": -610,
+      "span": 44,
+      "heading": null
+    },
+    "new": {
+      "x": -1309,
+      "z": -523,
+      "span": 44,
+      "heading": null
+    },
+    "rationale": "Distinct Sergei courtyard at 13 Heleni HaMalka Street; Google Maps Plus Code Q6JC+XR.",
+    "sources": [
+      "https://www.google.com/maps/search/Sergei+Palace+Hotel+Jerusalem",
+      "https://www.nli.org.il/en/a-topic/987007493930805171"
+    ]
+  },
+  {
+    "id": "nikolai-hospice",
+    "old": {
+      "x": -1231,
+      "z": -619,
+      "span": 49,
+      "heading": null
+    },
+    "new": {
+      "x": -1336,
+      "z": -367,
+      "span": 49,
+      "heading": null
+    },
+    "rationale": "Historic Nikolai Court coordinate 31°46′51.7″N 35°13′18.4″E. Google Maps search did not return historic property; National Library confirms separate hospice.",
+    "sources": [
+      "https://www.google.com/maps/search/Nikolai+Hospice+Jerusalem",
+      "https://commons.wikimedia.org/wiki/Category:Nikolai_Court_(Russian_Compound,_Jerusalem)",
+      "https://www.nli.org.il/en/a-topic/987007493930805171"
+    ]
+  },
+  {
+    "id": "city-hall",
+    "old": {
+      "x": -951,
+      "z": -312,
+      "span": 75,
+      "heading": null
+    },
+    "new": {
+      "x": -1071,
+      "z": -179,
+      "span": 45,
+      "heading": -0.42
+    },
+    "rationale": "Old British Mandate Town Hall, not modern municipality entrance. Exact Safra Square 10 OSM polygon has max extent 44.7m; long facade heading about −24°. Existing city hall intersected the independently named Notre Dame OSM footprint.",
+    "sources": [
+      "https://www.google.com/maps/search/Jerusalem+Municipality",
+      "https://jerusalemfoundation.org/old-project/jerusalem-city-hall/",
+      "https://www.openstreetmap.org/way/91624542",
+      "https://commons.wikimedia.org/wiki/Category:Jerusalem_old_town_hall"
+    ]
+  },
+  {
+    "id": "notre-dame",
+    "old": {
+      "x": -846,
+      "z": -244,
+      "span": 65,
+      "heading": null
+    },
+    "new": {
+      "x": -941.1,
+      "z": -253.2,
+      "span": 65,
+      "heading": null
+    },
+    "rationale": "Named OSM footprint 55496091 centre; Google Maps Q6HG+X9 confirms identity. Retain existing simplified model size, do not fill entire irregular complex with a rectangular envelope.",
+    "sources": [
+      "https://www.google.com/maps/search/Notre+Dame+of+Jerusalem+Center",
+      "https://www.openstreetmap.org/way/55496091"
+    ]
+  },
+  {
+    "id": "holy-name",
+    "old": {
+      "x": -836,
+      "z": -115,
+      "span": 35,
+      "heading": null
+    },
+    "new": {
+      "x": -841,
+      "z": 3,
+      "span": 29,
+      "heading": null
+    },
+    "rationale": "Holy Name co-cathedral OSM way 1392261827 (29m extent) near Google Maps Q6HG+4V. Original overlapped different building Alrazem Bakery.",
+    "sources": [
+      "https://www.google.com/maps/search/Co-Cathedral+of+the+Most+Holy+Name+of+Jesus+Jerusalem",
+      "https://www.openstreetmap.org/way/1392261827",
+      "https://www.openstreetmap.org/way/1393168509"
+    ]
+  },
+  {
+    "id": "our-lady",
+    "old": {
+      "x": -335,
+      "z": -177,
+      "span": 21,
+      "heading": null
+    },
+    "new": {
+      "x": -325.6,
+      "z": -246.1,
+      "span": 28,
+      "heading": null
+    },
+    "rationale": "Actual Our Lady of Sorrows building OSM 277705915 (27.6m extent) corroborated by Google Maps Q6HJ+XX at Barquq Street 2.",
+    "sources": [
+      "https://www.google.com/maps/search/Church+of+Our+Lady+of+Sorrows+Jerusalem",
+      "https://www.openstreetmap.org/way/277705915"
+    ]
+  },
+  {
+    "id": "solomons-stables",
+    "old": {
+      "subsurfaceFrom": null,
+      "x": 70,
+      "z": 156,
+      "span": 57,
+      "heading": null
+    },
+    "new": {
+      "subsurfaceFrom": 661,
+      "x": 70,
+      "z": 156,
+      "span": 57,
+      "heading": null
+    },
+    "rationale": "Vaulted space below southeast Temple Mount; above-ground volume was penetrating Al-Aqsa. Surface marker only, preserve all catalogue scene variants.",
+    "sources": [
+      "https://www.madainproject.com/stables_of_solomon"
+    ]
+  },
+  {
+    "id": "well-of-souls",
+    "old": {
+      "subsurfaceFrom": null,
+      "x": -48,
+      "z": -24,
+      "span": 10,
+      "heading": null
+    },
+    "new": {
+      "subsurfaceFrom": 685,
+      "x": -48,
+      "z": -24,
+      "span": 10,
+      "heading": null
+    },
+    "rationale": "Cave underneath Foundation Stone and Dome of the Rock; not a second aboveground building.",
+    "sources": [
+      "https://www.madainproject.com/well_of_souls_(temple_mount)"
+    ]
+  },
+  {
+    "id": "saint-helena",
+    "old": {
+      "subsurfaceFrom": null,
+      "retainClearing": null,
+      "x": -529,
+      "z": -43,
+      "span": 14,
+      "heading": null
+    },
+    "new": {
+      "subsurfaceFrom": 1130,
+      "retainClearing": true,
+      "x": -529,
+      "z": -43,
+      "span": 14,
+      "heading": null
+    },
+    "rationale": "Chapel inside and beneath Holy Sepulchre; separate exterior shell erroneously intersects church. Keep the same pre-existing mapped clearance around the already-modelled parent church, to avoid a newly exposed overlapping roof strip.",
+    "sources": [
+      "https://www.custodia.org/en/sanctuaries/basilica-of-the-holy-sepulchre/"
+    ]
+  },
+  {
+    "id": "nicanor",
+    "old": {
+      "subsurfaceFrom": null,
+      "x": 905,
+      "z": -1538,
+      "span": 14,
+      "heading": null
+    },
+    "new": {
+      "subsurfaceFrom": 1,
+      "x": 905,
+      "z": -1538,
+      "span": 14,
+      "heading": null
+    },
+    "rationale": "Rock-cut burial complex in Mount Scopus botanical garden; map volume penetrated present Institute of Archeology.",
+    "sources": [
+      "https://hadashot.iaa.org.il/report_detail_eng.aspx?id=1612&mag_id%1F=117",
+      "https://www.antiquities.org.il/images/archinfo/031-060/033.pdf"
+    ]
+  },
+  {
+    "id": "zedekiahs-cave",
+    "old": {
+      "subsurfaceFrom": null,
+      "x": -390,
+      "z": -511,
+      "span": 48,
+      "heading": null
+    },
+    "new": {
+      "subsurfaceFrom": -20,
+      "x": -390,
+      "z": -511,
+      "span": 48,
+      "heading": null
+    },
+    "rationale": "Extensive underground quarry beneath Old City; retain landmark and gallery but not an exterior building above houses.",
+    "sources": [
+      "https://www.pami.co.il/en/attractions/zedekiahs-cave/",
+      "https://jerusalemcvb.com/venue/zedekiahs-cave/"
+    ]
+  },
+  {
+    "id": "struthion",
+    "old": {
+      "subsurfaceFrom": null,
+      "x": -149,
+      "z": -274,
+      "span": 24,
+      "heading": null
+    },
+    "new": {
+      "subsurfaceFrom": 135,
+      "x": -149,
+      "z": -274,
+      "span": 24,
+      "heading": null
+    },
+    "rationale": "Retain early open reservoir; after Roman covering c. 135 CE, no aboveground shell.",
+    "sources": [
+      "https://acsess.onlinelibrary.wiley.com/doi/10.1111/gwat.70000"
+    ]
+  },
+  {
+    "id": "hebrew-university",
+    "old": {
+      "mappedFrom": null,
+      "x": 795,
+      "z": -1500,
+      "span": 108,
+      "heading": null
+    },
+    "new": {
+      "mappedFrom": 2011,
+      "x": 795,
+      "z": -1500,
+      "span": 108,
+      "heading": null
+    },
+    "rationale": "Campus not a single building. Modern mapped schools should remain; use district marker instead of generic campus mass after modern mapped fabric starts.",
+    "sources": [
+      "https://en.huji.ac.il/maps",
+      "https://www.openstreetmap.org/way/86222245",
+      "https://www.openstreetmap.org/way/86222244"
+    ]
+  },
+  {
+    "id": "botanic-garden",
+    "old": {
+      "mappedFrom": null,
+      "x": 894,
+      "z": -1602,
+      "span": 70,
+      "heading": null
+    },
+    "new": {
+      "mappedFrom": 2011,
+      "x": 894,
+      "z": -1602,
+      "span": 70,
+      "heading": null
+    },
+    "rationale": "Mapped campus gardens and separate Student Center/Institute of Archaeology; avoid generic regional garden masonry intersecting real buildings. Retain historical garden model before mapped state.",
+    "sources": [
+      "https://botanic-garden.huji.ac.il/book/botanical-garden-map",
+      "https://www.openstreetmap.org/way/86253541",
+      "https://www.openstreetmap.org/way/86209979"
+    ]
+  },
+  {
+    "id": "tiferet",
+    "old": {
+      "x": -371,
+      "z": 218,
+      "span": 26,
+      "heading": null
+    },
+    "new": {
+      "x": -338,
+      "z": 259.4,
+      "span": 22,
+      "heading": null
+    },
+    "rationale": "Exact named OSM historic synagogue footprint, 16.8 × 21.8 metres. Historic IAA excavation verifies continuing same site. Google Maps returned unrelated/ambiguous synagogue names; do not infer location from that result.",
+    "sources": [
+      "https://www.google.com/maps/search/Tiferet+Yisrael+Synagogue+Jerusalem",
+      "https://www.openstreetmap.org/way/195100862",
+      "https://hadashot.iaa.org.il/Report_Detail_eng.aspx?id=26022&print=all"
+    ]
+  },
+  {
+    "id": "burnt-house",
+    "old": {
+      "subsurfaceFrom": null,
+      "x": -345,
+      "z": 213,
+      "span": 17,
+      "heading": null
+    },
+    "new": {
+      "subsurfaceFrom": 1970,
+      "x": -345,
+      "z": 213,
+      "span": 17,
+      "heading": null
+    },
+    "rationale": "Actual 1970 excavation is 6m below street; preserve ancient aboveground scene, modern site modeled as reference marker.",
+    "sources": [
+      "https://en.haatika.co.il/category/the-burnt-house",
+      "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=100&mag_id=110&print=nopic"
+    ]
+  },
+  {
+    "id": "palatial-mansion",
+    "old": {
+      "subsurfaceFrom": null,
+      "x": -353,
+      "z": 271,
+      "span": 35,
+      "heading": null
+    },
+    "new": {
+      "subsurfaceFrom": 1988,
+      "x": -353,
+      "z": 271,
+      "span": 35,
+      "heading": null
+    },
+    "rationale": "Ancient house remains in the Wohl Museum beneath new Jewish Quarter buildings; preserve ancient model and use subsurface marker only once the modern museum scene appears.",
+    "sources": [
+      "https://www.gov.il/en/pages/jerusalem-the-upper-city-during-the-second-temple-period",
+      "https://www.wohl.org.uk/project/the-wohl-archaeological-museum/"
+    ]
+  }
+]

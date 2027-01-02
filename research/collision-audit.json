@@ -1,0 +1,6619 @@
+{
+  "baseCommit": "fae4e0a3f3b9972f6c93bc197acfd7012f826c60",
+  "method": {
+    "samplingMetres": 2,
+    "minimumAreaM2": 8,
+    "minimumVerticalOverlapM": 0.65,
+    "coexistingDateStates": 270,
+    "note": "Rasterized projected rendered triangles, vertical envelope above foundation and mapped polygon prism. Candidate detector, not exact mesh Boolean; arches/voids and sub-2m slivers can create false positives/negatives."
+  },
+  "baseline": {
+    "catalogueSites": 282,
+    "mappedBuildings": 2385,
+    "nativeIds": [
+      "al-aqsa",
+      "al-kas",
+      "all-nations",
+      "augusta-victoria",
+      "damascus-gate",
+      "dome-of-the-chain",
+      "dome-of-the-rock",
+      "dormition",
+      "dung-gate",
+      "hebrew-university",
+      "herodian-enclosures",
+      "herods-gate",
+      "holy-sepulchre",
+      "hurva",
+      "jaffa-gate",
+      "lions-gate",
+      "mary-magdalene",
+      "new-gate",
+      "russian-ascension",
+      "scopus-water-tower",
+      "second-temple",
+      "western-arcade",
+      "zion-gate"
+    ],
+    "excludedSiteIds": [
+      "city-of-david-defences",
+      "city-walls",
+      "decumanus",
+      "eastern-cardo",
+      "gihon-channel",
+      "olives-cemetery",
+      "royal-stoa",
+      "siloam-tunnel",
+      "southern-wall",
+      "tyropoeon-drain",
+      "tzahal-tunnel",
+      "wall-tunnels",
+      "western-cardo",
+      "western-plaza",
+      "western-wall"
+    ]
+  },
+  "final": {
+    "catalogueSites": 277,
+    "mappedBuildings": 2387,
+    "nativeIds": [
+      "al-aqsa",
+      "al-kas",
+      "all-nations",
+      "augusta-victoria",
+      "damascus-gate",
+      "dome-of-the-chain",
+      "dome-of-the-rock",
+      "dormition",
+      "dung-gate",
+      "hebrew-university",
+      "herodian-enclosures",
+      "herods-gate",
+      "holy-sepulchre",
+      "hurva",
+      "jaffa-gate",
+      "lions-gate",
+      "mary-magdalene",
+      "new-gate",
+      "russian-ascension",
+      "scopus-water-tower",
+      "second-temple",
+      "western-arcade",
+      "zion-gate"
+    ],
+    "excludedSiteIds": [
+      "city-of-david-defences",
+      "city-walls",
+      "decumanus",
+      "eastern-cardo",
+      "gihon-channel",
+      "nicanor",
+      "olives-cemetery",
+      "royal-stoa",
+      "saint-helena",
+      "siloam-tunnel",
+      "solomons-stables",
+      "southern-wall",
+      "tyropoeon-drain",
+      "tzahal-tunnel",
+      "wall-tunnels",
+      "well-of-souls",
+      "western-cardo",
+      "western-plaza",
+      "western-wall",
+      "zedekiahs-cave"
+    ]
+  },
+  "counts": {
+    "baseline": 115,
+    "final": 84,
+    "resolved": 31,
+    "resolution": {
+      "intended-or-nested": 4,
+      "confirmed-unintended-fixed": 25,
+      "unresolved": 80,
+      "mapped-duplicate": 6
+    },
+    "newPairs": []
+  },
+  "transientNewPairFixed": {
+    "ids": [
+      "tiferet",
+      "osm:195100862"
+    ],
+    "rationale": "Exact named synagogue footprint at corrected site; mapped polygon is now modern-only and not rendered during historic named model years.",
+    "source": "https://www.openstreetmap.org/way/195100862"
+  },
+  "pairs": [
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "second-temple",
+        "temple-mount"
+      ],
+      "before": {
+        "ids": [
+          "second-temple",
+          "temple-mount"
+        ],
+        "first": -219,
+        "last": -25,
+        "sampleYears": 17,
+        "peak": -219,
+        "area": 6840,
+        "depth": 8.87,
+        "volume": 60671.2,
+        "variants": [
+          "early",
+          "representative"
+        ]
+      },
+      "after": {
+        "ids": [
+          "second-temple",
+          "temple-mount"
+        ],
+        "first": -219,
+        "last": -25,
+        "sampleYears": 17,
+        "peak": -219,
+        "area": 6840,
+        "depth": 8.87,
+        "volume": 60671.2,
+        "variants": [
+          "early",
+          "representative"
+        ]
+      },
+      "resolution": "intended-or-nested",
+      "rationale": "Temple assembly constructed on the Temple Mount platform; pad/retaining enclosure and sanctuary projected envelopes are intentionally nested.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.gov.il/en/pages/jerusalem-the-upper-city-during-the-second-temple-period"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "american-colony",
+        "tombs-of-the-kings"
+      ],
+      "before": {
+        "ids": [
+          "american-colony",
+          "tombs-of-the-kings"
+        ],
+        "first": 1895,
+        "last": 2026,
+        "sampleYears": 64,
+        "peak": 1895,
+        "area": 408,
+        "depth": 10.25,
+        "volume": 4182.8,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: american-colony; tombs-of-the-kings.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "id": "american-colony",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/American+Colony+Hotel+Jerusalem",
+          "observation": "Correct named hotel, Louis Vincent 1, plus code Q6QH+RJ."
+        },
+        {
+          "id": "tombs-of-the-kings",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Tombs+of+the+Kings+Jerusalem",
+          "observation": "Distinct archaeological site. HUJI coordinate used."
+        }
+      ],
+      "evidence": [
+        "https://www.google.com/maps/search/American+Colony+Hotel+Jerusalem",
+        "https://www.americancolony.com/contact-location",
+        "https://www.google.com/maps/search/Tombs+of+the+Kings+Jerusalem",
+        "https://cja.huji.ac.il/browser.php?id=1910&mode=alone"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "nikolai-hospice",
+        "sergei-hospice"
+      ],
+      "before": {
+        "ids": [
+          "nikolai-hospice",
+          "sergei-hospice"
+        ],
+        "first": 1903,
+        "last": 2026,
+        "sampleYears": 58,
+        "peak": 1903,
+        "area": 144,
+        "depth": 21.68,
+        "volume": 3085.9,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: nikolai-hospice; sergei-hospice.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "id": "nikolai-hospice",
+          "status": "ambiguous",
+          "url": "https://www.google.com/maps/search/Nikolai+Hospice+Jerusalem",
+          "observation": "No exact historical hospice returned; use documented historical coordinate."
+        },
+        {
+          "id": "sergei-hospice",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Sergei+Palace+Hotel+Jerusalem",
+          "observation": "Heleni HaMalka 13, plus code Q6JC+XR."
+        }
+      ],
+      "evidence": [
+        "https://www.google.com/maps/search/Nikolai+Hospice+Jerusalem",
+        "https://commons.wikimedia.org/wiki/Category:Nikolai_Court_(Russian_Compound,_Jerusalem)",
+        "https://www.nli.org.il/en/a-topic/987007493930805171",
+        "https://www.google.com/maps/search/Sergei+Palace+Hotel+Jerusalem"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "holy-trinity",
+        "russian-compound"
+      ],
+      "before": {
+        "ids": [
+          "holy-trinity",
+          "russian-compound"
+        ],
+        "first": 1860,
+        "last": 2026,
+        "sampleYears": 82,
+        "peak": 1860,
+        "area": 72,
+        "depth": 18.36,
+        "volume": 1322.1,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "after": {
+        "ids": [
+          "holy-trinity",
+          "russian-compound"
+        ],
+        "first": 1860,
+        "last": 2026,
+        "sampleYears": 82,
+        "peak": 1860,
+        "area": 72,
+        "depth": 18.36,
+        "volume": 1322.1,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "resolution": "intended-or-nested",
+      "rationale": "Holy Trinity Cathedral belongs to the larger Russian Compound; compounds are not a single independent building.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.nli.org.il/en/a-topic/987007493930805171"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "al-aqsa",
+        "womens-mosque"
+      ],
+      "before": {
+        "ids": [
+          "al-aqsa",
+          "womens-mosque"
+        ],
+        "first": 1187,
+        "last": 2026,
+        "sampleYears": 172,
+        "peak": 1301,
+        "area": 168,
+        "depth": 8.48,
+        "volume": 1267.7,
+        "variants": [
+          "representative",
+          "native"
+        ]
+      },
+      "after": {
+        "ids": [
+          "al-aqsa",
+          "womens-mosque"
+        ],
+        "first": 1187,
+        "last": 2026,
+        "sampleYears": 172,
+        "peak": 1301,
+        "area": 168,
+        "depth": 8.48,
+        "volume": 1267.7,
+        "variants": [
+          "representative",
+          "native"
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Prayer hall is adjacent to west Al-Qibli and Islamic Museum; separate surveyed historical footprint unavailable. Actual solid intersection is not established as correct. Do not substitute estimated room layout.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://alaqsapedia.com/icerik.asp?cat=2&item=9"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "al-aqsa",
+        "solomons-stables"
+      ],
+      "before": {
+        "ids": [
+          "al-aqsa",
+          "solomons-stables"
+        ],
+        "first": 1015,
+        "last": 1020,
+        "sampleYears": 2,
+        "peak": 1015,
+        "area": 72,
+        "depth": 13.2,
+        "volume": 950.3,
+        "variants": [
+          "fifteen-aisles",
+          "representative"
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: solomons-stables.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.madainproject.com/stables_of_solomon"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "dome-of-the-rock",
+        "well-of-souls"
+      ],
+      "before": {
+        "ids": [
+          "dome-of-the-rock",
+          "well-of-souls"
+        ],
+        "first": 691,
+        "last": 2026,
+        "sampleYears": 207,
+        "peak": 691,
+        "area": 96,
+        "depth": 7.67,
+        "volume": 678.7,
+        "variants": [
+          "representative",
+          "native"
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: well-of-souls.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.madainproject.com/well_of_souls_(temple_mount)"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "holy-sepulchre",
+        "saint-helena"
+      ],
+      "before": {
+        "ids": [
+          "holy-sepulchre",
+          "saint-helena"
+        ],
+        "first": 1130,
+        "last": 2010,
+        "sampleYears": 170,
+        "peak": 1808,
+        "area": 80,
+        "depth": 11.53,
+        "volume": 623.6,
+        "variants": [
+          "lost-dome",
+          "representative"
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: saint-helena.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.custodia.org/en/sanctuaries/basilica-of-the-holy-sepulchre/"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "beit-el",
+        "tiferet"
+      ],
+      "before": {
+        "ids": [
+          "beit-el",
+          "tiferet"
+        ],
+        "first": 1928,
+        "last": 1947,
+        "sampleYears": 12,
+        "peak": 1928,
+        "area": 56,
+        "depth": 9.07,
+        "volume": 508,
+        "variants": [
+          "extended",
+          "representative"
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: tiferet.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "id": "beit-el",
+          "status": "ambiguous",
+          "url": "https://www.google.com/maps/search/Beit+El+Synagogue+Old+City+Jerusalem",
+          "observation": "Several same-name synagogues; insufficient for historical footprint."
+        },
+        {
+          "id": "tiferet",
+          "status": "ambiguous",
+          "url": "https://www.google.com/maps/search/Tiferet+Yisrael+Synagogue+Jerusalem",
+          "observation": "Returned other named synagogues; use exact OSM way and IAA report."
+        }
+      ],
+      "evidence": [
+        "https://www.google.com/maps/search/Tiferet+Yisrael+Synagogue+Jerusalem",
+        "https://www.openstreetmap.org/way/195100862",
+        "https://hadashot.iaa.org.il/Report_Detail_eng.aspx?id=26022&print=all"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "gihon-houses",
+        "stepped-stone"
+      ],
+      "before": {
+        "ids": [
+          "gihon-houses",
+          "stepped-stone"
+        ],
+        "first": -800,
+        "last": -625,
+        "sampleYears": 4,
+        "peak": -800,
+        "area": 84,
+        "depth": 9.74,
+        "volume": 484.9,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "after": {
+        "ids": [
+          "gihon-houses",
+          "stepped-stone"
+        ],
+        "first": -800,
+        "last": -625,
+        "sampleYears": 4,
+        "peak": -800,
+        "area": 84,
+        "depth": 9.74,
+        "volume": 484.9,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Complex archaeological terraces and defensive support; no surveyed model-era house footprints to establish whether envelope penetration is accurate.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://en.parks.org.il/reserve-park/jerusalem-walls-city-of-david-national-park/"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "fakhriyya",
+        "mughrabi-quarter"
+      ],
+      "before": {
+        "ids": [
+          "fakhriyya",
+          "mughrabi-quarter"
+        ],
+        "first": 1282,
+        "last": 1885,
+        "sampleYears": 82,
+        "peak": 1282,
+        "area": 36,
+        "depth": 11.34,
+        "volume": 408.2,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "after": {
+        "ids": [
+          "fakhriyya",
+          "mughrabi-quarter"
+        ],
+        "first": 1282,
+        "last": 1885,
+        "sampleYears": 82,
+        "peak": 1282,
+        "area": 36,
+        "depth": 11.34,
+        "volume": 408.2,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Named school/minaret and broad historic quarter are adjacent; component boundaries uncertain. Do not relocate either from historical district.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://passia.org/wp-content/uploads/2016/12/al-aqsa_mosque_guide_PASSIA_Jerusalem.pdf"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "bethesda",
+        "probatike"
+      ],
+      "before": {
+        "ids": [
+          "bethesda",
+          "probatike"
+        ],
+        "first": 401,
+        "last": 551,
+        "sampleYears": 7,
+        "peak": 401,
+        "area": 88,
+        "depth": 6.85,
+        "volume": 330.8,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "after": {
+        "ids": [
+          "bethesda",
+          "probatike"
+        ],
+        "first": 401,
+        "last": 551,
+        "sampleYears": 7,
+        "peak": 401,
+        "area": 88,
+        "depth": 6.85,
+        "volume": 330.8,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "resolution": "intended-or-nested",
+      "rationale": "Byzantine church was built over the healing sanctuary/pool complex; intentional vertical/site reuse.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.proterrasancta.org/en/news/bethesda-pool-and-st-annes-church-following-in-the-footsteps-of-jesus-and-mary"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "al-aqsa",
+        "khutniyya"
+      ],
+      "before": {
+        "ids": [
+          "al-aqsa",
+          "khutniyya"
+        ],
+        "first": 1191,
+        "last": 2026,
+        "sampleYears": 169,
+        "peak": 1301,
+        "area": 48,
+        "depth": 6.41,
+        "volume": 248.6,
+        "variants": [
+          "representative",
+          "native"
+        ]
+      },
+      "after": {
+        "ids": [
+          "al-aqsa",
+          "khutniyya"
+        ],
+        "first": 1191,
+        "last": 2026,
+        "sampleYears": 169,
+        "peak": 1301,
+        "area": 48,
+        "depth": 6.41,
+        "volume": 248.6,
+        "variants": [
+          "representative",
+          "native"
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "PASSIA locates the zawiya adjacent to Ancient Al-Aqsa/Qibli, behind Saladin pulpit; exact shared wall/level not reconstructed.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://passia.org/wp-content/uploads/2016/12/al-aqsa_mosque_guide_PASSIA_Jerusalem.pdf#page=117"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "chain-street",
+        "turkan-khatun"
+      ],
+      "before": {
+        "ids": [
+          "chain-street",
+          "turkan-khatun"
+        ],
+        "first": 1401,
+        "last": 2026,
+        "sampleYears": 122,
+        "peak": 1401,
+        "area": 40,
+        "depth": 7.79,
+        "volume": 245.9,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "after": {
+        "ids": [
+          "chain-street",
+          "turkan-khatun"
+        ],
+        "first": 1401,
+        "last": 2026,
+        "sampleYears": 122,
+        "peak": 1401,
+        "area": 40,
+        "depth": 7.79,
+        "volume": 245.9,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Linear historical covered street and neighboring building may touch; actual historic frontage geometry not verified.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "research/roman-streets.md",
+        "research/market-scale.md"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "sultan-sabil",
+        "tower-of-david"
+      ],
+      "before": {
+        "ids": [
+          "sultan-sabil",
+          "tower-of-david"
+        ],
+        "first": 1900,
+        "last": 1918,
+        "sampleYears": 10,
+        "peak": 1900,
+        "area": 24,
+        "depth": 7.25,
+        "volume": 131.5,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "after": {
+        "ids": [
+          "sultan-sabil",
+          "tower-of-david"
+        ],
+        "first": 1900,
+        "last": 1918,
+        "sampleYears": 10,
+        "peak": 1900,
+        "area": 24,
+        "depth": 7.25,
+        "volume": 131.5,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Historical Jaffa Gate fountain removed in 1921; modern Google Maps cannot validate its historical footprint. Retain pending scaled historic plan.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.jewishartifacteducation.com/copy-of-new-topic"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "cotton-market",
+        "west-portico"
+      ],
+      "before": {
+        "ids": [
+          "cotton-market",
+          "west-portico"
+        ],
+        "first": 1336,
+        "last": 2026,
+        "sampleYears": 136,
+        "peak": 1336,
+        "area": 20,
+        "depth": 4.78,
+        "volume": 71.8,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "after": {
+        "ids": [
+          "cotton-market",
+          "west-portico"
+        ],
+        "first": 1336,
+        "last": 2026,
+        "sampleYears": 136,
+        "peak": 1336,
+        "area": 20,
+        "depth": 4.78,
+        "volume": 71.8,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Covered market connects to Temple Mount western access; interface/nested portico is plausible but extent of solid overlap needs survey.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "research/market-scale.md"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "khan-tankiz",
+        "tankiz-baths"
+      ],
+      "before": {
+        "ids": [
+          "khan-tankiz",
+          "tankiz-baths"
+        ],
+        "first": 1336,
+        "last": 2026,
+        "sampleYears": 136,
+        "peak": 1336,
+        "area": 8,
+        "depth": 6.25,
+        "volume": 46.4,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "after": {
+        "ids": [
+          "khan-tankiz",
+          "tankiz-baths"
+        ],
+        "first": 1336,
+        "last": 2026,
+        "sampleYears": 136,
+        "peak": 1336,
+        "area": 8,
+        "depth": 6.25,
+        "volume": 46.4,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Adjacent constituents of Tankiz-era commercial/bath complex; 8m² candidate after metric market improvements, no independently surveyed shared boundary.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "research/market-scale.md"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "jawliyya",
+        "struthion"
+      ],
+      "before": {
+        "ids": [
+          "jawliyya",
+          "struthion"
+        ],
+        "first": 1312,
+        "last": 2026,
+        "sampleYears": 143,
+        "peak": 1312,
+        "area": 16,
+        "depth": 2.64,
+        "volume": 42.3,
+        "variants": [
+          "representative",
+          "representative"
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: struthion.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1111/gwat.70000"
+      ]
+    },
+    {
+      "kind": "cataloguePairs",
+      "ids": [
+        "herodian-enclosures",
+        "second-temple"
+      ],
+      "before": {
+        "ids": [
+          "herodian-enclosures",
+          "second-temple"
+        ],
+        "first": -18,
+        "last": 66,
+        "sampleYears": 6,
+        "peak": -18,
+        "area": 8,
+        "depth": 3.35,
+        "volume": 26.8,
+        "variants": [
+          "native",
+          "native"
+        ]
+      },
+      "after": {
+        "ids": [
+          "herodian-enclosures",
+          "second-temple"
+        ],
+        "first": -18,
+        "last": 66,
+        "sampleYears": 6,
+        "peak": -18,
+        "area": 8,
+        "depth": 3.35,
+        "volume": 26.8,
+        "variants": [
+          "native",
+          "native"
+        ]
+      },
+      "resolution": "intended-or-nested",
+      "rationale": "Native enclosure and inner Temple are parts of the same precinct; surrounding courts/porticoes are intentional adjacency.",
+      "osm": [],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "research/tower-of-david.md"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "hebrew-university",
+        "osm:86222245"
+      ],
+      "before": {
+        "ids": [
+          "hebrew-university",
+          "osm:86222245"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2026,
+        "area": 612,
+        "depth": 15.1,
+        "volume": 8733.6,
+        "osmCenter": [
+          827,
+          -1514.5
+        ]
+      },
+      "after": null,
+      "resolution": "mapped-duplicate",
+      "rationale": "Generic regional model overlapped distinct mapped campus components. Preserve mapped facilities and use location marker in mapped era.",
+      "osm": [
+        {
+          "id": "86222245",
+          "tags": {
+            "building": "university",
+            "name": "ביה\"ס לעבודה סוציאלית",
+            "name:de": "Hochschule für Soziale Arbeit",
+            "name:en": "Social Work School",
+            "name:he": "ביה\"ס לעבודה סוציאלית"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/86222245",
+        "https://en.huji.ac.il/maps",
+        "https://www.openstreetmap.org/way/86222244"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "city-hall",
+        "osm:55496091"
+      ],
+      "before": {
+        "ids": [
+          "city-hall",
+          "osm:55496091"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2011,
+        "area": 228,
+        "depth": 16.2,
+        "volume": 3693.6,
+        "osmCenter": [
+          -941.0999999999999,
+          -253.2
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: city-hall.",
+      "osm": [
+        {
+          "id": "55496091",
+          "tags": {
+            "addr:housenumber": "3",
+            "addr:street": "HaTsanhanim",
+            "building": "yes",
+            "building:levels": "5",
+            "name": "מלון נוטרדאם סנטר",
+            "name:ar": "مركز نوتردام القدس (البابوي)",
+            "name:en": "Notre Dame of Jerusalem Center (Pontifical)",
+            "name:he": "מלון נוטרדאם סנטר",
+            "tourism": "hotel"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "city-hall",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Jerusalem+Municipality",
+          "observation": "Municipal complex pin distinct from historic Town Hall; old building address Safra 10 verified independently."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/55496091",
+        "https://www.google.com/maps/search/Jerusalem+Municipality",
+        "https://jerusalemfoundation.org/old-project/jerusalem-city-hall/",
+        "https://www.openstreetmap.org/way/91624542",
+        "https://commons.wikimedia.org/wiki/Category:Jerusalem_old_town_hall"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "botanic-garden",
+        "osm:86253541"
+      ],
+      "before": {
+        "ids": [
+          "botanic-garden",
+          "osm:86253541"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2011,
+        "area": 124,
+        "depth": 12.86,
+        "volume": 1594.4,
+        "osmCenter": [
+          891.55,
+          -1649.45
+        ]
+      },
+      "after": null,
+      "resolution": "mapped-duplicate",
+      "rationale": "Generic regional model overlapped distinct mapped campus components. Preserve mapped facilities and use location marker in mapped era.",
+      "osm": [
+        {
+          "id": "86253541",
+          "tags": {
+            "building": "yes",
+            "name": "מרכז הסטודנט",
+            "name:en": "Student Center"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/86253541",
+        "https://botanic-garden.huji.ac.il/book/botanical-garden-map",
+        "https://www.openstreetmap.org/way/86209979"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "hebrew-university",
+        "osm:86222244"
+      ],
+      "before": {
+        "ids": [
+          "hebrew-university",
+          "osm:86222244"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2026,
+        "area": 88,
+        "depth": 17.15,
+        "volume": 1455.8,
+        "osmCenter": [
+          889.3,
+          -1450.6
+        ]
+      },
+      "after": null,
+      "resolution": "mapped-duplicate",
+      "rationale": "Generic regional model overlapped distinct mapped campus components. Preserve mapped facilities and use location marker in mapped era.",
+      "osm": [
+        {
+          "id": "86222244",
+          "tags": {
+            "building": "university",
+            "name": "ביה\"ס לחינוך",
+            "name:en": "Education School",
+            "name:he": "ביה\"ס לחינוך"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/86222244",
+        "https://en.huji.ac.il/maps",
+        "https://www.openstreetmap.org/way/86222245"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "terra-sancta",
+        "osm:1392257954"
+      ],
+      "before": {
+        "ids": [
+          "terra-sancta",
+          "osm:1392257954"
+        ],
+        "first": 1902,
+        "last": 2026,
+        "sampleYears": 59,
+        "peak": 1902,
+        "area": 116,
+        "depth": 10.5,
+        "volume": 1218,
+        "osmCenter": [
+          -660.4000000000001,
+          -190.39999999999998
+        ]
+      },
+      "after": {
+        "ids": [
+          "terra-sancta",
+          "osm:1392257954"
+        ],
+        "first": 1902,
+        "last": 2026,
+        "sampleYears": 59,
+        "peak": 1902,
+        "area": 116,
+        "depth": 10.5,
+        "volume": 1218,
+        "osmCenter": [
+          -660.4000000000001,
+          -190.39999999999998
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Official museum history: original St Saviour room unknown; moved in 1927 to Flagellation, reopened 1931. Current Maps pin cannot establish original exact room. Separate era-specific institutional placement required.",
+      "osm": [
+        {
+          "id": "1392257954",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "terra-sancta",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Terra+Sancta+Museum+Jerusalem",
+          "observation": "Modern museum at Via Dolorosa 1, Q6JM+6H; official history says original 1902 room at St Saviour uncertain, 1927 transfer, reopening 1931. No single static building position fits all dates."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392257954",
+        "https://www.terrasanctamuseum.org/en/the-museums-of-the-franciscans-in-jerusalem-120-years-at-the-service-of-christian-history-in-the-holy-land/"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "holy-name",
+        "osm:1393168509"
+      ],
+      "before": {
+        "ids": [
+          "holy-name",
+          "osm:1393168509"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 140,
+        "depth": 7.68,
+        "volume": 1075.3,
+        "osmCenter": [
+          -832.3,
+          -97
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: holy-name.",
+      "osm": [
+        {
+          "id": "1393168509",
+          "tags": {
+            "addr:street": "Saint Francis Street",
+            "building": "yes",
+            "name": "Alrazem bakery"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "holy-name",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Co-Cathedral+of+the+Most+Holy+Name+of+Jesus+Jerusalem",
+          "observation": "Exact named cathedral, Q6HG+4V."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393168509",
+        "https://www.google.com/maps/search/Co-Cathedral+of+the+Most+Holy+Name+of+Jesus+Jerusalem",
+        "https://www.openstreetmap.org/way/1392261827"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "nicanor",
+        "osm:86209979"
+      ],
+      "before": {
+        "ids": [
+          "nicanor",
+          "osm:86209979"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2026,
+        "area": 136,
+        "depth": 8.61,
+        "volume": 1036.1,
+        "osmCenter": [
+          896.3,
+          -1547.45
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: nicanor.",
+      "osm": [
+        {
+          "id": "86209979",
+          "tags": {
+            "building": "university",
+            "name": "המכון לארכאולוגיה",
+            "name:de": "Institut für Archäologie",
+            "name:en": "Institute of Archeology",
+            "name:he": "המכון לארכאולוגיה"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/86209979",
+        "https://hadashot.iaa.org.il/report_detail_eng.aspx?id=1612&mag_id%1F=117",
+        "https://www.antiquities.org.il/images/archinfo/031-060/033.pdf"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "notre-dame",
+        "osm:290818505"
+      ],
+      "before": {
+        "ids": [
+          "notre-dame",
+          "osm:290818505"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 112,
+        "depth": 8.75,
+        "volume": 979.4,
+        "osmCenter": [
+          -837.7,
+          -207.1
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: notre-dame.",
+      "osm": [
+        {
+          "id": "290818505",
+          "tags": {
+            "addr:housenumber": "1",
+            "addr:street": "Saint Francis Street",
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "notre-dame",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Notre+Dame+of+Jerusalem+Center",
+          "observation": "Guest house, HaTsanhanim 3, plus code Q6HG+X9."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290818505",
+        "https://www.google.com/maps/search/Notre+Dame+of+Jerusalem+Center",
+        "https://www.openstreetmap.org/way/55496091"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "zedekiahs-cave",
+        "osm:291227106"
+      ],
+      "before": {
+        "ids": [
+          "zedekiahs-cave",
+          "osm:291227106"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 96,
+        "depth": 8.1,
+        "volume": 777.6,
+        "osmCenter": [
+          -416.85,
+          -521.2
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: zedekiahs-cave.",
+      "osm": [
+        {
+          "id": "291227106",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/291227106",
+        "https://www.pami.co.il/en/attractions/zedekiahs-cave/",
+        "https://jerusalemcvb.com/venue/zedekiahs-cave/"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "bikur-cholim",
+        "osm:290724232"
+      ],
+      "before": {
+        "ids": [
+          "bikur-cholim",
+          "osm:290724232"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 80,
+        "depth": 9.34,
+        "volume": 747.3,
+        "osmCenter": [
+          -404.5,
+          308.70000000000005
+        ]
+      },
+      "after": {
+        "ids": [
+          "bikur-cholim",
+          "osm:290724232"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 80,
+        "depth": 9.34,
+        "volume": 747.3,
+        "osmCenter": [
+          -404.5,
+          308.70000000000005
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "290724232",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290724232"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "holy-name",
+        "osm:1392276716"
+      ],
+      "before": {
+        "ids": [
+          "holy-name",
+          "osm:1392276716"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 84,
+        "depth": 8.39,
+        "volume": 704.5,
+        "osmCenter": [
+          -855.75,
+          -116.65
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: holy-name.",
+      "osm": [
+        {
+          "id": "1392276716",
+          "tags": {
+            "addr:street": "Saint Francis Street",
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "holy-name",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Co-Cathedral+of+the+Most+Holy+Name+of+Jesus+Jerusalem",
+          "observation": "Exact named cathedral, Q6HG+4V."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392276716",
+        "https://www.google.com/maps/search/Co-Cathedral+of+the+Most+Holy+Name+of+Jesus+Jerusalem",
+        "https://www.openstreetmap.org/way/1392261827",
+        "https://www.openstreetmap.org/way/1393168509"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "zedekiahs-cave",
+        "osm:291227109"
+      ],
+      "before": {
+        "ids": [
+          "zedekiahs-cave",
+          "osm:291227109"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 68,
+        "depth": 9.6,
+        "volume": 652.8,
+        "osmCenter": [
+          -411.3,
+          -491.15
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: zedekiahs-cave.",
+      "osm": [
+        {
+          "id": "291227109",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/291227109",
+        "https://www.pami.co.il/en/attractions/zedekiahs-cave/",
+        "https://jerusalemcvb.com/venue/zedekiahs-cave/"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "mary-magdalene",
+        "osm:280347366"
+      ],
+      "before": {
+        "ids": [
+          "mary-magdalene",
+          "osm:280347366"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2011,
+        "area": 108,
+        "depth": 8.1,
+        "volume": 533,
+        "osmCenter": [
+          469.9,
+          -130.85
+        ]
+      },
+      "after": null,
+      "resolution": "mapped-duplicate",
+      "rationale": "Named OSM way duplicates separately modelled named landmark; suppress duplicate map footprint only.",
+      "osm": [
+        {
+          "id": "280347366",
+          "tags": {
+            "amenity": "place_of_worship",
+            "building": "church",
+            "name": "כנסיית מריה מגדלנה",
+            "name:ar": "كنيسة مريم المجدلية",
+            "name:br": "Iliz Mari Madalen",
+            "name:cs": "Máří Magdaléna",
+            "name:de": "Maria-Magdalena-Kirche",
+            "name:en": "Church of Mary Magdalene",
+            "name:he": "כנסיית מריה מגדלנה",
+            "name:hu": "Mária Magdolna-templom",
+            "name:it": "Chiesa di Santa Maria Maddalena",
+            "name:ro": "Biserica Ortodoxă Rusă „Maria Magdalena”",
+            "name:ru": "Церковь Святой Марии Магдалины"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/280347366"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "terra-sancta",
+        "osm:1392256462"
+      ],
+      "before": {
+        "ids": [
+          "terra-sancta",
+          "osm:1392256462"
+        ],
+        "first": 1902,
+        "last": 2026,
+        "sampleYears": 59,
+        "peak": 1902,
+        "area": 72,
+        "depth": 6.6,
+        "volume": 475.2,
+        "osmCenter": [
+          -683.75,
+          -188.95
+        ]
+      },
+      "after": {
+        "ids": [
+          "terra-sancta",
+          "osm:1392256462"
+        ],
+        "first": 1902,
+        "last": 2026,
+        "sampleYears": 59,
+        "peak": 1902,
+        "area": 72,
+        "depth": 6.6,
+        "volume": 475.2,
+        "osmCenter": [
+          -683.75,
+          -188.95
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392256462",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "terra-sancta",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Terra+Sancta+Museum+Jerusalem",
+          "observation": "Modern museum at Via Dolorosa 1, Q6JM+6H; official history says original 1902 room at St Saviour uncertain, 1927 transfer, reopening 1931. No single static building position fits all dates."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392256462"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "ecce-homo-church",
+        "osm:744676491"
+      ],
+      "before": {
+        "ids": [
+          "ecce-homo-church",
+          "osm:744676491"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 56,
+        "depth": 8.4,
+        "volume": 470.4,
+        "osmCenter": [
+          -244.8,
+          -298.4
+        ]
+      },
+      "after": {
+        "ids": [
+          "ecce-homo-church",
+          "osm:744676491"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 56,
+        "depth": 8.4,
+        "volume": 470.4,
+        "osmCenter": [
+          -244.8,
+          -298.4
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor identified as Ecce Homo Pilgrim House. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "744676491",
+          "tags": {
+            "addr:housenumber": "41",
+            "addr:street": "ויה דולורוזה",
+            "building": "yes",
+            "name": "بيت الحاج إكي هومو",
+            "name:ar": "بيت الحاج إكي هومو",
+            "name:br": "Kouent Ecce Homo",
+            "name:de": "Ecce Homo Konvent",
+            "name:en": "Ecce Homo Pilgrim House",
+            "name:hu": "Ecce Homo Zarándokház",
+            "name:ru": "Дом паломника «Се человек»",
+            "tourism": "hostel"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/744676491"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "old-yishuv",
+        "osm:290691377"
+      ],
+      "before": {
+        "ids": [
+          "old-yishuv",
+          "osm:290691377"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 52,
+        "depth": 7.5,
+        "volume": 390,
+        "osmCenter": [
+          -514.8,
+          272.1
+        ]
+      },
+      "after": {
+        "ids": [
+          "old-yishuv",
+          "osm:290691377"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 52,
+        "depth": 7.5,
+        "volume": 390,
+        "osmCenter": [
+          -514.8,
+          272.1
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "290691377",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290691377"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "notre-dame",
+        "osm:158437709"
+      ],
+      "before": {
+        "ids": [
+          "notre-dame",
+          "osm:158437709"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2011,
+        "area": 120,
+        "depth": 3.16,
+        "volume": 378.8,
+        "osmCenter": [
+          -860.55,
+          -277.05
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: notre-dame.",
+      "osm": [
+        {
+          "id": "158437709",
+          "tags": {
+            "building": "yes",
+            "building:levels": "2"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "notre-dame",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Notre+Dame+of+Jerusalem+Center",
+          "observation": "Guest house, HaTsanhanim 3, plus code Q6HG+X9."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/158437709",
+        "https://www.google.com/maps/search/Notre+Dame+of+Jerusalem+Center",
+        "https://www.openstreetmap.org/way/55496091"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "beit-el",
+        "osm:290731048"
+      ],
+      "before": {
+        "ids": [
+          "beit-el",
+          "osm:290731048"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1928,
+        "area": 48,
+        "depth": 7.56,
+        "volume": 363,
+        "osmCenter": [
+          -402.3,
+          224.55
+        ]
+      },
+      "after": {
+        "ids": [
+          "beit-el",
+          "osm:290731048"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1928,
+        "area": 48,
+        "depth": 7.56,
+        "volume": 363,
+        "osmCenter": [
+          -402.3,
+          224.55
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "290731048",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "beit-el",
+          "status": "ambiguous",
+          "url": "https://www.google.com/maps/search/Beit+El+Synagogue+Old+City+Jerusalem",
+          "observation": "Several same-name synagogues; insufficient for historical footprint."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290731048"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "salahiyya",
+        "osm:620113755"
+      ],
+      "before": {
+        "ids": [
+          "salahiyya",
+          "osm:620113755"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 60,
+        "depth": 6,
+        "volume": 360,
+        "osmCenter": [
+          -600.3,
+          -114.35
+        ]
+      },
+      "after": {
+        "ids": [
+          "salahiyya",
+          "osm:620113755"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 60,
+        "depth": 6,
+        "volume": 360,
+        "osmCenter": [
+          -600.3,
+          -114.35
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "620113755",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/620113755"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "tanshaq",
+        "osm:1392507771"
+      ],
+      "before": {
+        "ids": [
+          "tanshaq",
+          "osm:1392507771"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 56,
+        "depth": 5.9,
+        "volume": 330.4,
+        "osmCenter": [
+          -424.8,
+          -255.5
+        ]
+      },
+      "after": {
+        "ids": [
+          "tanshaq",
+          "osm:1392507771"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 56,
+        "depth": 5.9,
+        "volume": 330.4,
+        "osmCenter": [
+          -424.8,
+          -255.5
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392507771",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392507771"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "misgav-ladach",
+        "osm:1394070802"
+      ],
+      "before": {
+        "ids": [
+          "misgav-ladach",
+          "osm:1394070802"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 52,
+        "depth": 6.3,
+        "volume": 326.8,
+        "osmCenter": [
+          -441.9,
+          362.5
+        ]
+      },
+      "after": {
+        "ids": [
+          "misgav-ladach",
+          "osm:1394070802"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 52,
+        "depth": 6.3,
+        "volume": 326.8,
+        "osmCenter": [
+          -441.9,
+          362.5
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1394070802",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1394070802"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "armenian-patriarchate",
+        "osm:290678900"
+      ],
+      "before": {
+        "ids": [
+          "armenian-patriarchate",
+          "osm:290678900"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 64,
+        "depth": 5.1,
+        "volume": 326.4,
+        "osmCenter": [
+          -614.4000000000001,
+          362.95
+        ]
+      },
+      "after": {
+        "ids": [
+          "armenian-patriarchate",
+          "osm:290678900"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 64,
+        "depth": 5.1,
+        "volume": 326.4,
+        "osmCenter": [
+          -614.4000000000001,
+          362.95
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "290678900",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290678900"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "jaffa-houses",
+        "osm:290812409"
+      ],
+      "before": {
+        "ids": [
+          "jaffa-houses",
+          "osm:290812409"
+        ],
+        "first": 1890,
+        "last": 2026,
+        "sampleYears": 66,
+        "peak": 2026,
+        "area": 36,
+        "depth": 8.85,
+        "volume": 318.4,
+        "osmCenter": [
+          -799.9,
+          70.9
+        ]
+      },
+      "after": {
+        "ids": [
+          "jaffa-houses",
+          "osm:290812409"
+        ],
+        "first": 1890,
+        "last": 2026,
+        "sampleYears": 66,
+        "peak": 2026,
+        "area": 36,
+        "depth": 8.85,
+        "volume": 318.4,
+        "osmCenter": [
+          -799.9,
+          70.9
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "290812409",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290812409"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "armenian-patriarchate",
+        "osm:1392516383"
+      ],
+      "before": {
+        "ids": [
+          "armenian-patriarchate",
+          "osm:1392516383"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 36,
+        "depth": 8.6,
+        "volume": 309.6,
+        "osmCenter": [
+          -613.75,
+          331
+        ]
+      },
+      "after": {
+        "ids": [
+          "armenian-patriarchate",
+          "osm:1392516383"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 36,
+        "depth": 8.6,
+        "volume": 309.6,
+        "osmCenter": [
+          -613.75,
+          331
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392516383",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392516383"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "old-yishuv",
+        "osm:290691375"
+      ],
+      "before": {
+        "ids": [
+          "old-yishuv",
+          "osm:290691375"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 60,
+        "depth": 5.11,
+        "volume": 306.6,
+        "osmCenter": [
+          -489.3,
+          274.9
+        ]
+      },
+      "after": {
+        "ids": [
+          "old-yishuv",
+          "osm:290691375"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 60,
+        "depth": 5.11,
+        "volume": 306.6,
+        "osmCenter": [
+          -489.3,
+          274.9
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "290691375",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290691375"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "zion-shops",
+        "osm:290679226"
+      ],
+      "before": {
+        "ids": [
+          "zion-shops",
+          "osm:290679226"
+        ],
+        "first": 1886,
+        "last": 1947,
+        "sampleYears": 37,
+        "peak": 1886,
+        "area": 36,
+        "depth": 8.33,
+        "volume": 299.8,
+        "osmCenter": [
+          -607.8,
+          497.54999999999995
+        ]
+      },
+      "after": {
+        "ids": [
+          "zion-shops",
+          "osm:290679226"
+        ],
+        "first": 1886,
+        "last": 1947,
+        "sampleYears": 37,
+        "peak": 1886,
+        "area": 36,
+        "depth": 8.33,
+        "volume": 299.8,
+        "osmCenter": [
+          -607.8,
+          497.54999999999995
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "290679226",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290679226"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "tiferet",
+        "osm:1393302713"
+      ],
+      "before": {
+        "ids": [
+          "tiferet",
+          "osm:1393302713"
+        ],
+        "first": 1886,
+        "last": 1947,
+        "sampleYears": 37,
+        "peak": 1886,
+        "area": 48,
+        "depth": 5.98,
+        "volume": 287,
+        "osmCenter": [
+          -381.85,
+          206.35
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: tiferet.",
+      "osm": [
+        {
+          "id": "1393302713",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "tiferet",
+          "status": "ambiguous",
+          "url": "https://www.google.com/maps/search/Tiferet+Yisrael+Synagogue+Jerusalem",
+          "observation": "Returned other named synagogues; use exact OSM way and IAA report."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393302713",
+        "https://www.google.com/maps/search/Tiferet+Yisrael+Synagogue+Jerusalem",
+        "https://www.openstreetmap.org/way/195100862",
+        "https://hadashot.iaa.org.il/Report_Detail_eng.aspx?id=26022&print=all"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "omar",
+        "osm:290821793"
+      ],
+      "before": {
+        "ids": [
+          "omar",
+          "osm:290821793"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 40,
+        "depth": 10.29,
+        "volume": 280.1,
+        "osmCenter": [
+          -590.75,
+          -17.2
+        ]
+      },
+      "after": null,
+      "resolution": "mapped-duplicate",
+      "rationale": "Named OSM way duplicates separately modelled named landmark; suppress duplicate map footprint only.",
+      "osm": [
+        {
+          "id": "290821793",
+          "tags": {
+            "amenity": "place_of_worship",
+            "building": "mosque",
+            "name": "مسجد عمر",
+            "name:ar": "مسجد عمر",
+            "name:br": "Moskeenn Omar",
+            "name:cs": "Omarova mešita",
+            "name:de": "Omar Moschee",
+            "name:en": "Mosque of Omar",
+            "name:fa": "مسجد عمر",
+            "name:fr": "Mosquée d'Omar",
+            "name:he": "מסגד עומר",
+            "name:hu": "Omár-mecset",
+            "name:ml": "ഒമറിന്റെ മസ്ജിദ്",
+            "name:ru": "Мечеть Омара"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290821793"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "chain-street",
+        "osm:1393391228"
+      ],
+      "before": {
+        "ids": [
+          "chain-street",
+          "osm:1393391228"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 40,
+        "depth": 6.9,
+        "volume": 276,
+        "osmCenter": [
+          -353.55,
+          85.95
+        ]
+      },
+      "after": {
+        "ids": [
+          "chain-street",
+          "osm:1393391228"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 40,
+        "depth": 6.9,
+        "volume": 276,
+        "osmCenter": [
+          -353.55,
+          85.95
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393391228",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393391228"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "zedekiahs-cave",
+        "osm:1392395827"
+      ],
+      "before": {
+        "ids": [
+          "zedekiahs-cave",
+          "osm:1392395827"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 44,
+        "depth": 6.2,
+        "volume": 272.8,
+        "osmCenter": [
+          -415.4,
+          -509.4
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: zedekiahs-cave.",
+      "osm": [
+        {
+          "id": "1392395827",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392395827",
+        "https://www.pami.co.il/en/attractions/zedekiahs-cave/",
+        "https://jerusalemcvb.com/venue/zedekiahs-cave/"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "hezekiah-pool",
+        "osm:1392903899"
+      ],
+      "before": {
+        "ids": [
+          "hezekiah-pool",
+          "osm:1392903899"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 44,
+        "depth": 5.75,
+        "volume": 253.1,
+        "osmCenter": [
+          -683.55,
+          2.2
+        ]
+      },
+      "after": {
+        "ids": [
+          "hezekiah-pool",
+          "osm:1392903899"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 44,
+        "depth": 5.75,
+        "volume": 253.1,
+        "osmCenter": [
+          -683.55,
+          2.2
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392903899",
+          "tags": {
+            "addr:street": "Saint George Street",
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392903899"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "botanic-garden",
+        "osm:86209979"
+      ],
+      "before": {
+        "ids": [
+          "botanic-garden",
+          "osm:86209979"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2026,
+        "area": 32,
+        "depth": 8.6,
+        "volume": 251.7,
+        "osmCenter": [
+          896.3,
+          -1547.45
+        ]
+      },
+      "after": null,
+      "resolution": "mapped-duplicate",
+      "rationale": "Generic regional model overlapped distinct mapped campus components. Preserve mapped facilities and use location marker in mapped era.",
+      "osm": [
+        {
+          "id": "86209979",
+          "tags": {
+            "building": "university",
+            "name": "המכון לארכאולוגיה",
+            "name:de": "Institut für Archäologie",
+            "name:en": "Institute of Archeology",
+            "name:he": "המכון לארכאולוגיה"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/86209979",
+        "https://botanic-garden.huji.ac.il/book/botanical-garden-map",
+        "https://www.openstreetmap.org/way/86253541"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "saint-mark",
+        "osm:1393297074"
+      ],
+      "before": {
+        "ids": [
+          "saint-mark",
+          "osm:1393297074"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 32,
+        "depth": 7.8,
+        "volume": 249.6,
+        "osmCenter": [
+          -569.05,
+          197.10000000000002
+        ]
+      },
+      "after": {
+        "ids": [
+          "saint-mark",
+          "osm:1393297074"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 32,
+        "depth": 7.8,
+        "volume": 249.6,
+        "osmCenter": [
+          -569.05,
+          197.10000000000002
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393297074",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393297074"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "ghawanima",
+        "osm:291836716"
+      ],
+      "before": {
+        "ids": [
+          "ghawanima",
+          "osm:291836716"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2011,
+        "area": 16,
+        "depth": 15.03,
+        "volume": 240.4,
+        "osmCenter": [
+          -203.95,
+          -252.04999999999998
+        ]
+      },
+      "after": {
+        "ids": [
+          "ghawanima",
+          "osm:291836716"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2011,
+        "area": 16,
+        "depth": 15.03,
+        "volume": 240.4,
+        "osmCenter": [
+          -203.95,
+          -252.04999999999998
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor identified as Gate of Bani Ghanem. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "291836716",
+          "tags": {
+            "building": "yes",
+            "historic": "city_gate",
+            "name": "باب الغوانمة",
+            "name:ar": "باب الغوانمة",
+            "name:cs": "brána Ghawánovců",
+            "name:en": "Gate of Bani Ghanem",
+            "name:he": "שער בני גאנם",
+            "name:ru": "Ворота Бани Ганима"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/291836716"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "zion-gate",
+        "osm:290677065"
+      ],
+      "before": {
+        "ids": [
+          "zion-gate",
+          "osm:290677065"
+        ],
+        "first": 1886,
+        "last": 2010,
+        "sampleYears": 62,
+        "peak": 1886,
+        "area": 44,
+        "depth": 5.64,
+        "volume": 227.6,
+        "osmCenter": [
+          -542.4000000000001,
+          514.25
+        ]
+      },
+      "after": {
+        "ids": [
+          "zion-gate",
+          "osm:290677065"
+        ],
+        "first": 1886,
+        "last": 2010,
+        "sampleYears": 62,
+        "peak": 1886,
+        "area": 44,
+        "depth": 5.64,
+        "volume": 227.6,
+        "osmCenter": [
+          -542.4000000000001,
+          514.25
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "290677065",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290677065"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "salahiyya",
+        "osm:620113748"
+      ],
+      "before": {
+        "ids": [
+          "salahiyya",
+          "osm:620113748"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 40,
+        "depth": 9.49,
+        "volume": 225.6,
+        "osmCenter": [
+          -571.9000000000001,
+          -115.75
+        ]
+      },
+      "after": {
+        "ids": [
+          "salahiyya",
+          "osm:620113748"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 40,
+        "depth": 9.49,
+        "volume": 225.6,
+        "osmCenter": [
+          -571.9000000000001,
+          -115.75
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "620113748",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/620113748"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "saint-anne",
+        "osm:1395044679"
+      ],
+      "before": {
+        "ids": [
+          "saint-anne",
+          "osm:1395044679"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 36,
+        "depth": 6.06,
+        "volume": 218.3,
+        "osmCenter": [
+          -63.6,
+          -363.79999999999995
+        ]
+      },
+      "after": {
+        "ids": [
+          "saint-anne",
+          "osm:1395044679"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 36,
+        "depth": 6.06,
+        "volume": 218.3,
+        "osmCenter": [
+          -63.6,
+          -363.79999999999995
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1395044679",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1395044679"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "israel-pool",
+        "osm:290986927"
+      ],
+      "before": {
+        "ids": [
+          "israel-pool",
+          "osm:290986927"
+        ],
+        "first": 1886,
+        "last": 1934,
+        "sampleYears": 32,
+        "peak": 1886,
+        "area": 88,
+        "depth": 6.46,
+        "volume": 207,
+        "osmCenter": [
+          23.450000000000003,
+          -318.15
+        ]
+      },
+      "after": {
+        "ids": [
+          "israel-pool",
+          "osm:290986927"
+        ],
+        "first": 1886,
+        "last": 1934,
+        "sampleYears": 32,
+        "peak": 1886,
+        "area": 88,
+        "depth": 6.46,
+        "volume": 207,
+        "osmCenter": [
+          23.450000000000003,
+          -318.15
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "290986927",
+          "tags": {
+            "addr:street": "Lion's Gate",
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290986927"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "ohel-yitzchak",
+        "osm:1393388472"
+      ],
+      "before": {
+        "ids": [
+          "ohel-yitzchak",
+          "osm:1393388472"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 32,
+        "depth": 6.43,
+        "volume": 205.7,
+        "osmCenter": [
+          -262.8,
+          32.6
+        ]
+      },
+      "after": {
+        "ids": [
+          "ohel-yitzchak",
+          "osm:1393388472"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 32,
+        "depth": 6.43,
+        "volume": 205.7,
+        "osmCenter": [
+          -262.8,
+          32.6
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393388472",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393388472"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "israel-pool",
+        "osm:290986909"
+      ],
+      "before": {
+        "ids": [
+          "israel-pool",
+          "osm:290986909"
+        ],
+        "first": 1886,
+        "last": 1934,
+        "sampleYears": 32,
+        "peak": 1886,
+        "area": 128,
+        "depth": 1.96,
+        "volume": 195.5,
+        "osmCenter": [
+          74.35,
+          -332.5
+        ]
+      },
+      "after": {
+        "ids": [
+          "israel-pool",
+          "osm:290986909"
+        ],
+        "first": 1886,
+        "last": 1934,
+        "sampleYears": 32,
+        "peak": 1886,
+        "area": 128,
+        "depth": 1.96,
+        "volume": 195.5,
+        "osmCenter": [
+          74.35,
+          -332.5
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "290986909",
+          "tags": {
+            "addr:street": "Lion's Gate",
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290986909"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "nisa-ribat",
+        "osm:1393388452"
+      ],
+      "before": {
+        "ids": [
+          "nisa-ribat",
+          "osm:1393388452"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 32,
+        "depth": 5.84,
+        "volume": 186.8,
+        "osmCenter": [
+          -220.7,
+          49.95
+        ]
+      },
+      "after": {
+        "ids": [
+          "nisa-ribat",
+          "osm:1393388452"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 32,
+        "depth": 5.84,
+        "volume": 186.8,
+        "osmCenter": [
+          -220.7,
+          49.95
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393388452",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393388452"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "tower-of-david",
+        "osm:158063849"
+      ],
+      "before": {
+        "ids": [
+          "tower-of-david",
+          "osm:158063849"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2011,
+        "area": 40,
+        "depth": 6.02,
+        "volume": 172.3,
+        "osmCenter": [
+          -904.75,
+          107.60000000000001
+        ]
+      },
+      "after": {
+        "ids": [
+          "tower-of-david",
+          "osm:158063849"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2011,
+        "area": 40,
+        "depth": 6.02,
+        "volume": 172.3,
+        "osmCenter": [
+          -904.75,
+          107.60000000000001
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor identified as Mamila Mall. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "158063849",
+          "tags": {
+            "building": "yes",
+            "name": "קניון ממילא",
+            "name:ar": "مأمن الله مول",
+            "name:en": "Mamila Mall",
+            "name:fi": "Mamilla ostoskeskus",
+            "name:he": "קניון ממילא"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/158063849"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "city-hall",
+        "osm:1395089263"
+      ],
+      "before": {
+        "ids": [
+          "city-hall",
+          "osm:1395089263"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2011,
+        "area": 12,
+        "depth": 14.3,
+        "volume": 171.6,
+        "osmCenter": [
+          -900.25,
+          -311.9
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: city-hall.",
+      "osm": [
+        {
+          "id": "1395089263",
+          "tags": {
+            "building": "monastery"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "city-hall",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Jerusalem+Municipality",
+          "observation": "Municipal complex pin distinct from historic Town Hall; old building address Safra 10 verified independently."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1395089263",
+        "https://www.google.com/maps/search/Jerusalem+Municipality",
+        "https://jerusalemfoundation.org/old-project/jerusalem-city-hall/",
+        "https://www.openstreetmap.org/way/91624542",
+        "https://commons.wikimedia.org/wiki/Category:Jerusalem_old_town_hall"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "tiferet",
+        "osm:290731906"
+      ],
+      "before": {
+        "ids": [
+          "tiferet",
+          "osm:290731906"
+        ],
+        "first": 1886,
+        "last": 1947,
+        "sampleYears": 37,
+        "peak": 1886,
+        "area": 40,
+        "depth": 4.17,
+        "volume": 166.8,
+        "osmCenter": [
+          -368.85,
+          202.05
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: tiferet.",
+      "osm": [
+        {
+          "id": "290731906",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "tiferet",
+          "status": "ambiguous",
+          "url": "https://www.google.com/maps/search/Tiferet+Yisrael+Synagogue+Jerusalem",
+          "observation": "Returned other named synagogues; use exact OSM way and IAA report."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290731906",
+        "https://www.google.com/maps/search/Tiferet+Yisrael+Synagogue+Jerusalem",
+        "https://www.openstreetmap.org/way/195100862",
+        "https://hadashot.iaa.org.il/Report_Detail_eng.aspx?id=26022&print=all"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "old-yishuv",
+        "osm:290687209"
+      ],
+      "before": {
+        "ids": [
+          "old-yishuv",
+          "osm:290687209"
+        ],
+        "first": 1886,
+        "last": 1934,
+        "sampleYears": 32,
+        "peak": 1886,
+        "area": 32,
+        "depth": 5.21,
+        "volume": 166.7,
+        "osmCenter": [
+          -490.65,
+          294.95
+        ]
+      },
+      "after": {
+        "ids": [
+          "old-yishuv",
+          "osm:290687209"
+        ],
+        "first": 1886,
+        "last": 1934,
+        "sampleYears": 32,
+        "peak": 1886,
+        "area": 32,
+        "depth": 5.21,
+        "volume": 166.7,
+        "osmCenter": [
+          -490.65,
+          294.95
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "290687209",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290687209"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "armenians-mosaic",
+        "osm:1545867117"
+      ],
+      "before": {
+        "ids": [
+          "armenians-mosaic",
+          "osm:1545867117"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2026,
+        "area": 40,
+        "depth": 4.14,
+        "volume": 165.5,
+        "osmCenter": [
+          -506.35,
+          -618.7
+        ]
+      },
+      "after": {
+        "ids": [
+          "armenians-mosaic",
+          "osm:1545867117"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2026,
+        "area": 40,
+        "depth": 4.14,
+        "volume": 165.5,
+        "osmCenter": [
+          -506.35,
+          -618.7
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1545867117",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1545867117"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "torat-chaim",
+        "osm:1393364247"
+      ],
+      "before": {
+        "ids": [
+          "torat-chaim",
+          "osm:1393364247"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 24,
+        "depth": 6.7,
+        "volume": 160.8,
+        "osmCenter": [
+          -449.6,
+          -5
+        ]
+      },
+      "after": {
+        "ids": [
+          "torat-chaim",
+          "osm:1393364247"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 24,
+        "depth": 6.7,
+        "volume": 160.8,
+        "osmCenter": [
+          -449.6,
+          -5
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393364247",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393364247"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "netiv-aryeh",
+        "osm:1393388439"
+      ],
+      "before": {
+        "ids": [
+          "netiv-aryeh",
+          "osm:1393388439"
+        ],
+        "first": 2003,
+        "last": 2026,
+        "sampleYears": 14,
+        "peak": 2003,
+        "area": 20,
+        "depth": 7.47,
+        "volume": 149.4,
+        "osmCenter": [
+          -197.8,
+          72.9
+        ]
+      },
+      "after": {
+        "ids": [
+          "netiv-aryeh",
+          "osm:1393388439"
+        ],
+        "first": 2003,
+        "last": 2026,
+        "sampleYears": 14,
+        "peak": 2003,
+        "area": 20,
+        "depth": 7.47,
+        "volume": 149.4,
+        "osmCenter": [
+          -197.8,
+          72.9
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393388439",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393388439"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "palatial-mansion",
+        "osm:195100862"
+      ],
+      "before": {
+        "ids": [
+          "palatial-mansion",
+          "osm:195100862"
+        ],
+        "first": 1988,
+        "last": 2026,
+        "sampleYears": 18,
+        "peak": 1988,
+        "area": 32,
+        "depth": 6.46,
+        "volume": 138.5,
+        "osmCenter": [
+          -338,
+          259.4
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: palatial-mansion.",
+      "osm": [
+        {
+          "id": "195100862",
+          "tags": {
+            "amenity": "place_of_worship",
+            "building": "synagogue",
+            "historic": "ruins",
+            "name": "בית הכנסת תפארת ישראל",
+            "name:ar": "كنيس تيفريت يسرائيل",
+            "name:br": "Sinagogenn Tiferet Yisrael",
+            "name:cs": "synagoga Tiferet Israel",
+            "name:de": "Tiferet-Israel-Synagoge",
+            "name:en": "Tiferet Yisrael Synagogue",
+            "name:he": "בית הכנסת תפארת ישראל",
+            "name:pl": "Synagoga Tiferet Israel",
+            "name:ro": "Sinagoga Tiferet Israel"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/195100862",
+        "https://www.gov.il/en/pages/jerusalem-the-upper-city-during-the-second-temple-period",
+        "https://www.wohl.org.uk/project/the-wohl-archaeological-museum/"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "tashtamuriyya",
+        "osm:1393391226"
+      ],
+      "before": {
+        "ids": [
+          "tashtamuriyya",
+          "osm:1393391226"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 44,
+        "depth": 3.06,
+        "volume": 134.7,
+        "osmCenter": [
+          -367.25,
+          74.45
+        ]
+      },
+      "after": {
+        "ids": [
+          "tashtamuriyya",
+          "osm:1393391226"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 44,
+        "depth": 3.06,
+        "volume": 134.7,
+        "osmCenter": [
+          -367.25,
+          74.45
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393391226",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393391226"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "council-inn",
+        "osm:1393135561"
+      ],
+      "before": {
+        "ids": [
+          "council-inn",
+          "osm:1393135561"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 24,
+        "depth": 5.18,
+        "volume": 124.3,
+        "osmCenter": [
+          -208.85,
+          -159
+        ]
+      },
+      "after": {
+        "ids": [
+          "council-inn",
+          "osm:1393135561"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 24,
+        "depth": 5.18,
+        "volume": 124.3,
+        "osmCenter": [
+          -208.85,
+          -159
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393135561",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393135561"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "terra-sancta",
+        "osm:1392256464"
+      ],
+      "before": {
+        "ids": [
+          "terra-sancta",
+          "osm:1392256464"
+        ],
+        "first": 1902,
+        "last": 2026,
+        "sampleYears": 59,
+        "peak": 1902,
+        "area": 20,
+        "depth": 5.96,
+        "volume": 119.2,
+        "osmCenter": [
+          -688.8,
+          -157.5
+        ]
+      },
+      "after": {
+        "ids": [
+          "terra-sancta",
+          "osm:1392256464"
+        ],
+        "first": 1902,
+        "last": 2026,
+        "sampleYears": 59,
+        "peak": 1902,
+        "area": 20,
+        "depth": 5.96,
+        "volume": 119.2,
+        "osmCenter": [
+          -688.8,
+          -157.5
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392256464",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "terra-sancta",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Terra+Sancta+Museum+Jerusalem",
+          "observation": "Modern museum at Via Dolorosa 1, Q6JM+6H; official history says original 1902 room at St Saviour uncertain, 1927 transfer, reopening 1931. No single static building position fits all dates."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392256464"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "terra-sancta",
+        "osm:1392256463"
+      ],
+      "before": {
+        "ids": [
+          "terra-sancta",
+          "osm:1392256463"
+        ],
+        "first": 1902,
+        "last": 2026,
+        "sampleYears": 59,
+        "peak": 1902,
+        "area": 16,
+        "depth": 7.4,
+        "volume": 118.4,
+        "osmCenter": [
+          -693.55,
+          -185.1
+        ]
+      },
+      "after": {
+        "ids": [
+          "terra-sancta",
+          "osm:1392256463"
+        ],
+        "first": 1902,
+        "last": 2026,
+        "sampleYears": 59,
+        "peak": 1902,
+        "area": 16,
+        "depth": 7.4,
+        "volume": 118.4,
+        "osmCenter": [
+          -693.55,
+          -185.1
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392256463",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "terra-sancta",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Terra+Sancta+Museum+Jerusalem",
+          "observation": "Modern museum at Via Dolorosa 1, Q6JM+6H; official history says original 1902 room at St Saviour uncertain, 1927 transfer, reopening 1931. No single static building position fits all dates."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392256463"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "porat-yosef",
+        "osm:1393375650"
+      ],
+      "before": {
+        "ids": [
+          "porat-yosef",
+          "osm:1393375650"
+        ],
+        "first": 1923,
+        "last": 1947,
+        "sampleYears": 16,
+        "peak": 1923,
+        "area": 24,
+        "depth": 4.7,
+        "volume": 112.8,
+        "osmCenter": [
+          -327.04999999999995,
+          183.35000000000002
+        ]
+      },
+      "after": {
+        "ids": [
+          "porat-yosef",
+          "osm:1393375650"
+        ],
+        "first": 1923,
+        "last": 1947,
+        "sampleYears": 16,
+        "peak": 1923,
+        "area": 24,
+        "depth": 4.7,
+        "volume": 112.8,
+        "osmCenter": [
+          -327.04999999999995,
+          183.35000000000002
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393375650",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393375650"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "saint-james",
+        "osm:1392907908"
+      ],
+      "before": {
+        "ids": [
+          "saint-james",
+          "osm:1392907908"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 20,
+        "depth": 5.56,
+        "volume": 111.1,
+        "osmCenter": [
+          -664.8499999999999,
+          272.3
+        ]
+      },
+      "after": {
+        "ids": [
+          "saint-james",
+          "osm:1392907908"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 20,
+        "depth": 5.56,
+        "volume": 111.1,
+        "osmCenter": [
+          -664.8499999999999,
+          272.3
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392907908",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392907908"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "hakotel",
+        "osm:1393351613"
+      ],
+      "before": {
+        "ids": [
+          "hakotel",
+          "osm:1393351613"
+        ],
+        "first": 1967,
+        "last": 2026,
+        "sampleYears": 27,
+        "peak": 1967,
+        "area": 16,
+        "depth": 6.7,
+        "volume": 107.2,
+        "osmCenter": [
+          -340.2,
+          306.85
+        ]
+      },
+      "after": {
+        "ids": [
+          "hakotel",
+          "osm:1393351613"
+        ],
+        "first": 1967,
+        "last": 2026,
+        "sampleYears": 27,
+        "peak": 1967,
+        "area": 16,
+        "depth": 6.7,
+        "volume": 107.2,
+        "osmCenter": [
+          -340.2,
+          306.85
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393351613",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393351613"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "haseki",
+        "osm:1392513725"
+      ],
+      "before": {
+        "ids": [
+          "haseki",
+          "osm:1392513725"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 28,
+        "depth": 3.78,
+        "volume": 105.8,
+        "osmCenter": [
+          -431.5,
+          -136.14999999999998
+        ]
+      },
+      "after": {
+        "ids": [
+          "haseki",
+          "osm:1392513725"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 28,
+        "depth": 3.78,
+        "volume": 105.8,
+        "osmCenter": [
+          -431.5,
+          -136.14999999999998
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392513725",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392513725"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "council-inn",
+        "osm:1544948040"
+      ],
+      "before": {
+        "ids": [
+          "council-inn",
+          "osm:1544948040"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 24,
+        "depth": 4.33,
+        "volume": 104,
+        "osmCenter": [
+          -225.6,
+          -165.75
+        ]
+      },
+      "after": {
+        "ids": [
+          "council-inn",
+          "osm:1544948040"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 24,
+        "depth": 4.33,
+        "volume": 104,
+        "osmCenter": [
+          -225.6,
+          -165.75
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1544948040",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1544948040"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "mansur-ribat",
+        "osm:1393940366"
+      ],
+      "before": {
+        "ids": [
+          "mansur-ribat",
+          "osm:1393940366"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 20,
+        "depth": 4.62,
+        "volume": 92.5,
+        "osmCenter": [
+          -238.15,
+          -144.55
+        ]
+      },
+      "after": {
+        "ids": [
+          "mansur-ribat",
+          "osm:1393940366"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 20,
+        "depth": 4.62,
+        "volume": 92.5,
+        "osmCenter": [
+          -238.15,
+          -144.55
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393940366",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393940366"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "ashrafiyya",
+        "osm:1393394557"
+      ],
+      "before": {
+        "ids": [
+          "ashrafiyya",
+          "osm:1393394557"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 20,
+        "depth": 6.04,
+        "volume": 90.6,
+        "osmCenter": [
+          -186.7,
+          3.0500000000000003
+        ]
+      },
+      "after": {
+        "ids": [
+          "ashrafiyya",
+          "osm:1393394557"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 20,
+        "depth": 6.04,
+        "volume": 90.6,
+        "osmCenter": [
+          -186.7,
+          3.0500000000000003
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393394557",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393394557"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "saint-anne",
+        "osm:291742568"
+      ],
+      "before": {
+        "ids": [
+          "saint-anne",
+          "osm:291742568"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 12,
+        "depth": 7.5,
+        "volume": 90,
+        "osmCenter": [
+          -39.25,
+          -401.5
+        ]
+      },
+      "after": {
+        "ids": [
+          "saint-anne",
+          "osm:291742568"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 12,
+        "depth": 7.5,
+        "volume": 90,
+        "osmCenter": [
+          -39.25,
+          -401.5
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "291742568",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/291742568"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "hezekiah-pool",
+        "osm:1393928803"
+      ],
+      "before": {
+        "ids": [
+          "hezekiah-pool",
+          "osm:1393928803"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 52,
+        "depth": 5.75,
+        "volume": 89.6,
+        "osmCenter": [
+          -654.25,
+          6.65
+        ]
+      },
+      "after": {
+        "ids": [
+          "hezekiah-pool",
+          "osm:1393928803"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 52,
+        "depth": 5.75,
+        "volume": 89.6,
+        "osmCenter": [
+          -654.25,
+          6.65
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393928803",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393928803"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "jaffa-houses",
+        "osm:1396104570"
+      ],
+      "before": {
+        "ids": [
+          "jaffa-houses",
+          "osm:1396104570"
+        ],
+        "first": 1890,
+        "last": 2026,
+        "sampleYears": 66,
+        "peak": 1890,
+        "area": 36,
+        "depth": 2.44,
+        "volume": 87.8,
+        "osmCenter": [
+          -801,
+          24.1
+        ]
+      },
+      "after": {
+        "ids": [
+          "jaffa-houses",
+          "osm:1396104570"
+        ],
+        "first": 1890,
+        "last": 2026,
+        "sampleYears": 66,
+        "peak": 1890,
+        "area": 36,
+        "depth": 2.44,
+        "volume": 87.8,
+        "osmCenter": [
+          -801,
+          24.1
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1396104570",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1396104570"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "farisiyya",
+        "osm:1550187572"
+      ],
+      "before": {
+        "ids": [
+          "farisiyya",
+          "osm:1550187572"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 24,
+        "depth": 3.53,
+        "volume": 84.6,
+        "osmCenter": [
+          -14.5,
+          -319.15
+        ]
+      },
+      "after": {
+        "ids": [
+          "farisiyya",
+          "osm:1550187572"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 24,
+        "depth": 3.53,
+        "volume": 84.6,
+        "osmCenter": [
+          -14.5,
+          -319.15
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1550187572",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1550187572"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "public-latrines",
+        "osm:1393394551"
+      ],
+      "before": {
+        "ids": [
+          "public-latrines",
+          "osm:1393394551"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 32,
+        "depth": 2.59,
+        "volume": 82.8,
+        "osmCenter": [
+          -231.85,
+          -16.25
+        ]
+      },
+      "after": {
+        "ids": [
+          "public-latrines",
+          "osm:1393394551"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 32,
+        "depth": 2.59,
+        "volume": 82.8,
+        "osmCenter": [
+          -231.85,
+          -16.25
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393394551",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393394551"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "mansur-ribat",
+        "osm:1392911900"
+      ],
+      "before": {
+        "ids": [
+          "mansur-ribat",
+          "osm:1392911900"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 16,
+        "depth": 5.1,
+        "volume": 81.6,
+        "osmCenter": [
+          -259,
+          -130.3
+        ]
+      },
+      "after": {
+        "ids": [
+          "mansur-ribat",
+          "osm:1392911900"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 16,
+        "depth": 5.1,
+        "volume": 81.6,
+        "osmCenter": [
+          -259,
+          -130.3
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392911900",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392911900"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "uthmaniyya",
+        "osm:1393940379"
+      ],
+      "before": {
+        "ids": [
+          "uthmaniyya",
+          "osm:1393940379"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 12,
+        "depth": 6.47,
+        "volume": 77.7,
+        "osmCenter": [
+          -199.8,
+          -63.3
+        ]
+      },
+      "after": {
+        "ids": [
+          "uthmaniyya",
+          "osm:1393940379"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 12,
+        "depth": 6.47,
+        "volume": 77.7,
+        "osmCenter": [
+          -199.8,
+          -63.3
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393940379",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393940379"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "saint-mark",
+        "osm:1393297070"
+      ],
+      "before": {
+        "ids": [
+          "saint-mark",
+          "osm:1393297070"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 24,
+        "depth": 3.23,
+        "volume": 77.5,
+        "osmCenter": [
+          -598.6500000000001,
+          180.3
+        ]
+      },
+      "after": {
+        "ids": [
+          "saint-mark",
+          "osm:1393297070"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 24,
+        "depth": 3.23,
+        "volume": 77.5,
+        "osmCenter": [
+          -598.6500000000001,
+          180.3
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393297070",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393297070"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "saint-james",
+        "osm:1392516382"
+      ],
+      "before": {
+        "ids": [
+          "saint-james",
+          "osm:1392516382"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 12,
+        "depth": 6.07,
+        "volume": 72.9,
+        "osmCenter": [
+          -620.5,
+          295.70000000000005
+        ]
+      },
+      "after": {
+        "ids": [
+          "saint-james",
+          "osm:1392516382"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 12,
+        "depth": 6.07,
+        "volume": 72.9,
+        "osmCenter": [
+          -620.5,
+          295.70000000000005
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392516382",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392516382"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "tiferet",
+        "osm:1393302719"
+      ],
+      "before": {
+        "ids": [
+          "tiferet",
+          "osm:1393302719"
+        ],
+        "first": 1886,
+        "last": 1947,
+        "sampleYears": 37,
+        "peak": 1886,
+        "area": 12,
+        "depth": 6.04,
+        "volume": 72.5,
+        "osmCenter": [
+          -358.95,
+          206.9
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: tiferet.",
+      "osm": [
+        {
+          "id": "1393302719",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "tiferet",
+          "status": "ambiguous",
+          "url": "https://www.google.com/maps/search/Tiferet+Yisrael+Synagogue+Jerusalem",
+          "observation": "Returned other named synagogues; use exact OSM way and IAA report."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393302719",
+        "https://www.google.com/maps/search/Tiferet+Yisrael+Synagogue+Jerusalem",
+        "https://www.openstreetmap.org/way/195100862",
+        "https://hadashot.iaa.org.il/Report_Detail_eng.aspx?id=26022&print=all"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "zedekiahs-cave",
+        "osm:1553541355"
+      ],
+      "before": {
+        "ids": [
+          "zedekiahs-cave",
+          "osm:1553541355"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 20,
+        "depth": 3.61,
+        "volume": 72.1,
+        "osmCenter": [
+          -369.45000000000005,
+          -495.54999999999995
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: zedekiahs-cave.",
+      "osm": [
+        {
+          "id": "1553541355",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1553541355",
+        "https://www.pami.co.il/en/attractions/zedekiahs-cave/",
+        "https://jerusalemcvb.com/venue/zedekiahs-cave/"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "hezekiah-pool",
+        "osm:1394034710"
+      ],
+      "before": {
+        "ids": [
+          "hezekiah-pool",
+          "osm:1394034710"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 28,
+        "depth": 3.73,
+        "volume": 71.6,
+        "osmCenter": [
+          -666.95,
+          5.45
+        ]
+      },
+      "after": {
+        "ids": [
+          "hezekiah-pool",
+          "osm:1394034710"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 28,
+        "depth": 3.73,
+        "volume": 71.6,
+        "osmCenter": [
+          -666.95,
+          5.45
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1394034710",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1394034710"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "haseki",
+        "osm:1392909832"
+      ],
+      "before": {
+        "ids": [
+          "haseki",
+          "osm:1392909832"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 12,
+        "depth": 5.9,
+        "volume": 70.8,
+        "osmCenter": [
+          -428.25,
+          -114.5
+        ]
+      },
+      "after": {
+        "ids": [
+          "haseki",
+          "osm:1392909832"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 12,
+        "depth": 5.9,
+        "volume": 70.8,
+        "osmCenter": [
+          -428.25,
+          -114.5
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392909832",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392909832"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "khan-sultan",
+        "osm:1393380718"
+      ],
+      "before": {
+        "ids": [
+          "khan-sultan",
+          "osm:1393380718"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 16,
+        "depth": 5.24,
+        "volume": 70.5,
+        "osmCenter": [
+          -396.85,
+          52.7
+        ]
+      },
+      "after": {
+        "ids": [
+          "khan-sultan",
+          "osm:1393380718"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 16,
+        "depth": 5.24,
+        "volume": 70.5,
+        "osmCenter": [
+          -396.85,
+          52.7
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393380718",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393380718"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "burnt-house",
+        "osm:1393375652"
+      ],
+      "before": {
+        "ids": [
+          "burnt-house",
+          "osm:1393375652"
+        ],
+        "first": 1970,
+        "last": 2026,
+        "sampleYears": 24,
+        "peak": 1970,
+        "area": 20,
+        "depth": 4.57,
+        "volume": 65.7,
+        "osmCenter": [
+          -334.2,
+          205.35
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: burnt-house.",
+      "osm": [
+        {
+          "id": "1393375652",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393375652",
+        "https://en.haatika.co.il/category/the-burnt-house",
+        "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=100&mag_id=110&print=nopic"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "arghuniyya",
+        "osm:1393940377"
+      ],
+      "before": {
+        "ids": [
+          "arghuniyya",
+          "osm:1393940377"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 12,
+        "depth": 5.45,
+        "volume": 65.5,
+        "osmCenter": [
+          -224.6,
+          -100.05
+        ]
+      },
+      "after": {
+        "ids": [
+          "arghuniyya",
+          "osm:1393940377"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 12,
+        "depth": 5.45,
+        "volume": 65.5,
+        "osmCenter": [
+          -224.6,
+          -100.05
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393940377",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393940377"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "wilson-banquet",
+        "osm:1393388447"
+      ],
+      "before": {
+        "ids": [
+          "wilson-banquet",
+          "osm:1393388447"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 8,
+        "depth": 8.1,
+        "volume": 64.8,
+        "osmCenter": [
+          -213.6,
+          34.5
+        ]
+      },
+      "after": {
+        "ids": [
+          "wilson-banquet",
+          "osm:1393388447"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 8,
+        "depth": 8.1,
+        "volume": 64.8,
+        "osmCenter": [
+          -213.6,
+          34.5
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393388447",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393388447"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "ramban",
+        "osm:1393351626"
+      ],
+      "before": {
+        "ids": [
+          "ramban",
+          "osm:1393351626"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 64,
+        "peak": 1886,
+        "area": 12,
+        "depth": 5.3,
+        "volume": 63.6,
+        "osmCenter": [
+          -453.35,
+          262.85
+        ]
+      },
+      "after": {
+        "ids": [
+          "ramban",
+          "osm:1393351626"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 64,
+        "peak": 1886,
+        "area": 12,
+        "depth": 5.3,
+        "volume": 63.6,
+        "osmCenter": [
+          -453.35,
+          262.85
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393351626",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393351626"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "our-lady",
+        "osm:1071118807"
+      ],
+      "before": {
+        "ids": [
+          "our-lady",
+          "osm:1071118807"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 28,
+        "depth": 2.17,
+        "volume": 60.7,
+        "osmCenter": [
+          -325.45,
+          -188.45
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: our-lady.",
+      "osm": [
+        {
+          "id": "1071118807",
+          "tags": {
+            "amenity": "place_of_worship",
+            "building": "yes",
+            "name": "חזון יחזקאל",
+            "name:en": "Hazon Yekhezkel",
+            "name:he": "חזון יחזקאל"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "id": "our-lady",
+          "status": "checked",
+          "url": "https://www.google.com/maps/search/Church+of+Our+Lady+of+Sorrows+Jerusalem",
+          "observation": "Exact named church, Barquq 2, Q6HJ+XX."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1071118807",
+        "https://www.google.com/maps/search/Church+of+Our+Lady+of+Sorrows+Jerusalem",
+        "https://www.openstreetmap.org/way/277705915"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "khatuniyya",
+        "osm:1393394553"
+      ],
+      "before": {
+        "ids": [
+          "khatuniyya",
+          "osm:1393394553"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 8,
+        "depth": 7.58,
+        "volume": 60.6,
+        "osmCenter": [
+          -198.65,
+          -10.549999999999999
+        ]
+      },
+      "after": {
+        "ids": [
+          "khatuniyya",
+          "osm:1393394553"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 8,
+        "depth": 7.58,
+        "volume": 60.6,
+        "osmCenter": [
+          -198.65,
+          -10.549999999999999
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393394553",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393394553"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "arghuniyya",
+        "osm:508184693"
+      ],
+      "before": {
+        "ids": [
+          "arghuniyya",
+          "osm:508184693"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 8,
+        "depth": 7.42,
+        "volume": 59.4,
+        "osmCenter": [
+          -255,
+          -83.6
+        ]
+      },
+      "after": {
+        "ids": [
+          "arghuniyya",
+          "osm:508184693"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 8,
+        "depth": 7.42,
+        "volume": 59.4,
+        "osmCenter": [
+          -255,
+          -83.6
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "508184693",
+          "tags": {
+            "addr:housenumber": "3",
+            "amenity": "place_of_worship",
+            "building": "church"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/508184693"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "uthmaniyya",
+        "osm:1393940373"
+      ],
+      "before": {
+        "ids": [
+          "uthmaniyya",
+          "osm:1393940373"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 8,
+        "depth": 6.5,
+        "volume": 52,
+        "osmCenter": [
+          -218.3,
+          -70.4
+        ]
+      },
+      "after": {
+        "ids": [
+          "uthmaniyya",
+          "osm:1393940373"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 8,
+        "depth": 6.5,
+        "volume": 52,
+        "osmCenter": [
+          -218.3,
+          -70.4
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393940373",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393940373"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "porat-yosef",
+        "osm:1393375649"
+      ],
+      "before": {
+        "ids": [
+          "porat-yosef",
+          "osm:1393375649"
+        ],
+        "first": 1923,
+        "last": 1947,
+        "sampleYears": 16,
+        "peak": 1923,
+        "area": 20,
+        "depth": 2.51,
+        "volume": 50.2,
+        "osmCenter": [
+          -297.25,
+          174.45
+        ]
+      },
+      "after": {
+        "ids": [
+          "porat-yosef",
+          "osm:1393375649"
+        ],
+        "first": 1923,
+        "last": 1947,
+        "sampleYears": 16,
+        "peak": 1923,
+        "area": 20,
+        "depth": 2.51,
+        "volume": 50.2,
+        "osmCenter": [
+          -297.25,
+          174.45
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393375649",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393375649"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "mansuri",
+        "osm:1392511598"
+      ],
+      "before": {
+        "ids": [
+          "mansuri",
+          "osm:1392511598"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 12,
+        "depth": 6.9,
+        "volume": 47.7,
+        "osmCenter": [
+          -289.75,
+          -151.60000000000002
+        ]
+      },
+      "after": {
+        "ids": [
+          "mansuri",
+          "osm:1392511598"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 12,
+        "depth": 6.9,
+        "volume": 47.7,
+        "osmCenter": [
+          -289.75,
+          -151.60000000000002
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392511598",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392511598"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "khan-tankiz",
+        "osm:1393157897"
+      ],
+      "before": {
+        "ids": [
+          "khan-tankiz",
+          "osm:1393157897"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 8,
+        "depth": 5.65,
+        "volume": 44.7,
+        "osmCenter": [
+          -291.4,
+          -10.1
+        ]
+      },
+      "after": {
+        "ids": [
+          "khan-tankiz",
+          "osm:1393157897"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 8,
+        "depth": 5.65,
+        "volume": 44.7,
+        "osmCenter": [
+          -291.4,
+          -10.1
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393157897",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393157897"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "khatuniyya",
+        "osm:1545592850"
+      ],
+      "before": {
+        "ids": [
+          "khatuniyya",
+          "osm:1545592850"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 16,
+        "depth": 2.63,
+        "volume": 42,
+        "osmCenter": [
+          -186.6,
+          -16.3
+        ]
+      },
+      "after": {
+        "ids": [
+          "khatuniyya",
+          "osm:1545592850"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 16,
+        "depth": 2.63,
+        "volume": 42,
+        "osmCenter": [
+          -186.6,
+          -16.3
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1545592850",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1545592850"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "tankiziyya",
+        "osm:1393388439"
+      ],
+      "before": {
+        "ids": [
+          "tankiziyya",
+          "osm:1393388439"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 8,
+        "depth": 5.12,
+        "volume": 41,
+        "osmCenter": [
+          -197.8,
+          72.9
+        ]
+      },
+      "after": {
+        "ids": [
+          "tankiziyya",
+          "osm:1393388439"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 8,
+        "depth": 5.12,
+        "volume": 41,
+        "osmCenter": [
+          -197.8,
+          72.9
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393388439",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393388439"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "cotton-market",
+        "osm:1393394551"
+      ],
+      "before": {
+        "ids": [
+          "cotton-market",
+          "osm:1393394551"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 32,
+        "depth": 1.72,
+        "volume": 37.2,
+        "osmCenter": [
+          -231.85,
+          -16.25
+        ]
+      },
+      "after": {
+        "ids": [
+          "cotton-market",
+          "osm:1393394551"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 32,
+        "depth": 1.72,
+        "volume": 37.2,
+        "osmCenter": [
+          -231.85,
+          -16.25
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393394551",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393394551"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "torat-chaim",
+        "osm:1393364245"
+      ],
+      "before": {
+        "ids": [
+          "torat-chaim",
+          "osm:1393364245"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 8,
+        "depth": 4.5,
+        "volume": 36,
+        "osmCenter": [
+          -441,
+          -20.65
+        ]
+      },
+      "after": {
+        "ids": [
+          "torat-chaim",
+          "osm:1393364245"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 8,
+        "depth": 4.5,
+        "volume": 36,
+        "osmCenter": [
+          -441,
+          -20.65
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393364245",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393364245"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "misgav-ladach",
+        "osm:1394070800"
+      ],
+      "before": {
+        "ids": [
+          "misgav-ladach",
+          "osm:1394070800"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 16,
+        "depth": 2.09,
+        "volume": 33.4,
+        "osmCenter": [
+          -445.3,
+          347.54999999999995
+        ]
+      },
+      "after": {
+        "ids": [
+          "misgav-ladach",
+          "osm:1394070800"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 16,
+        "depth": 2.09,
+        "volume": 33.4,
+        "osmCenter": [
+          -445.3,
+          347.54999999999995
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1394070800",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1394070800"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "salahiyya",
+        "osm:1549521222"
+      ],
+      "before": {
+        "ids": [
+          "salahiyya",
+          "osm:1549521222"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 16,
+        "depth": 1.79,
+        "volume": 28.6,
+        "osmCenter": [
+          -589.5,
+          -130.6
+        ]
+      },
+      "after": {
+        "ids": [
+          "salahiyya",
+          "osm:1549521222"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 1886,
+        "area": 16,
+        "depth": 1.79,
+        "volume": 28.6,
+        "osmCenter": [
+          -589.5,
+          -130.6
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1549521222",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1549521222"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "iron-gate",
+        "osm:1392913701"
+      ],
+      "before": {
+        "ids": [
+          "iron-gate",
+          "osm:1392913701"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 8,
+        "depth": 3.41,
+        "volume": 27.3,
+        "osmCenter": [
+          -199.65,
+          -108.65
+        ]
+      },
+      "after": {
+        "ids": [
+          "iron-gate",
+          "osm:1392913701"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 8,
+        "depth": 3.41,
+        "volume": 27.3,
+        "osmCenter": [
+          -199.65,
+          -108.65
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1392913701",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1392913701"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "khalidi-library",
+        "osm:1393388453"
+      ],
+      "before": {
+        "ids": [
+          "khalidi-library",
+          "osm:1393388453"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 24,
+        "depth": 1.02,
+        "volume": 24.6,
+        "osmCenter": [
+          -274.2,
+          84.1
+        ]
+      },
+      "after": {
+        "ids": [
+          "khalidi-library",
+          "osm:1393388453"
+        ],
+        "first": 1886,
+        "last": 2026,
+        "sampleYears": 69,
+        "peak": 2026,
+        "area": 24,
+        "depth": 1.02,
+        "volume": 24.6,
+        "osmCenter": [
+          -274.2,
+          84.1
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "1393388453",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393388453"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "burnt-house",
+        "osm:1393302719"
+      ],
+      "before": {
+        "ids": [
+          "burnt-house",
+          "osm:1393302719"
+        ],
+        "first": 1970,
+        "last": 2026,
+        "sampleYears": 24,
+        "peak": 2026,
+        "area": 8,
+        "depth": 3.2,
+        "volume": 20.4,
+        "osmCenter": [
+          -358.95,
+          206.9
+        ]
+      },
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "Candidate eliminated by the documented coordinate, footprint-size or correct vertical presentation change: burnt-house.",
+      "osm": [
+        {
+          "id": "1393302719",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/1393302719",
+        "https://en.haatika.co.il/category/the-burnt-house",
+        "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=100&mag_id=110&print=nopic"
+      ]
+    },
+    {
+      "kind": "catalogueMappedPairs",
+      "ids": [
+        "gihon-spring",
+        "osm:376136611"
+      ],
+      "before": {
+        "ids": [
+          "gihon-spring",
+          "osm:376136611"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2011,
+        "area": 12,
+        "depth": 1.7,
+        "volume": 20.4,
+        "osmCenter": [
+          74.8,
+          547.7
+        ]
+      },
+      "after": {
+        "ids": [
+          "gihon-spring",
+          "osm:376136611"
+        ],
+        "first": 2011,
+        "last": 2026,
+        "sampleYears": 7,
+        "peak": 2011,
+        "area": 12,
+        "depth": 1.7,
+        "volume": 20.4,
+        "osmCenter": [
+          74.8,
+          547.7
+        ]
+      },
+      "resolution": "unresolved",
+      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "osm": [
+        {
+          "id": "376136611",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/376136611"
+      ]
+    },
+    {
+      "kind": "mappedPairs",
+      "ids": [
+        "osm:290692945",
+        "osm:1396126811"
+      ],
+      "before": {
+        "ids": [
+          "osm:290692945",
+          "osm:1396126811"
+        ],
+        "first": 2026,
+        "last": 2026,
+        "sampleYears": 1,
+        "peak": 2026,
+        "area": 16,
+        "depth": 4.67,
+        "volume": 74.7
+      },
+      "after": {
+        "ids": [
+          "osm:290692945",
+          "osm:1396126811"
+        ],
+        "first": 2026,
+        "last": 2026,
+        "sampleYears": 1,
+        "peak": 2026,
+        "area": 16,
+        "depth": 4.67,
+        "volume": 74.7
+      },
+      "resolution": "unresolved",
+      "rationale": "Two actual OSM imported polygon envelopes overlap 16m²; unnamed/insufficiently attributed. Do not alter public map geometry without reference to building parts/levels.",
+      "osm": [
+        {
+          "id": "290692945",
+          "tags": {
+            "addr:housenumber": "25",
+            "addr:street": "Maronite Convent Street",
+            "amenity": "place_of_worship",
+            "building": "church",
+            "building:levels": "5",
+            "name": "Saint Maron Convent",
+            "name:br": "Kouent Sant Maron"
+          }
+        },
+        {
+          "id": "1396126811",
+          "tags": {
+            "building": "yes"
+          }
+        }
+      ],
+      "googleMaps": [
+        {
+          "status": "not-individually-visually-confirmed",
+          "observation": "OSM geometry/metadata and historical records used; modern Google Maps cannot establish erased historic footprints or unnamed adjacent parcels."
+        }
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/290692945",
+        "https://www.openstreetmap.org/way/1396126811"
+      ]
+    }
+  ]
+}

@@ -165,7 +165,7 @@ export async function createMapLandmarks(scene, assets) {
       marker.position.copy(v);marker.renderOrder=101;passageGuide.add(marker);
     }
   }
-  function undergroundStudy(site) {
+  function undergroundStudy(site,mapped=false) {
     const variants=new Map();
     return (name,year)=>{
       const epoch=[-20,1301,1886,1967,2026].findLast(y=>year>=y);
@@ -180,9 +180,9 @@ export async function createMapLandmarks(scene, assets) {
         const baseY=grade(footprint(site.x,site.z,size,size),year).high+.025;
         const symbol=new THREE.Mesh(new THREE.CylinderGeometry(size/2,size/2,height,16),
           new THREE.MeshBasicMaterial({color:0x298f9d}));
-        symbol.position.y=height/2;symbol.name='Approximate underground site marker';
+        symbol.position.y=height/2;symbol.name=mapped?'Mapped district reference marker':'Approximate underground site marker';
         group.add(symbol);
-        group.userData={landmark:site.id,name,baseY,height,pads:[],underground:true,noCollision:true};
+        group.userData={landmark:site.id,name,baseY,height,pads:[],underground:!mapped,mappedSite:mapped,noCollision:true};
         variants.set(key,group);
       }
       return variants.get(key);
@@ -192,7 +192,7 @@ export async function createMapLandmarks(scene, assets) {
   function load(site) {
     if (!cache.has(site.id)) {
       const spec=passages[site.id];
-      if(spec && spec.kind!=='trough'){
+      if((spec && spec.kind!=='trough')||(site.subsurfaceFrom!==undefined&&site.subsurfaceFrom<=site.steps[0].year)){
         cache.set(site.id,Promise.resolve(undergroundStudy(site)));
         return cache.get(site.id);
       }
@@ -203,7 +203,11 @@ export async function createMapLandmarks(scene, assets) {
           const size = new THREE.Box3().setFromObject(study).getSize(new THREE.Vector3());
           const scale = spec || study.userData.registeredMetres ? 1 : site.span / Math.max(size.x, size.z);
           const variants = new Map();
+          const below=site.subsurfaceFrom!==undefined?undergroundStudy(site):null;
+          const mapped=site.mappedFrom!==undefined?undergroundStudy(site,true):null;
           return (name, year) => {
+            if(below&&year>=site.subsurfaceFrom)return below(name,year);
+            if(mapped&&year>=site.mappedFrom)return mapped(name,year);
             if (site.metricRoute) {
               if (!variants.has(name)) {
                 const source = file.scenes.find(s => s.name === name);

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { duplicateFootprints, modernOnlyFootprints } from '../data/overlap-replacements.js';
 import { footprints, cityWalls, parks, mappedTrees, oldCityOutline, cemeteryOutline } from '../data/jerusalem-2026.js';
 import { bench, cityGrid, footprint, grade, substrateHeight } from './ground.js';
 import { buildSites, atGate } from './old-city-sites.js';
@@ -139,6 +140,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   const buildingCellSize = 128;
   for (const [index, [id, height, style, flat]] of footprints.entries()) {
     if (index % 100 === 0) yield;
+    if(duplicateFootprints.has(id))continue;
     const vertices = pointsFrom(flat);
     const xs = vertices.map(point => point[0]);
     const zs = vertices.map(point => point[1]);
@@ -157,7 +159,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     // A generic block outside the historical layer should never appear in
     // earlier years just because its modern replacement has a passage.
     if (gateBlocks.has(id) && !historicBlock) continue;
-    const parent = gateBlocks.has(id) ? earlier : historicBlock ? buildings : present;
+    const parent = gateBlocks.has(id) ? earlier : historicBlock && !modernOnlyFootprints.has(id) ? buildings : present;
     const key = `${cellX},${cellZ},${parent.id}`;
     if (!cells.has(key)) {
       cells.set(key, { parent, anchor: [(cellX + 0.5) * buildingCellSize, cityHeight(x, z), (cellZ + 0.5) * buildingCellSize], buildings: [] });

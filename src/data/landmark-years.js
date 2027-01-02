@@ -11,6 +11,9 @@
  * @property {number} z - Southward offset from the map origin in metres.
  * @property {number} span - Approximate display width in metres.
  * @property {number} [heading] - Explicit yaw in radians for fitted models (optional).
+ * @property {number} [subsurfaceFrom] - First year a structure is buried or entirely below grade; show a location marker instead of an aboveground shell.
+ * @property {boolean} [retainClearing] - Retain the existing mapped-fabric clearing for a subordinate site whose parent is modelled.
+ * @property {number} [mappedFrom] - First year mapped modern fabric supersedes this generic regional study.
  * @property {boolean} [metricRoute] - A pre-oriented, terrain-graded model in real metres.
  * @property {LandmarkStep[]} steps - Changes in chronological order.
  */
@@ -108,8 +111,8 @@ export const placements = [
   },
   {
     id: 'american-colony',
-    x: -393,
-    z: -1390,
+    x: -647,
+    z: -1313,
     span: 52,
     steps: [{ year: 1895, name: 'representative' }],
   },
@@ -300,6 +303,7 @@ export const placements = [
     x: 894,
     z: -1602,
     span: 70,
+    mappedFrom: 2011,
     steps: [{ year: 1931, name: 'representative' }],
   },
   {
@@ -321,6 +325,7 @@ export const placements = [
     x: -345,
     z: 213,
     span: 17,
+    subsurfaceFrom: 1970,
     steps: [
       { year: 1, name: 'representative' },
       { year: 135, name: null },
@@ -386,9 +391,10 @@ export const placements = [
   },
   {
     id: 'city-hall',
-    x: -951,
-    z: -312,
-    span: 75,
+    x: -1071,
+    z: -179,
+    span: 45,
+    heading: -0.42,
     steps: [{ year: 1930, name: 'representative' }],
   },
   {
@@ -843,6 +849,7 @@ export const placements = [
     x: 795,
     z: -1500,
     span: 108,
+    mappedFrom: 2011,
     steps: [
       { year: 1918, name: 'cornerstone' },
       { year: 1925, name: 'representative' },
@@ -895,9 +902,9 @@ export const placements = [
   },
   {
     id: 'holy-name',
-    x: -836,
-    z: -115,
-    span: 35,
+    x: -841,
+    z: 3,
+    span: 29,
     steps: [{ year: 1872, name: 'representative' }],
   },
   {
@@ -1397,12 +1404,13 @@ export const placements = [
     x: 905,
     z: -1538,
     span: 14,
+    subsurfaceFrom: 1,
     steps: [{ year: 1, name: 'representative' }],
   },
   {
     id: 'nikolai-hospice',
-    x: -1231,
-    z: -619,
+    x: -1336,
+    z: -367,
     span: 49,
     steps: [{ year: 1903, name: 'representative' }],
   },
@@ -1436,8 +1444,8 @@ export const placements = [
   },
   {
     id: 'notre-dame',
-    x: -846,
-    z: -244,
+    x: -941.1,
+    z: -253.2,
     span: 65,
     steps: [{ year: 1884, name: 'representative' }],
   },
@@ -1509,9 +1517,9 @@ export const placements = [
   },
   {
     id: 'our-lady',
-    x: -335,
-    z: -177,
-    span: 21,
+    x: -325.6,
+    z: -246.1,
+    span: 28,
     steps: [{ year: 1881, name: 'representative' }],
   },
   {
@@ -1529,6 +1537,7 @@ export const placements = [
     x: -353,
     z: 271,
     span: 35,
+    subsurfaceFrom: 1988,
     steps: [
       { year: -37, name: 'representative' },
       { year: 135, name: null },
@@ -1758,6 +1767,8 @@ export const placements = [
     x: -529,
     z: -43,
     span: 14,
+    subsurfaceFrom: 1130,
+    retainClearing: true,
     steps: [{ year: 1130, name: 'representative' }],
   },
   {
@@ -1839,8 +1850,8 @@ export const placements = [
   },
   {
     id: 'sergei-hospice',
-    x: -1196,
-    z: -610,
+    x: -1309,
+    z: -523,
     span: 44,
     steps: [{ year: 1889, name: 'representative' }],
   },
@@ -1956,6 +1967,7 @@ export const placements = [
     x: 70,
     z: 156,
     span: 57,
+    subsurfaceFrom: 661,
     steps: [
       { year: 661, name: 'representative' },
       { year: 1999, name: 'exit' },
@@ -2008,6 +2020,7 @@ export const placements = [
     x: -149,
     z: -274,
     span: 24,
+    subsurfaceFrom: 135,
     steps: [{ year: -167, name: 'representative' }],
   },
   {
@@ -2125,9 +2138,9 @@ export const placements = [
   },
   {
     id: 'tiferet',
-    x: -371,
-    z: 218,
-    span: 26,
+    x: -338,
+    z: 259.4,
+    span: 22,
     steps: [{ year: 1872, name: 'representative' }],
   },
   {
@@ -2142,8 +2155,8 @@ export const placements = [
   },
   {
     id: 'tombs-of-the-kings',
-    x: -362,
-    z: -1389,
+    x: -636,
+    z: -1192,
     span: 62,
     steps: [{ year: 1, name: 'representative' }],
   },
@@ -2264,6 +2277,7 @@ export const placements = [
     x: -48,
     z: -24,
     span: 10,
+    subsurfaceFrom: 685,
     steps: [{ year: 685, name: 'representative' }],
   },
   {
@@ -2385,6 +2399,7 @@ export const placements = [
     x: -390,
     z: -511,
     span: 48,
+    subsurfaceFrom: -20,
     steps: [{ year: -20, name: 'representative' }],
   },
   {

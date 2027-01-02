@@ -331,7 +331,7 @@ export async function buildViewer(stage) {
     const steps = createCityscape(
       createModelBuilder(),
       { add: (...level) => levels.push(level) },
-      map.sites.filter((site) => site.at(2026) && site.span < 100),
+      map.sites.filter((site) => site.at(2026) && site.span < 100 && (!(site.subsurfaceFrom<=2026)||site.retainClearing) && !(site.mappedFrom<=2026)),
     );
     cityBuild = new Promise((resolve, reject) => {
       function buildBatch() {
@@ -458,6 +458,8 @@ export async function buildViewer(stage) {
         title: selectedSite.title,
         summary: !selectedSite.at(activeYear)
           ? 'Not shown in this year'
+          : selectedSite.subsurfaceFrom<=activeYear ? 'Below-ground site · surface location marker; model preserved in catalogue'
+          : selectedSite.mappedFrom<=activeYear ? 'Modern mapped fabric · location marker for the historic regional study'
           : passages[selectedSite.id] ? passages[selectedSite.id].summary+(passageMode==='cutaway'?' · Raised 1:1 illustrative cutaway':' · Schematic surface guide')
           : ['kathisma', 'sanhedrin', 'solomons-pools'].includes(selectedSite.id)
             ? 'Off-map study placed at the landscape edge'
