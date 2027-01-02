@@ -206,12 +206,12 @@ function gate(parent, b, id, [x, z, a, w, d, h, width], stone) {
   }
 }
 
-export function buildSites(parent, b) {
+export function buildSites(parent, b, detail) {
   const stone = b.material(0xd8c7aa);
   stone.map = masonryTexture();
   stone.map.repeat.set(3, 5);
   for (const [id, data] of Object.entries(gates)) gate(parent, b, id, data, stone);
-  buildHolySepulchreParvis(parent, b);
+  buildHolySepulchreParvis(parent, b, detail);
   fountain(parent, b);
   buildRetainingWalls(parent, b);
 }

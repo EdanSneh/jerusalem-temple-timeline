@@ -149,7 +149,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   }
   flushParts();
 
-  buildSites(present, builder);
+  buildSites(present, builder, detail);
   const gateBlocks = new Set([290671706, 291746174, 1393450805, 1545285986]);
   const cells = new Map();
   const coveredSignHosts = [];
