@@ -48,6 +48,15 @@ assert.ok(moat,'Mapped dry moat retaining walls and guardrail');
 const moatHit=new Raycaster(new Vector3(-738,300,141),new Vector3(0,-1,0)).intersectObject(group,true)[0];
 assert.ok(moatHit&&moatHit.object.material.name==='Citadel dry moat floor', 'Open moat floor visible from above; got '+moatHit?.object.material.name);
 assert.ok(moatHit.point.y<cityHeight(-738,141)-4.5,'At least 4.5m visible dry moat excavation');
+const groundMap=moatHit.object.material.map;
+assert.ok(groundMap?.isDataTexture&&groundMap.name.includes('compact gravel'),'Dry moat floor has source-informed original ground texture');
+const px=groundMap.image.data, colors=new Set();
+let vegetation=0;
+for(let i=0;i<px.length;i+=16){colors.add(px[i]+' '+px[i+1]+' '+px[i+2]);if(px[i+1]>px[i]&&px[i+1]>px[i+2]+9)vegetation++;}
+assert.ok(colors.size>200&&vegetation>100,'Patchy dirt, limestone and subtle groundcover differ across the floor');
+const uv=moatHit.object.geometry.attributes.uv;
+for(let i=0;i<uv.count;i++)assert.ok(uv.getX(i)>=-.001&&uv.getX(i)<=1.001&&uv.getY(i)>=-.001&&uv.getY(i)<=1.001,'Texture mapped once onto the actual footprint');
+
 console.log('Moat floor exposed', (cityHeight(-738,141)-moatHit.point.y).toFixed(2),'m below street grade');
 update(-600,30,110);
 const roof=group.getObjectByName('Galicia public rooftops');

@@ -152,14 +152,57 @@ export function cutGroundPolygon(geometry,outline){
   result.setIndex(output);result.computeBoundingBox();result.computeBoundingSphere();return result;
 }
 
+// The dry excavation has irregular compact gravel, dusty earth, exposed
+// limestone and sparse low ground cover (2019 Tower of David moat photos).
+// A single map is registered to the existing floor's metric bounding box;
+// broad variation never repeats in obvious tiles. No photographs or new
+// geometry are used, so the original terrain cut and collision stay intact.
+export function jaffaMoatFloorTexture(){
+  const n=768,pixels=new Uint8Array(n*n*4);
+  const xs=jaffaMoatOutline.map(p=>p[0]),zs=jaffaMoatOutline.map(p=>p[1]);
+  const minX=Math.min(...xs),minZ=Math.min(...zs),w=Math.max(...xs)-minX,d=Math.max(...zs)-minZ;
+  const hash=(x,z,seed=0)=>{
+    let h=Math.imul(x|0,1597334677)^Math.imul(z|0,3812015801)^Math.imul(seed+1,2798796415);
+    h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);
+    return ((h^(h>>>16))>>>0)/4294967295;
+  };
+  const smooth=t=>t*t*(3-2*t);
+  function noise(x,z,s,seed){
+    x/=s;z/=s;const i=Math.floor(x),j=Math.floor(z),u=smooth(x-i),v=smooth(z-j);
+    return THREE.MathUtils.lerp(THREE.MathUtils.lerp(hash(i,j,seed),hash(i+1,j,seed),u),
+      THREE.MathUtils.lerp(hash(i,j+1,seed),hash(i+1,j+1,seed),u),v);
+  }
+  function mix(a,c,t){return a.map((v,i)=>THREE.MathUtils.lerp(v,c[i],t));}
+  const dust=[169,152,122],gravel=[197,186,162],limestone=[217,210,191],plants=[112,124,76];
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const X=minX+(x+.5)/n*w,Z=minZ+(y+.5)/n*d;
+    const large=noise(X,Z,9.5,12),medium=noise(X,Z,2.5,43),fine=noise(X,Z,.59,71);
+    const exposed=THREE.MathUtils.smoothstep(.54*large+.34*medium+.12*fine,.50,.76);
+    const grain=hash(x,y,123)+.35*(fine-.5);
+    let colour=mix(dust,gravel,THREE.MathUtils.clamp(.23+.73*medium+.35*large,0,1));
+    colour=mix(colour,limestone,exposed);
+    const lowCover=THREE.MathUtils.smoothstep(.65*noise(X,Z,1.5,95)+.35*noise(X,Z,.38,96),.69,.90)*(1-exposed*.72);
+    colour=mix(colour,plants,lowCover*.88);
+    // Small pale gravel and exposed flakes scattered over compacted earth.
+    const variation=(grain-.5)*(exposed>.7?24:43)+(fine-.5)*13;
+    for(let c=0;c<3;c++)pixels[(y*n+x)*4+c]=Math.round(THREE.MathUtils.clamp(colour[c]+variation,0,255));
+    pixels[(y*n+x)*4+3]=255;
+  }
+  const map=new THREE.DataTexture(pixels,n,n,THREE.RGBAFormat);
+  map.name='Citadel moat compact gravel, exposed limestone and sparse ground cover';
+  map.colorSpace=THREE.SRGBColorSpace;map.generateMipmaps=true;
+  map.minFilter=THREE.LinearMipmapLinearFilter;map.magFilter=THREE.LinearFilter;map.anisotropy=8;map.needsUpdate=true;
+  return {map,minX,minZ,w,d};
+}
 export function buildJaffaMoat(parent,b,gradeAt){
   const group=new THREE.Group();group.name='Jaffa Gate citadel dry moat';parent.add(group);b.use(group);
-  const stone=b.material(0xa89982),cap=b.material(0xcbbaa0),iron=b.material(0x3b403e,.63,.48),earth=b.material(0x9b9076);
+  const stone=b.material(0xa89982),cap=b.material(0xcbbaa0),iron=b.material(0x3b403e,.63,.48),earth=b.material(0xffffff,.98);
+  const finish=jaffaMoatFloorTexture();earth.map=finish.map;
   earth.name='Citadel dry moat floor';stone.name='Citadel moat retaining masonry';iron.name='Citadel moat iron guardrail';
   const depth=5.5, floor=new THREE.ShapeGeometry(new THREE.Shape(moatPoints),8);
   floor.rotateX(Math.PI/2);
-  const pos=floor.attributes.position;
-  for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,gradeAt(x,z)-depth);}
+  const pos=floor.attributes.position,uv=floor.attributes.uv;
+  for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,gradeAt(x,z)-depth);uv.setXY(i,(x-finish.minX)/finish.w,(z-finish.minZ)/finish.d);}
   // ShapeGeometry points downward after the rotation; reverse its winding.
   if(floor.index){for(let i=0;i<floor.index.count;i+=3){const a=floor.index.getX(i+1);floor.index.setX(i+1,floor.index.getX(i+2));floor.index.setX(i+2,a);}}
   floor.computeVertexNormals();b.solid(floor,earth,0,0,0);
