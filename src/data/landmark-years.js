@@ -1362,7 +1362,7 @@ export const placements = [
     z: 54,
     span: 98,
     metricBuilding: true,
-    clearing: [56, 88],
+    clearing: [71, 110],
     steps: [{ year: 1903, name: 'representative' }],
   },
   {
