@@ -1,11 +1,13 @@
 import * as THREE from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import { parvisWays, parvisFloor, mosqueMinaret } from '../data/holy-sepulchre-parvis.js';
+import { carvedBlock, churchCavities, upperCavities, domeCavities, buildInterior } from './holy-sepulchre-interior.js';
 import { masonryTexture, pavingTexture, pavingMaterial } from '../textures/stone-textures.js';
 
 // A measured present-day plan, with approximate heights where no survey is
 // available. The enclosed parvis is not an invented plaza-sized clearing.
 export function parvisApproach(id) {
-  if (id === 'holy-sepulchre') return { position: [-575.5, parvisFloor + 2.4, -41.5], focus: [-579.2, parvisFloor + 7.9, -63.2], fov: 70 };
+  if (id === 'holy-sepulchre') return { position: [-575.5, parvisFloor + 2.4, -41.5], focus: [-582.24, parvisFloor + 5.9, -62.56], fov: 70 };
   if (id === 'omar') return { position: [-575.1, parvisFloor + 2.4, -46], focus: [-584, parvisFloor + 10, -25.5], fov: 66 };
 }
 
@@ -75,17 +77,6 @@ function wallPolygon(a,b,thickness){
   const dx=b[0]-a[0],dz=b[1]-a[1],d=Math.hypot(dx,dz),ux=-dz*thickness/(2*d),uz=dx*thickness/(2*d);
   return [[a[0]+ux,a[1]+uz],[b[0]+ux,b[1]+uz],[b[0]-ux,b[1]-uz],[a[0]-ux,a[1]-uz]];
 }
-function clippedBody(points) {
-  // Introduce a shallow recess behind the true west entrance, rather than
-  // leave an arch pasted onto a solid wall. No unseen church interior.
-  const result=[];
-  for (const p of points) {
-    if(p[0]===-582.3 && p[1]===-62.5) {
-      result.push([-583.8,-62.38],[-583.95,-65.7],[-580.1,-66.0],[-579.95,-62.67]);
-    } else result.push(p);
-  }
-  return result;
-}
 function archShape(r,h,outer=0) {
   const s=new THREE.Shape();
   s.moveTo(-r,0); s.quadraticCurveTo(-r,h*.64,0,h); s.quadraticCurveTo(r,h*.64,r,0);
@@ -106,10 +97,7 @@ function bay(b,materials,x,z,y,w,h,turn=0,{open=false,blocked=false,window=false
     const fill=blocked?stone:(window?dark:wood);
     B(fill,0,jamb/2,.025,w,jamb,.07);
     arch(b,fill,...move(0,jamb,.04),r,rise,.025,0,turn);
-  } else {
-    // A dark recess 3.2m behind the actual threshold, not a colliding door.
-    B(dark,0,jamb/2,-3.1,w,jamb,.08);
-  }
+  } // Real open portal; the interior contains its own structural masonry.
   for (const d of [-1,1]) {
     B(trim,d*(r+.17),jamb/2,.17,.32,jamb,.31);
     B(trim,d*(r+.18),jamb-.08,.24,.52,.27,.45);
@@ -164,7 +152,37 @@ export function buildOmarMosque(parent,b,phase='representative',modern=true) {
 
 }
 
-export function buildHolySepulchreParvis(parent,b) {
+// Distant view preserves the actual registered outer footprint and dome
+// silhouettes, but never draws the carved rooms, gallery, lamps or furniture.
+// Keep the close state within 145m (well outside the 22m walker patch).
+function coarseChurch(b,stone,grey,roof,trim) {
+  const far=new THREE.Group();far.name='Holy Sepulchre distant silhouette';b.use(far);
+  const main=parvisWays[1022663520];
+  block(b,eastOfChristianStreet(main).map(local),-4,9.2,stone);
+  block(b,main.map(local),5.2,9.5,stone);
+  block(b,northOf(main,-67.5).map(local),14.7,5.3,stone);
+  for(const [id,h] of [[1022663526,24],[1022663525,23],[1022663521,12],[1022663522,11],
+    [1022663512,7],[1022663513,7],[1022663514,7],[1022672087,9],[1022663507,7.7],
+    [1022663508,7.2],[1022663524,7],[1022663509,4.4],[1022663529,26]])
+    block(b,parvisWays[id].map(local),-4,h+4,stone);
+  block(b,eastOfChristianStreet(parvisWays[1022663516]).map(local),-4,9.2,stone);
+  block(b,parvisWays[1022663516].map(local),5.2,2.8,stone);
+  const [tx,tz]=local([-591.5,-57]);
+  const towerRoof=new THREE.ConeGeometry(7.9,3.4,4);towerRoof.rotateY(Math.PI/4);
+  b.solid(towerRoof,roof,tx,28.15,tz);
+  const [fx,fz]=local([-569.3,-60.6]);
+  block(b,rectangle(fx,fz,5.2,4.6),4.4,3.7,stone);
+  b.solid(new THREE.SphereGeometry(2.42,12,7,0,Math.PI*2,0,Math.PI/2),grey,fx,8.53,fz);
+  for(const [cx,cz,r,start,rise] of [[-602.9,-82.4,11.7,20,10],[-579.6,-87.3,6.63,24,5]]){
+    const [x,z]=local([cx,cz]);
+    b.cylinder(stone,x,start+2,z,r*2,4);
+    const dome=new THREE.SphereGeometry(r,16,8,0,Math.PI*2,0,Math.PI/2);dome.scale(1,rise/r,1);
+    b.solid(dome,grey,x,start+4,z);
+    b.cylinder(trim,x,start+4+rise+.2,z,.85,.45);
+  }
+  b.flushParts();return far;
+}
+export function buildHolySepulchreParvis(parent,b,detail) {
   const stone=b.material(0xd6c8af);stone.map=masonryTexture();
   const trim=b.material(0xc7b18f); const dark=b.material(0x292722);
   const iron=b.material(0x3d4441,.7,.25);const wood=b.material(0x65513e);
@@ -173,14 +191,24 @@ export function buildHolySepulchreParvis(parent,b) {
   const roof=b.material(0xad9272);const materials={trim,dark,iron,wood,stone};
   const church=group(parent,b,'holy-sepulchre');
   church.position.set(A[0],parvisFloor,A[1]);church.rotation.y=yaw;
+  const close=new THREE.Group();close.name='Holy Sepulchre walkable geometry';church.add(close);b.use(close);
   // In the actual OSM plan, the church's southeast face and both western
   // chapels touch the polygon edges but do not fill the parvis itself.
   const mass=(id,h,base=-4)=>block(b,parvisWays[id].map(local),base,h-base,stone);
-  const lowerBody=clippedBody(parvisWays[1022663520]);
-  block(b,eastOfChristianStreet(lowerBody).map(local),-4,9.2,stone);
-  block(b,lowerBody.map(local),5.2,9.5,stone);
-  block(b,northOf(parvisWays[1022663520],-67.5).map(local),14.7,5.3,stone);
-  mass(1022663526,24);mass(1022663525,23);
+  const lowerBody=parvisWays[1022663520];
+  const body=eastOfChristianStreet(lowerBody).map(local);
+  block(b,body,-4,4,stone);
+  carvedBlock(b,body,churchCavities,0,5.2,stone);
+  carvedBlock(b,lowerBody.map(local),upperCavities,5.2,9.5,stone);
+  carvedBlock(b,northOf(lowerBody,-67.5).map(local),domeCavities,14.7,5.3,stone);
+  for(const [id,h] of [[1022663526,24],[1022663525,23]]) {
+    const outline=parvisWays[id].map(local);
+    block(b,outline,-4,4,stone);
+    carvedBlock(b,outline,churchCavities,0,5.2,stone);
+    carvedBlock(b,outline,upperCavities,5.2,9.5,stone);
+    carvedBlock(b,outline,domeCavities,14.7,h-14.7,stone);
+  }
+  buildInterior(b,materials);
   mass(1022663521,12);mass(1022663522,11);
   block(b,eastOfChristianStreet(parvisWays[1022663516]).map(local),-4,9.2,stone);
   block(b,parvisWays[1022663516].map(local),5.2,2.8,stone);
@@ -235,12 +263,32 @@ export function buildHolySepulchreParvis(parent,b) {
   // Domes centered on the mapped dome outlines, separate earlier variants.
   for(const [cx,cz,r,start,rise] of [[-602.9,-82.4,11.7,20,10],[-579.6,-87.3,6.63,24,5]]){
     const [x,z]=local([cx,cz]);
-    b.cylinder(stone,x,start+2,z,r*2,4);
+    // Hollow drum and shell; the visitor can look up from the chamber.
     for(let i=0;i<16;i++){
-      const a=i*Math.PI/8;b.box(dark,x+Math.sin(a)*r,start+2,z+Math.cos(a)*r,.86,1.55,.12,a);
+      const a=i*Math.PI/8,mid=a+Math.PI/16;
+      const chord=2*r*Math.sin(Math.PI/16);
+      b.box(stone,x+Math.sin(mid)*r*Math.cos(Math.PI/16),start+2,z+Math.cos(mid)*r*Math.cos(Math.PI/16),chord-.94,4,.45,mid);
+      b.box(stone,x+Math.sin(a)*r,start+.58,z+Math.cos(a)*r,1.05,1.16,.48,a);
+      b.box(stone,x+Math.sin(a)*r,start+3.47,z+Math.cos(a)*r,1.05,1.06,.48,a);
+      b.box(dark,x+Math.sin(a)*r,start+2,z+Math.cos(a)*r,.86,1.55,.07,a);
     }
     const dome=new THREE.SphereGeometry(r,40,18,0,Math.PI*2,0,Math.PI/2);dome.scale(1,rise/r,1);
     b.solid(dome,grey,x,start+4,z);
+    const soffit=b.material(0xb79b6f);soffit.side=THREE.BackSide;
+    const inner=dome.clone();inner.scale(.988,.988,.988);
+    b.solid(inner,soffit,x,start+3.96,z);
+    // Gilded rays of the restored Anastasis dome.
+    if(r>10){
+      const rays=[];
+      for(let i=0;i<12;i++){
+        const a=i*Math.PI/6;
+        const points=Array.from({length:14},(_,j)=>{
+          const t=.06+(Math.PI/2-.06)*j/13;return new THREE.Vector3(Math.sin(t)*r*.982*Math.sin(a),Math.cos(t)*rise*.982,Math.sin(t)*r*.982*Math.cos(a));
+        });
+        rays.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),18,.045,4,false));
+      }
+      b.solid(mergeGeometries(rays),trim,x,start+3.96,z);
+    }
     b.cylinder(trim,x,start+4+rise+.2,z,.85,.45);
     b.box(iron,x,start+4+rise+.92,z,.09,1.5,.09);
     b.box(iron,x,start+4+rise+1.19,z,.82,.09,.09);
@@ -262,6 +310,10 @@ export function buildHolySepulchreParvis(parent,b) {
     bay(b,materials,u+.25,v,4.1,.8,1.2,Math.PI/2-yaw,{window:true});
   }
   b.flushParts();
+  if(detail){
+    church.remove(close);
+    detail.add(church,[-595,parvisFloor+12,-82],[[145,close],[Infinity,coarseChurch(b,stone,grey,roof,trim)]]);
+  }
 
   // Actual mosque plan: the square minaret and low roofline are separate.
   const mosque=buildOmarMosque(parent,b);
