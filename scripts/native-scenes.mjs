@@ -14,7 +14,10 @@ import { prayerCourtsScene, westernWallScene } from './western-wall.mjs';
 import { rockShrineScene } from './rock-shrine.mjs';
 import { qibliScene, chainScene, arcadeScene } from './later-mount.mjs';
 
+import { marketScene, metricBuildings } from './mamluk-markets.mjs';
+
 export const nativeScenes = {
+  ...Object.fromEntries(Object.keys(metricBuildings).map(id => [id, phase => marketScene(id, phase)])),
   'western-arcade': phase => phase === 'later' ? arcadeScene() : null,
   'dome-of-the-chain': phase => phase === 'later' ? chainScene() : null,
   'western-wall': phase => phase.startsWith('wall') ? westernWallScene(phase) : null,

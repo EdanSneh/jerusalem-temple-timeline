@@ -79,6 +79,10 @@ for (const year of [...years].sort((a, b) => a - b)) {
     }
     assert.ok(Number.isFinite(height) && height > 0, group.name);
     assert.ok(Math.abs(bounds.max.y - group.position.y - height) < 0.002, group.name + ' top');
+    if (group.userData.metricBuilding) {
+      assert.equal(pads.length, 0, group.name);
+      results.set(group.name, { id: group.name, year, height });
+    }
     for (const { rect, low, floor } of pads) {
       const { minX, maxX, minZ, maxZ } = rect;
       for (let i = 0; i <= 4; i++)

@@ -120,6 +120,15 @@ export async function createMapLandmarks(scene, assets) {
             const key = name + ':' + epoch;
             if (!variants.has(key)) {
               const source = name === 'representative' ? study : file.scenes.find((s) => s.name === name);
+              if (site.metricBuilding) {
+                const group = batch(source);
+                const bounds = new THREE.Box3().setFromObject(group);
+                group.name = site.id;
+                group.userData = { name, landmark: site.id, metricBuilding: true,
+                  baseY: source.userData.baseY, height: bounds.max.y - bounds.min.y, pads: [] };
+                variants.set(key, group);
+                return group;
+              }
               const scaleY = site.id === 'tower-of-david' ? Math.min(scale, 32 / size.y) : scale;
               const { model, ...info } = fitStudy(
                 source,

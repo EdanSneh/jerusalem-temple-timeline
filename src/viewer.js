@@ -151,7 +151,7 @@ export async function buildViewer(stage) {
     ...ascensionClearings,
     scopusSite,
     cityClearing,
-    ...map.sites.map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
+    ...map.sites.filter(site => !site.metricBuilding).map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
   ]);
   const oldCity = createOldCity(createModelBuilder(2916326988), detail);
   const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva } = createCityLandmarks(builder);
