@@ -684,14 +684,28 @@ for (const [id, model] of Object.entries(models)) {
   const scenes = Array.from(names, (name) =>
     nativeScenes[id]?.(name) ?? study(id, model, name),
   );
+  for (const [i, scene] of scenes.entries()) {
+    if (scene.userData.landmark) continue;
+    scene.name = [...names][i];
+    scene.userData = { landmark: id, reconstruction: true };
+  }
   // Material IDs determine which of two coincident surfaces Three.js draws first.
   // Retain that order when the loader recreates the materials asynchronously.
   for (const scene of scenes) {
     if (!scene.userData.reconstruction) continue;
     const meshes = [];
     scene.traverse(mesh => { if (mesh.isMesh) meshes.push(mesh); });
-    const first = Math.min(...meshes.map(mesh => mesh.material.id));
-    for (const mesh of meshes) mesh.userData.renderOrder = mesh.material.id - first;
+    const first = Math.min(...meshes.map(mesh => [mesh.material].flat()[0].id));
+    for (const mesh of meshes) {
+      mesh.userData.renderOrder = [mesh.material].flat()[0].id - first;
+      mesh.userData.castShadow = mesh.castShadow;
+      mesh.userData.receiveShadow = mesh.receiveShadow;
+      for (const material of [mesh.material].flat()) {
+        if (!material.map) continue;
+        material.userData.finish = { name: material.map.name, repeat: material.map.repeat.toArray() };
+        material.map = null;
+      }
+    }
   }
   const bytes = await exporter.parseAsync(scenes, { binary: true, trs: true });
   const target = new URL(modelPath(id, model), dir);

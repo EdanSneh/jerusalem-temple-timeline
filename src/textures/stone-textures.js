@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 
 function texture(draw, repeat = true, { grain = 23, anisotropy = 4 } = {}) {
+  if (typeof document === 'undefined') return new THREE.Texture();
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 256;
   const context = canvas.getContext('2d');
@@ -21,7 +22,7 @@ function texture(draw, repeat = true, { grain = 23, anisotropy = 4 } = {}) {
 }
 
 export function masonryTexture() {
-  return texture(context => {
+  const map = texture(context => {
     context.fillStyle = '#b5ada0';
     context.fillRect(0, 0, 256, 256);
     for (let row = 0; row < 8; row++) {
@@ -38,10 +39,12 @@ export function masonryTexture() {
       }
     }
   });
+  map.name = 'masonry';
+  return map;
 }
 
 export function ashlarTexture() {
-  return texture(context => {
+  const map = texture(context => {
     const wash = context.createLinearGradient(0, 0, 185, 256);
     wash.addColorStop(0, '#f4efe4');
     wash.addColorStop(0.45, '#ddd6c7');
@@ -58,10 +61,12 @@ export function ashlarTexture() {
       context.fillRect(x, y, 1.1 + i % 5, 0.7 + i % 4 * 0.45);
     }
   }, false);
+  map.name = 'ashlar';
+  return map;
 }
 
 export function pavingTexture({ ground = false } = {}) {
-  return texture(context => {
+  const map = texture(context => {
     context.fillStyle = ground ? '#c5bdb0' : '#b7b1a6';
     context.fillRect(0, 0, 256, 256);
     for (let row = 0; row < 4; row++) {
@@ -77,17 +82,22 @@ export function pavingTexture({ ground = false } = {}) {
       }
     }
   }, true, { grain: ground ? 12 : 23, anisotropy: 12 });
+  map.name = ground ? 'ground' : 'paving';
+  return map;
 }
 
 export function asphaltTexture() {
-  return texture(context => {
+  const map = texture(context => {
     context.fillStyle = '#e6e4df';
     context.fillRect(0, 0, 256, 256);
   }, true, { grain: 26, anisotropy: 12 });
+  map.name = 'asphalt';
+  return map;
 }
 
 export function pavingMaterial(parameters) {
   const material = new THREE.MeshStandardMaterial(parameters);
+  material.userData.paving = true;
   material.onBeforeCompile = shader => {
     // The map repeats three columns by four rows. Fade toward its average
     // as a pixel starts to cover a tile, including at grazing angles.
@@ -156,6 +166,7 @@ export function shrineTileTexture(ottoman) {
     }
   });
   map.repeat.set(2, 1);
+  map.name = ottoman ? 'ottoman' : 'medieval';
   return map;
 }
 
@@ -181,6 +192,7 @@ export function shrineMarbleTexture() {
       }
     }
   });
+  map.name = 'marble';
   return map;
 }
 
@@ -197,12 +209,13 @@ export function domeMetalTexture() {
     }
   });
   map.repeat.set(5, 1);
+  map.name = 'metal';
   return map;
 }
 
 // Mottled limestone, with small pockets of erosion concentrated along the beds.
 export function wornLimestoneTexture() {
-  return texture(context => {
+  const map = texture(context => {
     context.fillStyle = '#ede7dc';
     context.fillRect(0, 0, 256, 256);
     let seed = 321;
@@ -218,4 +231,6 @@ export function wornLimestoneTexture() {
       context.fill();
     }
   }, false);
+  map.name = 'worn';
+  return map;
 }

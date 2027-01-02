@@ -156,7 +156,7 @@ export async function buildViewer(stage) {
   const laterTempleMount = createLaterTempleMount(createModelBuilder(713921700));
   const plaza = createPrayerCourts(builder);
   const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva } = createCityLandmarks(builder);
-  const section = createFoundationSection(builder);
+  const section = await createFoundationSection();
   const { burialCaves, cemetery, prepareCemetery } = createCemetery(detail);
   const { russian, augusta, prepareRussian, prepareAugusta } = createAscension(detail);
   const { magdalene, basilica, prepareMagdalene, prepareBasilica } = createGethsemane(detail);

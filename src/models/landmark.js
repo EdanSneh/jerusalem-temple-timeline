@@ -2,7 +2,14 @@ import { Group } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { assetURL } from '../core/asset-url.js';
 
-import { masonryTexture } from '../textures/stone-textures.js';
+import * as textures from '../textures/stone-textures.js';
+
+const finishes = {
+  masonry: textures.masonryTexture, ashlar: textures.ashlarTexture, paving: textures.pavingTexture,
+  ground: () => textures.pavingTexture({ ground: true }), asphalt: textures.asphaltTexture,
+  medieval: () => textures.shrineTileTexture(false), ottoman: () => textures.shrineTileTexture(true),
+  marble: textures.shrineMarbleTexture, metal: textures.domeMetalTexture, worn: textures.wornLimestoneTexture,
+};
 
 export function restoreSurfaces(model) {
   model.traverse(mesh => {
@@ -14,8 +21,14 @@ export function restoreSurfaces(model) {
       mesh.geometry.deleteAttribute('_MATRIX');
     }
     const { material } = mesh;
+    const finish = material.userData.finish;
+    if (finish && !material.map) {
+      material.map = finishes[finish.name]();
+      material.map.repeat.fromArray(finish.repeat);
+      if (material.userData.paving) material.onBeforeCompile = textures.pavingMaterial({}).onBeforeCompile;
+    }
     if (material.userData.masonry && !material.map) {
-      material.map = masonryTexture();
+      material.map = textures.masonryTexture();
       material.map.repeat.set(...material.userData.masonry);
     }
   });
@@ -34,7 +47,9 @@ export function loadScenes(id, loader = new GLTFLoader(), assemble, path = id + 
           if (!model) throw new Error('Missing ' + id + ' scene: ' + name);
           restoreSurfaces(model);
           model.traverse(mesh => {
-            if (mesh.isMesh) mesh.castShadow = mesh.receiveShadow = true;
+            if (!mesh.isMesh) return;
+            mesh.castShadow = mesh.userData.castShadow ?? true;
+            mesh.receiveShadow = mesh.userData.receiveShadow ?? true;
           });
           return model;
         }

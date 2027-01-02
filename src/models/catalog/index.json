@@ -2484,6 +2484,7 @@
     "temple-mount": {
       "form": "platform",
       "count": 9,
+      "mapScenes": ["foundations"],
       "scenes": {
         "representative": ["03-bce:1", "02-bce:24", "01-bce:32", "01-bce:43", "01-ce:59", "04-ce:10", "04-ce:11", "20-ce:167"],
         "fortified": ["02-bce:15", "02-bce:16", "02-bce:18"]
