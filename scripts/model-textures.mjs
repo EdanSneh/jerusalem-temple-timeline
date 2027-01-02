@@ -37,6 +37,45 @@ function noise(x, y) {
 function pattern(name, x, y) {
   const grain = Math.round(noise(x, y) * 4) * 3;
   switch (name) {
+    case 'qibli-limestone': {
+      // Four staggered blocks by eight courses per tile, with fine weathering.
+      const row = y >> 4, u = (x + 16 * (row % 2)) % 128;
+      const joint = u % 32, bed = y % 16;
+      const tint = (noise(u >> 5, row) - 0.5) * 24;
+      const weather = (noise(x >> 2, y >> 2) - 0.5) * 10 + (grain - 6) * 0.7;
+      let value = 221 + tint + weather;
+      if (bed === 0 || joint === 0) value = 164 + grain;
+      else if (bed === 1 || joint === 1) value += 12;
+      else if (bed === 15 || joint === 31) value -= 23;
+      return [value, value - 9, value - 24].map(v => Math.max(0, Math.min(255, Math.round(v))));
+    }
+    case 'qibli-roof': {
+      // Standing lead seams and staggered horizontal sheet laps.
+      const row = y >> 5, seam = y % 32;
+      const lap = (x + 16 * (row % 2)) % 64;
+      let value = 132 + 18 * noise(x >> 6, row) + (grain - 6) * 0.45;
+      if (seam === 0) value = 94;
+      else if (seam === 1) value = 176;
+      else if (lap === 0) value -= 22;
+      return [Math.round(value - 3), Math.round(value), Math.round(value + 3)];
+    }
+    case 'qibli-lead-dome': {
+      // Ribbed lead sheeting runs from the base toward the crown.
+      const rib = x % 16, lap = (y + 8 * ((x >> 4) % 2)) % 32;
+      let value = 110 + 18 * noise(x >> 4, y >> 5) + (grain - 6) * 0.45;
+      if (rib === 0) value = 85;
+      else if (rib === 1) value = 165;
+      else if (rib === 2) value = 147;
+      else if (lap === 0) value -= 13;
+      return [Math.round(value - 3), Math.round(value), Math.round(value + 5)];
+    }
+    case 'qibli-lattice': {
+      // Restrained dark green grille behind the clerestory arches.
+      const u = x % 32, v = y % 32;
+      const bar = Math.min((u + v) % 32, (u - v + 32) % 32) < 3;
+      const shade = (grain - 6) * 0.4;
+      return bar ? [77 + shade, 85 + shade, 66 + shade] : [37 + shade, 41 + shade, 35 + shade];
+    }
     case 'limestone': {
       const row = Math.floor(y / 16),
         u = (x + 16 * (row % 2)) % 128;

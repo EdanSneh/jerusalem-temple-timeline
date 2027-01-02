@@ -86,6 +86,33 @@ export function pavingTexture({ ground = false } = {}) {
   return map;
 }
 
+// Mortar-tinted grayscale tile map, colored by the existing terracotta
+// roof palette. A tile is about 30 cm wide and courses overlap by design.
+export function roofTileTexture() {
+  const map = texture(context => {
+    context.fillStyle = '#a69d8f';
+    context.fillRect(0, 0, 256, 256);
+    for (let row = 0; row < 6; row++) {
+      const y = row * 256 / 6;
+      for (let column = -1; column < 8; column++) {
+        const x = column * 32 + (row % 2) * 16;
+        const tone = 207 + (row * 13 + (column + 8) % 8 * 7) % 30;
+        const rib = context.createLinearGradient(x, 0, x + 32, 0);
+        rib.addColorStop(0, '#a89f93');
+        rib.addColorStop(0.22, `rgb(${tone} ${tone} ${tone})`);
+        rib.addColorStop(0.6, '#f4f1eb');
+        rib.addColorStop(1, '#b2a99e');
+        context.fillStyle = rib;
+        context.fillRect(x, y, 31, 256 / 6 - 1);
+        context.fillStyle = '#b3a99b';
+        context.fillRect(x, y + 256 / 6 - 2, 31, 1);
+      }
+    }
+  }, true, { grain: 10, anisotropy: 12 });
+  map.name = 'roof-tile';
+  return map;
+}
+
 export function asphaltTexture() {
   const map = texture(context => {
     context.fillStyle = '#e6e4df';
