@@ -128,11 +128,14 @@ export function createModelBuilder(seed = 381) {
   }
 
   function column(x, base, z, height, width = 1.4) {
-    box(limestone, x, base + 0.24, z, width * 1.45, 0.48, width * 1.45);
-    cylinder(brightStone, x, base + 0.63, z, width * 1.18, 0.32);
-    part(shaft, columnStone, x, base + height * 0.53, z, width, height - 1.35, width);
-    cylinder(limestone, x, base + height - 0.53, z, width * 1.3, 0.52);
-    box(brightStone, x, base + height - 0.16, z, width * 1.53, 0.32, width * 1.53);
+    // Keep the shaft seated between the two collars, even on short ruined columns.
+    const trim = Math.min(1, height / 1.6);
+    const inset = 0.78 * trim;
+    box(limestone, x, base + 0.24 * trim, z, width * 1.45, 0.48 * trim, width * 1.45);
+    cylinder(brightStone, x, base + 0.63 * trim, z, width * 1.18, 0.32 * trim);
+    part(shaft, columnStone, x, base + height / 2, z, width, height - 2 * inset, width);
+    cylinder(limestone, x, base + height - 0.53 * trim, z, width * 1.3, 0.52 * trim);
+    box(brightStone, x, base + height - 0.16 * trim, z, width * 1.53, 0.32 * trim, width * 1.53);
   }
 
   function stairsEast(x, z, width, bottom, top, run, count) {

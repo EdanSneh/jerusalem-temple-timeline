@@ -216,6 +216,18 @@ walk(-207, 140, 1.38, 59, upperCourtY);
 walk(-200, 151, -1.75, 130, prayerY); // The bridge railing guards the excavation.
 walker.free();
 
+// A ray across the first Stoa column must meet the shaft immediately above
+// the base collar, before reaching the next column.
+const stoa = temple.enclosures.children.find(pivot => pivot.userData.landmark === 'royal-stoa');
+frame.updateMatrixWorld(true);
+for (const [z, height] of [[205, 10.5], [212.8, 15.4], [225.3, 15.4]]) {
+  for (const y of [1.4 + 0.8, 1.4 + height - 0.8]) {
+    const origin = new Vector3(...alignHerodianPoint([-127.6, y, z]));
+    const target = new Vector3(...alignHerodianPoint([-126, y, z]));
+    const ray = new Raycaster(origin, target.sub(origin).normalize(), 0, 1.6);
+    assert.ok(ray.intersectObject(stoa).length, 'Stoa shaft meets collar at ' + [y, z]);
+  }
+}
 contact('western-wall', platform, -138, 125);
 contact('southern-wall', platform, 0, 193);
 for (const x of [-129, -3, 123]) {
