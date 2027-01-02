@@ -23,13 +23,6 @@ export function createCityLandmarks(builder, loader) {
   const bronze = material(0xb58239, 0.53, 0.45);
   const vault = new THREE.SphereGeometry(1, 36, 16, 0, Math.PI * 2, 0, Math.PI / 2);
   const conicalRoof = new THREE.ConeGeometry(1, 1, 16);
-  const arch = new THREE.Shape();
-  arch.moveTo(-0.5, 0);
-  arch.lineTo(0.5, 0);
-  arch.lineTo(0.5, 0.54);
-  arch.absarc(0, 0.54, 0.5, 0, Math.PI);
-  arch.closePath();
-  const window = new THREE.ShapeGeometry(arch, 12);
   function greyDome(x, y, z, diameter, rise) {
     cylinder(limestone, x, y + 1.45, z, diameter, 2.9);
     part(vault, gray, x, y + 2.9, z, diameter / 2 + 0.26, rise, diameter / 2 + 0.26);
@@ -55,16 +48,7 @@ export function createCityLandmarks(builder, loader) {
     rebuilt.visible = !original.visible;
   }
   setHurvaYear(2010);
-  use(original);
-  const hurvaPad = bench(-431, 265, 27.7, 22.6);
-  const hurvaY = hurvaPad.top;
-  box(ashlar, -431, hurvaPad.center, 265, 27.7, hurvaPad.height, 22.6);
-  box(brightStone, -431, hurvaY + 8.6, 265, 27.7, 17.2, 22.6);
-  cylinder(limestone, -431, hurvaY + 20.6, 265, 17.2, 6.7);
-  part(vault, marble, -431, hurvaY + 23.6, 265, 9.15, 6.72, 9.15);
-  for (let i = -1; i <= 1; i++) part(window, recess, -431 + i * 6.6, hurvaY + 5.6, 276.38, 3.15, 6.6, 1);
-
-  flushParts();
+  const prepareHurva = loadScenes('hurva', loader, get => original.add(get('original')));
   use(landmarks);
 
   // Visible non-residential structures reinforce the perimeter silhouette.
@@ -119,5 +103,5 @@ export function createCityLandmarks(builder, loader) {
   part(vault, marble, 48, annY + 14.6, -415, 5.2, 4.58, 5.2);
   flushParts();
   const prepareWaterTower = loadScenes('scopus-water-tower', loader, get => scopus.add(get('representative')));
-  return { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower };
+  return { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva };
 }

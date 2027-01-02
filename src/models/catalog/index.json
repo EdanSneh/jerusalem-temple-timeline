@@ -1128,6 +1128,7 @@
     "hurva": {
       "form": "synagogue",
       "count": 4,
+      "mapScenes": ["original"],
       "scenes": {
         "representative": ["18-ce:6", "19-ce:7", "19-ce:13", "19-ce:29", "19-ce:35", "19-ce:45", "19-ce:52", "21-ce:14", "21-ce:20"],
         "ruins": ["20-ce:104", "20-ce:169"],

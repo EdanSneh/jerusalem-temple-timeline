@@ -50,3 +50,29 @@ export function waterTowerScene() {
   flushParts();
   return scene;
 }
+
+export function originalHurvaScene() {
+  const scene = new THREE.Scene();
+  scene.name = 'original';
+  scene.userData = { landmark: 'hurva', reconstruction: true };
+  const { use, box, cylinder, part, flushParts, limestone, ashlar, marble, recess, brightStone } = createModelBuilder();
+  const vault = new THREE.SphereGeometry(1, 36, 16, 0, Math.PI * 2, 0, Math.PI / 2);
+  const arch = new THREE.Shape();
+  arch.moveTo(-0.5, 0);
+  arch.lineTo(0.5, 0);
+  arch.lineTo(0.5, 0.54);
+  arch.absarc(0, 0.54, 0.5, 0, Math.PI);
+  arch.closePath();
+  const window = new THREE.ShapeGeometry(arch, 12);
+  use(scene);
+  const hurvaPad = bench(-431, 265, 27.7, 22.6);
+  const hurvaY = hurvaPad.top;
+  box(ashlar, -431, hurvaPad.center, 265, 27.7, hurvaPad.height, 22.6);
+  box(brightStone, -431, hurvaY + 8.6, 265, 27.7, 17.2, 22.6);
+  cylinder(limestone, -431, hurvaY + 20.6, 265, 17.2, 6.7);
+  part(vault, marble, -431, hurvaY + 23.6, 265, 9.15, 6.72, 9.15);
+  for (let i = -1; i <= 1; i++) part(window, recess, -431 + i * 6.6, hurvaY + 5.6, 276.38, 3.15, 6.6, 1);
+
+  flushParts();
+  return scene;
+}
