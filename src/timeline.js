@@ -85,7 +85,7 @@ export const events = {
     date: '2026', tick: '2026', title: 'Jerusalem in 2026',
     summary: 'The Old City, Western Wall Plaza, Mount of Olives, and Mount Scopus today',
     defaultView: 'aerial2026',
-    views: streetViews,
+    views: streetViews.filter(name=>!['misgav','eliaCircle','rock2026','cemetery','ascension','scopus2026'].includes(name)),
     shrineFinish: 'gold',
     layers: [...standingCity, 'modern', 'plaza', 'russian', 'augusta', 'magdalene', 'basilica', 'hurva', 'dormition', 'scopusTower'],
     instant: true,

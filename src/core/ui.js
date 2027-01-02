@@ -17,6 +17,8 @@ export function createViewerUI({
   onSkip,
   onReplay,
   onLabels,
+  walks = [],
+  onWalk,
 }) {
   const labelContainer = document.querySelector('#labels');
   const status = document.querySelector('#status');
@@ -69,7 +71,15 @@ export function createViewerUI({
     };
     return button;
   });
-  stops.replaceChildren(...ticks);
+  const walkTicks=walks.map(walk=>{
+    const button=document.createElement('button');
+    button.type='button';button.dataset.walk=walk.id;
+    button.textContent=formatYear(walk.year)+' · '+walk.title;
+    button.title=walk.summary;
+    button.onclick=()=>{slider.focus({preventScroll:true});onWalk(walk);};
+    return button;
+  });
+  stops.replaceChildren(...ticks,...walkTicks);
   finder.add(new Option('Find a landmark…', ''));
   for (const site of [...sites].sort((a, b) => a.title.localeCompare(b.title))) {
     finder.add(new Option(site.title, site.id));
@@ -224,6 +234,11 @@ export function createViewerUI({
         button.setAttribute('aria-pressed', 'false');
         return button;
       }),
+      ...(name==='modern'?walks.map(walk=>{
+        const button=document.createElement('button');button.type='button';
+        button.dataset.walk=walk.id;button.textContent=walk.quickTitle??walk.title;
+        button.title=walk.summary;return button;
+      }):[]),
       wallPicker,
     );
   }
@@ -236,10 +251,11 @@ export function createViewerUI({
     }
   }
 
-  function setPlaying(playing, canReplay = false) {
+  function setPlaying(playing, canReplay = false, walkId = null) {
     skip.hidden = !playing;
     replay.hidden = playing || !canReplay;
-    centerTick(ticks.find((tick) => tick.tabIndex === 0));
+    walkTicks.forEach(tick=>tick.toggleAttribute('data-current',playing&&tick.dataset.walk===walkId));
+    centerTick(walkId?walkTicks.find(tick=>tick.dataset.walk===walkId):ticks.find((tick) => tick.tabIndex === 0));
   }
 
   recenter.disabled = false;
@@ -260,8 +276,9 @@ export function createViewerUI({
   );
   slider.onpointercancel = () => showYear(committed);
   viewControls.onclick = (event) => {
-    const button = event.target.closest('button[data-view]');
-    if (button) onView(button.dataset.view);
+    const button = event.target.closest('button[data-view],button[data-walk]');
+    if(button?.dataset.walk){const walk=walks.find(w=>w.id===button.dataset.walk);if(walk)onWalk(walk);}
+    else if(button)onView(button.dataset.view);
   };
 
   function showStatus(message = '') {

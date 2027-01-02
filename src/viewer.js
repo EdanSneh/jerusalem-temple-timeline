@@ -19,6 +19,7 @@ import { createDome, domeLabels, domeViews } from './scenes/dome.js';
 import { templeTransition } from './transitions/temple.js';
 import { destructionTransition } from './transitions/destruction.js';
 import { shrineTransition, mosqueTransition } from './transitions/dome.js';
+import { datedWalks,findWalkSupports,createWalkAnimation } from './transitions/walks.js';
 import { createLandmarkTransition } from './transitions/landmarks.js';
 import { ascensionClearings, ascensionLabels, ascensionViews, createAscension } from './scenes/ascension.js';
 import { cemeteryLabels, cemeterySite, cemeteryViews, createCemetery } from './scenes/cemetery.js';
@@ -231,13 +232,16 @@ export async function buildViewer(stage) {
   let detailFrame = 0;
   let settingView = false;
   let movement, inspection;
+  let walkRequest;
   const recordStatsFrame = createPerformancePanel(scene, camera, renderer);
   const ui = createViewerUI({
     events,
     views,
     labelSpecs,
     sites: map.sites,
-    onYear: selectYear,
+    onYear: (...args)=>{walkRequest=undefined;return selectYear(...args);},
+    walks: datedWalks,
+    onWalk: startWalk,
     onInspect: id => inspection.show(id),
     onView: name=>{
       if(name==='passage-cutaway'||name==='passage-route'){
@@ -251,11 +255,12 @@ export async function buildViewer(stage) {
       }
       setView(name);
     },
-    onFind: (site) => selectYear(site.at(activeYear) ? activeYear : site.steps[0].year, false, site),
+    onFind: (site) => {walkRequest=undefined;return selectYear(site.at(activeYear) ? activeYear : site.steps[0].year, false, site);},
     onRecenter: () => setView(activeView),
     onSkip: skipTransition,
     onReplay: () => {
-      if (lastAnimation) animateYear(lastAnimation);
+      if (lastAnimation?.walking)startWalk(datedWalks.find(w=>w.id===lastAnimation.walkId));
+      else if (lastAnimation) animateYear(lastAnimation);
       ui.focusTimeline();
     },
     onLabels: draw,
@@ -316,6 +321,8 @@ export async function buildViewer(stage) {
   }
 
   function setView(name, defer = false) {
+    if(!defer)walkRequest=undefined;
+    if(transition?.animation.walking)settle();
     inspection.clear();
     movement.fly();
     activeView = name;
@@ -455,7 +462,9 @@ export async function buildViewer(stage) {
   function stopAnimation() {
     if (!transition) return;
     cancelAnimationFrame(frameRequest);
+    const wasWalk=transition.animation.walking;
     transition.animation.reset?.();
+    if(wasWalk)applyLens(views[activeView].fov);
     movement.follow();
     transition = null;
     temple.reset();
@@ -532,8 +541,11 @@ export async function buildViewer(stage) {
       effects,
       showOnly,
     });
-    if (!state.frame) movement.refresh();
-    else movement.follow();
+    if(!animation.walking){
+      if (!state.frame) movement.refresh();
+      else movement.follow();
+    }
+    if(transition!==state)return;
     if (t >= state.duration) {
       settle();
       return;
@@ -568,8 +580,26 @@ export async function buildViewer(stage) {
     ui.showEvent(activeStage, phase);
     ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
     ui.selectView(activeView===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:activeView);
-    ui.setPlaying(true);
+    ui.setPlaying(true,false,animation.walkId);
     frameRequest = requestAnimationFrame(playFrame);
+  }
+
+  async function startWalk(walk) {
+    if(!walk)return;
+    const request={walk};walkRequest=request;
+    if(motionPreference.matches){ui.showStatus('Walking animations are disabled by your reduced-motion preference.');return;}
+    stopAnimation();movement.fly();movement.stop();
+    if(activeYear!==walk.year||pendingStage)await selectYear(walk.year,false);
+    if(walkRequest!==request||pendingStage||activeYear!==walk.year)return;
+    selectedSite=null;passageMode='route';activeView=events[activeStage].defaultView;
+    syncScene(activeStage);
+    scene.updateMatrixWorld(true);
+    const supports=findWalkSupports(scene,walk);
+    if(!supports.length){ui.showStatus('Could not locate the walking surfaces.');return;}
+    const animation=createWalkAnimation(walk,{camera,controls,supports,applyLens,
+      onError:()=>{settle();ui.showStatus('The walking route is interrupted at this location.');}});
+    animation.walkId=walk.id;
+    animateYear(animation);
   }
 
   function combine(targets, special) {
@@ -726,6 +756,11 @@ export async function buildViewer(stage) {
   inspection = bindInspection({
     scene, camera, renderer, map, year: () => activeYear, draw,
   });
+  const cancelWalk=()=>{walkRequest=undefined;if(transition?.animation.walking)settle();};
+  renderer.domElement.addEventListener('pointerdown',cancelWalk,true);
+  renderer.domElement.addEventListener('wheel',cancelWalk,true);
+  document.querySelector('#movement-mode').addEventListener('click',cancelWalk,true);
+  document.addEventListener('keydown',event=>{if(['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Escape'].includes(event.code))cancelWalk();},true);
   const rotate = {
     ArrowLeft: [0.12, 0],
     ArrowRight: [-0.12, 0],
