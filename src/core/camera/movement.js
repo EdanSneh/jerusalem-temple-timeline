@@ -1,4 +1,5 @@
 import { Vector3 } from 'three';
+import {createCisternEcho} from './cistern-echo.js';
 
 const doubleTapMs = 320;
 const movementKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight']);
@@ -34,6 +35,7 @@ export function turnInPlace(controls, dx, dy, distance = controls.getDistance())
 
 export function bindMovement(controls, scene, draw) {
   const held = new Set();
+  const echo=createCisternEcho({active:()=>{let n=scene.getObjectByName('St Helena Coptic church and cistern');if(!n)return false;for(;n;n=n.parent)if(!n.visible)return false;return true;}});
   const camera = controls.object,
     canvas = controls.domElement;
   const button = document.querySelector('#movement-mode');
@@ -52,11 +54,13 @@ export function bindMovement(controls, scene, draw) {
     last = now;
     if (walker) {
       camera.position.copy(walker.step(held, yaw, dt));
+      echo.update(camera.position,walker.grounded);
       draw();
     } else moveCamera(controls, held, dt);
     if (held.size || (walker && !walker.grounded)) frame = requestAnimationFrame(tick);
   }
   function stop() {
+    echo.stop();
     held.clear();
     clearTimeout(pendingSpace);
     pendingSpace = null;
@@ -139,6 +143,7 @@ export function bindMovement(controls, scene, draw) {
     if (event.ctrlKey || event.metaKey || event.altKey) return stop();
     if (event.defaultPrevented || event.isComposing || blocked(event.target) || button.disabled) return;
     if (!movementKeys.has(event.code)) return;
+    if(walker)echo.unlock();
     if ((event.code === 'Space' || event.key === 'Shift') && event.target.closest('button, a')) return;
     event.preventDefault();
     if (event.repeat || held.has(event.code)) return;

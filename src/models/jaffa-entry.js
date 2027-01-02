@@ -94,17 +94,19 @@ export const jaffaMoatOuter=[[-771,134.4],[-759.8,140.5],[-740.8,132.2],[-722.5,
 export const jaffaMoatInner=[[-700,188],[-700,157],[-714,150],[-728,148],[-743,149.8],[-755,151],[-766,145]];
 export const jaffaMoatOutline=[...jaffaMoatOuter,...jaffaMoatInner];
 const moatPoints=jaffaMoatOutline.map(p=>new THREE.Vector2(...p));
-const cuts=THREE.ShapeUtils.triangulateShape(moatPoints,[]).map(tri=>tri.map(i=>moatPoints[i]));
 const eps=1e-7;
 const cross=(a,b,p)=>(b.x-a.x)*(p.z-a.y)-(b.y-a.y)*(p.x-a.x);
 
 // Subtract only the local polygon from existing indexed ground triangles.
 // Keep all unaffected indices and vertex attributes, interpolate only the
 // few clipped faces. The same hole is applied to both terrain and substrate.
-export function cutJaffaMoat(geometry){
+export const cutJaffaMoat=geometry=>cutGroundPolygon(geometry,jaffaMoatOutline);
+export function cutGroundPolygon(geometry,outline){
+  const points=outline.map(p=>new THREE.Vector2(...p)),cuts=THREE.ShapeUtils.triangulateShape(points,[]).map(tri=>tri.map(i=>points[i]));
+  const xMin=Math.min(...outline.map(p=>p[0]))-.1,xMax=Math.max(...outline.map(p=>p[0]))+.1,zMin=Math.min(...outline.map(p=>p[1]))-.1,zMax=Math.max(...outline.map(p=>p[1]))+.1;
   geometry.computeBoundingBox();
   const bounds=geometry.boundingBox;
-  if(bounds.max.x<-772||bounds.min.x>-684||bounds.max.z<118||bounds.min.z>194)return geometry;
+  if(bounds.max.x<xMin||bounds.min.x>xMax||bounds.max.z<zMin||bounds.min.z>zMax)return geometry;
   const index=geometry.index, pos=geometry.attributes.position;
   if(!index)return geometry;
   const attrs=Object.entries(geometry.attributes).map(([n,a])=>[n,a,Array.from(a.array)]);
@@ -123,7 +125,7 @@ export function cutJaffaMoat(geometry){
   }
   for(let i=0;i<index.count;i+=3){
     const ids=[index.getX(i),index.getX(i+1),index.getX(i+2)], tri=ids.map(vert);
-    if(tri.every(v=>v.x<-772)||tri.every(v=>v.x>-684)||tri.every(v=>v.z<118)||tri.every(v=>v.z>194)){output.push(...ids);continue;}
+    if(tri.every(v=>v.x<xMin)||tri.every(v=>v.x>xMax)||tri.every(v=>v.z<zMin)||tri.every(v=>v.z>zMax)){output.push(...ids);continue;}
     let parts=[tri];
     for(const cut of cuts){
       const sign=(cut[1].x-cut[0].x)*(cut[2].y-cut[0].y)-(cut[1].y-cut[0].y)*(cut[2].x-cut[0].x)>=0?1:-1;
