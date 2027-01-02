@@ -12,7 +12,7 @@ import { buildSouthPavilion, southPavilionWay } from './south-pavilion.js';
 import { createBuildingOcclusion } from '../core/distance-lod.js';
 import { planViaBays } from './via-dolorosa-street.js';
 import { planMarketBays, marketMaterials, buildMarketBay } from './jaffa-market.js';
-import { jaffaEntryFrontages, entryMaterials, buildEntryFrontage } from './jaffa-entry.js';
+import { jaffaEntryFrontages, entryMaterials, buildEntryFrontage, cutJaffaMoat, buildJaffaMoat } from './jaffa-entry.js';
 import { buildKotelRoute, planKotelBays, kotelStairHost, wornLimestoneTexture } from './kotel-route.js';
 import { buildSaintJamesApproach, saintJamesPortal, saintJamesHostPoints } from './saint-james-approach.js';
 import { saintJamesApproach } from '../data/saint-james.js';
@@ -86,6 +86,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     floor.setY(i, Math.min(floor.getY(i), height - 0.3));
   }
   graded.computeVertexNormals();
+  const modernSubstrate=cutJaffaMoat(graded);
   const base = new THREE.Mesh(substrate, material(0xa69a7b));
   base.castShadow = base.receiveShadow = true;
   group.add(base);
@@ -94,13 +95,14 @@ export function* createCityscape(builder, detail, clearings = []) {
   function setModern(enabled) {
     present.visible = enabled;
     earlier.visible = !enabled;
-    base.geometry = enabled ? graded : substrate;
+    base.geometry = enabled ? modernSubstrate : substrate;
   }
 
   const earlier = new THREE.Group();
   buildings.add(earlier);
   yield* buildModernRoads(present, floor);
   const marketGrade = roadGrade(floor);
+  buildJaffaMoat(present,builder,marketGrade);
   const marketMats = marketMaterials(builder);
   const entryMats = entryMaterials(builder);
   buildKotelRoute(present,builder,marketGrade);

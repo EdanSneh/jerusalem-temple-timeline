@@ -86,3 +86,96 @@ export function buildEntryFrontage(b,m,block,edge,cw,grade){
   for(let y=bottom+3.25;hotel&&y<block.top-.3;y+=2.85)box(m.frame,length/2,y,.12,length,.14,.22);
   return true;
 }
+
+// Actual northern/eastern moat retaining edge, OSM 1084488110 and
+// northern portion of 290669977. The exposed approach section is cut into
+// the terrain; the schematic inner edge stops before the citadel model.
+export const jaffaMoatOuter=[[-771,134.4],[-759.8,140.5],[-740.8,132.2],[-722.5,124.1],[-713.3,119],[-707.1,119.9],[-706.2,124.2],[-699.2,122.2],[-690.7,142.2],[-684.7,154.9],[-686.3,192.8]];
+export const jaffaMoatInner=[[-700,188],[-700,157],[-714,150],[-728,148],[-743,149.8],[-755,151],[-766,145]];
+export const jaffaMoatOutline=[...jaffaMoatOuter,...jaffaMoatInner];
+const moatPoints=jaffaMoatOutline.map(p=>new THREE.Vector2(...p));
+const cuts=THREE.ShapeUtils.triangulateShape(moatPoints,[]).map(tri=>tri.map(i=>moatPoints[i]));
+const eps=1e-7;
+const cross=(a,b,p)=>(b.x-a.x)*(p.z-a.y)-(b.y-a.y)*(p.x-a.x);
+
+// Subtract only the local polygon from existing indexed ground triangles.
+// Keep all unaffected indices and vertex attributes, interpolate only the
+// few clipped faces. The same hole is applied to both terrain and substrate.
+export function cutJaffaMoat(geometry){
+  geometry.computeBoundingBox();
+  const bounds=geometry.boundingBox;
+  if(bounds.max.x<-772||bounds.min.x>-684||bounds.max.z<118||bounds.min.z>194)return geometry;
+  const index=geometry.index, pos=geometry.attributes.position;
+  if(!index)return geometry;
+  const attrs=Object.entries(geometry.attributes).map(([n,a])=>[n,a,Array.from(a.array)]);
+  const output=[];
+  function vert(i){return {x:pos.getX(i),z:pos.getZ(i),weights:[[i,1]],index:i};}
+  function mix(a,b,t){return {x:THREE.MathUtils.lerp(a.x,b.x,t),z:THREE.MathUtils.lerp(a.z,b.z,t),weights:[...a.weights.map(([i,w])=>[i,w*(1-t)]),...b.weights.map(([i,w])=>[i,w*t])]};}
+  function clip(poly,distance,keep){
+    const out=[];let a=poly.at(-1),da=distance(a);
+    for(const b of poly){const db=distance(b),ia=keep(da),ib=keep(db);if(ia!==ib)out.push(mix(a,b,da/(da-db)));if(ib)out.push(b);a=b;da=db;}return out;
+  }
+  function emit(v){
+    if(v.index!==undefined)return v.index;
+    const i=attrs[0][2].length/attrs[0][1].itemSize;
+    for(const [,attr,array] of attrs)for(let j=0;j<attr.itemSize;j++)array.push(v.weights.reduce((sum,[id,w])=>sum+attr.array[id*attr.itemSize+j]*w,0));
+    v.index=i;return i;
+  }
+  for(let i=0;i<index.count;i+=3){
+    const ids=[index.getX(i),index.getX(i+1),index.getX(i+2)], tri=ids.map(vert);
+    if(tri.every(v=>v.x<-772)||tri.every(v=>v.x>-684)||tri.every(v=>v.z<118)||tri.every(v=>v.z>194)){output.push(...ids);continue;}
+    let parts=[tri];
+    for(const cut of cuts){
+      const sign=(cut[1].x-cut[0].x)*(cut[2].y-cut[0].y)-(cut[1].y-cut[0].y)*(cut[2].x-cut[0].x)>=0?1:-1;
+      const next=[];
+      for(const polygon of parts){
+        let remain=polygon;
+        for(let edge=0;edge<3&&remain.length>=3;edge++){
+          const a=cut[edge],b=cut[(edge+1)%3],dist=v=>sign*cross(a,b,v);
+          if(remain.every(v=>dist(v)<=eps)){next.push(remain);remain=[];break;}
+          if(remain.every(v=>dist(v)>=-eps))continue;
+          const outside=clip(remain,dist,v=>v<=0);if(outside.length>=3)next.push(outside);
+          remain=clip(remain,dist,v=>v>=0);
+        }
+      }
+      parts=next;if(!parts.length)break;
+    }
+    for(const polygon of parts)for(let j=1;j<polygon.length-1;j++){
+      const [a,b,c]=[polygon[0],polygon[j],polygon[j+1]];
+      if(Math.abs((b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x))>eps)output.push(emit(a),emit(b),emit(c));
+    }
+  }
+  const result=new THREE.BufferGeometry();
+  for(const [name,attr,data]of attrs)result.setAttribute(name,new THREE.BufferAttribute(new attr.array.constructor(data),attr.itemSize,attr.normalized));
+  result.setIndex(output);result.computeBoundingBox();result.computeBoundingSphere();return result;
+}
+
+export function buildJaffaMoat(parent,b,gradeAt){
+  const group=new THREE.Group();group.name='Jaffa Gate citadel dry moat';parent.add(group);b.use(group);
+  const stone=b.material(0xa89982),cap=b.material(0xcbbaa0),iron=b.material(0x3b403e,.63,.48),earth=b.material(0x9b9076);
+  earth.name='Citadel dry moat floor';stone.name='Citadel moat retaining masonry';iron.name='Citadel moat iron guardrail';
+  const depth=5.5, floor=new THREE.ShapeGeometry(new THREE.Shape(moatPoints),8);
+  floor.rotateX(Math.PI/2);
+  const pos=floor.attributes.position;
+  for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,gradeAt(x,z)-depth);}
+  // ShapeGeometry points downward after the rotation; reverse its winding.
+  if(floor.index){for(let i=0;i<floor.index.count;i+=3){const a=floor.index.getX(i+1);floor.index.setX(i+1,floor.index.getX(i+2));floor.index.setX(i+2,a);}}
+  floor.computeVertexNormals();b.solid(floor,earth,0,0,0);
+  const edges=[...jaffaMoatOutline,jaffaMoatOutline[0]];
+  for(let i=1;i<edges.length;i++){
+    const a=edges[i-1],c=edges[i],outer=i<jaffaMoatOuter.length,span=Math.hypot(c[0]-a[0],c[1]-a[1]),steps=Math.ceil(span/1.55);
+    for(let j=0;j<steps;j++){
+      const p=[THREE.MathUtils.lerp(a[0],c[0],j/steps),THREE.MathUtils.lerp(a[1],c[1],j/steps)],q=[THREE.MathUtils.lerp(a[0],c[0],(j+1)/steps),THREE.MathUtils.lerp(a[1],c[1],(j+1)/steps)];
+      const x=(p[0]+q[0])/2,z=(p[1]+q[1])/2,y=gradeAt(x,z);
+      b.boxBetween(stone,p,q,y-depth/2+.24,depth+.6,.54);
+      if(outer){
+        b.boxBetween(cap,p,q,y+.44,.28,.74);
+        b.boxBetween(iron,p,q,y+1.03,.055,.065);
+        b.boxBetween(iron,p,q,y+.63,.04,.06);
+        const dx=q[0]-p[0],dz=q[1]-p[1],yaw=-Math.atan2(dz,dx);
+        for(let k=0;k<4;k++)b.box(iron,p[0]+dx*k/4,y+.80,p[1]+dz*k/4,.035,.45,.035,yaw);
+      }
+    }
+  }
+  b.flushParts();return group;
+}
