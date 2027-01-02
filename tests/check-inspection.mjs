@@ -62,7 +62,7 @@ for (const year of years) {
     const phase = site.at(year);
     const model = models[site.id];
     const link = galleryLink(site.id, model, phase);
-    if (phase && Object.hasOwn(model.scenes, phase)) {
+    if (phase && (Object.hasOwn(model.scenes, phase) || model.mapScenes?.includes(phase))) {
       assert.equal(link, './models.html#' + site.id + '/' + phase);
     } else if (phase) {
       assert.ok(model.losses.some(loss => ['before', 'after'].some(side =>

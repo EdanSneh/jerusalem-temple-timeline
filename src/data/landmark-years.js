@@ -22,6 +22,7 @@
 
 import { romanStreets } from "./roman-streets.js";
 import { muslimMarket } from "./muslim-market.js";
+import { saintJames } from "./saint-james.js";
 
 /** @type {LandmarkPlacement[]} */
 export const placements = [
@@ -149,9 +150,10 @@ export const placements = [
   },
   {
     id: 'armenian-patriarchate',
-    x: -636,
-    z: 351,
+    x: -665.5,
+    z: 348.4,
     span: 42,
+    referenceLocations: [{ year: 1601, x: -665.5, z: 348.4, host: 'Monastery of Saint James', note: 'The patriarchate is an institution within this larger monastery complex, centered on the cathedral; the marker is in its inner courtyard.' }],
     steps: [{ year: 1601, name: 'representative' }],
   },
   {
@@ -1784,10 +1786,16 @@ export const placements = [
   },
   {
     id: 'saint-james',
-    x: -653,
-    z: 289,
-    span: 40,
-    steps: [{ year: 1162, name: 'representative' }],
+    x: saintJames.anchor[0],
+    z: saintJames.anchor[1],
+    span: 38,
+    metricBuilding: true,
+    clearing: [0, 0],
+    steps: [
+      { year: 1162, name: 'medieval' },
+      { year: 1719, name: 'tiled' },
+      { year: 1927, name: 'representative' },
+    ],
   },
   {
     id: 'saint-mark',

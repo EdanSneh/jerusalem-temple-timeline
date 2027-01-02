@@ -2,6 +2,7 @@
 export const duplicateFootprints = new Map([
   [280347366, 'mary-magdalene'], // OSM name: Church of Mary Magdalene
   [290821793, 'omar'], // OSM name: Mosque of Omar
+  [265410575, 'saint-james'], // Explicitly named Saint James Cathedral; replaced by the registered model.
 ]);
 
 // The historical synagogue model represents this parcel before its destruction.

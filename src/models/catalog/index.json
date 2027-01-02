@@ -2113,7 +2113,8 @@
       "count": 3,
       "scenes": {
         "representative": ["12-ce:26", "18-ce:5"]
-      }
+      },
+      "mapScenes": ["medieval", "tiled"]
     },
     "saint-mark": {
       "form": "cloister",
