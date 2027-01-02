@@ -282,7 +282,7 @@ export const descriptions = {
   decumanus: {
     name: 'Roman Decumanus',
     description:
-      'An east–west street of Roman Jerusalem, then called Aelia Capitolina, that curved around the north side of the Temple Mount.',
+      'The main east–west thoroughfare of Aelia Capitolina followed the David Street and Chain Street alignment toward the Great Causeway. A possible northern decumanus followed part of the Via Dolorosa; its exact route is uncertain.',
   },
   'deir-sultan': {
     name: 'Deir es-Sultan',
@@ -326,7 +326,7 @@ export const descriptions = {
   'eastern-cardo': {
     name: 'Eastern Cardo',
     description:
-      'A north–south street of Roman Jerusalem preserved beneath the Western Wall Plaza. Its paving stones were laid diagonally.',
+      'A north–south Roman street running from Damascus Gate along the valley to the Dung Gate area. Excavations show an 8 m carriageway and a 24 m overall colonnaded corridor, with diagonal limestone paving.',
   },
   'ecce-homo': {
     name: 'Ecce Homo Arch',
@@ -572,7 +572,7 @@ export const descriptions = {
   'jaffa-road': {
     name: 'Jaffa Road',
     description:
-      'A major route from the Old City toward western Jerusalem that later became a light rail corridor.',
+      'The historic route to Jaffa became a pedestrian boulevard with the Red Line light rail in 2011. This model follows the mapped route from Tzahal Square to the western limit of the viewer.',
   },
   'jason-tomb': {
     name: 'Jason’s Tomb',
@@ -1325,7 +1325,7 @@ export const descriptions = {
   'western-cardo': {
     name: 'Western Cardo',
     description:
-      'A major north–south street of Roman Jerusalem that later extended farther into the southern part of the city.',
+      'A north–south colonnaded thoroughfare from Damascus Gate to the Roman camp crossroads; the sixth-century extension linked the Holy Sepulchre and Nea Church near Zion Gate. The excavated Byzantine corridor was 22.5 m wide.',
   },
   'western-market': {
     name: 'Western Wall Market',

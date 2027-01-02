@@ -16,13 +16,16 @@ import { alignHerodianPoint, createHerodianFrame } from '../src/models/herodian-
 import { isOnTempleMount, qibliSite, templeMountDeckY } from '../src/models/site-plan.js';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { Box3, Group, Scene, Raycaster, Vector3, Matrix4 } from 'three';
+import { Box3, Group, Scene, Raycaster, Vector3, Matrix4, Mesh, BoxGeometry, MeshStandardMaterial } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import index from '../src/models/catalog/index.json' with { type: 'json' };
 import { createMapLandmarks } from '../src/core/map-landmarks.js';
 import { createLandmarkTransition } from '../src/transitions/landmarks.js';
 import { terrainHeight } from '../src/core/background.js';
 import { chapters } from '../src/core/calendar.js';
+import { jaffaRoad } from '../src/data/jaffa-road.js';
+import { romanStreets, routeLength } from '../src/data/roman-streets.js';
+import { fitStudy } from '../src/core/foundations.js';
 
 // Load real meshes without decoding the embedded PNGs in Node.
 const loader = new GLTFLoader().register(() => ({
@@ -80,6 +83,12 @@ for (const year of [...years].sort((a, b) => a - b)) {
     }
     assert.ok(Number.isFinite(height) && height > 0, group.name);
     assert.ok(Math.abs(bounds.max.y - group.position.y - height) < 0.002, group.name + ' top');
+    if (group.userData.metricRoute) {
+      assert.equal(pads.length, 0, 'Real streets must not acquire bounding-box foundations');
+      assert.equal(group.userData.routeLength, routeLength(group.name==='jaffa-road'?jaffaRoad:romanStreets[group.name].scenes[group.userData.name]));
+      results.set(group.name, { id: group.name, year, routeLength: group.userData.routeLength });
+      continue;
+    }
     if (group.userData.underground) {
       const size=bounds.getSize(new Vector3());
       assert.ok(group.userData.noCollision && !pads.length && size.x<=1 && size.z<=1 && height<.2,group.name+' underground marker');
@@ -126,6 +135,63 @@ console.log(
   animations,
   'entrances and exits',
 );
+
+// Real Roman roads keep their physical dimensions and orientations rather
+// than stretching the catalogue study over a square ground foundation.
+const roadsAt = async year => {
+  (await map.prepare(year, () => false, false))();
+  map.root.updateMatrixWorld(true);
+  return ['western-cardo', 'eastern-cardo', 'decumanus'].map(id => map.root.getObjectByName(id));
+};
+const [westRoman, eastRoman, decumanus] = await roadsAt(135);
+const [westSize, eastSize, decSize] = [westRoman, eastRoman, decumanus].map(g => new Box3().setFromObject(g).getSize(new Vector3()));
+assert.ok(westSize.z > 500 && westSize.z > westSize.x * 4, 'Roman western Cardo is north-south');
+assert.ok(eastSize.z > 730 && eastSize.z > eastSize.x * 2, 'Eastern Cardo follows the north-south valley');
+assert.ok(decSize.x > 850 && decSize.x > decSize.z * 1.6, 'Decumanus is east-west');
+function roadSurface(model, x, z) {
+  const meshes = [];
+  model.traverse(mesh => {
+    if (mesh.isMesh && ['Flagstone carriageway', 'Portico and raised sidewalk'].includes(mesh.material.name)) meshes.push(mesh);
+  });
+  return new Raycaster(new Vector3(x, 500, z), new Vector3(0, -1, 0)).intersectObjects(meshes)[0]?.point.y;
+}
+function crossSection(model, a, b, width) {
+  const dx = b[0] - a[0], dz = b[1] - a[1], length = Math.hypot(dx, dz);
+  const center = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const sample = offset => roadSurface(model, center[0] - dz / length * offset, center[1] + dx / length * offset);
+  for (const side of [-1, 1]) {
+    assert.ok(Number.isFinite(sample(side * (width / 2 - 0.2))), model.name + ' inner edge');
+    assert.equal(sample(side * (width / 2 + 0.6)), undefined, model.name + ' outer edge');
+  }
+}
+crossSection(westRoman, [-479, -227], [-473, -171], 22.5);
+crossSection(eastRoman, [-225, 160], [-214, 220], 24);
+crossSection(decumanus, [-654, 112], [-597, 108], 11);
+const crossingEast = roadSurface(eastRoman, -236, 84);
+const crossingDec = roadSurface(decumanus, -236, 81);
+assert.ok(crossingDec - crossingEast > 6.8 && crossingDec - crossingEast < 12,
+  'Causeway passes above, not across, the Eastern Cardo: ' + [crossingDec, crossingEast]);
+for (const model of [westRoman, eastRoman, decumanus]) {
+  const data = romanStreets[model.name];
+  for (const [x, z] of data.scenes.representative.slice(1, -1)) {
+    const y = roadSurface(model, x, z);
+    assert.ok(Number.isFinite(y) && y >= terrainHeight(x, z) - 0.02,
+      model.name + ' continuous road contact ' + [x, z, y]);
+  }
+}
+const [westByzantine] = await roadsAt(543);
+assert.equal(westByzantine.userData.name, 'byzantine');
+assert.ok(westByzantine.userData.routeLength - westRoman.userData.routeLength > 390);
+assert.ok(new Box3().setFromObject(westByzantine).max.z > 495);
+await roadsAt(638).then(models => assert.ok(models.every(g => !g), 'Do not leave full Roman-width reconstruction visible in later period'));
+// Optional yaw applies to fitted geometry independently of the metric roads.
+const source = new Scene();
+source.add(new Mesh(new BoxGeometry(2, 1, 10)));
+const sampleSite = { id: 'dummy', x: -900, z: -900, heading: Math.PI / 2 };
+const fitted = fitStudy(source, sampleSite, 'street', 135, 1, 1, new MeshStandardMaterial());
+const rotated = fitted.pads[0].rect;
+assert.ok(Math.abs(rotated.maxX - rotated.minX - 10) < 1e-5 && Math.abs(rotated.maxZ - rotated.minZ - 2) < 1e-5);
+console.log('Roman and Byzantine road lengths, orientation, measured widths, grade separation and optional yaw passed');
 
 // Selection must show an actual metre-scale raised model rather than only a map
 // marker; changing modes removes it without changing the normal site's size.

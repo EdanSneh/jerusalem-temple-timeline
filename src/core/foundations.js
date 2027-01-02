@@ -55,7 +55,7 @@ export function fitStudy(source, site, form, year, scale, scaleY, stone) {
   const bounds = new THREE.Box3().setFromObject(source);
   const center = bounds.getCenter(new THREE.Vector3());
   const transform = new THREE.Matrix4()
-    .makeRotationY(hillside ? -Math.PI / 2 : turn ? Math.PI / 2 : 0)
+    .makeRotationY(site.heading ?? (hillside ? -Math.PI / 2 : turn ? Math.PI / 2 : 0))
     .scale(new THREE.Vector3(scale, scaleY, scale))
     .multiply(new THREE.Matrix4().makeTranslation(-center.x, -bounds.min.y, -center.z));
   const sections = new Map();

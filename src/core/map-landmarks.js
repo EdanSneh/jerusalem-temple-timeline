@@ -204,6 +204,23 @@ export async function createMapLandmarks(scene, assets) {
           const scale = spec || study.userData.registeredMetres ? 1 : site.span / Math.max(size.x, size.z);
           const variants = new Map();
           return (name, year) => {
+            if (site.metricRoute) {
+              if (!variants.has(name)) {
+                const source = file.scenes.find(s => s.name === name);
+                const height = new THREE.Box3().setFromObject(source).getSize(new THREE.Vector3()).y;
+                // Real route meshes already contain their own local heading,
+                // physical metre scale and graded elevation. Re-fitting them
+                // would rotate/stretch roads and create enormous foundations.
+                const group = new THREE.Group();
+                group.add(source.clone());
+                group.name = site.id;
+                group.userData = { landmark: site.id, name, metricRoute: true,
+                  baseY: source.userData.baseY, height, pads: [], routeLength: source.userData.routeLength };
+                group.traverse(mesh => { if (mesh.isMesh) mesh.receiveShadow = true; });
+                variants.set(name, group);
+              }
+              return variants.get(name);
+            }
             // Only cache a new mesh when a supporting surface can change here.
             const nearMount = Math.abs(site.x) <= 300 + site.span && Math.abs(site.z) <= 300 + site.span;
             const epoch = (nearMount ? [-20, 1301, 1886, 1967, 2026] : [1886, 2026]).findLast(
@@ -272,7 +289,7 @@ export async function createMapLandmarks(scene, assets) {
       for (const [site, group] of next) {
         const support = positionStudy(site, group, next);
         root.add(group);
-        const depth = group.userData.height;
+        const depth = site.metricRoute ? 3 : group.userData.height;
         if (
           play
             ? site.steps.some((step) => step.year === year)
@@ -307,6 +324,14 @@ export async function createMapLandmarks(scene, assets) {
     const entrance = year >= 2011 && approach(site.id);
     if (entrance) return { title: title(site.id), ...entrance };
     const { x, z, span } = site;
+    if (site.metricRoute && mounted.has(site)) {
+      const bounds = new THREE.Box3().setFromObject(mounted.get(site));
+      const center = bounds.getCenter(new THREE.Vector3());
+      const size = bounds.getSize(new THREE.Vector3());
+      const distance = Math.max(size.x, size.z) * 1.14;
+      return { title: title(site.id), focus: center.toArray(), fov: 48,
+        position: [center.x + distance * 0.44, center.y + distance * 0.93, center.z + distance * 0.55] };
+    }
     const h = mounted.get(site)?.userData.height ?? (site.id === 'jaffa-clock' ? 24 : span * 0.6);
     const distance = Math.max(span, h, 15) * 2.35;
     const y =

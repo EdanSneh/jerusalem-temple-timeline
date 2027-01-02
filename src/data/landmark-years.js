@@ -10,8 +10,13 @@
  * @property {number} x - Eastward offset from the map origin in metres.
  * @property {number} z - Southward offset from the map origin in metres.
  * @property {number} span - Approximate display width in metres.
+ * @property {number} [heading] - Explicit yaw in radians for fitted models (optional).
+ * @property {boolean} [metricRoute] - A pre-oriented, terrain-graded model in real metres.
  * @property {LandmarkStep[]} steps - Changes in chronological order.
  */
+
+import { jaffaRoadAnchor, jaffaRoadSpan } from "./jaffa-road.js";
+import { romanStreets } from "./roman-streets.js";
 
 /** @type {LandmarkPlacement[]} */
 export const placements = [
@@ -465,8 +470,9 @@ export const placements = [
   },
   {
     id: 'damascus-gate',
-    x: -466,
-    z: -472,
+    // The Roman gate stands beneath the modern gate, at the fork of the cardines.
+    x: -541,
+    z: -455,
     span: 33,
     steps: [
       { year: 135, name: 'roman' },
@@ -498,9 +504,10 @@ export const placements = [
   },
   {
     id: 'decumanus',
-    x: -444,
-    z: -201,
-    span: 71,
+    x: romanStreets['decumanus'].anchor[0],
+    z: romanStreets['decumanus'].anchor[1],
+    span: romanStreets['decumanus'].span,
+    metricRoute: true,
     steps: [
       { year: 130, name: 'representative' },
       { year: 638, name: null },
@@ -580,9 +587,10 @@ export const placements = [
   },
   {
     id: 'eastern-cardo',
-    x: -327,
-    z: -120,
-    span: 64,
+    x: romanStreets['eastern-cardo'].anchor[0],
+    z: romanStreets['eastern-cardo'].anchor[1],
+    span: romanStreets['eastern-cardo'].span,
+    metricRoute: true,
     steps: [
       { year: 135, name: 'representative' },
       { year: 638, name: null },
@@ -1002,9 +1010,10 @@ export const placements = [
   },
   {
     id: 'jaffa-road',
-    x: -1120,
-    z: -237,
-    span: 75,
+    x: jaffaRoadAnchor[0],
+    z: jaffaRoadAnchor[1],
+    span: jaffaRoadSpan,
+    metricRoute: true,
     steps: [{ year: 2011, name: 'representative' }],
   },
   {
@@ -2265,11 +2274,13 @@ export const placements = [
   },
   {
     id: 'western-cardo',
-    x: -510,
-    z: 119,
-    span: 86,
+    x: romanStreets['western-cardo'].anchor[0],
+    z: romanStreets['western-cardo'].anchor[1],
+    span: romanStreets['western-cardo'].span,
+    metricRoute: true,
     steps: [
       { year: 135, name: 'representative' },
+      { year: 543, name: 'byzantine' },
       { year: 638, name: null },
     ],
   },
