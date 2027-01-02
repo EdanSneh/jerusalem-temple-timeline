@@ -5,6 +5,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createDetailLevels } from './core/detail.js';
 import { events } from './timeline.js';
 import { createMapLandmarks } from './core/map-landmarks.js';
+import { eightOldCityStreets } from './data/eight-old-city-streets.js';
+import { eightStreetView } from './models/eight-old-city-streets.js';
 import { passages } from './data/passage-studies.js';
 import { chapters as dates, stageAt, formatYear } from './core/calendar.js';
 import { createModelBuilder } from './core/modeling.js';
@@ -236,14 +238,16 @@ export async function buildViewer(stage) {
   let detailFrame = 0;
   let settingView = false;
   let movement, inspection;
-  let walkRequest,activeWalk;
+  let walkRequest,activeWalk,streetRequest;
   const recordStatsFrame = createPerformancePanel(scene, camera, renderer);
   const ui = createViewerUI({
     events,
     views,
     labelSpecs,
     sites: map.sites,
-    onYear: (...args)=>{walkRequest=undefined;return selectYear(...args);},
+    onYear: (...args)=>{walkRequest=streetRequest=undefined;return selectYear(...args);},
+    streetViews:eightOldCityStreets,
+    onStreet:focusStreet,
     walks: datedWalks,
     onWalk: startWalk,
     onInspect: id => inspection.show(id),
@@ -259,7 +263,7 @@ export async function buildViewer(stage) {
       }
       setView(name);
     },
-    onFind: (site) => {walkRequest=undefined;return selectYear(site.at(activeYear) ? activeYear : site.steps[0].year, false, site);},
+    onFind: (site) => {walkRequest=streetRequest=undefined;return selectYear(site.at(activeYear) ? activeYear : site.steps[0].year, false, site);},
     onRecenter: () => activeWalk?startWalk(activeWalk.walk):setView(activeView),
     onSkip: skipTransition,
     onReplay: () => {
@@ -326,6 +330,7 @@ export async function buildViewer(stage) {
   }
 
   function setView(name, defer = false) {
+    if(name!=='street-study')streetRequest=undefined;
     if(!defer)walkRequest=undefined;
     if(transition?.animation.walking)settle();
     const wasWalk=Boolean(activeWalk);activeWalk=undefined;
@@ -484,6 +489,7 @@ export async function buildViewer(stage) {
       const {walk,arrived}=activeWalk;
       return {date,title:arrived?walk.arrivalTitle:walk.title,summary:arrived?'Walk complete · '+walk.summary:'Walking route · '+walk.summary};
     }
+    if(activeYear===2026&&activeView==='street-study' && views['street-study'])return {date,title:views['street-study'].title,summary:'Modern mapped corridor · photo-informed architecture and street furniture'};
     if (activeView === 'cityWalls') {
       const [, title, summary] = wallPeriodAt(activeYear);
       return { date, title, summary: summary + ' · Pale stone: attested stretch; muted stone: proposed route; broken or low masonry: illustrative ruins or surviving remains. Approximate reconstruction.' };
@@ -595,9 +601,19 @@ export async function buildViewer(stage) {
     frameRequest = requestAnimationFrame(playFrame);
   }
 
+  async function focusStreet(id){
+    const view=eightStreetView(id);if(!view)return;
+    const request={id};streetRequest=request;walkRequest=undefined;
+    if(activeYear!==2026||pendingStage)await selectYear(2026,false);
+    if(streetRequest!==request||pendingStage||activeYear!==2026)return;
+    if(transition)settle();
+    selectedSite=null;views['street-study']=view;
+    setView('street-study');ui.showHeading(yearHeading());
+  }
+
   async function startWalk(walk) {
     if(!walk)return;
-    const request={walk};walkRequest=request;
+    const request={walk};walkRequest=request;streetRequest=undefined;
     if(motionPreference.matches){ui.showStatus('Walking animations are disabled by your reduced-motion preference.');return;}
     stopAnimation();movement.fly();movement.stop();
     if(activeYear!==walk.year||pendingStage)await selectYear(walk.year,false);
@@ -685,6 +701,7 @@ export async function buildViewer(stage) {
       const targets = commit();
       activeYear = year;
       activeStage = to;
+      if(activeView==='street-study'&&year!==2026&&!focus)setView(events[to].defaultView,true);
       const special = play ? transitions[year] : null;
       if (focus || (play && !movement.human)) {
         const changed = map.sites.find((site) => site.steps.some((s) => s.year === year));
