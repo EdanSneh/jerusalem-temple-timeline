@@ -430,5 +430,165 @@
       "https://www.openstreetmap.org/way/126086870",
       "https://www.academia.edu/128359548/New_Discoveries_from_Excavations_inside_Jaffa_Gate_of_Old_City_Jerusalem"
     ]
+  },
+  {
+    "id": "terra-sancta",
+    "old": {
+      "x": -672,
+      "z": -174,
+      "span": 38,
+      "steps": [
+        {
+          "year": 1902,
+          "name": "representative"
+        }
+      ],
+      "referenceLocations": null
+    },
+    "new": {
+      "x": -185,
+      "z": -315,
+      "span": 38,
+      "steps": [
+        {
+          "year": 1902,
+          "name": "representative"
+        },
+        {
+          "year": 1927,
+          "name": null
+        },
+        {
+          "year": 1931,
+          "name": "representative"
+        }
+      ],
+      "referenceLocations": [
+        {
+          "year": 1902,
+          "x": -800,
+          "z": -107,
+          "host": "St Saviour’s Convent",
+          "note": "Original museum room; its exact position within the convent is unknown."
+        },
+        {
+          "year": 1931,
+          "x": -185,
+          "z": -315,
+          "host": "Convent of the Flagellation",
+          "note": "Museum reopened on the ground floor of the existing convent. The archaeological museum still occupies this complex."
+        }
+      ]
+    },
+    "sources": [
+      "https://www.terrasanctamuseum.org/en/the-museums-of-the-franciscans-in-jerusalem-120-years-at-the-service-of-christian-history-in-the-holy-land/",
+      "https://www.terrasanctamuseum.org/en/our-museums/",
+      "https://www.terrasanctamuseum.org/en/discover-more/the-fourteen-stations-of-the-sorrowful-way/",
+      "https://www.google.com/maps/search/Terra+Sancta+Museum+Jerusalem",
+      "https://www.google.com/maps/search/Saint+Saviour+Monastery+Jerusalem",
+      "https://www.openstreetmap.org/way/744674896"
+    ],
+    "rationale": "Museum was housed in existing convent rooms, not a separate freestanding building; 1902 St Saviour’s Convent, closed in 1927, reopened 1931 in Convent of the Flagellation. Preserve actual mapped host polygon 744674896."
+  },
+  {
+    "id": "flagellation",
+    "old": {
+      "x": -165,
+      "z": -314,
+      "span": 22,
+      "heading": null,
+      "planSize": null
+    },
+    "new": {
+      "x": -160.36,
+      "z": -305.04,
+      "span": 22,
+      "heading": 0.24,
+      "planSize": [
+        21.78,
+        10.06
+      ]
+    },
+    "sources": [
+      "https://www.openstreetmap.org/way/744674450"
+    ],
+    "rationale": "Place chapel on its named mapped OSM footprint, with measured plan size and heading rather than a square fit."
+  },
+  {
+    "id": "condemnation",
+    "old": {
+      "x": -191,
+      "z": -309,
+      "span": 18,
+      "heading": null,
+      "planSize": null
+    },
+    "new": {
+      "x": -204.99,
+      "z": -295.5,
+      "span": 16,
+      "heading": 0.19,
+      "planSize": [
+        14.93,
+        11.22
+      ]
+    },
+    "sources": [
+      "https://www.openstreetmap.org/way/744674226"
+    ],
+    "rationale": "Place chapel on its named mapped OSM footprint, with measured plan size and heading rather than a square fit."
+  },
+  {
+    "id": "muristan-bazaar",
+    "old": {
+      "x": -557,
+      "z": 54,
+      "span": 98,
+      "metricBuilding": true,
+      "clearing": [
+        56,
+        88
+      ]
+    },
+    "new": {
+      "x": -557,
+      "z": 54,
+      "span": 98,
+      "metricBuilding": true,
+      "clearing": [
+        71,
+        110
+      ]
+    },
+    "rationale": "Replace disconnected shop blocks with a terrain-conforming pedestrian precinct, joined roof/perimeter shop blocks, human-scale shopfronts and open lanes/fountain square. Approximate footprint 70×107m incl approaches; maintain medieval Muristan separately.",
+    "sources": [
+      "https://jerusalemfoundation.org/old-project/efthymios-market-the-muristan/",
+      "https://www.itraveljerusalem.com/attraction/avtimus-market",
+      "https://www.openstreetmap.org/way/620317519"
+    ]
+  },
+  {
+    "id": "muslim-market",
+    "old": {
+      "x": -430,
+      "z": -205,
+      "span": 50,
+      "metricRoute": null
+    },
+    "new": {
+      "x": -478,
+      "z": -213,
+      "span": 329,
+      "metricRoute": true
+    },
+    "rationale": "Replace invented 20.83×50×10.94m hall with the actual 328.88m narrow Beit HaBad street route (at most ~2.9m inferred pedestrian width), retaining mapped neighboring shops; 1972 marks renovation, not construction of a hall.",
+    "sources": [
+      "https://jerusalemfoundation.org/old-project/muslim-quarter-market/",
+      "https://hadashot.iaa.org.il/report_detail_eng.aspx?id=26417&mag_id=135",
+      "https://hadashot.iaa.org.il/Report_Detail_Eng.aspx?id=27699",
+      "https://www.openstreetmap.org/way/256298879",
+      "https://www.openstreetmap.org/way/362057744",
+      "https://www.openstreetmap.org/way/362070010"
+    ]
   }
 ]

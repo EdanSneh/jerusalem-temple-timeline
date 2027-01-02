@@ -54,8 +54,8 @@
     ]
   },
   "final": {
-    "catalogueSites": 277,
-    "mappedBuildings": 2396,
+    "catalogueSites": 275,
+    "mappedBuildings": 2406,
     "nativeIds": [
       "al-aqsa",
       "al-kas",
@@ -87,6 +87,7 @@
       "decumanus",
       "eastern-cardo",
       "gihon-channel",
+      "muslim-market",
       "nicanor",
       "olives-cemetery",
       "royal-stoa",
@@ -94,6 +95,7 @@
       "siloam-tunnel",
       "solomons-stables",
       "southern-wall",
+      "terra-sancta",
       "tyropoeon-drain",
       "tzahal-tunnel",
       "wall-tunnels",
@@ -106,12 +108,12 @@
   },
   "counts": {
     "baseline": 115,
-    "final": 81,
-    "resolved": 34,
+    "final": 77,
+    "resolved": 38,
     "resolution": {
       "intended-or-nested": 4,
-      "confirmed-unintended-fixed": 28,
-      "unresolved": 77,
+      "confirmed-unintended-fixed": 32,
+      "unresolved": 73,
       "mapped-duplicate": 6
     },
     "newPairs": []
@@ -1281,25 +1283,9 @@
           -190.39999999999998
         ]
       },
-      "after": {
-        "ids": [
-          "terra-sancta",
-          "osm:1392257954"
-        ],
-        "first": 1902,
-        "last": 2026,
-        "sampleYears": 59,
-        "peak": 1902,
-        "area": 116,
-        "depth": 10.5,
-        "volume": 1218,
-        "osmCenter": [
-          -660.4000000000001,
-          -190.39999999999998
-        ]
-      },
-      "resolution": "unresolved",
-      "rationale": "Official museum history: original St Saviour room unknown; moved in 1927 to Flagellation, reopened 1931. Current Maps pin cannot establish original exact room. Separate era-specific institutional placement required.",
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "The actual museum occupies rooms in established host convents, not a freestanding building. Remove fictitious shell and retain mapped host, with time-specific museum reference locations.",
       "osm": [
         {
           "id": "1392257954",
@@ -1318,7 +1304,10 @@
       ],
       "evidence": [
         "https://www.openstreetmap.org/way/1392257954",
-        "https://www.terrasanctamuseum.org/en/the-museums-of-the-franciscans-in-jerusalem-120-years-at-the-service-of-christian-history-in-the-holy-land/"
+        "https://www.terrasanctamuseum.org/en/the-museums-of-the-franciscans-in-jerusalem-120-years-at-the-service-of-christian-history-in-the-holy-land/",
+        "https://www.terrasanctamuseum.org/en/the-museums-of-the-franciscans-in-jerusalem-120-years-at-the-service-of-christian-history-in-the-holy-land/",
+        "https://www.terrasanctamuseum.org/en/our-museums/",
+        "https://www.openstreetmap.org/way/744674896"
       ]
     },
     {
@@ -1752,25 +1741,9 @@
           -188.95
         ]
       },
-      "after": {
-        "ids": [
-          "terra-sancta",
-          "osm:1392256462"
-        ],
-        "first": 1902,
-        "last": 2026,
-        "sampleYears": 59,
-        "peak": 1902,
-        "area": 72,
-        "depth": 6.6,
-        "volume": 475.2,
-        "osmCenter": [
-          -683.75,
-          -188.95
-        ]
-      },
-      "resolution": "unresolved",
-      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "The actual museum occupies rooms in established host convents, not a freestanding building. Remove fictitious shell and retain mapped host, with time-specific museum reference locations.",
       "osm": [
         {
           "id": "1392256462",
@@ -1788,7 +1761,10 @@
         }
       ],
       "evidence": [
-        "https://www.openstreetmap.org/way/1392256462"
+        "https://www.openstreetmap.org/way/1392256462",
+        "https://www.terrasanctamuseum.org/en/the-museums-of-the-franciscans-in-jerusalem-120-years-at-the-service-of-christian-history-in-the-holy-land/",
+        "https://www.terrasanctamuseum.org/en/our-museums/",
+        "https://www.openstreetmap.org/way/744674896"
       ]
     },
     {
@@ -3974,25 +3950,9 @@
           -157.5
         ]
       },
-      "after": {
-        "ids": [
-          "terra-sancta",
-          "osm:1392256464"
-        ],
-        "first": 1902,
-        "last": 2026,
-        "sampleYears": 59,
-        "peak": 1902,
-        "area": 20,
-        "depth": 5.96,
-        "volume": 119.2,
-        "osmCenter": [
-          -688.8,
-          -157.5
-        ]
-      },
-      "resolution": "unresolved",
-      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "The actual museum occupies rooms in established host convents, not a freestanding building. Remove fictitious shell and retain mapped host, with time-specific museum reference locations.",
       "osm": [
         {
           "id": "1392256464",
@@ -4010,7 +3970,10 @@
         }
       ],
       "evidence": [
-        "https://www.openstreetmap.org/way/1392256464"
+        "https://www.openstreetmap.org/way/1392256464",
+        "https://www.terrasanctamuseum.org/en/the-museums-of-the-franciscans-in-jerusalem-120-years-at-the-service-of-christian-history-in-the-holy-land/",
+        "https://www.terrasanctamuseum.org/en/our-museums/",
+        "https://www.openstreetmap.org/way/744674896"
       ]
     },
     {
@@ -4036,25 +3999,9 @@
           -185.1
         ]
       },
-      "after": {
-        "ids": [
-          "terra-sancta",
-          "osm:1392256463"
-        ],
-        "first": 1902,
-        "last": 2026,
-        "sampleYears": 59,
-        "peak": 1902,
-        "area": 16,
-        "depth": 7.4,
-        "volume": 118.4,
-        "osmCenter": [
-          -693.55,
-          -185.1
-        ]
-      },
-      "resolution": "unresolved",
-      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "The actual museum occupies rooms in established host convents, not a freestanding building. Remove fictitious shell and retain mapped host, with time-specific museum reference locations.",
       "osm": [
         {
           "id": "1392256463",
@@ -4072,7 +4019,10 @@
         }
       ],
       "evidence": [
-        "https://www.openstreetmap.org/way/1392256463"
+        "https://www.openstreetmap.org/way/1392256463",
+        "https://www.terrasanctamuseum.org/en/the-museums-of-the-franciscans-in-jerusalem-120-years-at-the-service-of-christian-history-in-the-holy-land/",
+        "https://www.terrasanctamuseum.org/en/our-museums/",
+        "https://www.openstreetmap.org/way/744674896"
       ]
     },
     {
@@ -6572,6 +6522,62 @@
         "https://www.openstreetmap.org/way/290692945",
         "https://www.openstreetmap.org/way/1396126811"
       ]
+    }
+  ],
+  "mappedGeometryFollowups": [
+    {
+      "id": 288016678,
+      "old": {
+        "representation": "solid mapped building prism",
+        "nominalHeight": 8.5,
+        "effectiveHeightApprox": 48
+      },
+      "new": {
+        "representation": "open-sided shade pavilion with connected canopy and grounded posts",
+        "roofClearanceApprox": 3.1,
+        "modernOnly": true,
+        "solidPrismAuditExcluded": true
+      },
+      "footprint": [
+        [
+          -113.1,
+          267.5
+        ],
+        [
+          -118.2,
+          232.2
+        ],
+        [
+          -71.5,
+          223.9
+        ],
+        [
+          -68.4,
+          244.8
+        ],
+        [
+          -71,
+          245.3
+        ],
+        [
+          -73.7,
+          227.1
+        ],
+        [
+          -115.4,
+          234.4
+        ],
+        [
+          -110.8,
+          265.9
+        ]
+      ],
+      "evidence": [
+        "https://www.openstreetmap.org/way/288016678",
+        "https://next.archnet.org/sites/6239",
+        "https://hadashot.iaa.org.il/Report_Detail_eng.aspx?id=26273&print=nopic"
+      ],
+      "limitation": "Open-sided architectural interpretation based on mapped footprint and documented pavilion; unsurveyed height. Not a solid collision envelope."
     }
   ]
 }

@@ -28,18 +28,17 @@ const root=new URL('../src/models/catalog/',import.meta.url);
 const {models}=JSON.parse(await readFile(new URL('index.json',root)));
 const loader=new GLTFLoader().register(()=>({name:'geometry-only',loadTexture:()=>Promise.resolve(null)}));
 const baseline=process.argv.includes('--baseline');
-// The pool follow-up replaces its generic asset itself, not merely its placement.
+// Follow-up geometry changes replace the assets themselves, not merely placements.
 // Use the original binary for the historical before-run, rather than silently
 // applying old coordinates to the new registered metric geometry.
 const load=async id=>{
-  const bytes=baseline&&id==='hezekiah-pool'
-    ? execFileSync('git',['show','fae4e0a:src/models/catalog/hezekiah-pool.glb'])
+  const bytes=baseline&&['hezekiah-pool','muristan-bazaar','muslim-market'].includes(id)
+    ? execFileSync('git',['show',`fae4e0a:src/models/catalog/${modelPath(id,models[id])}`])
     : await readFile(new URL(modelPath(id,models[id]),root));
   return loader.parseAsync(Uint8Array.from(bytes).buffer,'');
 };
 if(baseline){
   const changes=JSON.parse(await readFile(new URL('../research/collision-transformations.json',import.meta.url)));
-  changes.push(...JSON.parse(await readFile(new URL('../research/terra-sancta-host.json',import.meta.url))));
   for(const {id,old} of changes){
     const site=placements.find(s=>s.id===id);
     for(const [key,value] of Object.entries(old)){
