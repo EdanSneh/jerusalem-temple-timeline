@@ -1,12 +1,14 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import { parvisWays, parvisFloor, mosqueMinaret } from '../data/holy-sepulchre-parvis.js';
+import { deirChapelVoids, deirApproach } from './deir-sultan.js';
 import { carvedBlock, churchCavities, upperCavities, domeCavities, buildInterior } from './holy-sepulchre-interior.js';
 import { masonryTexture, pavingTexture, pavingMaterial } from '../textures/stone-textures.js';
 
 // A measured present-day plan, with approximate heights where no survey is
 // available. The enclosed parvis is not an invented plaza-sized clearing.
 export function parvisApproach(id) {
+  if (id==='deir-sultan')return deirApproach(id);
   if (id === 'holy-sepulchre') return { position: [-575.5, parvisFloor + 2.4, -41.5], focus: [-582.24, parvisFloor + 5.9, -62.56], fov: 70 };
   if (id === 'omar') return { position: [-575.1, parvisFloor + 2.4, -46], focus: [-584, parvisFloor + 10, -25.5], fov: 66 };
 }
@@ -209,7 +211,8 @@ export function buildHolySepulchreParvis(parent,b,detail) {
     carvedBlock(b,outline,domeCavities,14.7,h-14.7,stone);
   }
   buildInterior(b,materials);
-  mass(1022663521,12);mass(1022663522,11);
+  mass(1022663521,12);
+  carvedBlock(b,parvisWays[1022663522].map(local),deirChapelVoids.map(p=>p.map(local)),-4,15,stone);
   block(b,eastOfChristianStreet(parvisWays[1022663516]).map(local),-4,9.2,stone);
   block(b,parvisWays[1022663516].map(local),5.2,2.8,stone);
   mass(1022663512,7);mass(1022663513,7);mass(1022663514,7);mass(1022672087,9);
@@ -296,7 +299,7 @@ export function buildHolySepulchreParvis(parent,b,detail) {
   // Eastern court buildings: the monastery/chapel facade observed in 360
   // reference. Use the mapped wing, not a detached fictitious church.
   const [ex,ez]=local([-566.4,-50.6]);
-  bay(b,materials,ex-.12,ez-5.0,0,1.6,2.65,-Math.PI/2,{blocked:false});
+  bay(b,materials,ex-.12,ez-5.0,0,1.6,2.65,-Math.PI/2,{open:true});
   for(const dz of [-5.75,-5,-4.25]) bay(b,materials,ex-.48,ez+dz,5.1,.56,1.2,-Math.PI/2-yaw,{window:true});
   bay(b,materials,ex-.2,ez+2,0,1.1,2.15,-Math.PI/2);
   bay(b,materials,ex+.25,ez+6,1.2,.95,1.35,-Math.PI/2,{window:true});

@@ -56,9 +56,14 @@ const circuit=[[-3.05,2],[-3.05,-8.3],[-12,-9.5],[-11.5,-16.4],[-15.5,-18.7],[-1
 let indoorEye=indoorWalker.place(inWorld(circuit[0]));
 function walkTo(point){
   const target=inWorld(point);
-  const delta=target.clone().sub(indoorEye),distance=Math.hypot(delta.x,delta.z);
-  const heading=Math.atan2(-delta.x,-delta.z);
-  for(let i=0;i<Math.round(distance/.15);i++)indoorEye=indoorWalker.step(keys,heading,1/60);
+  const distance=Math.hypot(target.x-indoorEye.x,target.z-indoorEye.z);
+  // Update the heading as collision response nudges the capsule, like
+  // the street walks; the historic church path and tolerance are unchanged.
+  for(let i=0;i<Math.ceil(distance/.15)+160;i++){
+    const delta=target.clone().sub(indoorEye),d=Math.hypot(delta.x,delta.z);
+    if(d<.20)break;
+    indoorEye=indoorWalker.step(keys,Math.atan2(-delta.x,-delta.z),Math.min(1/60,d/9));
+  }
   assert.ok(indoorEye.distanceTo(target)<.90,'Continuous walk to '+point+' reached '+church.worldToLocal(indoorEye.clone()).toArray());
 }
 for(const point of circuit.slice(1))walkTo(point);

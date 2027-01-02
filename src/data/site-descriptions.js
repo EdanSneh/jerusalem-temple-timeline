@@ -287,7 +287,7 @@ export const descriptions = {
   'deir-sultan': {
     name: 'Deir es-Sultan',
     description:
-      'A monastic compound at the Church of the Holy Sepulchre associated with Jerusalem’s Ethiopian and Coptic Christian communities.',
+      'A rooftop monastic compound associated with Ethiopian and Coptic Christians. Enter from the Holy Sepulchre parvis through St Michael and the Four Living Creatures chapels. The neighboring Coptic St Helena church has a separate 51-step entrance to its resonant underground cistern from the Station IX approach.',
   },
   'dome-of-the-chain': {
     name: 'Dome of the Chain',

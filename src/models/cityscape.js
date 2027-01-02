@@ -13,7 +13,8 @@ import { createBuildingOcclusion } from '../core/distance-lod.js';
 import { buildEightOldCityStreets, planEightStreetBays, buildEightStreetBay, eightStreetMaterials, eightStreetPortalHosts, eightStreetPortal, eightStreetTreeOverlap } from './eight-old-city-streets.js';
 import { planViaBays } from './via-dolorosa-street.js';
 import { planMarketBays, marketMaterials, buildMarketBay } from './jaffa-market.js';
-import { jaffaEntryFrontages, entryMaterials, buildEntryFrontage, cutJaffaMoat, buildJaffaMoat } from './jaffa-entry.js';
+import { jaffaEntryFrontages, entryMaterials, buildEntryFrontage, cutJaffaMoat, cutGroundPolygon, buildJaffaMoat } from './jaffa-entry.js';
+import { buildDeirComplex, deirModernHosts, cisternGroundCut } from './deir-sultan.js';
 import { buildKotelRoute, planKotelBays, kotelStairHost, armenianRoadHost, nearArmenianRoute, wornLimestoneTexture } from './kotel-route.js';
 import { buildSaintJamesApproach, saintJamesPortal, saintJamesHostPoints } from './saint-james-approach.js';
 import { saintJamesApproach } from '../data/saint-james.js';
@@ -87,7 +88,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     floor.setY(i, Math.min(floor.getY(i), height - 0.3));
   }
   graded.computeVertexNormals();
-  const modernSubstrate=cutJaffaMoat(graded);
+  const modernSubstrate=cutGroundPolygon(cutJaffaMoat(graded),cisternGroundCut);
   const base = new THREE.Mesh(substrate, material(0xa69a7b));
   base.castShadow = base.receiveShadow = true;
   group.add(base);
@@ -104,6 +105,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   yield* buildModernRoads(present, floor);
   const marketGrade = roadGrade(floor);
   buildJaffaMoat(present,builder,marketGrade);
+  buildDeirComplex(present,builder,marketGrade,detail);
   const marketMats = marketMaterials(builder);
   const entryMats = entryMaterials(builder);
   const eightStreetMats=eightStreetMaterials(builder);
@@ -198,8 +200,10 @@ export function* createCityscape(builder, detail, clearings = []) {
     }
     // Earlier cityscape retains its original undated building shells. Only the
     // modern layer shows the Street View–evidenced storefront alterations.
-    if((id===kotelStairHost||id===armenianRoadHost) && parent===buildings){
+    if((id===kotelStairHost||id===armenianRoadHost||deirModernHosts.has(id)) && parent===buildings){
       addCell(earlier);
+    } else if(deirModernHosts.has(id)&&parent===present){
+      continue;
     } else if((id===saintJamesApproach.host || eightStreetPortalHosts.has(id)) && parent===buildings){
       addCell(earlier); addCell(present,false,true);
     } else if ((bays.size || jaffaEntryFrontages.has(id)) && parent===buildings) {

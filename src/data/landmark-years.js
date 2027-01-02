@@ -546,6 +546,7 @@ export const placements = [
     x: -522,
     z: -70,
     span: 21,
+    mappedFrom: 2011, // detailed modern rooftop and public chapels replace the generic block
     steps: [{ year: 1654, name: 'representative' }],
   },
   {
