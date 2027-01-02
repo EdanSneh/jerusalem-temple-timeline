@@ -255,6 +255,9 @@ export function createViewerUI({
     skip.hidden = !playing;
     replay.hidden = playing || !canReplay;
     walkTicks.forEach(tick=>tick.toggleAttribute('data-current',playing&&tick.dataset.walk===walkId));
+    if(playing&&walkId)for(const button of viewControls.querySelectorAll('button[data-view],button[data-walk]')){
+      button.setAttribute('aria-pressed',String(button.dataset.walk===walkId));
+    }
     centerTick(walkId?walkTicks.find(tick=>tick.dataset.walk===walkId):ticks.find((tick) => tick.tabIndex === 0));
   }
 
