@@ -10,7 +10,7 @@ import { readFile } from 'node:fs/promises';
 import { modelPath } from '../src/models/catalog/path.js';
 import { eyeHeight, createWalker } from '../src/core/camera/walker.js';
 import { cityHeight } from '../src/models/site-plan.js';
-import { datedWalks,findWalkSupports,createWalkAnimation,walkTrack } from '../src/transitions/walks.js';
+import { datedWalks,findWalkSupports,createWalkAnimation,walkTrack,galiciaDomeFocus,galiciaOverlook } from '../src/transitions/walks.js';
 import { events } from '../src/timeline.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import index from '../src/models/catalog/index.json' with {type:'json'};
@@ -89,11 +89,26 @@ for(const walk of datedWalks){
   const roof=group.getObjectByName('Galicia public rooftops');
   assert.ok(Math.abs(camera.position.y-roof.userData.roofY-1.7)<.3);
   const dir=camera.getWorldDirection(new Vector3());assert.ok(dir.x>.8&&dir.z<0,'final rooftop view should face Temple Mount');
+  assert.deepEqual(walk.points.at(-1),galiciaOverlook);
+  const dome=(await load('dome-of-the-rock')).scenes.find(s=>s.name==='later-shrine');
+  scene.add(dome);update(camera.position.x,camera.position.y,camera.position.z);
+  // Use the real rendered dome mesh, not a made-up height or direction.
+  const meshes=[];scene.traverseVisible(o=>{if(o.isMesh)meshes.push(o);});
+  const from=camera.position.clone(),look=new Vector3(...galiciaDomeFocus).sub(from).normalize();
+  assert.ok(dir.dot(look)>.999,'final framing misses Dome of Rock');
+  for(const [dy,dz] of [[0,0],[4,0],[0,5],[0,-5]]){
+   const target=new Vector3(galiciaDomeFocus[0],galiciaDomeFocus[1]+dy,galiciaDomeFocus[2]+dz),heading=target.clone().sub(from);
+   const hit=new Raycaster(from,heading.clone().normalize(),.1,heading.length()).intersectObjects(meshes)[0];
+   assert.ok(hit,'expected actual gold dome hit');
+   let o=hit.object;while(o&&o!==dome)o=o.parent;
+   assert.equal(o,dome,'Dome of Rock blocked by '+hit.object.name);
+  }
+  scene.remove(dome);
  }
  const arrivedPose=camera.position.clone(),arrivalLook=camera.getWorldDirection(new Vector3());
  animation.reset();assert.equal(controls.minDistance,24);assert.equal(camera.near,.1);
  assert.ok(camera.position.distanceTo(arrivedPose)<1e-6&&camera.getWorldDirection(new Vector3()).distanceTo(arrivalLook)<1e-6,'arrival reset snapped camera pose');
- assert.equal(camera.fov,70,'arrival should retain the eye-level lens');
+ assert.equal(camera.fov,walk.endFov??70,'arrival should retain the final eye-level lens');
  console.log(walk.id,'max floor change per .08s',maxRise);
  assert.ok(maxRise<.9,'camera route jumps across a level change: '+maxRise);
  console.log(walk.id,'duration',Math.round(animation.duration),'s, grounded camera and reset passed');

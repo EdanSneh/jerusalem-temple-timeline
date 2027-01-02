@@ -103,13 +103,13 @@ eye=walk(eye,route.slice(1),'Jaffa Gate→Kotel');
 assert.ok(Math.hypot(eye.x-end[0],eye.z-end[1])<.25&&Math.abs(eye.y-roadY(...end)-eyeHeight)<1.0,'Arrive on the prayer plaza rather than above or under it');
 console.log('Walked the continuous route through mapped stairs onto the plaza');
 
-const roofStart=rooftopApproach.points[0],roofSteps=galiciaStairs.points,roofTarget=[-458.3,107.1];
+const roofStart=rooftopApproach.points[0],roofSteps=galiciaStairs.points,roofTarget=[-450,87];
 update(roofStart[0],roadY(...roofStart)+eyeHeight,roofStart[1]);
 eye=walker.place(new Vector3(roofStart[0],roadY(...roofStart)+eyeHeight+.04,roofStart[1]));
 eye=walk(eye,rooftopApproach.points.slice(1),'Chabad Street to iron stairs');
-eye=walk(eye,[roofSteps[1],[-466.9,114.1],[-465,112],roofTarget],'Iron stair ascent');
+eye=walk(eye,[roofSteps[1],[-466.9,114.1],[-465,112],[-460.3,107.1],[-460.3,100.2],[-450.2,99.9],roofTarget],'Iron stair ascent');
 assert.ok(Math.abs(eye.y-roof.userData.roofY-eyeHeight)<.4,'Standing on mapped Galicia roof '+eye.y+' vs '+roof.userData.roofY);
-eye=walk(eye,[[-465,112],[-466.9,114.1],roofSteps[1],roofSteps[0],...rooftopApproach.points.slice(0,-1).reverse()],'Return by iron staircase');
+eye=walk(eye,[[-450.2,99.9],[-460.3,100.2],[-460.3,107.1],[-465,112],[-466.9,114.1],roofSteps[1],roofSteps[0],...rooftopApproach.points.slice(0,-1).reverse()],'Return by iron staircase');
 assert.ok(Math.abs(eye.y-roadY(...roofStart)-eyeHeight)<.7,'Returned to street level');
 walker.free();
 console.log('Galicia roof: public street→mapped iron staircase→roof→same route return passed');

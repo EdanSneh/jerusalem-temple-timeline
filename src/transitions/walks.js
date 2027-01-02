@@ -7,7 +7,12 @@ const kotelWalk=kotelMainRoute.flatMap((r,i)=>i?r.points.slice(1):r.points);
 // 16 physical terrace steps. Walk a few metres south to their actual treads
 // rather than dropping vertically off the upper court's northern corner.
 kotelWalk.splice(kotelWalk.length-2,0,[-226.8,116.4],[-218.5,114.8]);
-const roofWalk=[...rooftopApproach.points,galiciaStairs.points[1],[-466.9,114.1],[-465,112],[-458.3,107.1]];
+// Continue along the public OSM rooftop's L-shaped deck to the exposed
+// northwest edge of its eastern section. The former landing-side endpoint
+// looked through the backs of adjacent houses instead of the real overlook.
+export const galiciaOverlook=[-450,87];
+export const galiciaDomeFocus=[-56,34,-33];
+const roofWalk=[...rooftopApproach.points,galiciaStairs.points[1],[-466.9,114.1],[-465,112],[-460.3,107.1],[-460.3,100.2],[-450.2,99.9],galiciaOverlook];
 const eyeHeight=1.7;
 const pace=6.2; // compressed time, eye-level throughout
 const angleDelta=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
@@ -21,8 +26,8 @@ export const datedWalks=[
   summary:'From Jaffa Gate along David Street and Chain Street, down the public stairs to the Western Wall Plaza.'},
  {id:'galicia-rooftop-walk',year:2026,title:'Walk up to the Galicia rooftop',quickTitle:'Galicia rooftop',points:roofWalk,
   supportNames:['kotel-setts','market','Galicia public rooftops'],
-  endYaw:Math.atan2(402.3,140.1),endHold:5,arrivalTitle:'Arrived on the Galicia rooftop',
-  summary:'From David Street along Chabad Street, up the public iron stairs to the roof above the souks, then look towards the Temple Mount.'},
+  endYaw:Math.atan2(galiciaDomeFocus[0]-galiciaOverlook[0],galiciaOverlook[1]-galiciaDomeFocus[2]),endFocus:galiciaDomeFocus,endFov:48,endHold:6,arrivalTitle:'Arrived on the Galicia rooftop',
+  summary:'From David Street along Chabad Street, up the public iron stairs and across the rooftop to the Dome of the Rock viewpoint.'},
 ];
 
 // Arc length, not a timer per waypoint, controls travel. The head leads the
@@ -109,7 +114,7 @@ export function walkTrack(points,{endYaw,endHold=0,canRound}={}){
   while(lo<hi){const m=(lo+hi)>>1;if(t<pieces[m].end)hi=m;else lo=m+1;}
   const p=pieces[lo],u=MathUtils.clamp((t-p.start)/(p.end-p.start),0,1);
   const [x,z]=mix(p.a,p.b,u);
-  return {x,z,yaw:p.from+p.delta*(p.turn?MathUtils.smoothstep(u,0,1):u)};
+  return {x,z,yaw:p.from+p.delta*(p.turn?MathUtils.smoothstep(u,0,1):u),kind:p.kind,progress:u};
  }
  return {duration:time,at,pieces,rounded};
 }
@@ -176,7 +181,7 @@ function cornerValidator(scene,supports){
 // small sub-step interpolation avoids a staircase-shaped camera jerk.
 export function createWalkAnimation(walk,{camera,controls,supports,scene,applyLens,onError}){
  const track=walkTrack(walk.points,{...walk,canRound:cornerValidator(scene,supports)}),floor=floorSampler(supports);
- let originalNear,originalMin,previousFloor;
+ let originalNear,originalMin,previousFloor,lastLens;
  const phase={date:'2026 CE',title:walk.title,summary:walk.summary};
  const sample=t=>{
   const p=track.at(t);let y=floor(p.x,p.z);
@@ -194,7 +199,7 @@ export function createWalkAnimation(walk,{camera,controls,supports,scene,applyLe
    if(!Number.isFinite(p.y)){onError?.(p);return;}
    if(originalNear===undefined){
     originalNear=camera.near;originalMin=controls.minDistance;
-    camera.near=.08;controls.minDistance=2;applyLens(70);camera.updateProjectionMatrix();
+    camera.near=.08;controls.minDistance=2;applyLens(70);lastLens=70;camera.updateProjectionMatrix();
    }
    // Follow the actual surface. A very small easing radius softens tread changes
    // without floating over a stair flight or moving off the mapped line.
@@ -205,7 +210,13 @@ export function createWalkAnimation(walk,{camera,controls,supports,scene,applyLe
    }
    previousFloor=y;
    camera.position.set(p.x,y+eyeHeight,p.z);
-   controls.target.set(p.x+Math.sin(p.yaw)*24,y+eyeHeight,p.z-Math.cos(p.yaw)*24);
+   const arrival=p.kind==='arrival-pan'?MathUtils.smoothstep(p.progress,0,1):p.kind==='hold'?1:0;
+   const targetPitch=walk.endFocus?Math.atan2(walk.endFocus[1]-(y+eyeHeight),Math.hypot(walk.endFocus[0]-p.x,walk.endFocus[2]-p.z)):0;
+   const pitch=arrival*targetPitch;
+   controls.target.set(p.x+Math.sin(p.yaw)*Math.cos(pitch)*24,y+eyeHeight+Math.sin(pitch)*24,p.z-Math.cos(p.yaw)*Math.cos(pitch)*24);
+   // Frame the distant skyline by a gentle normal camera zoom while standing
+   // at human eye height. No artificial camera lift or building suppression.
+   if(walk.endFov){const lens=MathUtils.lerp(70,walk.endFov,arrival);if(lens!==lastLens){applyLens(lens);lastLens=lens;}}
    camera.lookAt(controls.target);
    camera.updateMatrixWorld(true);
   },

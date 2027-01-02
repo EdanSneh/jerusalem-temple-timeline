@@ -321,7 +321,7 @@ export async function buildViewer(stage) {
     );
     renderer.setSize(width, height, false);
     effects.resize(height * renderer.getPixelRatio());
-    applyLens(activeWalk?70:views[activeView].fov);
+    applyLens(activeWalk?(activeWalk.arrived?activeWalk.walk.endFov??70:70):views[activeView].fov);
     draw();
   }
 
