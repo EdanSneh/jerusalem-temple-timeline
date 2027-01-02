@@ -198,22 +198,18 @@ export function bindInspection({ scene, camera, renderer, map, year, draw }) {
       };
       body.prepend(picker);
     }
-    const gallery = document.createElement('a');
     const phase = site.at(date);
-    gallery.href = galleryLink(id, map.models[id], phase);
-    gallery.target = '_blank';
-    gallery.rel = 'noopener';
-    gallery.textContent = 'View in model gallery ↗';
-    body.append(gallery);
     if(passages[id]){
       const dimensions=document.createElement('p');
-      dimensions.textContent=passages[id].summary+' The selected map cutaway is a raised, true-scale study, not an exposed tunnel at this location. The blue figure is 1.75 m tall. Switch to Route overview for the schematic guide; see the full-length and covered models below.';
+      dimensions.textContent=passages[id].summary+' The selected map cutaway is a raised, true-scale study, not an exposed tunnel at this location. The blue figure stands on the passage floor and is 1.75 m tall. Switch to Route overview for the schematic guide.';
       body.prepend(dimensions);
-      const section=document.createElement('a');
-      section.href='./models.html#'+id+'/section';
-      section.target='_blank';section.rel='noopener';
-      section.textContent='View covered cross-section at human scale ↗';
-      body.append(document.createElement('br'),section);
+    } else {
+      const gallery = document.createElement('a');
+      gallery.href = galleryLink(id, map.models[id], phase);
+      gallery.target = '_blank';
+      gallery.rel = 'noopener';
+      gallery.textContent = 'View in model gallery ↗';
+      body.append(gallery);
     }
     try {
       const refs = references(map.models[id], phase);

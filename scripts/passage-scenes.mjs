@@ -51,7 +51,7 @@ export function passageScene(id, phase) {
     const width=spec.width*(rough?(1+.07*Math.sin(i*1.8)):1);
     const height=spec.height*(rough?(1+.065*Math.cos(i*.63)):1);
     const shell=road?.4:rough?.22:.18;
-    const floorY=id==='siloam-tunnel' ? -.30*travelled/length : 0;
+    const floorY=id==='siloam-tunnel' ? -.30*travelled/spec.length : 0;
     box(road?asphalt:material,x,floorY-.07,z,width+2*shell,.14,run+.02,angle);
     if(wet&&!road)box(water,x,floorY+.025,z,width*.76,.035,run+.02,angle);
     const covered=!open&&(section||(close?i===0:i<2||i%12===0));

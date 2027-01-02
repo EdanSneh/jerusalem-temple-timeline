@@ -10,6 +10,7 @@ import { hurvaView } from '../models/hurva.js';
 import { gates, approach } from '../models/old-city-sites.js';
 import { calendar } from './calendar.js';
 import { passages } from '../data/passage-studies.js';
+import { passageReference } from '../models/passage-reference.js';
 
 const folder = new URL('../models/catalog/', import.meta.url);
 const loader = new GLTFLoader();
@@ -111,7 +112,7 @@ export async function createMapLandmarks(scene, assets) {
   const closeStudy=new THREE.Group();closeStudy.name='Selected metric passage cutaway';
   closeStudy.userData.noCollision=true;scene.add(closeStudy);
   const closeAssets=new Map();
-  let guideKey;
+  let guideKey,hiddenMarker;
   async function preparePassage(id) {
     if(!passages[id]||closeAssets.has(id))return;
     const file=assets?await assets.load(id):await loader.loadAsync(assetURL(modelPath(id,models[id]),folder));
@@ -131,6 +132,7 @@ export async function createMapLandmarks(scene, assets) {
     const key=showClose?id+':'+year+':cutaway':enabled?id+':'+year+':route':null;
     if(guideKey===key)return;
     guideKey=key;
+    if(hiddenMarker){hiddenMarker.visible=true;hiddenMarker=null;}
     for(const object of [...passageGuide.children]){
       object.geometry.dispose();object.material.dispose();passageGuide.remove(object);
     }
@@ -141,20 +143,9 @@ export async function createMapLandmarks(scene, assets) {
       const mesh=closeAssets.get(id).clone(true);
       mesh.position.set(site.x,studyBase(site,year),site.z);
       mesh.userData.landmark=id;closeStudy.add(mesh);
-      // Human-scale measuring figure, not a reconstruction of a visitor.
-      const figure=new THREE.Group();figure.name='1.75 m reference figure';
-      const ink=new THREE.MeshBasicMaterial({color:0x2d6477});
-      function part(geometry,x,y,z) {
-        const m=new THREE.Mesh(geometry,ink);m.position.set(x,y,z);figure.add(m);
-      }
-      part(new THREE.SphereGeometry(.12,12,8),0,1.63,0);
-      part(new THREE.CapsuleGeometry(.145,.35,4,10),0,1.12,0);
-      for(const side of [-1,1]){
-        part(new THREE.CapsuleGeometry(.058,.72,4,8),side*.095,.42,0);
-        part(new THREE.CapsuleGeometry(.045,.46,4,8),side*.21,1.03,0);
-      }
-      figure.position.set(site.x+spec.width/2+.9,mesh.position.y,site.z+spec.sectionLength*.35);
-      closeStudy.add(figure);
+      hiddenMarker=mounted.get(site);if(hiddenMarker)hiddenMarker.visible=false;
+      const figure=passageReference(spec);
+      if(figure){figure.position.add(mesh.position);closeStudy.add(figure);}
       return;
     }
     if(!enabled)return;
@@ -300,7 +291,7 @@ export async function createMapLandmarks(scene, assets) {
     const spec=passages[site.id];
     if(spec&&mode==='cutaway'){
       const x=site.x,z=site.z,y=studyBase(site,year),d=Math.max(11,spec.sectionLength*1.3,spec.width*2.1);
-      return {title:title(site.id),position:[x+d*.65,y+spec.height+d*.65,z+d*1.45],focus:[x,y+spec.height*.17,z],fov:38};
+      return {title:title(site.id),position:[x+d*.43,y+spec.height+d*.65,z+d*1.45],focus:[x,y+spec.height*.17,z],fov:38};
     }
     if(spec?.route && (spec.routeFrom===undefined||year>=spec.routeFrom) && site.at(year)){
       const xs=spec.route.map(p=>p[0]),zs=spec.route.map(p=>p[1]);

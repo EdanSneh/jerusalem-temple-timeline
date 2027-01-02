@@ -1,5 +1,6 @@
 import { modelPath } from './catalog/path.js';
 import { passages } from '../data/passage-studies.js';
+import { passageReference } from './passage-reference.js';
 import { restoreSurfaces } from './landmark.js';
 import { assetURL } from '../core/asset-url.js';
 import * as T from 'three';
@@ -150,6 +151,10 @@ async function show() {
       file = asset;
       current = file.scenes.find((s) => s.name === name);
       restoreSurfaces(current);
+      if(passages[id]&&['section','cutaway'].includes(name)){
+        const reference=passageReference(passages[id],name);
+        if(reference)current.add(reference);
+      }
       scene.add(current);
       frame();
     }
@@ -166,7 +171,7 @@ async function show() {
       const heading=document.createElement('article');
       const small=document.createElement('small');
       small.textContent='Metric passage study';
-      heading.append(small,passages[id].summary+' '+(name==='section'?'Covered close section.':'Roof opened for inspection; outline illustrative, not a survey.'));
+      heading.append(small,passages[id].summary+' '+(name==='section'?'Covered close section.':'Roof opened for inspection; outline illustrative, not a survey.')+(current?.getObjectByName('1.75 m reference figure')?' Blue 1.75 m figure stands on the passage floor.':''));
       rows.unshift(heading);
     }
     el('facts').replaceChildren(...rows);
