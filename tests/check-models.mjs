@@ -17,6 +17,7 @@ globalThis.createImageBitmap ??= async (blob) => {
 };
 import { validateBytes } from 'gltf-validator';
 
+const actors = new URL('../src/models/actors/', import.meta.url);
 const catalog = new URL('../src/models/catalog/', import.meta.url);
 const research = new URL('../research/historical-facts/', import.meta.url);
 const read = async (dir, file) => JSON.parse(await readFile(new URL(file, dir)));
@@ -128,3 +129,18 @@ console.log(
   losses,
   'loss records',
 );
+
+for (const [role, expected] of [['workers', 5], ['romans', 1]]) {
+  const bytes = await readFile(new URL(role + '.glb', actors));
+  const { issues } = await validateBytes(bytes);
+  assert.equal(issues.numErrors + issues.numWarnings, 0, role);
+  const { scenes } = await loader.parseAsync(Uint8Array.from(bytes).buffer, '');
+  assert.equal(scenes.length, expected, role);
+  for (const scene of scenes) {
+    const parts = new Set(scene.children.map(mesh => mesh.userData.part));
+    for (const part of ['torso', 'head', 'hat', 'skirt', 'leftLeg', 'rightLeg', 'leftArm', 'rightArm', 'cargo', 'strap']) {
+      assert.ok(parts.has(part), role + ': ' + part);
+    }
+    if (role === 'romans') assert.ok(parts.has('spear') && parts.has('spearPoint'));
+  }
+}

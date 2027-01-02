@@ -34,6 +34,7 @@ export function actorScenes(role) {
     for (const [name, geometry, surface] of common) {
       const mesh = new THREE.Mesh(geometry, surface);
       mesh.name = name;
+      mesh.userData.part = name;
       parts.set(name, mesh);
       scene.add(mesh);
     }

@@ -19,7 +19,7 @@ export async function createPeopleBuilder(loader = new GLTFLoader()) {
       steps: [{ at: 0, position: start }, ...via, { at: 1, position: stop }],
     }));
     const parts = (roman ? romans : workers)[0].children;
-    const meshes = Object.fromEntries(parts.map(({ name, geometry, material }) => {
+    const meshes = Object.fromEntries(parts.map(({ userData: { part: name }, geometry, material }) => {
       const mesh = new THREE.InstancedMesh(geometry, material, positions.length);
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       mesh.frustumCulled = false;
