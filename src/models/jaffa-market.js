@@ -47,23 +47,23 @@ export function routeSamples(route, spacing=1) {
 
 // Width is constrained by each mapped wall, not a guessed giant rectangular
 // parcel. The connected ribbons retain the original intersections and curves.
-export function marketPaving() {
-  return marketRoutes.map(route=>{
+export function marketPaving(routes=marketRoutes,mappedBlocks=mapped,kind='market') {
+  return routes.map(route=>{
     const samples=routeSamples(route,.8), left=[],right=[];
     for(let i=0;i<samples.length;i++){
       const [x,z]=samples[i], a=samples[Math.max(0,i-1)], b=samples[Math.min(samples.length-1,i+1)];
       const len=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=(b[1]-a[1])/len,nz=-(b[0]-a[0])/len;
       for(const [side,sign] of [[left,1],[right,-1]]){
-        const distance=Math.min(route.halfWidth,Math.max(.08,rayBoundary(x,z,nx*sign,nz*sign)-.045));
+        const distance=Math.min(route.halfWidth,Math.max(.08,rayBoundary(x,z,nx*sign,nz*sign,mappedBlocks)-.045));
         side.push([x+nx*distance*sign,z+nz*distance*sign]);
       }
     }
-    return ['market',[left.concat(right.reverse()).flat()]];
+    return [kind,[left.concat(right.reverse()).flat()]];
   });
 }
-function nearestRoute(x,z) {
+function nearestRoute(x,z,routes=marketRoutes) {
   let best={distance:Infinity};
-  for (const route of marketRoutes) for(let i=1;i<route.points.length;i++){
+  for (const route of routes) for(let i=1;i<route.points.length;i++){
     const [ax,az]=route.points[i-1],[bx,bz]=route.points[i],len=Math.hypot(bx-ax,bz-az);
     const dx=(bx-ax)/len,dz=(bz-az)/len,t=Math.max(0,Math.min(len,(x-ax)*dx+(z-az)*dz));
     const px=ax+t*dx,pz=az+t*dz,distance=Math.hypot(px-x,pz-z);
@@ -84,8 +84,8 @@ const frontageCandidates = new Set([
   1393364237,1393928804,1393928805,1393928806,1393928807,1393928808,1393928809,1553088733,
 ]);
 
-export function planMarketBays(block, gradeAt) {
-  if(!frontageCandidates.has(block.id))return new Map();
+export function planMarketBays(block, gradeAt, {routes=marketRoutes,candidates=frontageCandidates,mappedBlocks=mapped}={}) {
+  if(!candidates.has(block.id))return new Map();
   const points=block.points, cw=THREE.ShapeUtils.isClockWise(points.map(p=>new THREE.Vector2(...p))), result=new Map();
   for(let edge=0;edge<points.length;edge++){
     const [x,z]=points[edge],[ex,ez]=points[(edge+1)%points.length],length=Math.hypot(ex-x,ez-z);
@@ -93,14 +93,14 @@ export function planMarketBays(block, gradeAt) {
     const dx=(ex-x)/length,dz=(ez-z)/length,nx=(cw?-1:1)*dz,nz=(cw?1:-1)*dx;
     const count=Math.max(1,Math.round(length/3.05)),pitch=length/count,bays=[];
     for(let j=0;j<count;j++){
-      const t=(j+.5)*pitch,px=x+dx*t,pz=z+dz*t,route=nearestRoute(px,pz);
+      const t=(j+.5)*pitch,px=x+dx*t,pz=z+dz*t,route=nearestRoute(px,pz,routes);
       // Avoid rear/interior edges, walls across the route and broad open courts.
       const distance=route.distance;
       if(distance<.28||distance>5.8||Math.abs(dx*route.dx+dz*route.dz)<.75)continue;
       if(((route.px-px)*nx+(route.pz-pz)*nz)/distance<.75)continue;
       const towardX=(route.px-px)/distance,towardZ=(route.pz-pz)/distance;
-      if(rayBoundary(px+.025*towardX,pz+.025*towardZ,towardX,towardZ,mapped,block.id)<distance-.12)continue;
-      if(mapped.some(other=>other.id!==block.id&&inside(px+nx*.06,pz+nz*.06,other.points)))continue;
+      if(rayBoundary(px+.025*towardX,pz+.025*towardZ,towardX,towardZ,mappedBlocks,block.id)<distance-.12)continue;
+      if(mappedBlocks.some(other=>other.id!==block.id&&inside(px+nx*.06,pz+nz*.06,other.points)))continue;
       const width=Math.min(2.95,pitch-.32), openingHeight=Math.min(2.75,block.height-1.3);
       if(width<1.55||openingHeight<2.14)continue;
       const y=gradeAt(px+nx*.08,pz+nz*.08)+.13;
