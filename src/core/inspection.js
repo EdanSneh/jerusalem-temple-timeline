@@ -206,6 +206,10 @@ export function bindInspection({ scene, camera, renderer, map, year, draw }) {
         host.textContent='Hosted in '+location.host+'. '+location.note+' The map uses a location marker rather than an invented separate building.';
         body.prepend(host);
       }
+    } else if(id==='wilsons-arch'&&date>=2011){
+      const info=document.createElement('p');
+      info.textContent='Walk from the open prayer plaza into the covered hall. Its archaeological arch spans 12.9 m and extends about 15 m; furnishings are representative.';
+      body.prepend(info);
     } else if(passages[id]){
       const dimensions=document.createElement('p');
       dimensions.textContent=passages[id].summary+(id==='wall-tunnels'?' In modern years, Explore public tunnel tour opens a separate walkable archaeological exhibit, not a mapped modern visitor route. The 3D passage cutaway remains a raised metric water-channel study; its blue figure is 1.75 m tall. Route overview shows a schematic guide.':' The selected map cutaway is a raised, true-scale study, not an exposed tunnel at this location. The blue figure stands on the passage floor and is 1.75 m tall. Switch to Route overview for the schematic guide.');

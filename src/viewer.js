@@ -503,7 +503,7 @@ export async function buildViewer(stage) {
           : selectedSite.referenceLocations ? 'Hosted in '+selectedSite.referenceLocations.findLast(location=>location.year<=activeYear).host+' · location marker, not an independent building'
           : selectedSite.subsurfaceFrom<=activeYear ? 'Below-ground site · surface location marker; model preserved in catalogue'
           : selectedSite.mappedFrom<=activeYear ? 'Modern mapped fabric · location marker for the historic regional study'
-          : passages[selectedSite.id] ? (passageMode==='tour'?'Walkable metric archaeological exhibit · public Great Bridge and Great Stone highlights, 80m water channel and pool. Not a surveyed modern visitor route.':passages[selectedSite.id].summary+(passageMode==='cutaway'?' · Raised 1:1 illustrative cutaway':' · Schematic surface guide'))
+          : selectedSite.id==='wilsons-arch'&&activeYear>=2011?'Covered prayer hall · 12.9m archaeologically measured span; walk in from the plaza.':passages[selectedSite.id] ? (passageMode==='tour'?'Walkable metric archaeological exhibit · public Great Bridge and Great Stone highlights, 80m water channel and pool. Not a surveyed modern visitor route.':passages[selectedSite.id].summary+(passageMode==='cutaway'?' · Raised 1:1 illustrative cutaway':' · Schematic surface guide'))
           : ['kathisma', 'sanhedrin', 'solomons-pools'].includes(selectedSite.id)
             ? 'Off-map study placed at the landscape edge'
             : 'Schematic placement · estimated proportions',

@@ -27,8 +27,19 @@ export function buildWesternWallTour(){
     const p=new THREE.PointLight(0xffdba6,12,15,1.6);p.position.set(x,y-.12,z);group.add(p);
   }
   function wall(w,a,c,height,mat=stone){
-    b.box(mat,-w/2-.2,height/2,(a+c)/2,.4,height,c-a);
-    b.box(mat,w/2+.2,height/2,(a+c)/2,.4,height,c-a);
+    // Keep texture repeats physically scaled. A single unit-box stretched
+    // across a 24m or 80m wall smears the masonry pattern along the passage.
+    const backing=b.material(mat.color.getHex());
+    for(const side of [-1,1]){
+      b.box(backing,side*(w/2+.24),height/2,(a+c)/2,.38,height,c-a);
+      const rows=Math.ceil(height/.85),dy=height/rows;
+      for(let row=0;row<rows;row++){
+        const count=Math.ceil((c-a)/1.65),dz=(c-a)/count;
+        for(let j=0;j<count;j++){
+          b.box(mat,side*(w/2+.055),(row+.5)*dy,a+(j+.5)*dz,.1,dy-.009,dz-.012,0,.88+((row*17+j*3)%8)*.03);
+        }
+      }
+    }
   }
   function vault(w,a,c,spring,mat=stone,x=0){
     const r=w/2,n=16,depth=c-a;
