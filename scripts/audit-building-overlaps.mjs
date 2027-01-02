@@ -32,12 +32,18 @@ const baseline=process.argv.includes('--baseline');
 // Use the original binary for the historical before-run, rather than silently
 // applying old coordinates to the new registered metric geometry.
 const load=async id=>{
-  const bytes=baseline&&['hezekiah-pool','muristan-bazaar','muslim-market'].includes(id)
+  const bytes=baseline&&['hezekiah-pool','muristan-bazaar','muslim-market','jaffa-road'].includes(id)
     ? execFileSync('git',['show',`fae4e0a:src/models/catalog/${modelPath(id,models[id])}`])
     : await readFile(new URL(modelPath(id,models[id]),root));
   return loader.parseAsync(Uint8Array.from(bytes).buffer,'');
 };
 if(baseline){
+  // The later Jaffa Road addition belongs to the street stack, but this
+  // audit's historical benchmark still means the original fae4e0a market
+  // snapshot, not the moving tip of PR #24. Restore both asset and placement.
+  const jaffa=placements.find(s=>s.id==='jaffa-road');
+  Object.assign(jaffa,{x:-1120,z:-237,span:75});
+  delete jaffa.metricRoute;
   const changes=JSON.parse(await readFile(new URL('../research/collision-transformations.json',import.meta.url)));
   for(const {id,old} of changes){
     const site=placements.find(s=>s.id===id);
