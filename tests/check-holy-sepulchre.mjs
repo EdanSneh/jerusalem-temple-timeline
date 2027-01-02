@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { Group, Box3, Vector3, Raycaster } from 'three';
+import { Group, Box3, Vector3, Raycaster, PerspectiveCamera } from 'three';
+import {createDetailLevels} from '../src/core/detail.js';
 import { createModelBuilder } from '../src/core/modeling.js';
 import { modernTerrainHeight, terrainHeight } from '../src/core/background.js';
 import { createWalker } from '../src/core/camera/walker.js';
@@ -46,3 +47,55 @@ for(const id of ['holy-sepulchre','omar']) {
   assert.ok(camera.position[1]>parvisFloor+1.7);
 }
 console.log('Measured parvis, paved ground, open church doorway, blocked east aperture, walkable entrance steps and 15m square minaret passed');
+
+// A single continuous human walk from the parvis, left doorway, around
+// Stone of Anointing into the Rotunda, and back without teleportation.
+const indoorWalker=createWalker(parent);
+const inWorld=([x,z])=>church.localToWorld(new Vector3(x,1.725,z));
+const circuit=[[-3.05,2],[-3.05,-8.3],[-12,-9.5],[-11.5,-16.4],[-15.5,-18.7],[-16,-21.4]];
+let indoorEye=indoorWalker.place(inWorld(circuit[0]));
+function walkTo(point){
+  const target=inWorld(point);
+  const delta=target.clone().sub(indoorEye),distance=Math.hypot(delta.x,delta.z);
+  const heading=Math.atan2(-delta.x,-delta.z);
+  for(let i=0;i<Math.round(distance/.15);i++)indoorEye=indoorWalker.step(keys,heading,1/60);
+  assert.ok(indoorEye.distanceTo(target)<.90,'Continuous walk to '+point+' reached '+church.worldToLocal(indoorEye.clone()).toArray());
+}
+for(const point of circuit.slice(1))walkTo(point);
+// The actual shrine threshold leads to the Chapel of the Angel.
+for(const point of [[-18.8,-21.4],[-19.4,-21.4],[-16,-21.4]])walkTo(point);
+// The west transept also opens into the main nave; the Omphalos is a real obstacle.
+for(const point of [[-15.5,-18.7],[-11.5,-16.4],[-9,-19],[-5,-22],[2,-23]])walkTo(point);
+for(const point of [[-5,-22],[-9,-19],[-11.5,-16.4],[-12,-9.5],[-3.05,-8.3],[-3.05,2]])walkTo(point);
+indoorWalker.free();
+const [rx,rz]=[-22.06,-21.43];
+const below=church.localToWorld(new Vector3(rx+2,9,rz));
+const upward=new Raycaster(below,new Vector3(0,1,0),0,32).intersectObject(church,true)[0];
+assert.ok(upward&&upward.point.y-parvisFloor>24,'The Rotunda opens upwards into the actual hollow dome');
+// Default exterior camera's forward axis is aimed at the left entry.
+const approach=parvisApproach('holy-sepulchre');
+const approachWalker=createWalker(parent);
+let fromCamera=approachWalker.place(new Vector3(...approach.position));
+const headingDelta=new Vector3(...approach.focus).sub(fromCamera);
+const cameraHeading=Math.atan2(-headingDelta.x,-headingDelta.z);
+const approachDistance=Math.hypot(headingDelta.x,headingDelta.z)+4;
+for(let i=0;i<Math.round(approachDistance/.15);i++)fromCamera=approachWalker.step(keys,cameraHeading,1/60);
+assert.ok(church.worldToLocal(fromCamera.clone()).z< -2.8,'Forward from the Holy Sepulchre view enters the vestibule');
+approachWalker.free();
+console.log('Walk through main entrance to Anastasis, Aedicule, Catholicon and back, without roof collision or teleportation, passed');
+
+// Distant native shell is cheap and never carries the high-poly indoor
+// geometry. Near demand is distance based, not gaze dependent.
+const lodRoot=new Group(), lod=createDetailLevels();
+const lodChurch=buildHolySepulchreParvis(lodRoot,createModelBuilder(),lod).church;
+const close=lodChurch.getObjectByName('Holy Sepulchre walkable geometry');
+const far=lodChurch.getObjectByName('Holy Sepulchre distant silhouette');
+let cost=o=>{let triangles=0;o.traverse(mesh=>{if(mesh.isMesh)triangles+=(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3*(mesh.isInstancedMesh?mesh.count:1)});return triangles;};
+assert.ok(close&&!close.visible&&far.visible);
+assert.ok(cost(far)<cost(close)/8,'Distant church must be substantially cheaper than the walkable interior');
+const camera=new PerspectiveCamera();
+camera.position.set(-575,parvisFloor+2,-40);lod.update(camera);
+assert.ok(close.visible&&!far.visible,'Collision-capable detail appears before entering the church');
+camera.position.set(-575,parvisFloor+400,-40);lod.update(camera);
+assert.ok(!close.visible&&far.visible,'Distant camera releases expensive interior');
+console.log('Native church detail: '+cost(close)+' near tris vs '+cost(far)+' far tris');
