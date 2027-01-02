@@ -21,7 +21,7 @@ const bronze = new T.MeshStandardMaterial({ name: 'Metal railing', color: 0x3c43
 const boxGeo = new T.BoxGeometry();
 const rotate = (x,z,a) => [x*Math.cos(a)+z*Math.sin(a),-x*Math.sin(a)+z*Math.cos(a)];
 
-export function marketScene(id, phase) {
+export function marketScene(id, phase, { coarse = false } = {}) {
   const anchor = metricBuildings[id];
   const scene = new T.Scene();
   scene.name = phase;
@@ -45,6 +45,24 @@ export function marketScene(id, phase) {
       arch(u,y,v,rise,half,thickness,depth,alternate=false) {
         // Wedge-shaped masonry with actual empty opening below. Each wedge's normals
         // and repeating UVs are generated in metres rather than stretched to the span.
+        if(coarse){
+          // Render the actual outer vault shell, visible end rings and six
+          // interior faces from an aerial view, without individual wedge
+          // thickness or hidden intermediate surfaces.
+          const count=6,positions=[];
+          const point=(i,r,vv)=>{const t=i*Math.PI/count;return [u+Math.cos(t)*(half+r),y+Math.sin(t)*(rise+r),v+vv];};
+          const tri=(a,b,c)=>positions.push(...a,...b,...c);
+          const quad=(a,b,c,d)=>{tri(a,b,c);tri(a,c,d);};
+          for(let i=0;i<count;i++){
+            const j=i+1,halfD=depth/2;
+            quad(point(i,thickness,-halfD),point(j,thickness,-halfD),point(j,thickness,halfD),point(i,thickness,halfD));
+            quad(point(i,0,halfD),point(j,0,halfD),point(j,0,-halfD),point(i,0,-halfD));
+            quad(point(i,0,-halfD),point(j,0,-halfD),point(j,thickness,-halfD),point(i,thickness,-halfD));
+            quad(point(i,thickness,halfD),point(j,thickness,halfD),point(j,0,halfD),point(i,0,halfD));
+          }
+          const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(positions.length/3*2),2));g.computeVertexNormals();
+          g.rotateY(a).translate(x,0,z);add(g,stone);return;
+        }
         const count=14;
         for(let i=0;i<count;i++){
           const lo=Math.PI*i/count,hi=Math.PI*(i+1)/count;
@@ -72,16 +90,18 @@ export function marketScene(id, phase) {
     f.box(0,y-.10,v,2*total,.2,pitch,paving);
     for(const s of [-1,1]){
       f.box(s*(total-.15),y+1.55,v,.3,3.1,pitch);
-      f.box(s*(half+depth/2),y+1.55,v-pitch/2,depth,3.1,.22);
-      f.box(s*half,y+1.55,v-pitch/2,.35,3.1,.32,pale);
+      if(!coarse){
+        f.box(s*(half+depth/2),y+1.55,v-pitch/2,depth,3.1,.22);
+        f.box(s*half,y+1.55,v-pitch/2,.35,3.1,.32,pale);
+      }
       f.box(s*(half+depth/2),y+3.12,v,depth,.24,pitch);
-      f.box(s*(half+.09),y+.40,v, .18,.8,pitch-.45,timber);
+      if(!coarse)f.box(s*(half+.09),y+.40,v, .18,.8,pitch-.45,timber);
     }
     if(roof){
       f.arch(0,y+2.75,v,1.95,half,.3,pitch-.52);
-      f.arch(0,y+2.75,v-pitch/2,1.95,half,.35,.46);
+      if(!coarse)f.arch(0,y+2.75,v-pitch/2,1.95,half,.35,.46);
       // Continuous side roofing, with a narrow natural light opening at every bay.
-      for(const s of [-1,1]) f.box(s*(half+.15),y+2.95,v,.3,.45,pitch);
+      if(!coarse)for(const s of [-1,1]) f.box(s*(half+.15),y+2.95,v,.3,.45,pitch);
     }
   }
   if(id==='cotton-market'){
@@ -99,7 +119,7 @@ export function marketScene(id, phase) {
         f.box(0,Math.max(next,y)-.07,vn,3.6,Math.max(.14,Math.abs(next-y)+.14),.25,paving);
       }
     }
-    if(phase==='extended'){
+    if(phase==='extended'&&!coarse){
       // The Ottoman shop expansion is represented by frontage details, not a longer bazaar.
       for(let i=0;i<4;i++){const v=-46+i*2.5,[u,w]=rotate(0,v,theta);const y=Math.max(height(u,w),T.MathUtils.lerp(-13.3,templeMountDeckY+.1,(v+47.5)/95)); f.box((i%2?1:-1)*2.2,y+1.5,v,.08,2,1.4,timber);}
     }
@@ -246,7 +266,7 @@ export function marketScene(id, phase) {
     };
     // One continuous terrain-conforming stone surface under all buildings
     // and lanes. Shared triangle subdivision prevents sliver gaps at joins.
-    metricPatch(parcel,ground,paving,5);
+    metricPatch(parcel,ground,paving,coarse?4:5);
     const [fx,fz]=local([-563.7,29.5]),fy=ground(fx,fz)+.06;
     cylinder(fx,fy+.35,fz,2.6,.65);
     cylinder(fx,fy+1.05,fz,.52,1.5);
@@ -266,6 +286,16 @@ export function marketScene(id, phase) {
       const sh=new T.Shape();
       profile.forEach(([u,y],i)=>i===0?sh.moveTo(u,y):sh.lineTo(u,y));
       sh.closePath();
+      // Distant wall surfaces only need the actual outward face, not
+      // hidden internal reveals. Keep the cornice extrusion for roof seams.
+      if(coarse&&mat===stone){
+        const g=new T.ShapeGeometry(sh);
+        const idx=g.index;
+        for(let i=0;i<idx.count;i+=3){const b=idx.getX(i+1);idx.setX(i+1,idx.getX(i+2));idx.setX(i+2,b);}
+        g.computeVertexNormals();
+        g.translate(0,0,inset).rotateY(angle).translate(origin[0],0,origin[1]);
+        add(g,mat);return;
+      }
       const g=new T.ExtrudeGeometry(sh,{depth,bevelEnabled:false});
       const uv=g.attributes.uv;
       for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/4,uv.getY(i)/2);
@@ -313,6 +343,23 @@ export function marketScene(id, phase) {
           const half=Math.min(1.13,bay*.32),ring=.2,outer=half+ring,base=ground(...m);
           const spring=base+1.94,rise=.61;
           const center=(j+.5)/n;
+          if(coarse){
+            // A deliberately simple architectural facade. Preserve the real
+            // bay opening, wall plane and roof edge rather than decimating
+            // separate voussoirs, tiny battens and shelving into spiky faces.
+            const profile=[[-bay/2,under(...left)],[-half,under(...m)],[-half,spring]];
+            for(let v=1;v<=6;v++){const t=Math.PI*(1-v/6);profile.push([Math.cos(t)*half,spring+Math.sin(t)*rise]);}
+            profile.push([half,under(...m)],[bay/2,under(...right)],[bay/2,roof-.13],[-bay/2,roof-.13]);
+            extrudeProfile(profile,m,angle,.42,stone);
+            // Dark, simple inset faces communicate the recessed shop bays
+            // from above; no geometry is added to the alley itself.
+            const inwards=[-dz/l,dx/l];
+            const recess=.52;
+            if([-1,0,1].every(side=>insideBlock([m[0]+inwards[0]*recess+side*dx/l*half*.85,m[1]+inwards[1]*recess+side*dz/l*half*.85],poly))){
+              f.box(0,base+1.27,recess,half*1.9,2.48,.06,(blockIndex+j)%2?timber:green);
+            }
+            continue;
+          }
           // The two side piers extend all the way through the wall. A
           // separate voussoir ring and matching vaulted spandrel leave an
           // actual keyhole-free opening across the full masonry thickness.
@@ -392,7 +439,15 @@ export function marketScene(id, phase) {
       for(const s of [-1,1]) f.box(s*15,y+h+.7,-3,5,1.1,4,stone);
     }
   }
-  const meshes=[...parts].map(([m,g])=>new T.Mesh(id==="muristan-bazaar"?mergeVertices(mergeGeometries(g)):mergeGeometries(g),m));
+  const meshes=[...parts].map(([m,g])=>{
+    let geometry=mergeGeometries(g);
+    if(coarse)geometry.deleteAttribute('uv');
+    if(id==="muristan-bazaar"||coarse)geometry=mergeVertices(geometry);
+    // Unlike the generic simplifier, mergeVertices includes the existing
+    // correctly-authored normals in its key, so wall/roof edges stay crisp.
+    const material=coarse?new T.MeshStandardMaterial({name:m.name,color:m.color,roughness:m.roughness}):m;
+    return new T.Mesh(geometry,material);
+  });
   scene.add(...meshes);
   const bounds=new T.Box3().setFromObject(scene);
   scene.userData.baseY=bounds.min.y;
