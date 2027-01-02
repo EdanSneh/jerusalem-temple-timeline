@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import { bindInspection } from './core/inspection.js';
-import { bindMovement } from './core/movement.js';
+import { bindMovement } from './core/camera/movement.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createDetailLevels } from './core/detail.js';
 import { events } from './timeline.js';
 import { createMapLandmarks } from './core/map-landmarks.js';
 import { chapters as dates, stageAt, formatYear } from './core/calendar.js';
 import { createModelBuilder } from './core/modeling.js';
-import { createPeopleBuilder } from './core/actors.js';
+import { createPeopleBuilder } from './models/actors/index.js';
 import { addLandscape, landscapeLabels, sharedViews } from './core/background.js';
 import { createEffects } from './core/effects.js';
 import { createPerformancePanel } from './core/performance.js';
@@ -135,22 +135,23 @@ export async function buildViewer(stage) {
   scene.add(sun);
 
   const builder = createModelBuilder();
-  const createPeople = createPeopleBuilder(builder);
   const detail = createDetailLevels();
-  const { group: platform, westernWall } = createTempleMount(builder, detail);
-  const temple = createTemple(builder);
-  const destruction = createDestruction(builder, createPeople);
-  const dome = createDome(builder, createPeople);
+  const [createPeople, { group: platform, westernWall }, temple, laterTempleMount, plaza, section] = await Promise.all([
+    createPeopleBuilder(), createTempleMount(builder, detail), createTemple(),
+    createLaterTempleMount(createModelBuilder(713921700)), createPrayerCourts(), createFoundationSection(),
+  ]);
+  const destruction = createDestruction(temple.ruins, createPeople);
+  const dome = await createDome(createPeople);
   dome.reset();
   const chapters = { temple: temple.group, destruction: destruction.group, dome: dome.group };
-  const effects = createEffects(builder);
+  const effects = createEffects(createModelBuilder(3923937945));
   effects.group.userData.noCollision = true;
   effects.group.visible = false;
   const herodianFrame = createHerodianFrame();
   herodianFrame.add(temple.group, destruction.group, temple.enclosures, destruction.romans.group);
   scene.add(platform, herodianFrame, dome.group, effects.group);
   const map = await createMapLandmarks(scene);
-  const setModernTerrain = addLandscape(scene, builder, detail, [
+  const setModernTerrain = addLandscape(scene, createModelBuilder(720363739), detail, [
     cemeterySite,
     ...churchClearings,
     ...ascensionClearings,
@@ -160,15 +161,12 @@ export async function buildViewer(stage) {
   ]);
   const historicalWalls = createHistoricalWalls(undefined, detail);
   scene.add(historicalWalls.group);
-  const oldCity = createOldCity(builder, detail);
-  const laterTempleMount = createLaterTempleMount(builder);
-  const plaza = createPrayerCourts(builder);
-  const { landmarks, hurva, setHurvaYear, dormition, scopus } = createCityLandmarks(builder);
-  const section = createFoundationSection(builder);
-  const { burialCaves, cemetery } = createCemetery(builder, detail);
-  const { russian, augusta } = createAscension(builder, detail);
-  const { magdalene, basilica } = createGethsemane(builder, detail);
-  const { estate, opening } = createScopus(builder, detail);
+  const oldCity = createOldCity(createModelBuilder(2916326988), detail);
+  const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva } = createCityLandmarks(builder);
+  const { burialCaves, cemetery, prepareCemetery } = createCemetery(detail);
+  const { russian, augusta, prepareRussian, prepareAugusta } = createAscension(detail);
+  const { magdalene, basilica, prepareMagdalene, prepareBasilica } = createGethsemane(detail);
+  const { estate, opening, prepareScopus } = createScopus(detail);
   const layers = {
     burialCaves,
     cemetery,
@@ -580,12 +578,22 @@ export async function buildViewer(stage) {
       const [commit] = await Promise.all([
         map.prepare(year, () => pendingStage !== request, play, progress),
         needsCity ? prepareCityscape() : null,
+        year >= dates.burials ? prepareCemetery() : null,
+        year >= dates.russian ? prepareRussian() : null,
+        year >= 1910 ? prepareDormition() : null,
+        (year >= 1864 && year < 1948) || year >= 2010 ? prepareHurva() : null,
+        year === dates.modern ? prepareWaterTower() : null,
+        year >= dates.magdalene ? prepareMagdalene() : null,
+        year >= dates.nations ? prepareBasilica() : null,
+        year >= dates.cornerstones && year < 1967 ? prepareScopus() : null,
+        year >= dates.augusta && (year < 1967 || year >= 1988) ? prepareAugusta() : null,
       ]);
       if (pendingStage !== request) return;
       // Construct the modern layer before committing the year. A failed build
       // must leave the current map and its date intact so a retry can succeed.
       if (events[to].layers.includes('modern') && !layers.modern) {
-        const modern = createModernJerusalem(createModelBuilder());
+        const modern = await createModernJerusalem(createModelBuilder());
+        if (pendingStage !== request) return;
         modern.userData.landmark = 'western-plaza';
         modern.visible = false;
         scene.add(modern);

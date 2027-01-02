@@ -23,6 +23,6 @@ Check the date, credit and license on the linked page before reuse.
 1. Reuse existing reference numbers. **Only append new URLs** to either list. Never sort, replace or remove existing entries. If a URL breaks, append its replacement and update the affected facts.
 2. File each record once, by the century of its start year. For example, 20 BCE to 63 CE belongs in `01-bce.json`, 1900 in `19-ce.json` and 1901 in `20-ce.json`. Create a file when a century gets its first record.
 3. Keep each array sorted by ascending `startYear`. To combine centuries, sort all records numerically by start year.
-4. From the repository root, run `python3 scripts/check-research.py` before committing. Use `--base origin/main` to compare a branch with the published reference lists. The check validates structure and reference numbers offline.
+4. From the repository root, run `npm test` before committing. To validate research alone, run `npm run test:research`. Both compare the reference lists with `HEAD`. Use `npm run test:research -- --base origin/main` to compare with your local copy of the published lists.
 
 Source 35 is retired. The former Enjoy Jerusalem PDF redirects to a hosting suspension notice. Use the replacement references in the sixteenth-century records.

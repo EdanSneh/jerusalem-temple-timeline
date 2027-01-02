@@ -4,7 +4,7 @@ import { cityWalls } from '../data/jerusalem-2026.js';
 import { terrainHeight } from '../core/background.js';
 import { pointsFrom } from './site-plan.js';
 import { createModelBuilder } from '../core/modeling.js';
-import { masonryTexture } from '../core/stone-textures.js';
+import { masonryTexture } from '../textures/stone-textures.js';
 
 // Approximate historic masonry profiles. No one design is carried through every era.
 function profile(route) {

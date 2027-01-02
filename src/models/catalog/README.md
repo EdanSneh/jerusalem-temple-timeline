@@ -1,12 +1,16 @@
 # Landmark studies
 
-Run `python3 -m http.server 8000` from the repository root, then open [the catalogue](http://localhost:8000/models.html), [the memorial arch](http://localhost:8000/models.html#hurva/memorial-arch) or [the early prayer hall](http://localhost:8000/models.html#al-aqsa/timber). The gallery uses the same locally hosted Three.js bundle as the map. The map uses the same catalogue alongside its detailed reconstructions.
+Run `npm start` from the repository root, then open [the catalogue](http://127.0.0.1:8000/models.html), [the memorial arch](http://127.0.0.1:8000/models.html#hurva/memorial-arch) or [the early prayer hall](http://127.0.0.1:8000/models.html#al-aqsa/timber). The gallery uses the same locally hosted Three.js bundle as the map. The map uses the same catalogue alongside its detailed reconstructions.
 
-Each key in [index.json](index.json) names a self-contained GLB file. The default glTF scene is a representative form. Additional named scenes store selected physical changes in the same file. A viewer that only loads the default scene will omit those variations. In Three.js use `gltf.scenes.find(scene => scene.name === name)`.
+Each key in [index.json](index.json) identifies a GLB. Single-scene assets use `<id>.glb`. Buildings with several scenes use `<id>/model.glb`. The [path helper](path.js) selects the file for both viewers. The default glTF scene is a representative form. Additional named scenes store selected physical changes in the same file. A viewer that only loads the default scene will omit those variations. In Three.js use `gltf.scenes.find(scene => scene.name === name)`.
 
 These are schematic, freestanding studies. The builder uses shared architectural forms and selected site-specific details. The form controls how to interpret the count, for example arches, bays, tiers or sides. Materials, proportions and spacing are illustrative, including deterministic variation between similar buildings. The [map schedule](../../data/landmark-years.js) supplies approximate scale, placement and dates. The main timeline retains its more detailed custom geometry.
 
-The generator embeds procedural PNG textures for masonry, wood, glazed tiles, metal, terracotta, water and greenery. These patterns illustrate materials and do not reproduce measured historical finishes.
+The [reconstruction generators](../../../scripts/native-scenes.mjs) export the detailed map geometry alongside the studies. The gallery includes the named map scenes in its scene selector. The map uses the original placement, supports, visibility dates and camera distance thresholds. For example, the Russian Candle uses `representative` and `distant`, while Hurva uses `original` and `representative` for the 1864 and 2010 buildings.
+
+The [landmark loader](../landmark.js) restores the procedural stone, tile and paving finishes and instance transforms. The [actor assets](../actors/) contain individual workers and a Roman spearman. Their JavaScript assembles instanced crews, updates their poses and keeps the walking routes in the historical scenes.
+
+The schematic studies embed procedural PNG textures for masonry, wood, glazed tiles, metal, terracotta, water and greenery. These patterns illustrate materials and do not reproduce measured historical finishes.
 
 ## Research references
 
@@ -18,6 +22,6 @@ Losses cite the associated record and identify what was lost. A destructionYearR
 
 ## Maintenance
 
-Use Node 22 or later. Run `npm ci`, then `npm run models` to regenerate the GLBs and `npm test` to validate glTF, load every scene in Three.js and check the one-to-one research references. Run `python3 scripts/check-research.py` for research validation.
+Use Node 22 or later. Run `npm ci`, then `npm run models` to regenerate the GLBs and `npm test` to validate glTF, load every scene in Three.js, check the one-to-one research references and validate the historical records.
 
 After changing research, review affected row numbers and assignments before updating researchSHA256. The digest covers the UTF-8 JSON.stringify serialization of the flattened rows in lexical filename order. This guards against silently associating models with different facts after inserting or moving a row.

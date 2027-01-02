@@ -37,12 +37,12 @@ export const modernLabels = [
   ['Mount Scopus campus', [980, scopusY + 38, -1563], 'modern', ['scopus2026'], 'hebrew-university'],
 ];
 
-export function createModernJerusalem(builder) {
+export async function createModernJerusalem(builder, loader) {
   const group = new THREE.Group();
   group.name = 'Jerusalem in 2026';
-  const wall = createWesternWall(builder, true);
+  const wall = await createWesternWall(loader, true);
   wall.wall.userData.landmark = wall.notes.userData.landmark = 'western-wall';
-  group.add(wall.wall, wall.notes, createPrayerCourts(builder, true));
+  group.add(wall.wall, wall.notes, await createPrayerCourts(loader, true));
   buildModernWesternWall(builder, group, wall);
   return group;
 }
