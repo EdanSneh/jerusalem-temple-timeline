@@ -403,5 +403,32 @@
       "https://www.gov.il/en/pages/jerusalem-the-upper-city-during-the-second-temple-period",
       "https://www.wohl.org.uk/project/the-wohl-archaeological-museum/"
     ]
+  },
+  {
+    "id": "hezekiah-pool",
+    "old": {
+      "x": -676,
+      "z": 30,
+      "span": 54,
+      "heading": null,
+      "metricBuilding": null,
+      "clearing": null
+    },
+    "new": {
+      "x": -651,
+      "z": 60,
+      "span": 76,
+      "heading": null,
+      "metricBuilding": true,
+      "clearing": [
+        0,
+        0
+      ]
+    },
+    "rationale": "Replace the misplaced generic aboveground reservoir with the mapped irregular dry basin, preserving every surrounding mapped building and actual modern dimensions; the older excavated footprint and depth are not represented as surveyed.",
+    "sources": [
+      "https://www.openstreetmap.org/way/126086870",
+      "https://www.academia.edu/128359548/New_Discoveries_from_Excavations_inside_Jaffa_Gate_of_Old_City_Jerusalem"
+    ]
   }
 ]

@@ -1,5 +1,6 @@
 /** Reproducible broad-phase + vertical mesh-envelope audit. No external map requests. */
 import {readFile,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
 import {Box3,Scene,Vector3,Group,Matrix4} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {modelPath} from '../src/models/catalog/path.js';
@@ -25,8 +26,16 @@ import {restoreSurfaces} from '../src/models/landmark.js';
 const root=new URL('../src/models/catalog/',import.meta.url);
 const {models}=JSON.parse(await readFile(new URL('index.json',root)));
 const loader=new GLTFLoader().register(()=>({name:'geometry-only',loadTexture:()=>Promise.resolve(null)}));
-const load=async id=>loader.parseAsync(Uint8Array.from(await readFile(new URL(modelPath(id,models[id]),root))).buffer,'');
 const baseline=process.argv.includes('--baseline');
+// The pool follow-up replaces its generic asset itself, not merely its placement.
+// Use the original binary for the historical before-run, rather than silently
+// applying old coordinates to the new registered metric geometry.
+const load=async id=>{
+  const bytes=baseline&&id==='hezekiah-pool'
+    ? execFileSync('git',['show','fae4e0a:src/models/catalog/hezekiah-pool.glb'])
+    : await readFile(new URL(modelPath(id,models[id]),root));
+  return loader.parseAsync(Uint8Array.from(bytes).buffer,'');
+};
 if(baseline){
   const changes=JSON.parse(await readFile(new URL('../research/collision-transformations.json',import.meta.url)));
   for(const {id,old} of changes){

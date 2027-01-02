@@ -10,7 +10,7 @@ import {duplicateFootprints,modernOnlyFootprints} from '../src/data/overlap-repl
 const report=JSON.parse(await readFile(new URL('../research/collision-audit.json',import.meta.url)));
 const transforms=JSON.parse(await readFile(new URL('../research/collision-transformations.json',import.meta.url)));
 for(const t of transforms)for(const [key,value] of Object.entries(t.new))
-  assert.equal(placements.find(s=>s.id===t.id)[key]??null,value,t.id+' '+key);
+  assert.deepEqual(placements.find(s=>s.id===t.id)[key]??null,value,t.id+' '+key);
 for(const id of [...duplicateFootprints.keys(),...modernOnlyFootprints.keys()])
   assert.ok(footprints.some(f=>f[0]===id),'Unknown mapped footprint '+id);
 // Re-run the actual runtime geometry audit: documented fixed pairs cannot recur.

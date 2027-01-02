@@ -55,7 +55,7 @@
   },
   "final": {
     "catalogueSites": 277,
-    "mappedBuildings": 2387,
+    "mappedBuildings": 2396,
     "nativeIds": [
       "al-aqsa",
       "al-kas",
@@ -106,12 +106,12 @@
   },
   "counts": {
     "baseline": 115,
-    "final": 84,
-    "resolved": 31,
+    "final": 81,
+    "resolved": 34,
     "resolution": {
       "intended-or-nested": 4,
-      "confirmed-unintended-fixed": 25,
-      "unresolved": 80,
+      "confirmed-unintended-fixed": 28,
+      "unresolved": 77,
       "mapped-duplicate": 6
     },
     "newPairs": []
@@ -2747,25 +2747,9 @@
           2.2
         ]
       },
-      "after": {
-        "ids": [
-          "hezekiah-pool",
-          "osm:1392903899"
-        ],
-        "first": 1886,
-        "last": 2026,
-        "sampleYears": 69,
-        "peak": 1886,
-        "area": 44,
-        "depth": 5.75,
-        "volume": 253.1,
-        "osmCenter": [
-          -683.55,
-          2.2
-        ]
-      },
-      "resolution": "unresolved",
-      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "The original generic reservoir was misregistered. Rebuilt at the actual extant OSM way 126086870 irregular footprint, preserving surrounding mapped buildings. No positive-area intersection with the nearby footprint polygons and no remaining candidate under the same detector.",
       "osm": [
         {
           "id": "1392903899",
@@ -2782,7 +2766,9 @@
         }
       ],
       "evidence": [
-        "https://www.openstreetmap.org/way/1392903899"
+        "https://www.openstreetmap.org/way/1392903899",
+        "https://www.openstreetmap.org/way/126086870",
+        "https://www.academia.edu/128359548/New_Discoveries_from_Excavations_inside_Jaffa_Gate_of_Old_City_Jerusalem"
       ]
     },
     {
@@ -4592,25 +4578,9 @@
           6.65
         ]
       },
-      "after": {
-        "ids": [
-          "hezekiah-pool",
-          "osm:1393928803"
-        ],
-        "first": 1886,
-        "last": 2026,
-        "sampleYears": 69,
-        "peak": 1886,
-        "area": 52,
-        "depth": 5.75,
-        "volume": 89.6,
-        "osmCenter": [
-          -654.25,
-          6.65
-        ]
-      },
-      "resolution": "unresolved",
-      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "The original generic reservoir was misregistered. Rebuilt at the actual extant OSM way 126086870 irregular footprint, preserving surrounding mapped buildings. No positive-area intersection with the nearby footprint polygons and no remaining candidate under the same detector.",
       "osm": [
         {
           "id": "1393928803",
@@ -4626,7 +4596,9 @@
         }
       ],
       "evidence": [
-        "https://www.openstreetmap.org/way/1393928803"
+        "https://www.openstreetmap.org/way/1393928803",
+        "https://www.openstreetmap.org/way/126086870",
+        "https://www.academia.edu/128359548/New_Discoveries_from_Excavations_inside_Jaffa_Gate_of_Old_City_Jerusalem"
       ]
     },
     {
@@ -5167,25 +5139,9 @@
           5.45
         ]
       },
-      "after": {
-        "ids": [
-          "hezekiah-pool",
-          "osm:1394034710"
-        ],
-        "first": 1886,
-        "last": 2026,
-        "sampleYears": 69,
-        "peak": 1886,
-        "area": 28,
-        "depth": 3.73,
-        "volume": 71.6,
-        "osmCenter": [
-          -666.95,
-          5.45
-        ]
-      },
-      "resolution": "unresolved",
-      "rationale": "Mapped neighbor has no verified distinct building name in available tags. Model envelope overlaps mapped footprint; current polygon does not establish older building’s exact boundary or whether solid wall contact is erroneous. Leave unchanged pending parcel/architectural evidence.",
+      "after": null,
+      "resolution": "confirmed-unintended-fixed",
+      "rationale": "The original generic reservoir was misregistered. Rebuilt at the actual extant OSM way 126086870 irregular footprint, preserving surrounding mapped buildings. No positive-area intersection with the nearby footprint polygons and no remaining candidate under the same detector.",
       "osm": [
         {
           "id": "1394034710",
@@ -5201,7 +5157,9 @@
         }
       ],
       "evidence": [
-        "https://www.openstreetmap.org/way/1394034710"
+        "https://www.openstreetmap.org/way/1394034710",
+        "https://www.openstreetmap.org/way/126086870",
+        "https://www.academia.edu/128359548/New_Discoveries_from_Excavations_inside_Jaffa_Gate_of_Old_City_Jerusalem"
       ]
     },
     {

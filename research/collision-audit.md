@@ -4,10 +4,10 @@ Baseline: final integrated market commit `fae4e0a` (PR #24). This is a separate,
 
 ## Outcome
 
-- **115** detected candidate pairs before → **84** after; **31 resolved**, no new candidate pairs under the same detector.
-- Baseline: 19 named↔named, 95 named↔mapped footprint, 1 mapped↔mapped. Final: 12, 71, 1 respectively.
-- 25 confirmed unintended candidates removed, 6 mapped/region duplicate candidates removed, 4 intentional/nested candidates preserved, 80 unresolved. Every candidate has its own before/after metrics, resolution, evidence and limitation in [collision-audit.json](collision-audit.json).
-- **19** named landmark transformations including 9 position corrections, 4 span changes, one rotation, 8 underground display changes and 2 modern mapped-site substitutions. No historic gallery assets removed.
+- **115** detected candidate pairs before → **81** after; **34 resolved**, no new candidate pairs under the same detector.
+- Baseline: 19 named↔named, 95 named↔mapped footprint, 1 mapped↔mapped. Final: 12, 68, 1 respectively.
+- 28 confirmed unintended candidates removed, 6 mapped/region duplicate candidates removed, 4 intentional/nested candidates preserved, 77 unresolved. Every candidate has its own before/after metrics, resolution, evidence and limitation in [collision-audit.json](collision-audit.json).
+- **20** named landmark transformations including 10 position corrections, 5 span changes, one rotation, 8 underground display changes and 2 modern mapped-site substitutions. No historic gallery assets removed.
 - Google Maps manually checked the specific modern named locations of American Colony, Tombs of the Kings, Sergei, City Hall, Notre Dame, Holy Name cathedral, Our Lady of Sorrows and Terra Sancta Museum; Nikolai and Beit El/Tiferet searches were inconclusive. Used orthogonal public OSM way metadata/footprints for exact geometry and IAA, HUJI, museum and institutional records for historical/underground placement. Current Google Maps does not establish missing historical site plans or subterranean room boundaries. Unnamed mapped neighbors were not individually visually verified on Google Maps.
 
 ## All transformations
@@ -58,8 +58,17 @@ node scripts/audit-building-overlaps.mjs /tmp/jerusalem-after.json
 npm test
 ```
 
-Baseline restores original transforms and mapped-display rules in memory, without changing the checkout. The audit samples **270** date states (site changes and chapter boundaries), broad-phases current world AABBs, then rasterizes actual triangle projections at 2m intervals, compares vertical envelopes above the foundation floor, and reports pairs occupying at least 8m² with at least 0.65m of vertical overlap. Native GLB/geometry replacement models and mapped OSM polygon prisms are examined, not only gallery AABB extents. Baseline sampled 282 unique named/runtime objects and 2,385 mapped footprints; final sampled 277 and 2,387, after replacing false building shells with markers and updating clearings. The actual named catalogue still has 296 entries.
+Baseline restores original transforms and mapped-display rules in memory, without changing the checkout. The audit samples **270** date states (site changes and chapter boundaries), broad-phases current world AABBs, then rasterizes actual triangle projections at 2m intervals, compares vertical envelopes above the foundation floor, and reports pairs occupying at least 8m² with at least 0.65m of vertical overlap. Native GLB/geometry replacement models and mapped OSM polygon prisms are examined, not only gallery AABB extents. Baseline sampled 282 unique named/runtime objects and 2,385 mapped footprints; final sampled 277 and 2,396, after replacing false building shells with markers and updating clearings. The actual named catalogue still has 296 entries.
 
 This is a reproducible candidate detector, not exact solid mesh Boolean intersection. Archways, open courtyards, shared walls, terrain-dependent openings, overhanging envelopes, grid cells and building parts may produce false positives or miss small overlaps. The audit covers the rendered named building groups and mapped *building footprints*; it does not claim an exhaustive survey of walls, roads, open plaza/terrain meshes, foliage, cemetery memorials, or buried structures already intentionally invisible as buildings. The Herodian enclosure includes the Royal Stoa; other historical walls and Roman metric road alignments remain in their dedicated PRs. The excluded IDs, native groups and method are explicit in the JSON report. OSM geometries are the existing project snapshot; public OSM identity metadata was retrieved for all 93 implicated way IDs. It is not a substitute for independently measured historical architecture.
 
-Visual verification on 2026 map preview: American Colony, old City Hall and Notre Dame each select and display at corrected locations without the previously documented overlaps. The models themselves remain schematic. All 14 tests passed, including the new audit regression (reruns the geometry detector and checks all 31 documented resolutions remain absent).
+Visual verification on 2026 map preview: American Colony, old City Hall and Notre Dame each select and display at corrected locations without the previously documented overlaps. The models themselves remain schematic. All 15 tests passed, including the new audit regression (reruns the geometry detector and checks all 34 documented resolutions remain absent).
+
+
+## Follow-up: Hezekiah’s Pool
+
+| Landmark | World (x,z), metres | Fit span, metres | Yaw | Presentation, reason and evidence |
+|---|---|---|---|---|
+| `hezekiah-pool` | (-676, 30) → (-651, 60) | 54 → 76 | 0° (default) | Replace generic proxy with directly registered, 75×46 m irregular extant basin from [OSM way 126086870](https://www.openstreetmap.org/way/126086870) revision 27. Thin perimeter masonry lies inside the surveyed map outline. Broad clearing disabled, so all surrounding mapped buildings remain. |
+
+The [archaeological study of excavations at Jaffa Gate](https://www.academia.edu/128359548/New_Discoveries_from_Excavations_inside_Jaffa_Gate_of_Old_City_Jerusalem) describes the eastern wing as about 73×44 m currently and about 80×50 m originally. The irregular OSM outline includes small projecting portions, yielding an approximately 75×46 m bounding rectangle. The model represents the documented dry modern basin at the existing map terrain elevation, not a survey of its earlier extent or excavated depth; the familiar modern outline is kept as a site study in earlier periods. No additional buildings are removed. All three prior mapped overlap candidates for this pool are now absent, and no new candidate pairs are reported across the same 270 date states. The baseline command retrieves the original generic pool GLB from baseline commit `fae4e0a`, to retain before/after comparability.

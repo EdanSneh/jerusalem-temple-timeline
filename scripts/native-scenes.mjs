@@ -17,10 +17,12 @@ import { qibliScene, chainScene, arcadeScene } from './later-mount.mjs';
 import { marketScene, metricBuildings } from './mamluk-markets.mjs';
 import { romanStreetScene } from './roman-streets.mjs';
 import { towerOfDavidScene } from './tower-of-david.mjs';
+import { hezekiahPoolScene } from './hezekiah-pool.mjs';
 
 export const nativeScenes = {
   ...Object.fromEntries(Object.keys(metricBuildings).map(id => [id, phase => marketScene(id, phase)])),
   'tower-of-david': towerOfDavidScene,
+  'hezekiah-pool': hezekiahPoolScene,
   'western-cardo': phase => romanStreetScene('western-cardo', phase),
   'eastern-cardo': phase => romanStreetScene('eastern-cardo', phase),
   decumanus: phase => romanStreetScene('decumanus', phase),

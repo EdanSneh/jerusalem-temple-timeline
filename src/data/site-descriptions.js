@@ -498,7 +498,7 @@ export const descriptions = {
   },
   'hezekiah-pool': {
     name: 'Hezekiah’s Pool',
-    description: 'A large reservoir in the Old City that became enclosed on all sides by later buildings.',
+    description: 'A former reservoir enclosed by buildings in the Christian Quarter. The model follows the mapped, mostly dry modern basin; its original excavated depth and ancient footprint are uncertain.',
   },
   'holy-name': {
     name: 'Co-Cathedral of the Most Holy Name of Jesus',

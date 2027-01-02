@@ -46,7 +46,7 @@ const starts = [
   [1917, 'British military administration', '#adb1ed'],
   [1920, 'British civil administration', '#6ab5d7'],
   [1948, 'Israel (west) · Jordan (east)', '#efad60'],
-  [1967, 'Israeli control', '#83c7ff'],
+  [1967, 'Israel', '#83c7ff'],
 ];
 
 export const periods = starts.map(([start, name, color], i) => {

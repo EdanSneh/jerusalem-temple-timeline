@@ -895,9 +895,11 @@ export const placements = [
   },
   {
     id: 'hezekiah-pool',
-    x: -676,
-    z: 30,
-    span: 54,
+    x: -651,
+    z: 60,
+    span: 76,
+    metricBuilding: true,
+    clearing: [0, 0], // preserve the buildings enclosing the mapped basin
     steps: [{ year: 1, name: 'representative' }],
   },
   {
