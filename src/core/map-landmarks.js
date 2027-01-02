@@ -10,6 +10,8 @@ import { hurvaView } from '../models/hurva.js';
 import { gates, approach } from '../models/old-city-sites.js';
 import { calendar } from './calendar.js';
 import { passages } from '../data/passage-studies.js';
+import { distantLandmarks } from '../data/distant-landmarks.js';
+import { detailDemand, worldBounds } from './distance-lod.js';
 import { passageReference } from '../models/passage-reference.js';
 
 const folder = new URL('../models/catalog/', import.meta.url);
@@ -101,13 +103,15 @@ async function loadIndex() {
   return response.json();
 }
 
-export async function createMapLandmarks(scene, assets) {
+export async function createMapLandmarks(scene, assets, options={}) {
+  const lodEnabled=options.lod??!assets;
   const stone = new THREE.MeshStandardMaterial({ color: 0xb9a787, map: assets ? null : masonryTexture() });
   const { models } = assets ?? (await loadIndex());
   const sites = calendar(models);
   const root = new THREE.Group();
   scene.add(root);
-  const cache = new Map();
+  const cache = new Map(), coarseCache=new Map();
+  const canLOD=site=>lodEnabled&&distantLandmarks.has(site.id);
   // Symbolic surface guide only; subterranean cutaway models belong in the
   // gallery, not as giant above-ground arches on an invented foundation.
   const passageGuide = new THREE.Group();
@@ -195,14 +199,15 @@ export async function createMapLandmarks(scene, assets) {
     };
   }
   const mounted = new Map();
-  function load(site) {
-    if (!cache.has(site.id)) {
+  function load(site, coarse=false) {
+    const store=coarse?coarseCache:cache;
+    if (!store.has(site.id)) {
       const spec=passages[site.id];
       if(site.referenceLocations||(spec && spec.kind!=='trough')||(site.subsurfaceFrom!==undefined&&site.subsurfaceFrom<=site.steps[0].year)){
-        cache.set(site.id,Promise.resolve(undergroundStudy(site)));
-        return cache.get(site.id);
+        store.set(site.id,Promise.resolve(undergroundStudy(site)));
+        return store.get(site.id);
       }
-      const asset = (assets ? assets.load(site.id) : loader.loadAsync(assetURL(modelPath(site.id, models[site.id]), folder)))
+      const asset = (assets ? assets.load(site.id,coarse) : loader.loadAsync(assetURL(coarse?'../lod/'+site.id+'.glb':modelPath(site.id, models[site.id]), folder)))
         .then((file) => {
           // The water tower uses a fitted study before the 2026 reconstruction.
           const study = spec ? file.scenes.find(s => s.name === 'section') : site.id === 'scopus-water-tower' ? file.scenes.find(s => s.name === 'study') : file.scene;
@@ -267,13 +272,14 @@ export async function createMapLandmarks(scene, assets) {
           };
         })
         .catch((error) => {
-          cache.delete(site.id);
+          store.delete(site.id);
           throw new Error('Could not load the model for ' + site.title + '.', { cause: error });
         });
-      cache.set(site.id, asset);
+      store.set(site.id, asset);
     }
-    return cache.get(site.id);
+    return store.get(site.id);
   }
+  const levels=new Map();let pendingCount=0;
   async function prepare(year, cancelled, play, progress) {
     const visible = sites.filter((s) => s.at(year) && !native(s.id, year));
     const next = new Map();
@@ -284,7 +290,7 @@ export async function createMapLandmarks(scene, assets) {
         if (!site.steps.some((step) => step.year === year) || site.at(year)) continue;
         const prior = site.at(year === 1 ? -1 : year - 1);
         if (!prior) continue;
-        const get = await load(site);
+        const get = await load(site,canLOD(site));
         if (cancelled()) return;
         departures.push({ site, group: get(prior, year) });
       }
@@ -293,7 +299,7 @@ export async function createMapLandmarks(scene, assets) {
     async function worker() {
       while (cursor < visible.length && !cancelled()) {
         const site = visible[cursor++];
-        const get = await load(site);
+        const get = await load(site,canLOD(site));
         if (cancelled()) return;
         next.set(site, get(site.at(year), year));
         progress?.(next.size, visible.length);
@@ -303,6 +309,11 @@ export async function createMapLandmarks(scene, assets) {
     // Do not mutate the displayed map until both the city and the models are ready.
     return () => {
       root.clear();
+      for(const [site,state] of levels){
+        if(state.full)state.full.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
+        cache.delete(site.id);
+      }
+      levels.clear();
       const targets = [];
       for (const [site, group] of next) {
         const {x,z}=group.userData.referenceLocation??site;
@@ -324,9 +335,44 @@ export async function createMapLandmarks(scene, assets) {
         targets.push({ group, depth: group.userData.height, removeFrom: root });
       }
       mounted.clear();
-      for (const [site, group] of next) mounted.set(site, group);
+      for (const [site, group] of next) {
+        mounted.set(site, group);
+        if(canLOD(site)&&!group.userData.noCollision)levels.set(site,{coarse:group,bounds:worldBounds(group),year});
+      }
       return targets;
     };
+  }
+  function updateLOD(camera,year,selected,human,onChange,occluded,canSwap=()=>true) {
+    if(!lodEnabled)return;
+    // Bound concurrent decoding and fitting; selected model gets first slot.
+    let occlusionChecks=0;
+    const entries=[...levels.entries()].sort(([a,sa],[b,sb])=>(b.id===selected)-(a.id===selected)||sa.bounds.distanceToPoint(camera.position)-sb.bounds.distanceToPoint(camera.position));
+    for(const [site,state] of entries){
+      if(state.year!==year)continue;
+      let want=detailDemand(camera,state.bounds,site.span,site.id===selected,Boolean(state.full),human);
+      if(want&&occluded&&site.id!==selected&&state.bounds.distanceToPoint(camera.position)>90){
+        const key=camera.position.toArray().map(n=>Math.floor(n/6)).join(',');
+        if(state.occlusionKey!==key&&occlusionChecks<1){state.occlusionKey=key;state.occluded=occluded(camera.position,state.bounds);occlusionChecks++;}
+        if(state.occlusionKey===key&&state.occluded)want=false;
+      }
+      state.want=want;
+      if(!want&&state.full){
+        root.remove(state.full);root.add(state.coarse);mounted.set(site,state.coarse);
+        state.full.traverse(o=>{if(o.isMesh)o.geometry.dispose();});state.full=null;
+        cache.delete(site.id);onChange(false);
+      }
+      if(!want||state.full||state.loading||pendingCount>=2||state.failedUntil>performance.now())continue;
+      state.loading=true;pendingCount++;
+      load(site).then(get=>{
+        if(levels.get(site)!==state){return;}
+        if(!state.want||!canSwap()){cache.delete(site.id);return;}
+        const full=get(site.at(year),year);
+        full.position.copy(state.coarse.position);
+        root.remove(state.coarse);root.add(full);mounted.set(site,full);state.full=full;
+        onChange(state.bounds.distanceToPoint(camera.position)<35);
+      }).catch(error=>{console.warn('Detailed landmark unavailable:',site.id,error);state.failedUntil=performance.now()+3000;})
+      .finally(()=>{state.loading=false;pendingCount--;onChange(false);});
+    }
   }
   function view(site, year,mode='route') {
     const spec=passages[site.id];
@@ -386,5 +432,5 @@ export async function createMapLandmarks(scene, assets) {
     };
   }
   for (const site of sites) site.title = title(site.id);
-  return { root, sites, models, prepare, view, showPassage, preparePassage };
+  return { root, sites, models, prepare, view, showPassage, preparePassage, updateLOD };
 }

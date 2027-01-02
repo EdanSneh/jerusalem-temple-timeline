@@ -9,6 +9,7 @@ import { modernTerrainHeight, terrainHeight } from '../core/background.js';
 import { masonryTexture, pavingTexture, roofTileTexture } from '../textures/stone-textures.js';
 import { buildModernRoads, roadGrade } from './modern-roads.js';
 import { buildSouthPavilion, southPavilionWay } from './south-pavilion.js';
+import { createBuildingOcclusion } from '../core/distance-lod.js';
 import { planMarketBays, marketMaterials, buildMarketBay } from './jaffa-market.js';
 import { buildSaintJamesApproach, saintJamesPortal, saintJamesHostPoints } from './saint-james-approach.js';
 import { saintJamesApproach } from '../data/saint-james.js';
@@ -176,8 +177,9 @@ export function* createCityscape(builder, detail, clearings = []) {
     const block={ id, height, top, base: land.low - 0.35, style, points: vertices, x, z };
     const bays=planMarketBays(block, marketGrade);
     function addCell(owner, market=false, passages=false) {
-      const key = `${cellX},${cellZ},${owner.id},${market},${passages}`;
-      if (!cells.has(key)) cells.set(key, { parent:owner, market, anchor: [(cellX + .5) * buildingCellSize, cityHeight(x,z), (cellZ + .5) * buildingCellSize], buildings:[] });
+      const size=market?32:buildingCellSize, gx=market?Math.floor(x/size):cellX, gz=market?Math.floor(z/size):cellZ;
+      const key = `${gx},${gz},${owner.id},${market},${passages}`;
+      if (!cells.has(key)) cells.set(key, { parent:owner, market, anchor: [(gx + .5) * size, cityHeight(x,z), (gz + .5) * size], buildings:[] });
       cells.get(key).buildings.push(market||passages?{...block,bays,passages}:block);
     }
     // Earlier cityscape retains its original undated building shells. Only the
@@ -317,8 +319,10 @@ export function* createCityscape(builder, detail, clearings = []) {
     return model;
   }
 
+  const occluded=createBuildingOcclusion([...cells.values()].filter(c=>!c.market).flatMap(c=>c.buildings));
   for (const { parent, anchor, buildings, market } of cells.values()) {
-    detail.add(parent, anchor, [[309, () => cellMesh(buildings, true, market)], [Infinity, cellMesh(buildings, false, market)]]);
+    const coarse=cellMesh(buildings,false,market);
+    detail.add(parent, anchor, [[market?115:190, () => cellMesh(buildings, true, market)], [Infinity, coarse]],market?{visibilityAware:true,radius:40,occluded,ignore:new Set(buildings.map(b=>b.id)),bounds:new THREE.Box3().setFromObject(coarse)}:undefined);
     yield;
   }
 
@@ -406,5 +410,5 @@ export function* createCityscape(builder, detail, clearings = []) {
     detail.add(present, anchor, [[253, () => buildGrove(0)], [Infinity, buildGrove(1)]]);
     yield;
   }
-  return { group, buildings, setModern };
+  return { group, buildings, setModern, occluded };
 }

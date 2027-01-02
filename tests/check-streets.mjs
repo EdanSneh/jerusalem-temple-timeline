@@ -43,7 +43,7 @@ const detail = createDetailLevels(), cellPreviews = [];
 const testedDetail = {
   ...detail,
   add(parent, anchor, variants) {
-    if (variants[0][0] === 309) cellPreviews.push({ anchor, build: variants[0][1] });
+    if (variants[0][0] === 190) cellPreviews.push({ anchor, build: variants[0][1] });
     detail.add(parent, anchor, variants);
   },
 };

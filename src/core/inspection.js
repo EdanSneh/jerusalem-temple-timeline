@@ -267,6 +267,7 @@ export function bindInspection({ scene, camera, renderer, map, year, draw }) {
     }
   });
   return {
+    get selectedId(){return selected;},
     clear() {
       pointer = null;
       clear();

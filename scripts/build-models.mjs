@@ -723,3 +723,6 @@ for (const role of only ? [] : ['workers', 'romans']) {
   const bytes = await exporter.parseAsync(actorScenes(role), { binary: true, trs: true });
   await writeFile(new URL(role + '.glb', folder), new Uint8Array(bytes));
 }
+
+// Regenerate phase-matched distant assets from the newly built catalogue.
+await import('./build-landmark-lods.mjs');
