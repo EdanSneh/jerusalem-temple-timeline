@@ -153,7 +153,7 @@ export async function buildViewer(stage) {
     ...map.sites.map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
   ]);
   const oldCity = createOldCity(createModelBuilder(2916326988), detail);
-  const laterTempleMount = createLaterTempleMount(createModelBuilder(713921700));
+  const laterTempleMount = await createLaterTempleMount(createModelBuilder(713921700));
   const plaza = await createPrayerCourts();
   const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva } = createCityLandmarks(builder);
   const section = await createFoundationSection();

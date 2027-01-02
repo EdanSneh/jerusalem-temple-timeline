@@ -20,12 +20,14 @@ import { createModelBuilder } from '../src/core/modeling.js';
 
 import { prayerCourtsScene, westernWallScene } from './western-wall.mjs';
 
+import { rockShrineScene } from './rock-shrine.mjs';
+
 export const nativeScenes = {
   'western-wall': phase => phase.startsWith('wall') ? westernWallScene(phase) : null,
   'western-plaza': phase => phase.startsWith('courts') ? prayerCourtsScene(phase) : null,
   'temple-mount': phase => phase === 'foundations' ? createFoundationSection(createModelBuilder()) : null,
   'al-aqsa': phase => phase === 'umayyad' ? mosqueScene() : null,
-  'dome-of-the-rock': phase => phase === 'umayyad' ? shrineScene() : null,
+  'dome-of-the-rock': phase => phase === 'umayyad' ? shrineScene() : phase === 'later-shrine' ? rockShrineScene() : null,
   'second-temple': phase => phase === 'herodian' ? herodianScene() : phase === 'ruins-70' ? ruinsScene() : null,
   hurva: phase => phase === 'original' ? originalHurvaScene() : phase === 'representative' ? rebuiltHurvaScene() : null,
   dormition: dormitionScene,

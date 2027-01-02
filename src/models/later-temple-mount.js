@@ -4,7 +4,7 @@ import { ashlarTexture, pavedSlab, pavingTexture } from '../textures/stone-textu
 import { pointsFrom, qibliSite } from './site-plan.js';
 import { createRockShrine } from './rock-shrine.js';
 
-export function createLaterTempleMount(builder) {
+export async function createLaterTempleMount(builder) {
   const group = new THREE.Group();
   group.name = 'Later buildings on the Temple Mount';
   const { use, box, boxBetween, column, cylinder, slab, solid, part, material, flushParts,
@@ -46,7 +46,7 @@ export function createLaterTempleMount(builder) {
     use(model);
     return model;
   }
-  const setShrineFinish = createRockShrine(builder, landmark('dome-of-the-rock'), 3.1);
+  const setShrineFinish = await createRockShrine(landmark('dome-of-the-rock'));
   use(group);
   function arcades(x, z, count, rotation = 0) {
     const width = (count - 1) * 3.05;
