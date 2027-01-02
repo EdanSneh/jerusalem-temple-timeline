@@ -22,6 +22,7 @@ import { templeTransition } from './transitions/temple.js';
 import { destructionTransition } from './transitions/destruction.js';
 import { shrineTransition, mosqueTransition } from './transitions/dome.js';
 import { datedWalks,findWalkSupports,createWalkAnimation } from './transitions/walks.js';
+import { deirViews } from './models/deir-sultan.js';
 import { redeemerViews } from './data/redeemer.js';
 import { createLandmarkTransition } from './transitions/landmarks.js';
 import { ascensionClearings, ascensionLabels, ascensionViews, createAscension } from './scenes/ascension.js';
@@ -71,6 +72,7 @@ const views = {
   ...oldCityViews,
   ...modernViews,
   ...redeemerViews,
+  ...deirViews,
   cityWalls: { title: 'City walls', position: [-480, 1550, 790], focus: [-480, 0, -75], fov: 54 },
 };
 for (const event of Object.values(events)) {
@@ -497,6 +499,9 @@ export async function buildViewer(stage) {
 
   function yearHeading() {
     const date = formatYear(activeYear);
+    if(activeView==='deirRoof')return {date,title:'Deir es-Sultan rooftop',summary:'Open courtyard above the Armenian St Helena chapel. Follow the public staircase through the two adjacent chapels back to the Holy Sepulchre parvis.'};
+    if(activeView==='copticCisternEntrance')return {date,title:'Coptic St Helena chapel entrance',summary:'A distinct public entrance near Station IX. Enter and descend the 51 steps into the echoing ancient cistern.'};
+    if(activeView==='copticCisternRoom')return {date,title:'Coptic St Helena cistern',summary:'In-app chamber view. Enter Human mode to explore and hear original reverberating footfalls; the 51 physical stairs lead back to the separate Coptic chapel.'};
     if(activeView==='redeemerTower')return {date,title:'Church of the Redeemer · tower lookout',summary:'In-app fast travel skips the 177 steps to the belfry and the final staircase. Walk within the open arcade, look in every direction, or use the church entrance button to return.'};
     if(activeView==='redeemerEntrance')return {date,title:'Church of the Redeemer · entrance',summary:'Enter the church and tower base on foot. The tower fast-climb button takes you to the real-height viewing arcade (an in-app shortcut, not a lift).'};
     if(activeWalk&&activeWalk.walk.year===activeYear){

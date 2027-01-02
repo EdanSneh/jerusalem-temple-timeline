@@ -28,6 +28,11 @@ export const cisternFlights=[
  {a:[-522.7,-111.25],c:[-522.7,-118.0],count:21,y:cisternChurchY-30*.22},
 ];
 export const cisternWalk=[[-525.8,-98.4],[-520.05,-99.1],cisternEntry,[-520.05,-104.2],[-517.75,-104.5],[-517.75,-106.7],cisternFlights[0].a,cisternFlights[0].c,[-522.7,-106.7],cisternFlights[1].a,cisternFlights[1].c,cisternFlights[2].a,cisternFlights[2].c,[-519.7,-118.0],[-519.1,-111.8]];
+export const deirViews={
+ deirRoof:{title:'Deir es-Sultan rooftop',position:[-541,deirRoofY+1.7,-92.5],focus:[-536.4,deirRoofY+1.5,-87.2],fov:72,minDistance:1.2},
+ copticCisternEntrance:{title:'Coptic St Helena entrance',position:[-520.05,29.6,-99.1],focus:[-520.05,cisternChurchY+1.7,-104.05],fov:69,minDistance:1.2},
+ copticCisternRoom:{title:'Coptic cistern chamber · view',position:[-519.7,cisternFloor+1.7,-118],focus:[-520.0,cisternFloor+2.7,-109.0],fov:76,minDistance:1.2},
+};
 export function deirApproach(id){
  if(id==='deir-sultan')return {position:[deirEntry[0],parvisFloor+1.7,deirEntry[1]],focus:[-565.9,parvisFloor+1.7,-55.6],fov:71,minDistance:1.5};
 }
