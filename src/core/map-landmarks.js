@@ -15,6 +15,7 @@ import { passages } from '../data/passage-studies.js';
 import { distantLandmarks } from '../data/distant-landmarks.js';
 import { detailDemand, worldBounds } from './distance-lod.js';
 import { passageReference } from '../models/passage-reference.js';
+import { buildWesternWallTour,publicTourOrigin } from '../models/western-wall-tour.js';
 
 const folder = new URL('../models/catalog/', import.meta.url);
 const loader = new GLTFLoader();
@@ -29,6 +30,8 @@ const labels = {
   'all-nations': 'Church of All Nations',
   'mary-magdalene': 'St. Mary Magdalene',
   'tower-of-david': 'Tower of David',
+  'wilsons-arch': 'Wilson’s Arch prayer hall',
+  'wall-tunnels': 'Western Wall Tunnels',
   'al-kas': 'Al-Kas Fountain',
   'holy-sepulchre': 'Church of the Holy Sepulchre',
   omar: 'Mosque of Omar',
@@ -59,6 +62,7 @@ function native(id, year) {
   if ((id === 'broad-wall' || id === 'israelite-tower') && year >= -725 && year < -150) return true;
   if (year >= 2011 && (Object.hasOwn(gates, id) || id === 'holy-sepulchre' || id === 'omar' || id === 'chain-street' || id === 'al-kas')) return true;
   if (id === 'mughrabi-bridge') return year >= 2012;
+  if (id === 'wilsons-arch') return year >= 2011;
   if (id === 'scopus-water-tower') return year === 2026;
   return false;
 }
@@ -125,7 +129,7 @@ export async function createMapLandmarks(scene, assets, options={}) {
   const closeStudy=new THREE.Group();closeStudy.name='Selected metric passage cutaway';
   closeStudy.userData.noCollision=true;scene.add(closeStudy);
   const closeAssets=new Map();
-  let guideKey,hiddenMarker;
+  let guideKey,hiddenMarker,publicTour;
   async function preparePassage(id) {
     if(!passages[id]||closeAssets.has(id))return;
     const file=assets?await assets.load(id):await loader.loadAsync(assetURL(modelPath(id,models[id]),folder));
@@ -142,16 +146,22 @@ export async function createMapLandmarks(scene, assets, options={}) {
     const site=sites.find(s=>s.id===id);
     const enabled=spec?.route && (spec.routeFrom===undefined||year>=spec.routeFrom) && site?.at(year);
     const showClose=mode==='cutaway'&&spec&&site?.at(year)&&closeAssets.has(id);
-    const key=showClose?id+':'+year+':cutaway':enabled?id+':'+year+':route':null;
+    const showTour=mode==='tour'&&id==='wall-tunnels'&&year>=1996&&site?.at(year);
+    const key=showTour?'public-tour':showClose?id+':'+year+':cutaway':enabled?id+':'+year+':route':null;
     if(guideKey===key)return;
     guideKey=key;
     if(hiddenMarker){hiddenMarker.visible=true;hiddenMarker=null;}
+    if(publicTour)publicTour.visible=Boolean(showTour);
     for(const object of [...passageGuide.children]){
       object.geometry.dispose();object.material.dispose();passageGuide.remove(object);
     }
     const reference=closeStudy.getObjectByName('1.75 m reference figure');
     if(reference){reference.traverse(o=>{if(o.geometry)o.geometry.dispose();});reference.children[0].material.dispose();}
     closeStudy.clear();
+    if(showTour){
+      if(!publicTour){publicTour=buildWesternWallTour();scene.add(publicTour);}
+      publicTour.visible=true;return;
+    }
     if(showClose) {
       const mesh=closeAssets.get(id).clone(true);
       mesh.position.set(site.x,studyBase(site,year),site.z);
@@ -396,6 +406,9 @@ export async function createMapLandmarks(scene, assets, options={}) {
       // rather than looking through terrain-height walls at the room marker.
       return {title:title(site.id),position:[x+28,y+104,z+66],focus:[x,y+4,z],fov:43};
     }
+    if(site.id==='wall-tunnels'&&mode==='tour'&&year>=1996){
+      const [x,y,z]=publicTourOrigin;return {title:'Western Wall public archaeological tour',position:[x,y+1.7,z+1.5],focus:[x,y+1.7,z+12],fov:73,minDistance:1};
+    }
     if(spec&&mode==='cutaway'){
       const x=site.x,z=site.z,y=studyBase(site,year),d=Math.max(11,spec.sectionLength*1.3,spec.width*2.1);
       return {title:title(site.id),position:[x+d*.43,y+spec.height+d*.65,z+d*1.45],focus:[x,y+spec.height*.17,z],fov:38};
@@ -408,6 +421,7 @@ export async function createMapLandmarks(scene, assets, options={}) {
       const distance=span*1.7;
       return {title:title(site.id),position:[x+distance*.32,y+distance*.9,z+distance*.4],focus:[x,y,z],fov:42};
     }
+    if(year>=2011&&site.id==='wilsons-arch')return {title:'Wilson’s Arch prayer hall',position:[-158.5,-18.0,91.7],focus:[-157,-18.0,78],fov:72,minDistance:2};
     if (year >= 2010 && site.id === 'hurva') return hurvaView;
     if (site.id === 'saint-james') {
       if(year>=2011) return {title:title(site.id),position:[-667.1,25.9,342.6],focus:[-661.5,27.3,351.5],fov:74,minDistance:2};
