@@ -4,6 +4,7 @@ import { asphaltTexture, pavingMaterial, pavingTexture } from '../textures/stone
 import { roadSurfaces } from '../data/modern-road-surfaces.js';
 import { cityGrid } from './ground.js';
 import { pointsFrom, inside } from './site-plan.js';
+import { eightStreetPaving } from './eight-old-city-streets.js';
 import { marketPaving } from './jaffa-market.js';
 import { jaffaSquareOutline } from './jaffa-entry.js';
 import { kotelPaving, kotelShoulders, oldCitySettsTexture } from './kotel-route.js';
@@ -107,6 +108,7 @@ export function* buildModernRoads(parent, floor) {
     'jaffa-square':[0xd2c8b6,oldCitySetts,1.95,0],
     'kotel-setts':[0xd2c8b6,oldCitySetts,1.55,.04],
     'kotel-shoulder':[0xcec3ad,oldCitySetts,2.5,.028],
+    'eight-street-setts':[0xd3c8b5,oldCitySetts,1.55,.045],
     earth: [0xa79a79, asphalt, 6.2, 0],
     island: [0xc1b196, paving, 1.65, 0.24],
     curb: [0xbcae96, null, 1, 0],
@@ -120,7 +122,7 @@ export function* buildModernRoads(parent, floor) {
     }
   }
 
-  for (const [index, [kind, flatRings]] of [...roadSurfaces,...marketPaving(),...kotelShoulders(),...kotelPaving()].entries()) {
+  for (const [index, [kind, flatRings]] of [...roadSurfaces,...marketPaving(),...kotelShoulders(),...kotelPaving(),...eightStreetPaving()].entries()) {
     if (index % 32 === 0) yield;
     const [, , , raise] = styles[kind];
     const target = vertices.get(kind);
@@ -142,7 +144,7 @@ export function* buildModernRoads(parent, floor) {
         }
       }
     }
-    if (raise && kind !== 'market' && kind !== 'jaffa-square' && kind !== 'kotel-setts' && kind !== 'kotel-shoulder') {
+    if (raise && kind !== 'market' && kind !== 'jaffa-square' && kind !== 'kotel-setts' && kind !== 'kotel-shoulder' && kind !== 'eight-street-setts') {
       const sides = vertices.get('curb');
       for (const ring of [outline, ...holes]) {
         for (let i = 0; i < ring.length; i++) {
@@ -174,7 +176,7 @@ export function* buildModernRoads(parent, floor) {
     // Partition by triangle centroid; preserve every vertex/UV and use
     // actual chunk bounds for the renderer and walking collision broadphase.
     const chunks=new Map();
-    const large=['asphalt','stone','setts'].includes(name);
+    const large=['asphalt','stone','setts','eight-street-setts'].includes(name);
     for(let i=0;i<positions.length;i+=9){
       const key=large?Math.floor((positions[i]+positions[i+3]+positions[i+6])/3/256)+','+Math.floor((positions[i+2]+positions[i+5]+positions[i+8])/3/256):'all';
       if(!chunks.has(key))chunks.set(key,[]);

@@ -10,6 +10,7 @@ import { masonryTexture, pavingTexture, roofTileTexture } from '../textures/ston
 import { buildModernRoads, roadGrade } from './modern-roads.js';
 import { buildSouthPavilion, southPavilionWay } from './south-pavilion.js';
 import { createBuildingOcclusion } from '../core/distance-lod.js';
+import { buildEightOldCityStreets, planEightStreetBays, buildEightStreetBay, eightStreetMaterials, eightStreetPortalHosts, eightStreetPortal, eightStreetTreeOverlap } from './eight-old-city-streets.js';
 import { planViaBays } from './via-dolorosa-street.js';
 import { planMarketBays, marketMaterials, buildMarketBay } from './jaffa-market.js';
 import { jaffaEntryFrontages, entryMaterials, buildEntryFrontage, cutJaffaMoat, buildJaffaMoat } from './jaffa-entry.js';
@@ -105,6 +106,8 @@ export function* createCityscape(builder, detail, clearings = []) {
   buildJaffaMoat(present,builder,marketGrade);
   const marketMats = marketMaterials(builder);
   const entryMats = entryMaterials(builder);
+  const eightStreetMats=eightStreetMaterials(builder);
+  buildEightOldCityStreets(present,builder,detail,marketGrade);
   buildKotelRoute(present,builder,marketGrade);
   present.add(buildSaintJamesApproach());
 
@@ -186,6 +189,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     const bays=planMarketBays(block, marketGrade);
     for(const [edge,details] of planKotelBays(block,marketGrade))if(!bays.has(edge))bays.set(edge,details);
     for(const [edge,frontage] of planViaBays(block,marketGrade))if(!bays.has(edge))bays.set(edge,frontage);
+    for(const [edge,frontage] of planEightStreetBays(block,marketGrade))if(!bays.has(edge)&&!jaffaEntryFrontages.get(id)?.has(edge))bays.set(edge,frontage);
     function addCell(owner, market=false, passages=false) {
       const size=market?32:buildingCellSize, gx=market?Math.floor(x/size):cellX, gz=market?Math.floor(z/size):cellZ;
       const key = `${gx},${gz},${owner.id},${market},${passages}`;
@@ -196,7 +200,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     // modern layer shows the Street View–evidenced storefront alterations.
     if((id===kotelStairHost||id===armenianRoadHost) && parent===buildings){
       addCell(earlier);
-    } else if(id===saintJamesApproach.host && parent===buildings){
+    } else if((id===saintJamesApproach.host || eightStreetPortalHosts.has(id)) && parent===buildings){
       addCell(earlier); addCell(present,false,true);
     } else if ((bays.size || jaffaEntryFrontages.has(id)) && parent===buildings) {
       addCell(earlier); addCell(present,true);
@@ -242,7 +246,7 @@ export function* createCityscape(builder, detail, clearings = []) {
         const v = (top - base) / 2.6;
         const u = span / 4.35;
         const storefronts = close && market ? bays?.get(i) ?? [] : [];
-        const portal=passages && saintJamesPortal(id,points[i],points[j]);
+        const portal=passages && (saintJamesPortal(id,points[i],points[j])??eightStreetPortal(id,points[i],points[j],marketGrade));
         // Subdivide the original polygon wall, leaving the actual rectangular
         // openings rather than putting a painted rectangle on solid masonry.
         const quad=(left,right,bottom,upper)=>{
@@ -272,7 +276,8 @@ export function* createCityscape(builder, detail, clearings = []) {
             quad(previous,bay.left,base,top);
             quad(bay.left,bay.right,base,bay.y);
             quad(bay.left,bay.right,bay.y+bay.height,top);
-            buildMarketBay(builder,bay,marketMats);
+            if(bay.eightStreet)buildEightStreetBay(builder,bay,eightStreetMats);
+            else buildMarketBay(builder,bay,marketMats);
             previous=bay.right;
           }
           quad(previous,span,base,top);
@@ -404,7 +409,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   const groveSize = 199;
   for (const [i, [x, z]] of trees.entries()) {
     if (i % 160 === 0) yield;
-    if (isOnTempleMount(x, z) || (x > -230 && x < -130 && z > 60 && z < 232)) continue;
+    if (eightStreetTreeOverlap(x,z) || isOnTempleMount(x, z) || (x > -230 && x < -130 && z > 60 && z < 232)) continue;
     // Leave space for dated landmarks in the otherwise undated city blocks.
     if (clearings.some(site => site.clearing ? Math.abs(x-site.x)<site.clearing[0]/2 && Math.abs(z-site.z)<site.clearing[1]/2 : Math.hypot(x-site.x,z-site.z) < site.span*.48)) continue;
     const cellX = Math.floor(x / groveSize);

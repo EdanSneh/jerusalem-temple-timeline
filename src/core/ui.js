@@ -19,6 +19,8 @@ export function createViewerUI({
   onLabels,
   walks = [],
   onWalk,
+  streetViews=[],
+  onStreet,
 }) {
   const labelContainer = document.querySelector('#labels');
   const status = document.querySelector('#status');
@@ -84,7 +86,15 @@ export function createViewerUI({
   for (const site of [...sites].sort((a, b) => a.title.localeCompare(b.title))) {
     finder.add(new Option(site.title, site.id));
   }
+  if(streetViews.length){
+    const group=document.createElement('optgroup');group.label='Modern Old City streets';
+    for(const s of streetViews)group.append(new Option(s.name,'street:'+s.id));
+    finder.append(group);
+  }
   finder.onchange = () => {
+    if(finder.value.startsWith('street:')){
+      const id=finder.value.slice(7);finder.value='';slider.focus({preventScroll:true});onStreet?.(id);return;
+    }
     const site = sites.find((site) => site.id === finder.value);
     if (site) {
       slider.focus({ preventScroll: true });
