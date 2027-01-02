@@ -42,13 +42,15 @@ export const armenianKotelRoutes=[
   {name:'Tiferet Israel Street',osm:[26612859,254576587],halfWidth:1.65,points:[[-400.1,238.9],[-390.6,243.3],[-377,245.6],[-373.7,246.2],[-365,247.5],[-349.5,247.9],[-329.9,246],[-323.5,249.7],[-316,255.1],[-313.7,256.7],[-311.9,259.7],[-293.8,258.4],[-287.1,255.6],[-286.5,256.6]]},
   {name:'Jewish Quarter public descent',osm:[29388393,29388399,368474893],halfWidth:1.6,steps:true,
    points:[[-286.5,256.6],[-276.4,256],[-275.4,263.1],[-252.4,261.3],[-230.5,258.8],[-233.7,227.4],[-228.7,226.4],[-231.2,208.6],[-227.1,207.7]]},
-  {name:'Public plaza walkway and terrace',osm:[44171712,288016687],halfWidth:1.35,points:[[-227.1,207.7],[-223.9,207.1],[-220.7,206.5],[-217.4,205.6],[-218.9,197.6]]}
+  {name:'Public plaza walkway and terrace',osm:[44171712,288016687],halfWidth:1.35,points:[[-227.1,207.7],[-223.9,207.1],[-220.7,206.5],[-217.4,205.6],[-222.1,197.6]]}
 ];
+// Stay on the open upper prayer court before turning across its actual stair
+// flight; the narrow southern boundary beside the retaining wall is not a walkable path.
 // Follow the existing native public terrace's 16-step flight. The OSM
 // southern walkway is a 2.74m level drop in this model, not a walkable
 // continuous surface. Keep a path through the existing treads.
 export const southernPlazaTerrace={name:'Western Wall Plaza terrace',osm:26492734,halfWidth:1.35,
-  points:[[-218.9,197.6],[-216.5,191],[-213.25,185],[-215.6,173],[-217.6,163],[-219.5,153],[-219,148.1],[-211.1,146.56],[-203.2,145]]};
+  points:[[-222.1,197.6],[-223.5,191],[-223.5,185],[-219.3,173],[-217.6,163],[-219.5,153],[-219,148.1],[-211.1,146.56],[-203.2,145]]};
 export const kotelArmenianRoute=[gateApproachRoute,...armenianKotelRoutes,southernPlazaTerrace];
 export function nearArmenianRoute(x,z,radius=2.8) {
   return armenianKotelRoutes.some(r=>r.points.slice(1).some((b,i)=>{
