@@ -208,11 +208,11 @@ export function buildDeirComplex(parent,b,gradeAt,detail){
   for(let k=-2;k<=2;k++)b.box(dark,x+.043*Math.sin(a)+k*.12*Math.cos(a),baseY+1.12,z+.043*Math.cos(a)-k*.12*Math.sin(a),.018,.73,.025,a);
  }
  const dome=new THREE.SphereGeometry(2.28,28,12,0,Math.PI*2,0,Math.PI/2);
- const domeRock=b.material(0x7a756a,.99);domeRock.map=weatheredRock({pebbles:true});
+ const domeRock=b.material(0x7a756a,.99);domeRock.map=weatheredRock({pebbles:true});domeRock.map.repeat.set(4,2);
  const lanternWall=b.material(0x8c8575);lanternWall.map=weatheredRock();
  // Continuous masonry coping bridges the dome and lantern drum; no slit.
  b.part(new THREE.CylinderGeometry(2.34,2.23,.21,28),lanternWall,lantern[0],baseY+1.90,lantern[1],1,1,1);
- b.solid(configureUV(dome),domeRock,lantern[0],baseY+1.94,lantern[1]);
+ b.solid(dome,domeRock,lantern[0],baseY+1.94,lantern[1]);
  b.box(stone,lantern[0],baseY+4.44,lantern[1],.075,.63,.075);b.box(stone,lantern[0],baseY+4.55,lantern[1],.43,.075,.075);
  b.flushParts();
 
@@ -251,7 +251,7 @@ export function buildDeirComplex(parent,b,gradeAt,detail){
  // and photos guide proportions; exact modern switchback plan is approximate.
  const rock=b.material(0xa49782,.99);rock.map=weatheredRock();rock.side=THREE.DoubleSide;
  const caveFloor=b.material(0x77756a,.99);caveFloor.map=pavingTexture({ground:true});
- const stairMat=b.material(0xa99d88);stairMat.map=weatheredRock();
+ const stairMat=b.material(0xa99d88);stairMat.map=weatheredRock();stairMat.map.repeat.set(1,4);
  for(const f of cisternFlights)stair(b,stairMat,f.a,f.c,f.y,f.y-f.count*.22,f.count,1.55,cisternFloor-.14);
  for(let i=0;i<2;i++){
   const f=cisternFlights[i], len=Math.hypot(f.c[0]-f.a[0],f.c[1]-f.a[1]), dx=(f.c[0]-f.a[0])/len,dz=(f.c[1]-f.a[1])/len;
@@ -281,6 +281,7 @@ export function buildDeirComplex(parent,b,gradeAt,detail){
  // surface or navigable volume. Keep the original exact wall collider.
  soffits.userData.noCollision=true;coptic.add(soffits);b.use(soffits);
  b.slab(rect(-522.69,-110.0,2.17,3.8),27.08,.32,rock);
+ b.slab(rect(-517.3,-106.4,2.6,5.1),22.5,.24,rock);
  // The two access flights ascend toward the chapel, with bounded overhead
  // masonry at their actual heights, rather than a hole through the city.
  b.slab(rect(-520.9,-106.65,6.0,2.19),30.30,.23,stone);
