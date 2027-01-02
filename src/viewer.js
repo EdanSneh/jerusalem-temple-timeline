@@ -129,7 +129,7 @@ export async function buildViewer(stage) {
   scene.add(sun);
 
   const builder = createModelBuilder();
-  const createPeople = createPeopleBuilder(builder);
+  const createPeople = await createPeopleBuilder();
   const detail = createDetailLevels();
   const { group: platform, westernWall } = createTempleMount(builder, detail);
   const temple = createTemple(builder);

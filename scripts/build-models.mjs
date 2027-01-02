@@ -1,6 +1,7 @@
 // Freestanding architectural studies. Dimensions are compositional units, not surveys.
 import * as T from 'three';
 import { texture, surface } from './model-textures.mjs';
+import { actorScenes } from './actors.mjs';
 import { nativeScenes } from './native-scenes.mjs';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -693,4 +694,10 @@ for (const [id, model] of Object.entries(models)) {
   }
   const bytes = await exporter.parseAsync(scenes, { binary: true, trs: true });
   await writeFile(new URL(id + '.glb', dir), new Uint8Array(bytes));
+}
+
+for (const role of ['workers', 'romans']) {
+  const folder = new URL('../src/models/actors/', import.meta.url);
+  const bytes = await exporter.parseAsync(actorScenes(role), { binary: true, trs: true });
+  await writeFile(new URL(role + '.glb', folder), new Uint8Array(bytes));
 }
