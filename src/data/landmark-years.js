@@ -21,6 +21,7 @@
  */
 
 import { romanStreets } from "./roman-streets.js";
+import { muslimMarket } from "./muslim-market.js";
 
 /** @type {LandmarkPlacement[]} */
 export const placements = [
@@ -1374,9 +1375,10 @@ export const placements = [
   },
   {
     id: 'muslim-market',
-    x: -430,
-    z: -205,
-    span: 50,
+    x: muslimMarket.anchor[0],
+    z: muslimMarket.anchor[1],
+    span: muslimMarket.span,
+    metricRoute: true,
     steps: [{ year: 1972, name: 'representative' }],
   },
   {

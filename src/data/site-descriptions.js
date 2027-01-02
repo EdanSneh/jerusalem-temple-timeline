@@ -776,7 +776,7 @@ export const descriptions = {
   'muslim-market': {
     name: 'Muslim Quarter Market',
     description:
-      'A network of shops and market lanes in the Muslim Quarter where later improvements included new drainage.',
+      'The existing historic souk along Beit HaBad (Khan al-Zeit), not a single building. The 1972–78 project improved utilities and shopfronts; the narrow rebuilt street is shown within its surrounding mapped buildings.',
   },
   nea: {
     name: 'Nea Church',
