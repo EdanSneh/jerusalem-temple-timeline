@@ -58,3 +58,20 @@ export function qibliScene() {
 
   return scene;
 }
+
+export function chainScene() {
+  const { use, column, cylinder, part, material, flushParts } = createModelBuilder();
+  const scene = new THREE.Scene();
+  use(scene);
+  const gray = material(0x656d72);
+  const vault = new THREE.SphereGeometry(1, 36, 16, 0, Math.PI * 2, 0, Math.PI / 2);
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * Math.PI * 2;
+    column(-14.7 + Math.sin(a) * 5.4, 3.1, -39.9 + Math.cos(a) * 5.4, 4.8, 0.72);
+  }
+  cylinder(gray, -14.7, 8.02, -39.9, 12.6, 0.52);
+  part(vault, gray, -14.7, 8.16, -39.9, 5.65, 4.08, 5.65);
+
+  flushParts();
+  return scene;
+}

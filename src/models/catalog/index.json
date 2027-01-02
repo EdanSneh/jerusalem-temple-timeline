@@ -664,6 +664,7 @@
     "dome-of-the-chain": {
       "form": "canopy",
       "count": 11,
+      "mapScenes": ["later"],
       "scenes": {
         "representative": ["07-ce:22", "09-ce:8", "11-ce:27", "12-ce:62", "13-ce:21", "16-ce:26", "18-ce:16", "20-ce:196"],
         "twenty-columns": ["10-ce:2"]

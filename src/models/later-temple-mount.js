@@ -12,13 +12,11 @@ export async function createLaterTempleMount(builder) {
     limestone, marble, recess, brightStone, scaffoldWood, random } = builder;
   use(group);
   const paving = material(0xc8baa4);
-  const gray = material(0x656d72);
   const grass = material(0x8b8767);
   const oliveGreen = material(0x5e694c);
   const darkGreen = material(0x465943);
   const foliage = new THREE.IcosahedronGeometry(1, 1);
   const cypress = new THREE.ConeGeometry(0.65, 2, 7);
-  const vault = new THREE.SphereGeometry(1, 36, 16, 0, Math.PI * 2, 0, Math.PI / 2);
   const pavers = pavingTexture();
   const sanctuary = pointsFrom(shrineTerrace);
   pavedSlab(builder, sanctuary, 3.111, 3.091, paving, 0xd6cbb6, pavers, 7.4);
@@ -57,14 +55,8 @@ export async function createLaterTempleMount(builder) {
   arcades(26, -64, 4, Math.PI / 2);
   for (let step = 0; step < 10; step++) box(limestone, -62, (step + 1) * 0.15, 49 - step * 1.15, 13.6, (step + 1) * 0.3, 1.19, 0.15);
 
-  landmark('dome-of-the-chain');
-  for (let i = 0; i < 10; i++) {
-    const a = i / 10 * Math.PI * 2;
-    column(-14.7 + Math.sin(a) * 5.4, 3.1, -39.9 + Math.cos(a) * 5.4, 4.8, 0.72);
-  }
-  cylinder(gray, -14.7, 8.02, -39.9, 12.6, 0.52);
-  part(vault, gray, -14.7, 8.16, -39.9, 5.65, 4.08, 5.65);
-
+  const chain = landmark('dome-of-the-chain');
+  await loadScenes('dome-of-the-chain', undefined, get => chain.add(get('later')))();
   // The later Qibli prayer hall has a gray dome and north-facing arcaded porch.
   const qibli = new THREE.Group();
   qibli.position.set(qibliSite.x, 0, qibliSite.z);

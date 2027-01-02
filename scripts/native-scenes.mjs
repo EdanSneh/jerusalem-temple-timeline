@@ -22,9 +22,10 @@ import { prayerCourtsScene, westernWallScene } from './western-wall.mjs';
 
 import { rockShrineScene } from './rock-shrine.mjs';
 
-import { qibliScene } from './later-mount.mjs';
+import { qibliScene, chainScene } from './later-mount.mjs';
 
 export const nativeScenes = {
+  'dome-of-the-chain': phase => phase === 'later' ? chainScene() : null,
   'western-wall': phase => phase.startsWith('wall') ? westernWallScene(phase) : null,
   'western-plaza': phase => phase.startsWith('courts') ? prayerCourtsScene(phase) : null,
   'temple-mount': phase => phase === 'foundations' ? createFoundationSection(createModelBuilder()) : null,
