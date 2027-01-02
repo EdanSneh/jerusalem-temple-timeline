@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { createWesternWall, createPrayerCourts } from '../models/western-wall.js';
 import { hurvaView } from '../models/hurva.js';
-import { approach } from '../models/old-city-sites.js';
+import { approach, gates } from '../models/old-city-sites.js';
 import { jerichoCircle, modernTerrainHeight } from '../core/background.js';
 import { cityHeight } from '../models/site-plan.js';
 import { buildModernWesternWall } from '../models/western-wall-2026.js';
@@ -9,13 +9,21 @@ import { buildModernWesternWall } from '../models/western-wall-2026.js';
 const scopusY = cityHeight(980, -1563);
 const { x: jerichoX, z: jerichoZ } = jerichoCircle;
 const jerichoY = modernTerrainHeight(jerichoX, jerichoZ);
+const [gateX,gateZ,gateHeading] = gates['jaffa-gate'];
+function gatePoint(u,v,y) {
+  const x=gateX+u*Math.cos(gateHeading)+v*Math.sin(gateHeading);
+  const z=gateZ-u*Math.sin(gateHeading)+v*Math.cos(gateHeading);
+  return [x,cityHeight(x,z)+y,z];
+}
 export const modernViews = {
+  jaffaSigns: {title:'Jaffa Gate historic signs', position:gatePoint(-10.2,-8.75,2.65), focus:gatePoint(-6,-9.5,2.65),fov:48,minDistance:2},
   hurvaPlaza: hurvaView,
   damascus: { title: 'Damascus Gate', ...approach('damascus-gate') },
   sepulchre: { title: 'Holy Sepulchre', ...approach('holy-sepulchre') },
   eliaCircle: { title: 'Elia Kahvedjian Square', position: [-579, 22, -493], focus: [-611, 0.6, -464], fov: 50 },
   jerichoCircle: { title: 'Jericho Road circle',
     position: [jerichoX - 20, jerichoY + 27, jerichoZ - 46], focus: [jerichoX, jerichoY, jerichoZ], fov: 48 },
+  jaffaMarket: { title: 'Jaffa Gate market', position: [-674, cityHeight(-674,111.8)+1.8, 111.8], focus: [-642,cityHeight(-642,112.6)+1.8,112.6], fov: 65 },
   misgav: { title: 'Misgav Ladakh', position: [-295.1, 11.53, 211.9], focus: [-268, 3.5, 204.6], fov: 62 },
   aerial2026: { title: 'Old City aerial', position: [-292, 757, 1320], focus: [-281, -9, -105], fov: 47 },
   wall2026: { title: 'Western Wall', position: [-221, 22, 174], focus: [-169, -10, 119], fov: 56 },

@@ -9,7 +9,7 @@ const ascension = [...historicCity, 'augusta', 'dormition'];
 const campus = [...ascension, 'estate'];
 const basilica = [...campus, 'basilica'];
 
-const streetViews = ['aerial2026', 'misgav', 'damascus', 'eliaCircle', 'jerichoCircle', 'sepulchre', 'hurvaPlaza', 'wall2026', 'sanctuary2026', 'rock2026', 'cemetery', 'gethsemane', 'ascension', 'scopus2026'];
+const streetViews = ['aerial2026', 'jaffaMarket', 'jaffaSigns', 'misgav', 'damascus', 'eliaCircle', 'jerichoCircle', 'sepulchre', 'hurvaPlaza', 'wall2026', 'sanctuary2026', 'rock2026', 'cemetery', 'gethsemane', 'ascension', 'scopus2026'];
 
 export const events = {
   burials: {
