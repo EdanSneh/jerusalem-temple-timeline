@@ -25,6 +25,7 @@ export function restoreSurfaces(model) {
     if (finish && !material.map) {
       material.map = finishes[finish.name]();
       material.map.repeat.fromArray(finish.repeat);
+      material.map.rotation = finish.rotation;
       if (material.userData.paving) material.onBeforeCompile = textures.pavingMaterial({}).onBeforeCompile;
     }
     if (material.userData.masonry && !material.map) {

@@ -154,7 +154,7 @@ export async function buildViewer(stage) {
   ]);
   const oldCity = createOldCity(createModelBuilder(2916326988), detail);
   const laterTempleMount = createLaterTempleMount(createModelBuilder(713921700));
-  const plaza = createPrayerCourts(builder);
+  const plaza = await createPrayerCourts();
   const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva } = createCityLandmarks(builder);
   const section = await createFoundationSection();
   const { burialCaves, cemetery, prepareCemetery } = createCemetery(detail);
@@ -579,7 +579,8 @@ export async function buildViewer(stage) {
       // Construct the modern layer before committing the year. A failed build
       // must leave the current map and its date intact so a retry can succeed.
       if (events[to].layers.includes('modern') && !layers.modern) {
-        const modern = createModernJerusalem(createModelBuilder());
+        const modern = await createModernJerusalem(createModelBuilder());
+        if (pendingStage !== request) return;
         modern.userData.landmark = 'western-plaza';
         modern.visible = false;
         scene.add(modern);

@@ -18,7 +18,10 @@ import { shrineScene, mosqueScene } from './umayyad.mjs';
 import { createFoundationSection } from './temple-foundations.mjs';
 import { createModelBuilder } from '../src/core/modeling.js';
 
+import { prayerCourtsScene } from './western-wall.mjs';
+
 export const nativeScenes = {
+  'western-plaza': phase => phase.startsWith('courts') ? prayerCourtsScene(phase) : null,
   'temple-mount': phase => phase === 'foundations' ? createFoundationSection(createModelBuilder()) : null,
   'al-aqsa': phase => phase === 'umayyad' ? mosqueScene() : null,
   'dome-of-the-rock': phase => phase === 'umayyad' ? shrineScene() : null,

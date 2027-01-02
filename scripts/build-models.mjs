@@ -702,7 +702,7 @@ for (const [id, model] of Object.entries(models)) {
       mesh.userData.receiveShadow = mesh.receiveShadow;
       for (const material of [mesh.material].flat()) {
         if (!material.map) continue;
-        material.userData.finish = { name: material.map.name, repeat: material.map.repeat.toArray() };
+        material.userData.finish = { name: material.map.name, repeat: material.map.repeat.toArray(), rotation: material.map.rotation };
         material.map = null;
       }
     }

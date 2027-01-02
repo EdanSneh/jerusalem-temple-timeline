@@ -2740,6 +2740,7 @@
     "western-plaza": {
       "form": "platform",
       "count": 6,
+      "mapScenes": ["courts", "courts-2026"],
       "scenes": {
         "representative": ["21-ce:30"]
       }

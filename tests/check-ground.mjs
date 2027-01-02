@@ -160,7 +160,7 @@ await prepareCemetery();
 const { estate, prepareScopus } = createScopus(detail, nativeLoader);
 await prepareScopus();
 const { group: platform } = createTempleMount(builder, detail);
-const plaza = createPrayerCourts(builder);
+const plaza = await createPrayerCourts(nativeLoader);
 const temple = await createTemple(nativeLoader);
 const frame = createHerodianFrame();
 frame.add(temple.enclosures);
@@ -201,7 +201,7 @@ contact('hebrew-university', estate, 777, -1524);
 contact('olives-cemetery', cemetery, 487, 154.2);
 contact('western-plaza', plaza, -175, 125, prayerY);
 // Follow the open aisle from the outer plaza and climb back to the landing.
-const modern = createModernJerusalem(builder);
+const modern = await createModernJerusalem(builder, nativeLoader);
 const walker = createWalker(modern);
 function walk(x, z, yaw, frames, level) {
   let eye = walker.place(new Vector3(x, prayerY + eyeHeight + 0.05, z));
