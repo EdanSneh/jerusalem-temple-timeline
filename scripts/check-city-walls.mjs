@@ -75,7 +75,16 @@ const detail = createDetailLevels();
 const layered = createHistoricalWalls(() => 0, detail);
 layered.setYear(-1800);
 const gihon = layered.group.children.find(child => child.visible);
-assert.ok(gihon.getObjectByName('Masonry core').material.map.isTexture);
+const texturedCore = gihon.getObjectByName('Masonry core').material;
+assert.ok(texturedCore.map.isTexture);
+// Four stone columns and eight courses per tile at the Bronze Age scale,
+// regardless of the width and height of any individual wall segment.
+assert.equal(texturedCore.map.repeat.x, 1/(2.5*4));
+assert.equal(texturedCore.map.repeat.y, 1/8);
+const shader = {vertexShader:'#include <uv_vertex>'};
+texturedCore.onBeforeCompile(shader);
+assert.ok(shader.vertexShader.includes('length(instanceMatrix[0].xyz)'));
+assert.ok(shader.vertexShader.includes('MAP_UV * wallFaceMetres'));
 assert.ok(!gihon.getObjectByName('Masonry detail'));
 const camera = {position:new Vector3(45,10,535)};
 detail.update(camera);

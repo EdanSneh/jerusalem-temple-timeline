@@ -16,6 +16,28 @@ function profile(route) {
   return { color: 0xe0ccac, row: .58, block: 1.15, variation: .12, relief: .10 };
 }
 
+// Unit-box UVs otherwise stretch the same tile over every differently sized
+// instance. Convert its coordinates to physical face dimensions before applying
+// the texture repeat; the actual stone scale stays constant on short, long,
+// narrow and tall wall sections. This is confined to the historical wall core.
+function applyWallMasonry(material, block, row) {
+  material.map = masonryTexture();
+  material.map.repeat.set(1/(block*4), 1/(row*8));
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = shader.vertexShader.replace('#include <uv_vertex>', `
+      #include <uv_vertex>
+      #if defined(USE_MAP) && defined(USE_INSTANCING)
+        vec3 wallMetres = vec3(length(instanceMatrix[0].xyz),
+          length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
+        vec3 wallFace = abs(normal);
+        vec2 wallFaceMetres = wallFace.x > 0.5 ? wallMetres.zy
+          : wallFace.y > 0.5 ? wallMetres.xz : wallMetres.xy;
+        vMapUv = (mapTransform * vec3(MAP_UV * wallFaceMetres, 1.0)).xy;
+      #endif
+    `);
+  };
+}
+
 // Build each route once; the committed calendar year switches route visibility.
 // Each path is a continuous masonry mass. Only independent source paths and
 // documented gates leave physical spaces; conjecture is communicated by color.
@@ -43,10 +65,7 @@ export function createHistoricalWalls(heightAt = terrainHeight, detail = null) {
     const core = material(stone.clone().multiplyScalar(detail ? .94 : .70));
     // At aerial distance retain the same masonry pattern using the existing
     // stone texture; close-up raised blocks are loaded only near the camera.
-    if (detail) {
-      core.map = masonryTexture();
-      core.map.repeat.set(8.6/(block*4),height/(row*8));
-    }
+    if (detail) applyWallMasonry(core, block, row);
     const face = material(stone, .96);
     const crown = material(stone.clone().multiplyScalar(.91));
     use(root);
