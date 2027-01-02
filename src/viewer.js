@@ -215,6 +215,7 @@ export async function buildViewer(stage) {
   let activeYear = dates.temple;
   let lastAnimation;
   let selectedSite;
+  let passageMode='route';
   const siteView = 'catalogue';
   let activeView = 'mount';
   let transition = null;
@@ -229,7 +230,18 @@ export async function buildViewer(stage) {
     sites: map.sites,
     onYear: selectYear,
     onInspect: id => inspection.show(id),
-    onView: setView,
+    onView: name=>{
+      if(name==='passage-cutaway'||name==='passage-route'){
+        if(!selectedSite)return;
+        passageMode=name==='passage-cutaway'?'cutaway':'route';
+        views[siteView]=map.view(selectedSite,activeYear,passageMode);
+        setView(siteView);
+        ui.showHeading(yearHeading());
+        inspection.show(selectedSite.id);
+        return;
+      }
+      setView(name);
+    },
     onFind: (site) => selectYear(site.at(activeYear) ? activeYear : site.steps[0].year, false, site),
     onRecenter: () => setView(activeView),
     onSkip: skipTransition,
@@ -283,8 +295,10 @@ export async function buildViewer(stage) {
     inspection.clear();
     movement.fly();
     activeView = name;
-    if (name !== siteView) selectedSite = null;
-    ui.selectView(name);
+    if (name !== siteView) { selectedSite = null; passageMode='route'; }
+    controls.minDistance=name===siteView&&passageMode==='cutaway'?2:24;
+    ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
+    ui.selectView(name===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:name);
     if (!transition && !pendingStage) syncScene(activeStage);
     const view = views[name];
     camera.position.set(...view.position);
@@ -350,7 +364,7 @@ export async function buildViewer(stage) {
     westernWall.wall.visible = !modern;
     platform.visible = activeYear >= -20 && !cutaway;
     map.root.visible = !cutaway;
-    map.showPassage(cutaway ? null : selectedSite?.id, activeYear);
+    map.showPassage(cutaway ? null : selectedSite?.id, activeYear,passageMode);
     westernWall.notes.visible = !modern && event.layers.includes('prayerNotes');
     section.visible = cutaway;
     for (const [name, model] of Object.entries(layers)) {
@@ -430,7 +444,7 @@ export async function buildViewer(stage) {
         title: selectedSite.title,
         summary: !selectedSite.at(activeYear)
           ? 'Not shown in this year'
-          : passages[selectedSite.id] ? passages[selectedSite.id].summary
+          : passages[selectedSite.id] ? passages[selectedSite.id].summary+(passageMode==='cutaway'?' · Raised 1:1 illustrative cutaway':' · Schematic surface guide')
           : ['kathisma', 'sanhedrin', 'solomons-pools'].includes(selectedSite.id)
             ? 'Off-map study placed at the landscape edge'
             : 'Schematic placement · estimated proportions',
@@ -458,8 +472,8 @@ export async function buildViewer(stage) {
     ui.showStatus();
     ui.setPlaying(false, Boolean(lastAnimation) && !motionPreference.matches);
     ui.showEvent(activeStage, yearHeading());
-    ui.showViews(activeStage);
-    ui.selectView(activeView);
+    ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
+    ui.selectView(activeView===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:activeView);
     syncScene(activeStage);
     movement.refresh();
     draw();
@@ -518,8 +532,8 @@ export async function buildViewer(stage) {
     syncScene(activeStage);
     ui.showStatus();
     ui.showEvent(activeStage, phase);
-    ui.showViews(activeStage);
-    ui.selectView(activeView);
+    ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
+    ui.selectView(activeView===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:activeView);
     ui.setPlaying(true);
     frameRequest = requestAnimationFrame(playFrame);
   }
@@ -565,6 +579,7 @@ export async function buildViewer(stage) {
     try {
       const [commit] = await Promise.all([
         map.prepare(year, () => pendingStage !== request, play, progress),
+        focus ? map.preparePassage(focus.id) : null,
         needsCity ? prepareCityscape() : null,
         year >= dates.burials ? prepareCemetery() : null,
         year >= dates.russian ? prepareRussian() : null,
@@ -597,7 +612,8 @@ export async function buildViewer(stage) {
         const changed = map.sites.find((site) => site.steps.some((s) => s.year === year));
         selectedSite = focus ?? (dates[to] === year || year === 715 ? null : changed);
         const view = selectedSite ? siteView : year === 715 ? 'mosque' : events[to].defaultView;
-        if (selectedSite) views[siteView] = map.view(selectedSite, year);
+        passageMode=focus&&passages[focus.id]?'cutaway':'route';
+        if (selectedSite) views[siteView] = map.view(selectedSite, year,passageMode);
         setView(view, true);
       }
       syncScene(to);

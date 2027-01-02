@@ -207,7 +207,7 @@ export function bindInspection({ scene, camera, renderer, map, year, draw }) {
     body.append(gallery);
     if(passages[id]){
       const dimensions=document.createElement('p');
-      dimensions.textContent=passages[id].summary+' The map marker and cyan line are symbolic; actual cross-section and covers are shown in the metric gallery.';
+      dimensions.textContent=passages[id].summary+' The selected map cutaway is a raised, true-scale study, not an exposed tunnel at this location. The blue figure is 1.75 m tall. Switch to Route overview for the schematic guide; see the full-length and covered models below.';
       body.prepend(dimensions);
       const section=document.createElement('a');
       section.href='./models.html#'+id+'/section';

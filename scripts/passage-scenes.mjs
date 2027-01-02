@@ -15,14 +15,14 @@ const marking = new T.MeshStandardMaterial({ color:0xe5e4d8, map:texture('rock')
 export function passageScene(id, phase) {
   const spec=passages[id];
   if(!spec)return null;
-  const section=phase==='section';
-  const length=section?spec.sectionLength:spec.modelLength;
+  const section=phase==='section', close=section||phase==='cutaway';
+  const length=close?spec.sectionLength:spec.modelLength;
   const scene=new T.Scene();
   scene.name=phase;
   scene.userData={landmark:id,interpretation:spec.summary,metricStudy:true,
     representedLength:length,passageWidth:spec.width,passageHeight:spec.height,
     routeLength:spec.length,cutaway:!section};
-  let path=!section&&spec.route&&Math.abs(routeLength(spec.route)-length)<.01
+  let path=!close&&spec.route&&Math.abs(routeLength(spec.route)-length)<.01
     ?spec.route:[[0,0],[0,length]];
   const cx=path.reduce((n,p)=>n+p[0],0)/path.length,cz=path.reduce((n,p)=>n+p[1],0)/path.length;
   path=path.map(([x,z])=>[x-cx,z-cz]);
@@ -54,7 +54,7 @@ export function passageScene(id, phase) {
     const floorY=id==='siloam-tunnel' ? -.30*travelled/length : 0;
     box(road?asphalt:material,x,floorY-.07,z,width+2*shell,.14,run+.02,angle);
     if(wet&&!road)box(water,x,floorY+.025,z,width*.76,.035,run+.02,angle);
-    const covered=!open&&(section||i<2||i%12===0);
+    const covered=!open&&(section||(close?i===0:i<2||i%12===0));
     if(rough) {
       // Hand-hewn corridors are not rectangular: illustrate a variable-sided
       // rock section with an irregular rounded crown, not precision survey data.

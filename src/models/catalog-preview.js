@@ -171,7 +171,7 @@ async function show() {
     }
     el('facts').replaceChildren(...rows);
     el('status').textContent = passages[id] && name !== null
-      ? (name==='section'?'Covered section':'Metric length study')+' · '+(name==='section'?passages[id].sectionLength:passages[id].modelLength)+' m represented'
+      ? (name==='section'?'Covered section':name==='cutaway'?'Close cutaway':'Metric length study')+' · '+(['section','cutaway'].includes(name)?passages[id].sectionLength:passages[id].modelLength)+' m represented'
       : rows.length
       ? rows.length + ' linked record' + (rows.length === 1 ? '' : 's')
       : 'Map reconstruction';

@@ -108,26 +108,66 @@ export async function createMapLandmarks(scene, assets) {
   passageGuide.userData.noCollision = true;
   passageGuide.name = 'Schematic underground passage route';
   scene.add(passageGuide);
+  const closeStudy=new THREE.Group();closeStudy.name='Selected metric passage cutaway';
+  closeStudy.userData.noCollision=true;scene.add(closeStudy);
+  const closeAssets=new Map();
   let guideKey;
-  function showPassage(id,year) {
+  async function preparePassage(id) {
+    if(!passages[id]||closeAssets.has(id))return;
+    const file=assets?await assets.load(id):await loader.loadAsync(assetURL(modelPath(id,models[id]),folder));
+    const mesh=file.scenes.find(s=>s.name==='cutaway')??file.scenes.find(s=>s.name==='section');
+    if(!mesh)throw new Error('Missing passage cutaway: '+id);
+    closeAssets.set(id,mesh);
+  }
+  function studyBase(site,year) {
+    const spec=passages[site.id];
+    return grade(footprint(site.x,site.z,spec.width+1,spec.sectionLength+1),year).high+2;
+  }
+  function showPassage(id,year,mode='route') {
     const spec=passages[id];
     const site=sites.find(s=>s.id===id);
     const enabled=spec?.route && (spec.routeFrom===undefined||year>=spec.routeFrom) && site?.at(year);
-    const key=enabled?id+':'+year:'';
+    const showClose=mode==='cutaway'&&spec&&site?.at(year)&&closeAssets.has(id);
+    const key=showClose?id+':'+year+':cutaway':enabled?id+':'+year+':route':null;
     if(guideKey===key)return;
     guideKey=key;
     for(const object of [...passageGuide.children]){
       object.geometry.dispose();object.material.dispose();passageGuide.remove(object);
     }
+    const reference=closeStudy.getObjectByName('1.75 m reference figure');
+    if(reference){reference.traverse(o=>{if(o.geometry)o.geometry.dispose();});reference.children[0].material.dispose();}
+    closeStudy.clear();
+    if(showClose) {
+      const mesh=closeAssets.get(id).clone(true);
+      mesh.position.set(site.x,studyBase(site,year),site.z);
+      mesh.userData.landmark=id;closeStudy.add(mesh);
+      // Human-scale measuring figure, not a reconstruction of a visitor.
+      const figure=new THREE.Group();figure.name='1.75 m reference figure';
+      const ink=new THREE.MeshBasicMaterial({color:0x2d6477});
+      function part(geometry,x,y,z) {
+        const m=new THREE.Mesh(geometry,ink);m.position.set(x,y,z);figure.add(m);
+      }
+      part(new THREE.SphereGeometry(.12,12,8),0,1.63,0);
+      part(new THREE.CapsuleGeometry(.145,.35,4,10),0,1.12,0);
+      for(const side of [-1,1]){
+        part(new THREE.CapsuleGeometry(.058,.72,4,8),side*.095,.42,0);
+        part(new THREE.CapsuleGeometry(.045,.46,4,8),side*.21,1.03,0);
+      }
+      figure.position.set(site.x+spec.width/2+.9,mesh.position.y,site.z+spec.sectionLength*.35);
+      closeStudy.add(figure);
+      return;
+    }
     if(!enabled)return;
     const vertices=spec.route.map(([x,z])=>new THREE.Vector3(x,grade(footprint(x,z,.2,.2),year).high+.25,z));
-    const geometry=new THREE.BufferGeometry().setFromPoints(vertices);
-    const material=new THREE.LineBasicMaterial({color:0x21b7c7,depthTest:false,transparent:true,opacity:.98});
-    const trace=new THREE.Line(geometry,material);
+    const curve=new THREE.CurvePath();
+    for(let i=1;i<vertices.length;i++)curve.add(new THREE.LineCurve3(vertices[i-1],vertices[i]));
+    const geometry=new THREE.TubeGeometry(curve,vertices.length*2,1.6,6,false);
+    const material=new THREE.MeshBasicMaterial({color:0x19c5da,depthTest:false,transparent:true,opacity:.98});
+    const trace=new THREE.Mesh(geometry,material);
     trace.renderOrder=100;
     passageGuide.add(trace);
     for(const v of [vertices[0],vertices.at(-1)]){
-      const marker=new THREE.Mesh(new THREE.SphereGeometry(.85,12,8),
+      const marker=new THREE.Mesh(new THREE.SphereGeometry(3.5,12,8),
         new THREE.MeshBasicMaterial({color:0x21b7c7,depthTest:false}));
       marker.position.copy(v);marker.renderOrder=101;passageGuide.add(marker);
     }
@@ -256,8 +296,12 @@ export async function createMapLandmarks(scene, assets) {
       return targets;
     };
   }
-  function view(site, year) {
+  function view(site, year,mode='route') {
     const spec=passages[site.id];
+    if(spec&&mode==='cutaway'){
+      const x=site.x,z=site.z,y=studyBase(site,year),d=Math.max(11,spec.sectionLength*1.3,spec.width*2.1);
+      return {title:title(site.id),position:[x+d*.65,y+spec.height+d*.65,z+d*1.45],focus:[x,y+spec.height*.17,z],fov:38};
+    }
     if(spec?.route && (spec.routeFrom===undefined||year>=spec.routeFrom) && site.at(year)){
       const xs=spec.route.map(p=>p[0]),zs=spec.route.map(p=>p[1]);
       const x=(Math.min(...xs)+Math.max(...xs))/2,z=(Math.min(...zs)+Math.max(...zs))/2;
@@ -288,5 +332,5 @@ export async function createMapLandmarks(scene, assets) {
     };
   }
   for (const site of sites) site.title = title(site.id);
-  return { root, sites, models, prepare, view, showPassage };
+  return { root, sites, models, prepare, view, showPassage, preparePassage };
 }

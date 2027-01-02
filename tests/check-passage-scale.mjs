@@ -17,6 +17,13 @@ for(const [id,spec] of Object.entries(passages)){
   const gltf=await loader.parseAsync(Uint8Array.from(bytes).buffer,'');
   const full=gltf.scenes.find(s=>s.name==='representative'),section=gltf.scenes.find(s=>s.name==='section');
   assert.ok(full.userData.metricStudy&&section.userData.metricStudy,id);
+  if(spec.kind!=='trough'){
+    const cutaway=gltf.scenes.find(s=>s.name==='cutaway');
+    assert.ok(cutaway.userData.metricStudy&&cutaway.userData.cutaway,id+' selected cutaway');
+    assert.equal(cutaway.userData.representedLength,spec.sectionLength,id);
+    const cutBounds=new Box3().setFromObject(cutaway).getSize(new Vector3());
+    assert.ok(cutBounds.x<spec.width+1.2&&cutBounds.y<spec.height+1.2&&Math.abs(cutBounds.z-spec.sectionLength)<.5,id+' selected cutaway scale');
+  }
   assert.equal(full.userData.representedLength,spec.modelLength,id);
   assert.equal(section.userData.passageWidth,spec.width,id);
   assert.equal(section.userData.passageHeight,spec.height,id);
