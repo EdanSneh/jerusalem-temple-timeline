@@ -23,6 +23,7 @@ import { romanStreetScene } from './roman-streets.mjs';
 import { towerOfDavidScene } from './tower-of-david.mjs';
 import { hezekiahPoolScene } from './hezekiah-pool.mjs';
 import { muslimMarketScene } from './muslim-market.mjs';
+import { viaScene,ecceScene } from './via-dolorosa.mjs';
 import { saintJamesScene } from './saint-james.mjs';
 
 export const nativeScenes = {
@@ -48,6 +49,8 @@ export const nativeScenes = {
   },
   ...Object.fromEntries(Object.keys(metricBuildings).map(id => [id, phase => marketScene(id, phase)])),
   'jaffa-road': jaffaRoadScene,
+  'via-dolorosa': viaScene,
+  'ecce-homo': ecceScene,
   'tower-of-david': towerOfDavidScene,
   'hezekiah-pool': hezekiahPoolScene,
   'muslim-market': muslimMarketScene,

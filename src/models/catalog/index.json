@@ -737,6 +737,7 @@
     "ecce-homo": {
       "form": "arch",
       "count": 3,
+      "mapScenes": ["street-arch"],
       "scenes": {
         "representative": ["02-ce:6"]
       }
@@ -2676,7 +2677,8 @@
       "form": "street",
       "count": 9,
       "scenes": {
-        "representative": ["19-ce:80", "19-ce:88", "19-ce:111", "20-ce:102", "20-ce:231"]
+        "representative": ["19-ce:80", "19-ce:88", "19-ce:111", "20-ce:102"],
+        "modern": ["20-ce:231"]
       }
     },
     "wall-chambers": {

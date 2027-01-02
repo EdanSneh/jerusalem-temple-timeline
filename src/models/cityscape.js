@@ -10,6 +10,7 @@ import { masonryTexture, pavingTexture, roofTileTexture } from '../textures/ston
 import { buildModernRoads, roadGrade } from './modern-roads.js';
 import { buildSouthPavilion, southPavilionWay } from './south-pavilion.js';
 import { createBuildingOcclusion } from '../core/distance-lod.js';
+import { planViaBays } from './via-dolorosa-street.js';
 import { planMarketBays, marketMaterials, buildMarketBay } from './jaffa-market.js';
 import { buildKotelRoute, planKotelBays, kotelStairHost, wornLimestoneTexture } from './kotel-route.js';
 import { buildSaintJamesApproach, saintJamesPortal, saintJamesHostPoints } from './saint-james-approach.js';
@@ -180,6 +181,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     const block={ id, height, top, base: land.low - 0.35, style, points: vertices, x, z };
     const bays=planMarketBays(block, marketGrade);
     for(const [edge,details] of planKotelBays(block,marketGrade))if(!bays.has(edge))bays.set(edge,details);
+    for(const [edge,frontage] of planViaBays(block,marketGrade))if(!bays.has(edge))bays.set(edge,frontage);
     function addCell(owner, market=false, passages=false) {
       const size=market?32:buildingCellSize, gx=market?Math.floor(x/size):cellX, gz=market?Math.floor(z/size):cellZ;
       const key = `${gx},${gz},${owner.id},${market},${passages}`;

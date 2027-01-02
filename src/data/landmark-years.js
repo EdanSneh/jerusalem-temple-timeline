@@ -20,6 +20,7 @@
  * @property {LandmarkStep[]} steps - Changes in chronological order.
  */
 
+import { viaAnchor,viaSpan } from "./via-dolorosa-route.js";
 import { jaffaRoadAnchor, jaffaRoadSpan } from "./jaffa-road.js";
 import { romanStreets } from "./roman-streets.js";
 import { muslimMarket } from "./muslim-market.js";
@@ -622,10 +623,12 @@ export const placements = [
   },
   {
     id: 'ecce-homo',
-    x: -254,
-    z: -257,
-    span: 20,
-    steps: [{ year: 135, name: 'representative' }],
+    x: -241,
+    z: -281.3,
+    span: 8,
+    metricBuilding: true,
+    clearing: [4,4],
+    steps: [{ year: 135, name: 'representative' }, { year: 1857, name: 'street-arch' }],
   },
   {
     id: 'ecce-homo-church',
@@ -2275,10 +2278,11 @@ export const placements = [
   },
   {
     id: 'via-dolorosa',
-    x: -289,
-    z: -233,
-    span: 54,
-    steps: [{ year: 1875, name: 'representative' }],
+    x: viaAnchor[0],
+    z: viaAnchor[1],
+    span: viaSpan,
+    metricRoute: true,
+    steps: [{ year: 1875, name: 'representative' }, { year: 2000, name: 'modern' }],
   },
   {
     id: 'wall-chambers',
