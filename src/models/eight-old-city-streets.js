@@ -5,6 +5,8 @@ import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { eightOldCityStreets } from '../data/eight-old-city-streets.js';
 import { eastTenOldCityStreets } from '../data/east-ten-old-city-streets.js';
+import { tenWestOldCityStreets } from '../data/ten-west-old-city-streets.js';
+import { buildWesternStreetArt } from './western-street-art.js';
 
 import { footprints } from '../data/jerusalem-2026.js';
 import { pointsFrom, inside } from './site-plan.js';
@@ -17,6 +19,7 @@ import { grade, footprint } from './ground.js';
 const streetSets=[
   ['Eight documented Old City streets',eightOldCityStreets],
   ['Ten documented eastern and northern Old City streets',eastTenOldCityStreets],
+  ['Ten documented western Old City streets',tenWestOldCityStreets],
 ];
 export const documentedOldCityStreets=streetSets.flatMap(([,streets])=>streets);
 
@@ -98,14 +101,18 @@ export const documentedStreetPaving=()=>pavementFor(documentedStreetRoutes);
 
 // Existing building part 1393445770 is OSM layer=1, i.e. overhead. Preserve
 // its actual volume and make only the passage openings at traced intersections.
-export const eightStreetPortalHosts=new Set([1393445770]);
+const passageStreet=new Map([[1393445770,'latin-patriarchate'],...documentedOldCityStreets.flatMap(s=>(s.portalHosts??[]).map(id=>[id,s.id]))]);
+export const eightStreetPortalHosts=new Set(passageStreet.keys());
 export function eightStreetPortal(id,a,b,gradeAt){
   if(!eightStreetPortalHosts.has(id))return;
   const span=distance(a,b);
-  for(const r of regional['latin-patriarchate'].routes)for(let i=1;i<r.points.length;i++){
+  const streetId=passageStreet.get(id);
+  for(const r of regional[streetId].routes)for(let i=1;i<r.points.length;i++){
     const hit=segmentIntersection(a,b,r.points[i-1],r.points[i]);if(!hit)continue;
-    const center=hit.t*span,w=Math.min(2.4,span-.24);
-    if(w<1.4||center<.18||center>span-.18)continue;
+    const center=hit.t*span;
+    const along=normalized(minus(b,a)),heading=normalized(minus(r.points[i],r.points[i-1]));
+    const w=streetId==='latin-patriarchate'?Math.min(2.4,span-.24):Math.min(2.5/Math.max(.5,Math.abs(cross(along,heading))),span);
+    if(w<1.35||(streetId==='latin-patriarchate'&&(center<.06||center>span-.06)))continue;
     const left=Math.max(0,center-w/2),right=Math.min(span,center+w/2);
     return {left,right,y:gradeAt(...hit.p)-.03,spring:2.18,rise:.58};
   }
@@ -223,6 +230,7 @@ function sideShell(group,route,ss,gradeAt,allSides=false){
   for(let i=1;i<ss.length;i++){
     const a=ss[i-1],b=ss[i],g1=gradeAt(...a.p)+.13,g2=gradeAt(...b.p)+.13;
     for(const side of [-1,1]){
+      if(!covered&&regional[route.streetId].street.photo?.backingSide&&side!==regional[route.streetId].street.photo.backingSide)continue;
       const da=side>0?a.mappedLeft:a.mappedRight,db=side>0?b.mappedLeft:b.mappedRight;
       // Existing surveyed wall stays visible; only bridge gaps where the
       // documented covered passage needs an actual continuous supporting side.
@@ -550,6 +558,7 @@ export function buildEightOldCityStreets(parent,b,detail,gradeAt){
       // real open junctions. Stop the SIDE masonry and shop leaves short
       // of cross-street pedestrian space; pavement itself stays connected.
       if(street.id==='lahhamin')ss=ss.filter(f=>distance(f.p,route.points[0])>3.7&&distance(f.p,route.points.at(-1))>4.0);
+      else if(roof&&street.trimCoveredEnds)ss=ss.filter(f=>distance(f.p,route.points[0])>street.trimCoveredEnds&&distance(f.p,route.points.at(-1))>street.trimCoveredEnds);
       steps(group,route,gradeAt);
       if(roof){
         // Tile stable structural meshes into short chunks; near detail is deferred.
@@ -621,7 +630,44 @@ export function buildEightOldCityStreets(parent,b,detail,gradeAt){
       }
       mesh(group,'Mapped overhead building underside',ceiling,stoneMat);
     }
+    // For a generic footprint intersecting an actual mapped street, preserve
+    // its upper volume and provide a downward-facing inner ceiling only
+    // along the precise segment inside the polygon. The tagged Misgav tunnel
+    // already has a continuous underside from the vault builder.
+    for(const host of street.portalHosts??[]){
+      const block=mapped.find(b=>b.id===host);if(!block)continue;
+      for(const r of routes){
+        if(r.covered)continue;
+        for(let i=1;i<r.points.length;i++){
+          const a=r.points[i-1],b=r.points[i],v=minus(b,a),d=normalized(v);
+          const cuts=[0,1];
+          for(let j=0;j<block.points.length;j++){
+            const hit=segmentIntersection(a,b,block.points[j],block.points[(j+1)%block.points.length]);if(hit)cuts.push(hit.t);
+          }
+          cuts.sort((a,b)=>a-b);
+          for(let j=1;j<cuts.length;j++){
+            const t=cuts[j-1],u=cuts[j];if(u-t<.001||!inside(...plus(a,times(v,(t+u)/2)),block.points))continue;
+            const pts=[plus(a,times(v,t)),plus(a,times(v,u))],ribbon={...r,points:pts};
+            const sp=sections(ribbon,.75),ceiling=[];
+            for(let k=1;k<sp.length;k++){
+              const a=sp[k-1],b=sp[k],g=gradeAt(...a.p)+2.75,h=gradeAt(...b.p)+2.75;
+              quad(ceiling,world(a,-1.13,g),world(a,1.13,g),world(b,1.13,h),world(b,-1.13,h));
+            }
+            mesh(group,'Mapped western overhead building underside',ceiling,stoneMat);
+          }
+        }
+      }
+    }
     if(street.photo)buildPhotographedDetails(group,street,gradeAt,detail);
+    if(tenWestOldCityStreets.some(s=>s.id===street.id)){
+      const sec=photographedStreetSection(street.id);
+      if(sec){const far=new T.Group();detail.add(group,[sec.p[0],gradeAt(...sec.p),sec.p[1]],[[60,()=>{
+        const close=new T.Group();close.name='Source-specific western street artifacts';
+        buildWesternStreetArt(close,street,photographedStreetSection,gradeAt);
+        const names=[];close.traverse(o=>{if(o.name&&o!==close)names.push(o.name);});
+        const result=batchDecor(close);result.userData.artifacts=names;return result;
+      }],[Infinity,far]]);}
+    }
     if(street.id==='ararat'||street.id==='greek-patriarchate'){
       const type=street.id==='ararat'?'hydrant':'postbox',s=nearestStreetRoute(street.id,photos[type]),sec=section(s.route,s.p,s.dir);
       const m=new T.Group();m.userData.noCollision=true;group.add(m);ornaments(m,sec,gradeAt(...s.p)+.13,type);
