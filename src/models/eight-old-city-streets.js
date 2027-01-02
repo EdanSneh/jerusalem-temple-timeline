@@ -176,7 +176,22 @@ function mesh(group,name,vertices,material,uv){
   if(!vertices.length)return;
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
   if(uv)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
-  else {const u=[];for(let i=0;i<vertices.length;i+=3)u.push(vertices[i]/1.45,(vertices[i+2]+vertices[i+1]*.6)/1.45);g.setAttribute('uv',new T.Float32BufferAttribute(u,2));}
+  else {
+    // World-metre planar coordinates chosen per triangle by its actual face
+    // normal. Project vertical mortar horizontally and vertically rather
+    // than mixing ground and elevation (which warps masonry on sidewalls).
+    const u=[],a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),n=new T.Vector3();
+    for(let i=0;i<vertices.length;i+=9){
+      a.fromArray(vertices,i);b.fromArray(vertices,i+3);c.fromArray(vertices,i+6);
+      n.copy(b).sub(a).cross(c.sub(a)).normalize();
+      for(let j=i;j<i+9;j+=3){
+        const [x,y,z]=vertices.slice(j,j+3);
+        if(Math.abs(n.y)>.68)u.push(x/1.45,z/1.45);
+        else u.push((Math.abs(n.x)>Math.abs(n.z)?z:x)/1.45,y/1.45);
+      }
+    }
+    g.setAttribute('uv',new T.Float32BufferAttribute(u,2));
+  }
   g.computeVertexNormals();const m=new T.Mesh(g,material);m.name=name;m.castShadow=m.receiveShadow=true;group.add(m);
 }
 function quad(out,a,b,c,d){out.push(...a,...b,...c,...a,...c,...d);}
@@ -199,8 +214,8 @@ function sideShell(group,route,ss,gradeAt,allSides=false){
       if(!allSides&&Math.max(da,db)<2.05)continue;
       const u=side>0?a.left:-a.right,v=side>0?b.left:-b.right;
       const height=covered?2.42:3.7,thick=covered?.30:.72;
-      const A=world(a,u+side*.075,g1-.10),B=world(b,v+side*.075,g2-.10),
-        C=world(b,v+side*.075,g2+height),D=world(a,u+side*.075,g1+height);
+      const A=world(a,u-side*.018,g1-.10),B=world(b,v-side*.018,g2-.10),
+        C=world(b,v-side*.018,g2+height),D=world(a,u-side*.018,g1+height);
       quad(walls,A,B,C,D);
       const E=world(a,u+side*thick,g1+height),F=world(b,v+side*thick,g2+height);
       quad(walls,D,C,F,E);
@@ -360,7 +375,12 @@ export function buildEightOldCityStreets(parent,b,detail,gradeAt){
     const group=new T.Group();group.name=street.name;group.userData.street=street.id;all.add(group);
     const routes=regional[street.id].routes;
     for(const route of routes){
-      const ss=sections(route,1.0),roof=street.roof==='vault'||route.covered;
+      let ss=sections(route,1.0);
+      const roof=street.roof==='vault'||route.covered;
+      // The Butchers' Market meets David Street and the northern souk at
+      // real open junctions. Stop the SIDE masonry and shop leaves short
+      // of cross-street pedestrian space; pavement itself stays connected.
+      if(street.id==='lahhamin')ss=ss.filter(f=>distance(f.p,route.points[0])>3.7&&distance(f.p,route.points.at(-1))>4.0);
       steps(group,route,gradeAt);
       if(roof){
         // Tile stable structural meshes into short chunks; near detail is deferred.
