@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { retainingWalls } from '../data/old-city-courts.js';
 import boundaries from '../data/paving-boundaries.js';
 import { cityHeight, pointsFrom } from './site-plan.js';
+import { buildHolySepulchreParvis, parvisApproach } from './holy-sepulchre-parvis.js';
 import { modernJaffaPlaques } from './jaffa-signs.js';
 import { masonryTexture } from '../textures/stone-textures.js';
 
@@ -11,10 +12,8 @@ export const gates = boundaries.gates;
 
 export function approach(id) {
   if (id === 'al-kas') return { position: [-42, 5, 98], focus: [-31, -3, 73], fov: 49 };
-  if (id === 'holy-sepulchre') {
-    const y = cityHeight(-575, -60);
-    return { position: [-576, y + 3, -37], focus: [-576, y + 6.8, -63], fov: 66 };
-  }
+  const precinct = parvisApproach(id);
+  if (precinct) return precinct;
   if (!Object.hasOwn(gates, id)) return;
   const [x, z, a, w] = gates[id];
   const d = Math.max(w, 25);
@@ -206,75 +205,12 @@ function gate(parent, b, id, [x, z, a, w, d, h, width], stone) {
   }
 }
 
-function sepulchre(parent, b, stone) {
-  site(parent, b, 'holy-sepulchre', -576, -60, 0.09);
-  const { box, solid, cylinder, limestone, ashlar, bronze, recess, brightStone } = b;
-  const lead = b.material(0x56606b, 0.67, 0.25);
-  const facade = stone.clone();
-  facade.map = masonryTexture();
-  facade.map.repeat.set(10, 7);
-  box(facade, 0, 5, -16, 41, 22, 32);
-  box(stone, 9, 4, -30, 36, 20, 21);
-  box(stone, -16, 9, -5, 9, 30, 11);
-  box(ashlar, -16, 24, -5, 9.5, 0.56, 11.4);
-  box(b.roof, -16, 24.6, -5, 8.7, 0.66, 10.3);
-  function bay(x, y, z, r, fill) {
-    box(fill, x, y, z, r * 2, r * 2.6, 0.16);
-    const tympanum = new THREE.Shape();
-    tympanum.moveTo(-r, 0);
-    tympanum.quadraticCurveTo(-r, r * 0.79, 0, r * 1.25);
-    tympanum.quadraticCurveTo(r, r * 0.79, r, 0);
-    solid(new THREE.ShapeGeometry(tympanum), fill, x, y + r * 1.3, z + 0.08);
-    solid(arch(r + 0.29, r * 1.25 + 0.29, 0.18, 0.2), limestone, x, y + r * 1.3, z);
-    solid(arch(r, r * 1.25, 0.25, 0.31), ashlar, x, y + r * 1.3, z);
-    for (const side of [-1, 1]) {
-      cylinder(brightStone, x + side * (r + 0.16), y, z + 0.19, 0.32, r * 2.6);
-      box(limestone, x + side * (r + 0.16), y + r * 1.3, z + 0.2, 0.52, 0.31, 0.52);
-    }
-  }
-  for (const side of [-1, 1]) {
-    const x = side * 3.38;
-    bay(x, 2.44, 0.1, 2.35, side < 0 ? recess : ashlar);
-    bay(x, 10.52, 0.1, 1.63, recess);
-    for (const i of [-1, 0, 1]) box(bronze, x + i * 0.88, 10.5, 0.21, 0.1, 4.15, 0.12);
-    bay(-16 + side * 1.86, 19.6, 0.62, 1.18, recess);
-  }
-  for (let j = 0; j < 2; j++) {
-    box(ashlar, 0, 15.2 + j * 0.52, 0.17, 22, 0.19, 0.44);
-    box(limestone, 0, 7.52 + j * 0.41, 0.18, 15, 0.13, 0.47);
-  }
-  for (let i = 0; i < 15; i++) box(ashlar, i - 7, 7.72, 0.34, 0.25, 0.42, 0.41);
-  for (let i = 0; i < 10; i++) box(bronze, -5.42 + i * 0.45, 2.34, 0.2, 0.052, 4.8, 0.08);
-  for (let i = 0; i < 3; i++) box(bronze, -3.38, 1.05 + 1.45 * i, 0.24, 4.6, 0.09, 0.09);
-  box(limestone, 0, 8, 0.32, 14, 0.28, 0.79);
-  for (const x of [3, 3.85]) box(bronze, x, 9.23, 0.82, 0.087, 2.39, 0.1);
-  for (let i = 0; i < 6; i++) box(bronze, 3.42, 8.36 + i * 0.34, 0.84, 0.9, 0.078, 0.1);
-  for (const [x, z, r, y] of [
-    [-21, -20, 13, 22],
-    [6, -20, 8, 23],
-    [13, -1, 3.6, 11],
-  ]) {
-    cylinder(stone, x, (y - 6) / 2, z, 2 * r, y + 6);
-    cylinder(ashlar, x, y, z, 2 * r + 0.52, 0.55);
-    for (let i = 0; i < 12; i++) {
-      const a = (i * Math.PI) / 6;
-      box(recess, x + r * Math.sin(a), y - r * 0.28, z + r * Math.cos(a), r * 0.17, r * 0.36, 0.14, a);
-    }
-    solid(new THREE.SphereGeometry(r, 40, 18, 0, Math.PI * 2, 0, Math.PI / 2), lead, x, y, z);
-    cylinder(brightStone, x, y + r + 0.46, z, r * 0.3, 1.32);
-    cylinder(lead, x, y + r + 1.22, z, r * 0.33, 0.27);
-    box(bronze, x, y + r + 2.12, z, 0.13, 1.83, 0.13);
-    box(bronze, x, y + r + 2.43, z, 1.17, 0.13, 0.13);
-  }
-  b.flushParts();
-}
-
-export function buildSites(parent, b) {
+export function buildSites(parent, b, detail) {
   const stone = b.material(0xd8c7aa);
   stone.map = masonryTexture();
   stone.map.repeat.set(3, 5);
   for (const [id, data] of Object.entries(gates)) gate(parent, b, id, data, stone);
-  sepulchre(parent, b, stone);
+  buildHolySepulchreParvis(parent, b, detail);
   fountain(parent, b);
   buildRetainingWalls(parent, b);
 }

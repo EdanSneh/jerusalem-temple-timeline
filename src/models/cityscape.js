@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { duplicateFootprints, modernOnlyFootprints, retainedHostFootprints } from '../data/overlap-replacements.js';
 import { footprints, cityWalls, parks, mappedTrees, oldCityOutline, cemeteryOutline } from '../data/jerusalem-2026.js';
 import { bench, cityGrid, footprint, grade, substrateHeight } from './ground.js';
+import { parvisGrade } from './holy-sepulchre-grading.js';
 import { buildSites, atGate } from './old-city-sites.js';
 import { addStreetSigns } from './street-signs.js';
 import { modernTerrainHeight, terrainHeight } from '../core/background.js';
@@ -71,6 +72,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   const cellWidth = cityGrid.width / cityGrid.columns;
   for (let i = 0; i < floor.count; i++) {
     const x = floor.getX(i), z = floor.getZ(i);
+    floor.setY(i, parvisGrade(x, floor.getY(i), z));
     if (x < -251 || x > -143 || z < 85 || z > 213) continue;
     const edge = THREE.MathUtils.lerp(northX, southX, (z - northZ) / (southZ - northZ));
     const height = x < edge - cellWidth ? upperCourtY : prayerY;
@@ -139,7 +141,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   }
   flushParts();
 
-  buildSites(present, builder);
+  buildSites(present, builder, detail);
   const gateBlocks = new Set([290671706, 291746174, 1393450805, 1545285986]);
   const cells = new Map();
   const coveredSignHosts = [];

@@ -1498,10 +1498,11 @@ export const placements = [
   },
   {
     id: 'omar',
-    x: -598,
-    z: -17,
-    span: 14,
-    steps: [{ year: 1193, name: 'representative' }],
+    x: -590.75,
+    z: -17.2,
+    span: 29.9,
+    clearing: [14,14],
+    steps: [{ year: 1193, name: 'ayyubid' }, { year: 1465, name: 'representative' }],
   },
   {
     id: 'ophel',

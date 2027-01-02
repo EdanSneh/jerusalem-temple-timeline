@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { parvisGrade } from '../models/holy-sepulchre-grading.js';
 import { addTerrainTiles } from './terrain.js';
 
 // X increases eastward and Z increases southward.
@@ -81,8 +82,9 @@ function gradeJericho(x, y, z) {
   return THREE.MathUtils.lerp(y, -4.15 + dx * 0.067 - dz * 0.025, blend);
 }
 
+const modernGrade = (x, y, z) => parvisGrade(x, gradeJericho(x, y, z), z);
 export function modernTerrainHeight(x, z) {
-  return terrainHeight(x, z, gradeJericho);
+  return terrainHeight(x, z, modernGrade);
 }
 
 export function terrainHeight(x, z, grade = (_, y) => y) {
@@ -129,7 +131,7 @@ export function addLandscape(scene, builder, detail, clearings) {
   groundGeometry.setAttribute('color', new THREE.BufferAttribute(groundColors, 3));
   groundGeometry.computeVertexNormals();
   const setTerrainGrade = addTerrainTiles(landscape, groundGeometry, terrain.columns, terrain.rows, detail, {
-    ...jerichoCircle, radius: gradeRadius, height: gradeJericho,
+    regions: [{ ...jerichoCircle, radius: gradeRadius }, { x: -575, z: -48, radius: 76 }], height: modernGrade,
   });
   groundGeometry.dispose();
   use(landscape);
