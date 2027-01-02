@@ -1,7 +1,7 @@
 import { createWalker } from '../src/core/camera/walker.js';
 import assert from 'node:assert/strict';
 import { LinearMipmapLinearFilter, Raycaster, Vector3 } from 'three';
-import { createCityscape } from '../src/models/cityscape.js';
+import { createCityscape, flatRoofUV, pitchedRoofUV } from '../src/models/cityscape.js';
 import { createCityLandmarks } from '../src/models/city-landmarks.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { readFile } from 'node:fs/promises';
@@ -25,13 +25,66 @@ const context = {
   createLinearGradient: () => ({ addColorStop() {} }),
 };
 globalThis.document = { createElement: () => ({ getContext: () => context }) };
+// A quad's triangles agree on shared UVs regardless of triangle winding.
+const aRoof = [12, 15, 8], bRoof = [18.4, 15, 8], cRoof = [18.4, 15, 14.4], dRoof = [12, 15, 14.4];
+const uvA = flatRoofUV([aRoof, bRoof, cRoof]), uvB = flatRoofUV([aRoof, cRoof, dRoof]);
+assert.deepEqual(uvA.slice(0, 2), uvB.slice(0, 2));
+assert.deepEqual(uvA.slice(4, 6), uvB.slice(2, 4));
+assert.ok(Math.abs(uvA[2] - uvA[0] - 2) < 1e-10, 'Flat UV scale is measured in world metres');
+// A pitched tile is aligned to the physical eave and scaled along the slope.
+const aEave = [0, 8, 0], bEave = [7.2, 8, 0], peak = [3.6, 11, 4];
+const uv = pitchedRoofUV([aEave, bEave, peak], aEave, bEave, peak);
+assert.deepEqual(uv.slice(0, 2), [0, 0]);
+assert.ok(Math.abs(uv[2] - 3) < 1e-10 && Math.abs(uv[3]) < 1e-10);
+assert.ok(Math.abs(uv[4] - 1.5) < 1e-10 && Math.abs(uv[5] - 5 / 2.4) < 1e-10);
+assert.deepEqual(pitchedRoofUV([aEave, peak, bEave], aEave, bEave, peak), [...uv.slice(0, 2), ...uv.slice(4, 6), ...uv.slice(2, 4)]);
 const clearings = calendar(index.models).filter((s) => s.at(2026) && s.span < 100);
-const steps = createCityscape(createModelBuilder(), createDetailLevels(), clearings);
+const detail = createDetailLevels(), cellPreviews = [];
+const testedDetail = {
+  ...detail,
+  add(parent, anchor, variants) {
+    if (variants[0][0] === 309) cellPreviews.push({ anchor, build: variants[0][1] });
+    detail.add(parent, anchor, variants);
+  },
+};
+const steps = createCityscape(createModelBuilder(), testedDetail, clearings);
 let result;
 do {
   result = steps.next();
 } while (!result.done);
 const { group, setModern } = result.value;
+// Inspect real near-cell mesh buffers, not just the projection helpers.
+// Roofs must occupy their own batches and use metric coordinates.
+const roofMeshes = new Map();
+for (const { build } of cellPreviews.sort((a, b) =>
+  Math.hypot(a.anchor[0] + 260, a.anchor[2] - 160) - Math.hypot(b.anchor[0] + 260, b.anchor[2] - 160))) {
+  const cell = build();
+  cell.traverse(o => {
+    if (o.isMesh && ['Flat roof paving', 'Pitched roof tiles'].includes(o.material.name))
+      roofMeshes.set(o.material.name, o);
+  });
+  if (roofMeshes.size === 2) break;
+}
+assert.equal(roofMeshes.size, 2, 'Expected near-cell flat and pitched roof meshes');
+const flatMesh = roofMeshes.get('Flat roof paving');
+assert.equal(flatMesh.material.map.name, 'ground');
+for (let i = 0; i < flatMesh.geometry.attributes.position.count; i++) {
+  const { position, uv } = flatMesh.geometry.attributes;
+  assert.ok(Math.abs(uv.getX(i) - position.getX(i) / 3.2) < 0.001);
+  assert.ok(Math.abs(uv.getY(i) - position.getZ(i) / 3.2) < 0.001);
+}
+const slopedMesh = roofMeshes.get('Pitched roof tiles');
+assert.equal(slopedMesh.material.map.name, 'roof-tile');
+for (let i = 0; i < slopedMesh.geometry.attributes.position.count; i += 3) {
+  const { position, uv } = slopedMesh.geometry.attributes;
+  const vertices = [i, i + 1, i + 2];
+  const eave = vertices.filter(j => Math.abs(uv.getY(j)) < 0.0001);
+  assert.equal(eave.length, 2);
+  const [a, b] = eave;
+  const width = Math.hypot(position.getX(b) - position.getX(a), position.getZ(b) - position.getZ(a));
+  assert.ok(Math.abs(Math.abs(uv.getX(b) - uv.getX(a)) * 2.4 - width) < 0.001);
+}
+
 group.visible = true;
 group.updateMatrixWorld(true);
 assert.deepEqual(

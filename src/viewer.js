@@ -26,6 +26,8 @@ import { churchClearings, createGethsemane, gethsemaneLabels, gethsemaneViews } 
 import { createScopus, scopusLabels, scopusSite, scopusViews } from './scenes/scopus.js';
 import { createCityLandmarks } from './models/city-landmarks.js';
 import { createCityscape } from './models/cityscape.js';
+import { createHistoricalWalls } from './models/historical-city-walls.js';
+import { wallPeriodAt } from './data/city-walls.js';
 import { alignHerodianPoint, createHerodianFrame } from './models/herodian-layout.js';
 import { createLaterTempleMount } from './models/later-temple-mount.js';
 import { createTempleMount } from './models/temple-mount.js';
@@ -64,7 +66,11 @@ const views = {
   ...scopusViews,
   ...oldCityViews,
   ...modernViews,
+  cityWalls: { title: 'City walls', position: [-480, 1550, 790], focus: [-480, 0, -75], fov: 54 },
 };
+for (const event of Object.values(events)) {
+  if (!event.views.includes('cityWalls')) event.views = [...event.views, 'cityWalls'];
+}
 const labelSpecs = [
   ...herodianLabels,
   ...domeLabels,
@@ -154,6 +160,8 @@ export async function buildViewer(stage) {
     cityClearing,
     ...map.sites.map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
   ]);
+  const historicalWalls = createHistoricalWalls(undefined, detail);
+  scene.add(historicalWalls.group);
   const oldCity = createOldCity(createModelBuilder(2916326988), detail);
   const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva } = createCityLandmarks(builder);
   const { burialCaves, cemetery, prepareCemetery } = createCemetery(detail);
@@ -205,7 +213,7 @@ export async function buildViewer(stage) {
   controls.enablePan = false;
   controls.enableRotate = false;
   controls.minDistance = 24;
-  controls.maxDistance = 1900;
+  controls.maxDistance = 3100;
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dateTags = new Set();
   let setModernCity;
@@ -364,7 +372,9 @@ export async function buildViewer(stage) {
     westernWall.wall.visible = !modern;
     platform.visible = activeYear >= -20 && !cutaway;
     map.root.visible = !cutaway;
-    map.showPassage(cutaway ? null : selectedSite?.id, activeYear,passageMode);
+    map.showPassage(cutaway ? null : selectedSite?.id, activeYear, passageMode);
+    historicalWalls.setYear(activeYear);
+    historicalWalls.group.visible = !cutaway;
     westernWall.notes.visible = !modern && event.layers.includes('prayerNotes');
     section.visible = cutaway;
     for (const [name, model] of Object.entries(layers)) {
@@ -438,6 +448,10 @@ export async function buildViewer(stage) {
 
   function yearHeading() {
     const date = formatYear(activeYear);
+    if (activeView === 'cityWalls') {
+      const [, title, summary] = wallPeriodAt(activeYear);
+      return { date, title, summary: summary + ' · Pale stone: attested stretch; muted stone: proposed route; broken or low masonry: illustrative ruins or surviving remains. Approximate reconstruction.' };
+    }
     if (selectedSite)
       return {
         date,
@@ -554,6 +568,7 @@ export async function buildViewer(stage) {
   }
 
   async function selectYear(year, play = false, focus = null, initial = false) {
+    if (activeView === 'cityWalls' && !focus) play = false;
     if (!initial && !pendingStage && year === activeYear && !play && !focus) {
       ui.showYear(activeYear);
       return;

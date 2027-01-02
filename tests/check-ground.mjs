@@ -3,6 +3,7 @@ import { createModelBuilder } from '../src/core/modeling.js';
 import { createDetailLevels } from '../src/core/detail.js';
 import { createAscension } from '../src/models/ascension-towers.js';
 import { createGethsemane } from '../src/models/gethsemane-churches.js';
+import { createHistoricalWalls } from '../src/models/historical-city-walls.js';
 import { createCityLandmarks } from '../src/models/city-landmarks.js';
 import { createCemetery } from '../src/models/mount-of-olives-cemetery.js';
 import { createScopus } from '../src/models/mount-scopus.js';
@@ -12,10 +13,10 @@ import { createModernJerusalem } from '../src/scenes/modern-jerusalem.js';
 import { createWalker, eyeHeight } from '../src/core/camera/walker.js';
 import { createPrayerCourts, prayerY, upperCourtY } from '../src/models/western-wall.js';
 import { alignHerodianPoint, createHerodianFrame } from '../src/models/herodian-layout.js';
-import { isOnTempleMount } from '../src/models/site-plan.js';
+import { isOnTempleMount, qibliSite, templeMountDeckY } from '../src/models/site-plan.js';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { Box3, Scene, Raycaster, Vector3 } from 'three';
+import { Box3, Group, Scene, Raycaster, Vector3, Matrix4 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import index from '../src/models/catalog/index.json' with { type: 'json' };
 import { createMapLandmarks } from '../src/core/map-landmarks.js';
@@ -245,6 +246,71 @@ walk(-207, 140, 1.38, 59, upperCourtY);
 walk(-200, 151, -1.75, 130, prayerY); // The bridge railing guards the excavation.
 walker.free();
 
+// Test the actual Qibli GLB mounted at its real map position on the
+// Temple Mount deck. All seven porch/door alignments should admit the
+// human capsule, while masonry between the arches remains solid.
+const qibli = new Group();
+qibli.position.set(qibliSite.x, 0, qibliSite.z);
+qibli.rotation.y = qibliSite.heading;
+const hall = (await load('al-aqsa')).scenes.find(s => s.name === 'qibli');
+assert.ok(hall);
+qibli.add(hall);
+const qibliMap = new Scene();
+qibliMap.add(platform.clone(), qibli);
+qibliMap.updateMatrixWorld(true);
+const worldPoint = (x, y, z) => qibli.localToWorld(new Vector3(x, y, z));
+const localPoint = eye => qibli.worldToLocal(eye.clone());
+const mosqueWalker = createWalker(qibliMap);
+function walkQibli(x, z, yaw, frames, initialFloor = templeMountDeckY) {
+  let eye = mosqueWalker.place(worldPoint(x, initialFloor + eyeHeight + 0.025, z));
+  for (let i = 0; i < frames; i++) eye = mosqueWalker.step(new Set(['KeyW']), yaw + qibliSite.heading, 1 / 30);
+  return localPoint(eye);
+}
+for (let i = 0; i < 7; i++) {
+  const x = (i - 3) * 8.16;
+  const entered = walkQibli(x, -43.5, Math.PI, 70);
+  assert.ok(entered.z > -25 && Math.abs(entered.x - x) < 0.12, 'Walk into Qibli arch ' + (i + 1) + ': ' + entered.toArray());
+  assert.ok(Math.abs(entered.y - (0.68 + eyeHeight)) < 0.12, 'Qibli interior floor ' + (i + 1));
+  const exited = walkQibli(x, -24, 0, 75, 0.68);
+  assert.ok(exited.z < -43 && Math.abs(exited.y - (templeMountDeckY + eyeHeight)) < 0.12, 'Walk out of Qibli arch ' + (i + 1) + ': ' + exited.toArray());
+}
+const blocked = walkQibli(4.08, -43.5, Math.PI, 70);
+assert.ok(blocked.z < -37.97, 'Qibli porch pier must remain solid');
+const sideBlocked = walkQibli(25, -10, -Math.PI / 2, 40, 0.68);
+assert.ok(sideBlocked.x > 26 && sideBlocked.x < 27.8, 'Qibli enclosed side wall must block passage');
+mosqueWalker.free();
+
+// Check physical support overlap, independently of visual perspective.
+// At both lower eaves, raised clerestory walls, gables and side annexes,
+// masonry reaches inside the actual lead roof thickness.
+const lead = [], limestone = [];
+hall.traverse(mesh => {
+  if (!mesh.isMesh) return;
+  if (mesh.material.name === 'qibli-roof') lead.push(mesh);
+  if (mesh.material.name === 'qibli-limestone') limestone.push(mesh);
+});
+function roofContact(x, z, fromY, label) {
+  const point = worldPoint(x, fromY, z);
+  const up = new Vector3(0, 1, 0), down = new Vector3(0, -1, 0);
+  const underside = new Raycaster(point, up).intersectObjects(lead)[0]?.point.y;
+  const cover = new Raycaster(worldPoint(x, 25, z), down).intersectObjects(lead)[0]?.point.y;
+  const support = new Raycaster(worldPoint(x, 25, z), down).intersectObjects(limestone)[0]?.point.y;
+  assert.ok(underside !== undefined && cover !== undefined && support !== undefined &&
+    underside <= support + 0.025 && support <= cover + 0.025,
+    label + ' disconnected: ' + [underside, support, cover]);
+}
+for (const side of [-1, 1]) {
+  roofContact(side * 28.1, 0, 8.8, 'Lower eave');
+  roofContact(side * 9.7, 0, 11.7, 'Clerestory');
+  roofContact(side * 20, -30.8, 9.4, 'Front lower gable');
+  roofContact(side * 20, 34.9, 9.4, 'Rear lower gable');
+}
+roofContact(0, -30.8, 12.5, 'Front central gable');
+roofContact(0, 34.9, 12.5, 'Rear central gable');
+roofContact(-35.2, 22.7, 7.7, 'West annex');
+roofContact(38.1, 24.8, 7.6, 'East annex');
+console.log('All seven Qibli entrances, stairs, hall collisions and roof supports passed');
+
 // A ray across the first Stoa column must meet the shaft immediately above
 // the base collar, before reaching the next column.
 const stoa = temple.enclosures.children.find(pivot => pivot.userData.landmark === 'royal-stoa');
@@ -263,6 +329,19 @@ for (const x of [-129, -3, 123]) {
   const [east, , south] = alignHerodianPoint([x, 0, 219]);
   assert.ok(isOnTempleMount(east, south));
   contact('royal-stoa', frame, east, south, 0.057);
+}
+// Dated wall routes replace the former generic catalogue proxies.
+const historicalWalls = createHistoricalWalls();
+for (const [year, id, name] of [
+  [-1800, 'city-of-david-defences', 'Gihon passage'],
+  [-150, 'city-walls', 'First Wall · Citadel'],
+]) {
+  historicalWalls.setYear(year);
+  const route = historicalWalls.group.children.find(child => child.visible && child.name === name);
+  const matrix = new Matrix4();
+  route.getObjectByName('Masonry core').getMatrixAt(0, matrix);
+  const { x, z } = new Vector3().setFromMatrixPosition(matrix);
+  contact(id, route, x, z);
 }
 for (const { id } of map.sites) assert.ok(results.has(id) || nativeSites.has(id), id);
 console.log(nativeSites.size, 'native sites sampled,', map.sites.length, 'site groups covered');

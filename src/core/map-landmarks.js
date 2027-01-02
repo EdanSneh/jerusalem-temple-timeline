@@ -45,7 +45,9 @@ function native(id, year) {
   if (id === 'mughrabi-quarter') return year >= 1886;
   if (id === 'hurva') return (year >= 1864 && year < 1948) || year >= 2010;
   if (id === 'dormition') return year >= 1910;
-  if (id === 'city-walls') return year >= 1886;
+  // The dated routes and the later mapped fabric replace the generic wall proxy.
+  if (id === 'city-walls' || id === 'city-of-david-defences') return true;
+  if ((id === 'broad-wall' || id === 'israelite-tower') && year >= -725 && year < -150) return true;
   if (year >= 2011 && (Object.hasOwn(gates, id) || id === 'holy-sepulchre' || id === 'al-kas')) return true;
   if (id === 'mughrabi-bridge') return year >= 2012;
   if (id === 'scopus-water-tower') return year === 2026;

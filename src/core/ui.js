@@ -1,5 +1,6 @@
 import { assetURL } from './asset-url.js';
 import { periods, periodAt, periodTrack, flagsAt } from './periods.js';
+import { wallPeriods, wallPeriodAt } from '../data/city-walls.js';
 import { Vector3 } from 'three';
 import { chapters, startYear, endYear, ordinal, yearAt, formatYear, bindYearSlider } from './calendar.js';
 
@@ -41,6 +42,11 @@ export function createViewerUI({
       dates.get(year).add(site);
     }
   }
+  const wallPicker = document.createElement('select');
+  wallPicker.hidden = true;
+  wallPicker.setAttribute('aria-label', 'City wall period');
+  for (const [year, heading] of wallPeriods) wallPicker.add(new Option(formatYear(year) + ' · ' + heading, year));
+  wallPicker.onchange = () => onYear(Number(wallPicker.value));
   const titles = new Map(Object.entries(chapters).map(([name, year]) => [year, events[name].title]));
   titles.set(691, 'Dome of the Rock');
   titles.set(715, 'Al-Aqsa Mosque');
@@ -122,6 +128,7 @@ export function createViewerUI({
   }
   function showYear(year) {
     committed = year;
+    wallPicker.value = wallPeriodAt(year)[0];
     preview(year);
     count.textContent = sites.filter((site) => site.at(year)).length + ' sites · approximate locations';
     earlier.disabled = year <= years[0];
@@ -217,11 +224,13 @@ export function createViewerUI({
         button.setAttribute('aria-pressed', 'false');
         return button;
       }),
+      wallPicker,
     );
   }
 
   function selectView(name) {
     document.body.dataset.view = name;
+    wallPicker.hidden = name !== 'cityWalls';
     for (const button of viewControls.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.view === name));
     }
