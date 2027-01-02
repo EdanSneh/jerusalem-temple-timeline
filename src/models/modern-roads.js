@@ -5,7 +5,7 @@ import { roadSurfaces } from '../data/modern-road-surfaces.js';
 import { cityGrid } from './ground.js';
 import { pointsFrom } from './site-plan.js';
 import { marketPaving } from './jaffa-market.js';
-import { kotelPaving, oldCitySettsTexture } from './kotel-route.js';
+import { kotelPaving, kotelShoulders, oldCitySettsTexture } from './kotel-route.js';
 
 function grid({ width, depth, x = 0, z = 0, columns, rows }) {
   return { west: x - width / 2, north: z - depth / 2, dx: width / columns, dz: depth / rows };
@@ -104,6 +104,7 @@ export function* buildModernRoads(parent, floor) {
     stone: [0xd5cabb, paving, 2.15, 0],
     market: [0xbfb6a4, paving, 1.65, .022],
     'kotel-setts':[0xd2c8b6,oldCitySetts,1.55,.04],
+    'kotel-shoulder':[0xcec3ad,oldCitySetts,2.5,.028],
     earth: [0xa79a79, asphalt, 6.2, 0],
     island: [0xc1b196, paving, 1.65, 0.24],
     curb: [0xbcae96, null, 1, 0],
@@ -116,7 +117,7 @@ export function* buildModernRoads(parent, floor) {
     }
   }
 
-  for (const [index, [kind, flatRings]] of [...roadSurfaces,...marketPaving(),...kotelPaving()].entries()) {
+  for (const [index, [kind, flatRings]] of [...roadSurfaces,...marketPaving(),...kotelShoulders(),...kotelPaving()].entries()) {
     if (index % 32 === 0) yield;
     const [, , , raise] = styles[kind];
     const target = vertices.get(kind);
@@ -136,7 +137,7 @@ export function* buildModernRoads(parent, floor) {
         }
       }
     }
-    if (raise && kind !== 'market' && kind !== 'kotel-setts') {
+    if (raise && kind !== 'market' && kind !== 'kotel-setts' && kind !== 'kotel-shoulder') {
       const sides = vertices.get('curb');
       for (const ring of [outline, ...holes]) {
         for (let i = 0; i < ring.length; i++) {

@@ -31,6 +31,31 @@ const chainShops=new Set([290733221,1393302728,1393310549,1393310559,1393310560,
 export const kotelStairHost=394161631;
 export const planKotelBays=(block,gradeAt)=>planMarketBays(block,gradeAt,{routes:[chainRoute],candidates:chainShops,mappedBlocks:mapped});
 export const kotelPaving=()=>marketPaving(kotelNewRoutes,mapped,'kotel-setts');
+// Stone shoulders between the pedestrian core and neighboring mapped
+// facades. The detailed narrow sett lane remains distinct on top.
+export const kotelShoulders=()=>marketPaving([ {...chainRoute,halfWidth:3.45}, {...rooftopApproach,halfWidth:2.20}],mapped,'kotel-shoulder');
+export function wornLimestoneTexture() {
+  const size=256,bytes=new Uint8Array(size*size*4);
+  let seed=2921;const rnd=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+  const rows=7;
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const ry=y/size*rows,row=Math.floor(ry);
+    const wave=Math.sin(x*.061+row*2.7)*.025, fy=ry-row+wave;
+    const offset=(row%2)*.42+Math.sin(row*3.1)*.13;
+    const nx=x/size*5+offset,cell=Math.floor(nx);
+    const left=cell+Math.sin(cell*2.3+row*1.8)*.11;
+    const right=cell+1+Math.sin((cell+1)*2.3+row*1.8)*.11;
+    const fx=(nx-left)/(right-left),ed=Math.min(fx,1-fx,fy,1-fy);
+    const noise=(rnd()-.5)*25;
+    const broad=Math.sin(x*.07+y*.047)*5+Math.sin(x*.13-y*.08)*3;
+    const tone=220+10*Math.sin(cell*26.4+row*9.4)+broad+noise;
+    const v=ed<.025?154+noise:ed<.055?tone-14:tone;
+    const i=4*(y*size+x);bytes[i]=v;bytes[i+1]=v-4;bytes[i+2]=v-11;bytes[i+3]=255;
+  }
+  const map=new THREE.DataTexture(bytes,size,size);map.name='Weathered ashlar limestone';
+  map.colorSpace=THREE.SRGBColorSpace;map.wrapS=map.wrapT=THREE.RepeatWrapping;map.generateMipmaps=true;
+  map.minFilter=THREE.LinearMipmapLinearFilter;map.magFilter=THREE.LinearFilter;map.anisotropy=8;map.needsUpdate=true;return map;
+}
 
 export function oldCitySettsTexture() {
   // Weathered small Jerusalem limestone setts: physically tiled, procedural

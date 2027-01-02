@@ -11,7 +11,7 @@ import { buildModernRoads, roadGrade } from './modern-roads.js';
 import { buildSouthPavilion, southPavilionWay } from './south-pavilion.js';
 import { createBuildingOcclusion } from '../core/distance-lod.js';
 import { planMarketBays, marketMaterials, buildMarketBay } from './jaffa-market.js';
-import { buildKotelRoute, planKotelBays, kotelStairHost } from './kotel-route.js';
+import { buildKotelRoute, planKotelBays, kotelStairHost, wornLimestoneTexture } from './kotel-route.js';
 import { buildSaintJamesApproach, saintJamesPortal, saintJamesHostPoints } from './saint-james-approach.js';
 import { saintJamesApproach } from '../data/saint-james.js';
 import { cityHeight, inside, isOnTempleMount, pointsFrom } from './site-plan.js';
@@ -50,6 +50,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   use(group);
   const stone = masonryTexture();
   const wallMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, map: stone, roughness: 0.96 });
+  const marketWallMaterial=new THREE.MeshStandardMaterial({vertexColors:true,map:wornLimestoneTexture(),roughness:.96});
   const flatRoofMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, map: pavingTexture({ ground: true }), roughness: 0.96 });
   flatRoofMaterial.name = 'Flat roof paving';
   const pitchedRoofMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, map: roofTileTexture(), roughness: 0.94 });
@@ -208,7 +209,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     if(market) model.name=close?'Jaffa market detailed storefronts':'Jaffa market building shells';
     // Keep one batch for each surface, not one draw call per building.
     // The far model still uses one untextured batch.
-    const batches = [wallMaterial, flatRoofMaterial, pitchedRoofMaterial].map(material =>
+    const batches = [market?marketWallMaterial:wallMaterial, flatRoofMaterial, pitchedRoofMaterial].map(material =>
       ({ material, positions: [], colors: [], uvs: [] }));
     function triangle(vertices, shade, uv, surface = 0) {
       const { positions, colors, uvs } = batches[close ? surface : 0];
