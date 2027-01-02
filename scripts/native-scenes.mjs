@@ -15,8 +15,10 @@ import { rockShrineScene } from './rock-shrine.mjs';
 import { qibliScene, chainScene, arcadeScene } from './later-mount.mjs';
 
 import { romanStreetScene } from './roman-streets.mjs';
+import { towerOfDavidScene } from './tower-of-david.mjs';
 
 export const nativeScenes = {
+  'tower-of-david': towerOfDavidScene,
   'western-cardo': phase => romanStreetScene('western-cardo', phase),
   'eastern-cardo': phase => romanStreetScene('eastern-cardo', phase),
   decumanus: phase => romanStreetScene('decumanus', phase),

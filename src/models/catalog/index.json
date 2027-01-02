@@ -197,6 +197,7 @@
     "arrub-aqueduct": {
       "form": "aqueduct",
       "count": 6,
+      "mapScenes": ["section"],
       "scenes": {
         "representative": ["01-ce:40"]
       },
@@ -900,6 +901,7 @@
     "gihon-channel": {
       "form": "tunnel",
       "count": 3,
+      "mapScenes": ["section", "cutaway"],
       "scenes": {
         "representative": ["18-bce:2"]
       }
@@ -2281,6 +2283,7 @@
     "siloam-tunnel": {
       "form": "tunnel",
       "count": 5,
+      "mapScenes": ["section", "cutaway"],
       "scenes": {
         "representative": ["08-bce:2", "08-bce:3"]
       }
@@ -2589,20 +2592,25 @@
       "form": "citadel",
       "count": 3,
       "scenes": {
-        "representative": ["01-bce:13", "01-ce:50", "04-ce:1", "05-ce:3", "11-ce:29", "14-ce:8", "16-ce:12", "17-ce:5", "20-ce:126", "20-ce:218", "21-ce:52"],
+        "representative": ["17-ce:5", "20-ce:126", "20-ce:218", "21-ce:52"],
+        "herodian": ["01-bce:13"],
+        "roman": ["01-ce:50", "04-ce:1", "05-ce:3"],
+        "medieval": ["11-ce:29"],
+        "mamluk": ["14-ce:8"],
+        "ottoman": ["16-ce:12"],
         "ruins": ["13-ce:17", "13-ce:31"]
       },
       "losses": [
         {
           "fact": "13-ce:17",
-          "before": "representative",
+          "before": "medieval",
           "after": "ruins",
           "destructionYear": 1239,
           "scope": "citadel"
         },
         {
           "fact": "13-ce:31",
-          "before": "representative",
+          "before": "medieval",
           "after": "ruins",
           "destructionYear": 1260,
           "scope": "fortifications"
@@ -2634,6 +2642,7 @@
     "tyropoeon-drain": {
       "form": "tunnel",
       "count": 7,
+      "mapScenes": ["section", "cutaway"],
       "scenes": {
         "representative": ["02-bce:9", "01-bce:34", "01-ce:63"]
       }
@@ -2641,6 +2650,7 @@
     "tzahal-tunnel": {
       "form": "tunnel",
       "count": 4,
+      "mapScenes": ["section", "cutaway"],
       "scenes": {
         "representative": ["21-ce:5"]
       }
@@ -2676,6 +2686,7 @@
     "wall-tunnels": {
       "form": "tunnel",
       "count": 6,
+      "mapScenes": ["section", "cutaway"],
       "scenes": {
         "representative": ["02-ce:2", "19-ce:55", "20-ce:186", "20-ce:215", "21-ce:26"]
       }

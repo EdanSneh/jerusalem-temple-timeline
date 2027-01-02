@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createDetailLevels } from './core/detail.js';
 import { events } from './timeline.js';
 import { createMapLandmarks } from './core/map-landmarks.js';
+import { passages } from './data/passage-studies.js';
 import { chapters as dates, stageAt, formatYear } from './core/calendar.js';
 import { createModelBuilder } from './core/modeling.js';
 import { createPeopleBuilder } from './models/actors/index.js';
@@ -25,6 +26,8 @@ import { churchClearings, createGethsemane, gethsemaneLabels, gethsemaneViews } 
 import { createScopus, scopusLabels, scopusSite, scopusViews } from './scenes/scopus.js';
 import { createCityLandmarks } from './models/city-landmarks.js';
 import { createCityscape } from './models/cityscape.js';
+import { createHistoricalWalls } from './models/historical-city-walls.js';
+import { wallPeriodAt } from './data/city-walls.js';
 import { alignHerodianPoint, createHerodianFrame } from './models/herodian-layout.js';
 import { createLaterTempleMount } from './models/later-temple-mount.js';
 import { createTempleMount } from './models/temple-mount.js';
@@ -63,7 +66,11 @@ const views = {
   ...scopusViews,
   ...oldCityViews,
   ...modernViews,
+  cityWalls: { title: 'City walls', position: [-480, 1550, 790], focus: [-480, 0, -75], fov: 54 },
 };
+for (const event of Object.values(events)) {
+  if (!event.views.includes('cityWalls')) event.views = [...event.views, 'cityWalls'];
+}
 const labelSpecs = [
   ...herodianLabels,
   ...domeLabels,
@@ -153,6 +160,8 @@ export async function buildViewer(stage) {
     cityClearing,
     ...map.sites.filter(site => !site.metricRoute).map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
   ]);
+  const historicalWalls = createHistoricalWalls(undefined, detail);
+  scene.add(historicalWalls.group);
   const oldCity = createOldCity(createModelBuilder(2916326988), detail);
   const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva } = createCityLandmarks(builder);
   const { burialCaves, cemetery, prepareCemetery } = createCemetery(detail);
@@ -204,7 +213,7 @@ export async function buildViewer(stage) {
   controls.enablePan = false;
   controls.enableRotate = false;
   controls.minDistance = 24;
-  controls.maxDistance = 1900;
+  controls.maxDistance = 3100;
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dateTags = new Set();
   let setModernCity;
@@ -214,6 +223,7 @@ export async function buildViewer(stage) {
   let activeYear = dates.temple;
   let lastAnimation;
   let selectedSite;
+  let passageMode='route';
   const siteView = 'catalogue';
   let activeView = 'mount';
   let transition = null;
@@ -228,7 +238,18 @@ export async function buildViewer(stage) {
     sites: map.sites,
     onYear: selectYear,
     onInspect: id => inspection.show(id),
-    onView: setView,
+    onView: name=>{
+      if(name==='passage-cutaway'||name==='passage-route'){
+        if(!selectedSite)return;
+        passageMode=name==='passage-cutaway'?'cutaway':'route';
+        views[siteView]=map.view(selectedSite,activeYear,passageMode);
+        setView(siteView);
+        ui.showHeading(yearHeading());
+        inspection.show(selectedSite.id);
+        return;
+      }
+      setView(name);
+    },
     onFind: (site) => selectYear(site.at(activeYear) ? activeYear : site.steps[0].year, false, site),
     onRecenter: () => setView(activeView),
     onSkip: skipTransition,
@@ -282,8 +303,10 @@ export async function buildViewer(stage) {
     inspection.clear();
     movement.fly();
     activeView = name;
-    if (name !== siteView) selectedSite = null;
-    ui.selectView(name);
+    if (name !== siteView) { selectedSite = null; passageMode='route'; }
+    controls.minDistance=name===siteView&&passageMode==='cutaway'?2:24;
+    ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
+    ui.selectView(name===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:name);
     if (!transition && !pendingStage) syncScene(activeStage);
     const view = views[name];
     camera.position.set(...view.position);
@@ -349,6 +372,9 @@ export async function buildViewer(stage) {
     westernWall.wall.visible = !modern;
     platform.visible = activeYear >= -20 && !cutaway;
     map.root.visible = !cutaway;
+    map.showPassage(cutaway ? null : selectedSite?.id, activeYear, passageMode);
+    historicalWalls.setYear(activeYear);
+    historicalWalls.group.visible = !cutaway;
     westernWall.notes.visible = !modern && event.layers.includes('prayerNotes');
     section.visible = cutaway;
     for (const [name, model] of Object.entries(layers)) {
@@ -422,13 +448,18 @@ export async function buildViewer(stage) {
 
   function yearHeading() {
     const date = formatYear(activeYear);
+    if (activeView === 'cityWalls') {
+      const [, title, summary] = wallPeriodAt(activeYear);
+      return { date, title, summary: summary + ' · Pale stone: attested stretch; muted stone: proposed route; broken or low masonry: illustrative ruins or surviving remains. Approximate reconstruction.' };
+    }
     if (selectedSite)
       return {
         date,
         title: selectedSite.title,
         summary: !selectedSite.at(activeYear)
           ? 'Not shown in this year'
-          : ['kathisma', 'sanhedrin', 'solomons-pools', 'arrub-aqueduct'].includes(selectedSite.id)
+          : passages[selectedSite.id] ? passages[selectedSite.id].summary+(passageMode==='cutaway'?' · Raised 1:1 illustrative cutaway':' · Schematic surface guide')
+          : ['kathisma', 'sanhedrin', 'solomons-pools'].includes(selectedSite.id)
             ? 'Off-map study placed at the landscape edge'
             : 'Schematic placement · estimated proportions',
       };
@@ -455,8 +486,8 @@ export async function buildViewer(stage) {
     ui.showStatus();
     ui.setPlaying(false, Boolean(lastAnimation) && !motionPreference.matches);
     ui.showEvent(activeStage, yearHeading());
-    ui.showViews(activeStage);
-    ui.selectView(activeView);
+    ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
+    ui.selectView(activeView===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:activeView);
     syncScene(activeStage);
     movement.refresh();
     draw();
@@ -515,8 +546,8 @@ export async function buildViewer(stage) {
     syncScene(activeStage);
     ui.showStatus();
     ui.showEvent(activeStage, phase);
-    ui.showViews(activeStage);
-    ui.selectView(activeView);
+    ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
+    ui.selectView(activeView===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:activeView);
     ui.setPlaying(true);
     frameRequest = requestAnimationFrame(playFrame);
   }
@@ -537,6 +568,7 @@ export async function buildViewer(stage) {
   }
 
   async function selectYear(year, play = false, focus = null, initial = false) {
+    if (activeView === 'cityWalls' && !focus) play = false;
     if (!initial && !pendingStage && year === activeYear && !play && !focus) {
       ui.showYear(activeYear);
       return;
@@ -562,6 +594,7 @@ export async function buildViewer(stage) {
     try {
       const [commit] = await Promise.all([
         map.prepare(year, () => pendingStage !== request, play, progress),
+        focus ? map.preparePassage(focus.id) : null,
         needsCity ? prepareCityscape() : null,
         year >= dates.burials ? prepareCemetery() : null,
         year >= dates.russian ? prepareRussian() : null,
@@ -594,7 +627,8 @@ export async function buildViewer(stage) {
         const changed = map.sites.find((site) => site.steps.some((s) => s.year === year));
         selectedSite = focus ?? (dates[to] === year || year === 715 ? null : changed);
         const view = selectedSite ? siteView : year === 715 ? 'mosque' : events[to].defaultView;
-        if (selectedSite) views[siteView] = map.view(selectedSite, year);
+        passageMode=focus&&passages[focus.id]?'cutaway':'route';
+        if (selectedSite) views[siteView] = map.view(selectedSite, year,passageMode);
         setView(view, true);
       }
       syncScene(to);

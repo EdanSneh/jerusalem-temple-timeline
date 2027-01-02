@@ -169,7 +169,7 @@ export const placements = [
     id: 'arrub-aqueduct',
     x: -927,
     z: 1555,
-    span: 89,
+    span: 8,
     steps: [{ year: 30, name: 'representative' }],
   },
   {
@@ -723,7 +723,7 @@ export const placements = [
     id: 'gihon-channel',
     x: 53,
     z: 587,
-    span: 40,
+    span: 2,
     steps: [{ year: -1800, name: 'representative' }],
   },
   {
@@ -1896,7 +1896,7 @@ export const placements = [
     id: 'siloam-tunnel',
     x: -55,
     z: 684,
-    span: 63,
+    span: 2,
     steps: [{ year: -800, name: 'representative' }],
   },
   {
@@ -2148,11 +2148,15 @@ export const placements = [
     id: 'tower-of-david',
     x: -796,
     z: 178,
-    span: 78,
+    span: 96,
     steps: [
-      { year: -37, name: 'representative' },
-      { year: 1240, name: 'representative' },
-      { year: 1310, name: 'representative' },
+      { year: -37, name: 'herodian' },
+      { year: 70, name: 'roman' },
+      { year: 1099, name: 'medieval' },
+      { year: 1240, name: 'medieval' },
+      { year: 1310, name: 'mamluk' },
+      { year: 1537, name: 'ottoman' },
+      { year: 1655, name: 'representative' },
     ],
   },
   {
@@ -2183,14 +2187,14 @@ export const placements = [
     id: 'tyropoeon-drain',
     x: -206,
     z: 490,
-    span: 40,
+    span: 2,
     steps: [{ year: -167, name: 'representative' }],
   },
   {
     id: 'tzahal-tunnel',
     x: -931,
     z: -208,
-    span: 70,
+    span: 2,
     steps: [{ year: 2004, name: 'representative' }],
   },
   {
@@ -2228,7 +2232,7 @@ export const placements = [
     id: 'wall-tunnels',
     x: -176,
     z: 7,
-    span: 30,
+    span: 2,
     steps: [{ year: 101, name: 'representative' }],
   },
   {
