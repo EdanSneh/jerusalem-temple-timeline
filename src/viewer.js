@@ -134,7 +134,7 @@ export async function buildViewer(stage) {
   const { group: platform, westernWall } = createTempleMount(builder, detail);
   const temple = await createTemple();
   const destruction = createDestruction(temple.ruins, createPeople);
-  const dome = createDome(createModelBuilder(126553601), createPeople);
+  const dome = await createDome(createModelBuilder(126553601), createPeople);
   dome.reset();
   const chapters = { temple: temple.group, destruction: destruction.group, dome: dome.group };
   const effects = createEffects(createModelBuilder(3923937945));
