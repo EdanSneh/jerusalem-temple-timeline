@@ -1,6 +1,7 @@
 import { modelPath } from '../src/models/catalog/path.js';
 // Freestanding architectural studies. Dimensions are compositional units, not surveys.
 import * as T from 'three';
+import { decorateNativeMaterials } from './native-material-textures.mjs';
 import { texture, surface } from './model-textures.mjs';
 import { actorScenes } from './actors.mjs';
 import { nativeScenes } from './native-scenes.mjs';
@@ -693,6 +694,7 @@ for (const [id, model] of Object.entries(models)) {
     scene.name = [...names][i];
     scene.userData = { landmark: id, reconstruction: true };
   }
+  for (const scene of scenes) decorateNativeMaterials(id,scene);
   // Material IDs determine which of two coincident surfaces Three.js draws first.
   // Retain that order when the loader recreates the materials asynchronously.
   for (const scene of scenes) {

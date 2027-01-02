@@ -76,6 +76,38 @@ function pattern(name, x, y) {
       const shade = (grain - 6) * 0.4;
       return bar ? [77 + shade, 85 + shade, 66 + shade] : [37 + shade, 41 + shade, 35 + shade];
     }
+    case 'dressed-stone': {
+      // Four broad dressed blocks by eight courses, understated joints;
+      // material tint supplies the particular sandstone/limestone hue.
+      const row=y>>4,u=(x+16*(row%2))%128,bed=y%16,joint=u%32;
+      const shade=239+(noise(u>>5,row)-.5)*14+(noise(x>>2,y>>2)-.5)*9+(grain-6)*.3;
+      if(bed===0||joint===0)return 199+grain*.35;
+      if(bed===1||joint===1)return 250;
+      if(bed===15||joint===31)return 224+grain*.25;
+      return Math.round(shade);
+    }
+    case 'stone-grain': {
+      return Math.round(239+(noise(x>>2,y>>2)-.5)*13+(noise(x,y)-.5)*8);
+    }
+    case 'marble-grain': {
+      const vein=Math.abs(Math.sin((x+y*.67+12*Math.sin(y*.075))*Math.PI/64));
+      return Math.round(244-(vein<.07?20:0)+(noise(x>>2,y>>2)-.5)*6);
+    }
+    case 'sheet-metal': {
+      const rib=x%32,lap=(y+16*(x>>5)%2)%64;
+      return rib===0?204:rib===1?249:lap===0?215:Math.round(235+(noise(x>>5,y>>6)-.5)*13+(grain-6)*.25);
+    }
+    case 'gold-grain': {
+      return Math.round(241+(noise(x>>3,y>>3)-.5)*12+(noise(x,y)-.5)*5);
+    }
+    case 'roof-tile-soft': {
+      const row=y%32,edge=(x+8*((y>>5)%2))%16;
+      return row===0||edge===0?191:row===1||edge===1?250:Math.round(224+10*Math.sin(edge*Math.PI/16)+(grain-6)*.5);
+    }
+    case 'tesserae': {
+      const grid=x%8===0||y%8===0;
+      return grid?188:Math.round(235+(noise(x>>3,y>>3)-.5)*23);
+    }
     case 'limestone': {
       const row = Math.floor(y / 16),
         u = (x + 16 * (row % 2)) % 128;

@@ -1,6 +1,7 @@
 import { Group } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { assetURL } from '../core/asset-url.js';
+import { applyMetricSurface } from '../textures/metric-surface.js';
 import * as textures from '../textures/stone-textures.js';
 
 const finishes = {
@@ -31,6 +32,7 @@ export function restoreSurfaces(model) {
       material.map = textures.masonryTexture();
       material.map.repeat.set(...material.userData.masonry);
     }
+    applyMetricSurface(material);
   });
 }
 
