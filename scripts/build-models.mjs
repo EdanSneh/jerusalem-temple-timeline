@@ -701,7 +701,8 @@ for (const [id, model] of Object.entries(models)) {
       mesh.userData.castShadow = mesh.castShadow;
       mesh.userData.receiveShadow = mesh.receiveShadow;
       for (const material of [mesh.material].flat()) {
-        if (!material.map) continue;
+        if (!material.map || material.map.isDataTexture) continue;
+        // Generated data maps are already standalone, so embed them in the GLB.
         material.userData.finish = { name: material.map.name, repeat: material.map.repeat.toArray(), rotation: material.map.rotation };
         material.map = null;
       }
