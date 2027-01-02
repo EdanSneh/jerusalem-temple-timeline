@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { retainingWalls } from '../data/old-city-courts.js';
 import boundaries from '../data/paving-boundaries.js';
 import { cityHeight, pointsFrom } from './site-plan.js';
+import { modernJaffaPlaques } from './jaffa-signs.js';
 import { masonryTexture } from '../textures/stone-textures.js';
 
 // OSM entrance thresholds (east, south), exterior bearing from +Z, frontage,
@@ -169,6 +170,7 @@ function gate(parent, b, id, [x, z, a, w, d, h, width], stone) {
     const ground = (u, v) =>
       cityHeight(x + u * Math.cos(a) + v * Math.sin(a), z - u * Math.sin(a) + v * Math.cos(a)) -
       group.position.y;
+    if (id === 'jaffa-gate') modernJaffaPlaques(group, ground);
     if (damascus) {
       // Stepped northern forecourt, leaving the central approach clear.
       for (const side of [-1, 1]) {
