@@ -159,6 +159,9 @@ export async function buildViewer(stage) {
     ...ascensionClearings,
     scopusSite,
     cityClearing,
+    // The documented public iron staircase is not a planting site. Suppress
+    // only procedural scenery that otherwise overlaps its approach.
+    [-470.4,120.7,9],
     ...map.sites.filter(site => !site.metricRoute && !site.referenceLocations && !site.metricBuilding).map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
   ]);
   const historicalWalls = createHistoricalWalls(undefined, detail);
