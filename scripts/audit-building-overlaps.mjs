@@ -11,6 +11,7 @@ import {duplicateFootprints,modernOnlyFootprints,retainedHostFootprints} from '.
 import {footprints,oldCityOutline} from '../src/data/jerusalem-2026.js';
 import {inside,isOnTempleMount,pointsFrom,cityHeight} from '../src/models/site-plan.js';
 import {grade} from '../src/models/ground.js';
+import {southPavilionWay} from '../src/models/south-pavilion.js';
 import {modernTerrainHeight} from '../src/core/background.js';
 import {createModelBuilder} from '../src/core/modeling.js';
 import {createDetailLevels} from '../src/core/detail.js';
@@ -150,7 +151,7 @@ const clearings=map.sites.filter(s=>s.at(2026)&&s.span<100&&!s.referenceLocation
 const oldCity=pointsFrom(oldCityOutline),gateBlocks=new Set([290671706,291746174,1393450805,1545285986]);
 const city=[];
 for(const [id,height,style,flat] of footprints){
-  if(!baseline&&duplicateFootprints.has(id))continue;
+  if(!baseline&&(duplicateFootprints.has(id)||id===southPavilionWay))continue; // Open-sided pavilion, not a solid building prism.
   const points=pointsFrom(flat),xs=points.map(p=>p[0]),zs=points.map(p=>p[1]),r={minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs)};
   const x=(r.minX+r.maxX)/2,z=(r.minZ+r.maxZ)/2;
   if(z>80&&z<232&&x>-228&&x<-136&&!isOnTempleMount(x,z))continue;

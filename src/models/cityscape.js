@@ -7,6 +7,7 @@ import { addStreetSigns } from './street-signs.js';
 import { modernTerrainHeight, terrainHeight } from '../core/background.js';
 import { masonryTexture, pavingTexture, roofTileTexture } from '../textures/stone-textures.js';
 import { buildModernRoads } from './modern-roads.js';
+import { buildSouthPavilion, southPavilionWay } from './south-pavilion.js';
 import { cityHeight, inside, isOnTempleMount, pointsFrom } from './site-plan.js';
 import { prayerY, upperCourt, upperCourtY } from './western-wall.js';
 
@@ -78,6 +79,8 @@ export function* createCityscape(builder, detail, clearings = []) {
   const base = new THREE.Mesh(substrate, material(0xa69a7b));
   base.castShadow = base.receiveShadow = true;
   group.add(base);
+  const pavilion = buildSouthPavilion();
+  present.add(pavilion);
   function setModern(enabled) {
     present.visible = enabled;
     earlier.visible = !enabled;
@@ -140,7 +143,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   const buildingCellSize = 128;
   for (const [index, [id, height, style, flat]] of footprints.entries()) {
     if (index % 100 === 0) yield;
-    if(duplicateFootprints.has(id))continue;
+    if(duplicateFootprints.has(id) || id === southPavilionWay)continue;
     const vertices = pointsFrom(flat);
     const xs = vertices.map(point => point[0]);
     const zs = vertices.map(point => point[1]);
