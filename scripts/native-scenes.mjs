@@ -9,6 +9,9 @@ import { herodianScene } from './herodian-temple.mjs';
 import { ruinsScene } from './temple-ruins.mjs';
 import { shrineScene, mosqueScene } from './umayyad.mjs';
 import { createFoundationSection } from './temple-foundations.mjs';
+import { Scene, Matrix4, Mesh } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { buildOmarMosque } from '../src/models/holy-sepulchre-parvis.js';
 import { createModelBuilder } from '../src/core/modeling.js';
 import { prayerCourtsScene, westernWallScene } from './western-wall.mjs';
 import { rockShrineScene } from './rock-shrine.mjs';
@@ -21,6 +24,26 @@ import { hezekiahPoolScene } from './hezekiah-pool.mjs';
 import { muslimMarketScene } from './muslim-market.mjs';
 
 export const nativeScenes = {
+  omar: phase => {
+    const scene=new Scene();scene.name=phase;scene.userData={landmark:'omar',reconstruction:true};
+    buildOmarMosque(scene,createModelBuilder(),phase,false);
+    scene.updateMatrixWorld(true);
+    const parts=new Map(), instance=new Matrix4();
+    scene.traverse(mesh=>{
+      if(!mesh.isMesh)return;
+      if(!parts.has(mesh.material))parts.set(mesh.material,[]);
+      const group=parts.get(mesh.material);
+      for(let i=0;i<(mesh.isInstancedMesh?mesh.count:1);i++){
+        const transform=mesh.matrixWorld.clone();
+        if(mesh.isInstancedMesh){mesh.getMatrixAt(i,instance);transform.multiply(instance);}
+        const geometry=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry.clone();
+        group.push(geometry.applyMatrix4(transform));
+      }
+    });
+    scene.clear();
+    for(const [material,geometries] of parts){const merged=mergeGeometries(geometries);scene.add(new Mesh(merged,material));}
+    return scene;
+  },
   ...Object.fromEntries(Object.keys(metricBuildings).map(id => [id, phase => marketScene(id, phase)])),
   'tower-of-david': towerOfDavidScene,
   'hezekiah-pool': hezekiahPoolScene,

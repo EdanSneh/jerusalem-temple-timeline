@@ -88,11 +88,11 @@ export function addTerrainTiles(parent, reference, columns, rows, detail, gradin
       const covered = placements.some(({ x, z, span }) =>
         x + span >= positions.getX(westEdge) && x - span <= positions.getX(east) &&
         z + span >= positions.getZ(northEdge * rowLength) && z - span <= positions.getZ(south * rowLength));
-      const intersectsGrade = grading
-        && grading.x + grading.radius >= positions.getX(westEdge)
-        && grading.x - grading.radius <= positions.getX(east)
-        && grading.z + grading.radius >= positions.getZ(northEdge * rowLength)
-        && grading.z - grading.radius <= positions.getZ(south * rowLength);
+      const intersectsGrade = grading && (grading.regions ?? [grading]).some(region =>
+        region.x + region.radius >= positions.getX(westEdge)
+        && region.x - region.radius <= positions.getX(east)
+        && region.z + region.radius >= positions.getZ(northEdge * rowLength)
+        && region.z - region.radius <= positions.getZ(south * rowLength));
       if (intersectsGrade) {
         const earlier = makeTile(x, east, z, south, 1);
         const modern = makeTile(x, east, z, south, 1, grading.height);

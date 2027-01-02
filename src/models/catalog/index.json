@@ -1778,7 +1778,8 @@
       "form": "mosque",
       "count": 1,
       "scenes": {
-        "representative": ["12-ce:58", "15-ce:12", "19-ce:17"]
+        "representative": ["15-ce:12", "19-ce:17"],
+        "ayyubid": ["12-ce:58"]
       }
     },
     "ophel": {
