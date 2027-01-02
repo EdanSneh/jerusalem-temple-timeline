@@ -17,7 +17,9 @@ import { passageReference } from '../models/passage-reference.js';
 
 const folder = new URL('../models/catalog/', import.meta.url);
 const loader = new GLTFLoader();
+import { pilgrimageChurches } from "../data/pilgrimage-churches.js";
 const labels = {
+  ...Object.fromEntries(Object.entries(pilgrimageChurches).map(([id, site]) => [id, site.label])),
   'dome-of-the-rock': 'Dome of the Rock',
   'terra-sancta': 'Terra Sancta Museum',
   'saint-james': 'Cathedral of Saint James',
