@@ -20,6 +20,7 @@
  * @property {LandmarkStep[]} steps - Changes in chronological order.
  */
 
+import { redeemer } from "./redeemer.js";
 import { viaAnchor,viaSpan } from "./via-dolorosa-route.js";
 import { jaffaRoadAnchor, jaffaRoadSpan } from "./jaffa-road.js";
 import { romanStreets } from "./roman-streets.js";
@@ -1668,9 +1669,11 @@ export const placements = [
   },
   {
     id: 'redeemer',
-    x: -515,
-    z: 7,
-    span: 35,
+    x: redeemer.anchor[0],
+    z: redeemer.anchor[1],
+    span: 42,
+    metricBuilding: true,
+    clearing: [0,0],
     steps: [{ year: 1898, name: 'representative' }],
   },
   {

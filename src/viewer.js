@@ -22,6 +22,7 @@ import { templeTransition } from './transitions/temple.js';
 import { destructionTransition } from './transitions/destruction.js';
 import { shrineTransition, mosqueTransition } from './transitions/dome.js';
 import { datedWalks,findWalkSupports,createWalkAnimation } from './transitions/walks.js';
+import { redeemerViews } from './data/redeemer.js';
 import { createLandmarkTransition } from './transitions/landmarks.js';
 import { ascensionClearings, ascensionLabels, ascensionViews, createAscension } from './scenes/ascension.js';
 import { cemeteryLabels, cemeterySite, cemeteryViews, createCemetery } from './scenes/cemetery.js';
@@ -69,6 +70,7 @@ const views = {
   ...scopusViews,
   ...oldCityViews,
   ...modernViews,
+  ...redeemerViews,
   cityWalls: { title: 'City walls', position: [-480, 1550, 790], focus: [-480, 0, -75], fov: 54 },
 };
 for (const event of Object.values(events)) {
@@ -252,6 +254,7 @@ export async function buildViewer(stage) {
     onWalk: startWalk,
     onInspect: id => inspection.show(id),
     onView: name=>{
+      if(Object.hasOwn(redeemerViews,name))return goRedeemer(name);
       if(name==='passage-cutaway'||name==='passage-route'||name==='passage-tour'){
         if(!selectedSite)return;
         passageMode=name==='passage-tour'?'tour':name==='passage-cutaway'?'cutaway':'route';
@@ -264,7 +267,7 @@ export async function buildViewer(stage) {
       setView(name);
     },
     onFind: (site) => {walkRequest=streetRequest=undefined;return selectYear(site.at(activeYear) ? activeYear : site.steps[0].year, false, site);},
-    onRecenter: () => activeWalk?startWalk(activeWalk.walk):setView(activeView),
+    onRecenter: () => activeWalk?startWalk(activeWalk.walk):Object.hasOwn(redeemerViews,activeView)?goRedeemer(activeView):setView(activeView),
     onSkip: skipTransition,
     onReplay: () => {
       if (lastAnimation?.walking)startWalk(datedWalks.find(w=>w.id===lastAnimation.walkId));
@@ -351,6 +354,15 @@ export async function buildViewer(stage) {
     settingView = false;
     applyLens(view.fov);
     if (!defer) draw();
+  }
+
+  async function goRedeemer(name){
+    // Explicit in-app shortcut, not a depiction of a real lift. Both poses
+    // stand on real loaded geometry; human mode is activated automatically.
+    if(activeYear<1898||pendingStage)return;
+    movement.stop();
+    setView(name);
+    await movement.walk();
   }
 
   function showOnly(stageName) {
@@ -485,6 +497,8 @@ export async function buildViewer(stage) {
 
   function yearHeading() {
     const date = formatYear(activeYear);
+    if(activeView==='redeemerTower')return {date,title:'Church of the Redeemer · tower lookout',summary:'In-app fast travel skips the 177 steps to the belfry and the final staircase. Walk within the open arcade, look in every direction, or use the church entrance button to return.'};
+    if(activeView==='redeemerEntrance')return {date,title:'Church of the Redeemer · entrance',summary:'Enter the church and tower base on foot. The tower fast-climb button takes you to the real-height viewing arcade (an in-app shortcut, not a lift).'};
     if(activeWalk&&activeWalk.walk.year===activeYear){
       const {walk,arrived}=activeWalk;
       return {date,title:arrived?walk.arrivalTitle:walk.title,summary:arrived?'Walk complete · '+walk.summary:'Walking route · '+walk.summary};

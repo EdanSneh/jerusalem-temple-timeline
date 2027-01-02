@@ -24,6 +24,7 @@ import { towerOfDavidScene } from './tower-of-david.mjs';
 import { hezekiahPoolScene } from './hezekiah-pool.mjs';
 import { muslimMarketScene } from './muslim-market.mjs';
 import { viaScene,ecceScene } from './via-dolorosa.mjs';
+import { redeemerScene } from './redeemer-tower.mjs';
 import { saintJamesScene } from './saint-james.mjs';
 
 import { pilgrimageChurchScene } from './pilgrimage-churches.mjs';
@@ -59,6 +60,7 @@ export const nativeScenes = {
   'hezekiah-pool': hezekiahPoolScene,
   'muslim-market': muslimMarketScene,
   'saint-james': saintJamesScene,
+  redeemer: redeemerScene,
   'western-cardo': phase => romanStreetScene('western-cardo', phase),
   'eastern-cardo': phase => romanStreetScene('eastern-cardo', phase),
   decumanus: phase => romanStreetScene('decumanus', phase),
