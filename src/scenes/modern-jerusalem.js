@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { createWesternWall, createPrayerCourts } from '../models/western-wall.js';
 import { hurvaView } from '../models/hurva.js';
-import { approach } from '../models/old-city-sites.js';
+import { approach, gates } from '../models/old-city-sites.js';
 import { jerichoCircle, modernTerrainHeight } from '../core/background.js';
 import { cityHeight } from '../models/site-plan.js';
 import { registerWesternWallDetails } from '../models/western-wall-detail-lod.js';
@@ -10,7 +10,14 @@ import { buildModernWesternWall } from '../models/western-wall-2026.js';
 const scopusY = cityHeight(980, -1563);
 const { x: jerichoX, z: jerichoZ } = jerichoCircle;
 const jerichoY = modernTerrainHeight(jerichoX, jerichoZ);
+const [gateX,gateZ,gateHeading] = gates['jaffa-gate'];
+function gatePoint(u,v,y) {
+  const x=gateX+u*Math.cos(gateHeading)+v*Math.sin(gateHeading);
+  const z=gateZ-u*Math.sin(gateHeading)+v*Math.cos(gateHeading);
+  return [x,cityHeight(x,z)+y,z];
+}
 export const modernViews = {
+  jaffaSigns: {title:'Jaffa Gate historic signs', position:gatePoint(-10.2,-8.75,2.65), focus:gatePoint(-6,-9.5,2.65),fov:48,minDistance:2},
   hurvaPlaza: hurvaView,
   damascus: { title: 'Damascus Gate', ...approach('damascus-gate') },
   sepulchre: { title: 'Holy Sepulchre', ...approach('holy-sepulchre') },

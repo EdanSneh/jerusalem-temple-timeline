@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { grade, footprint } from '../models/ground.js';
 import { masonryTexture } from '../textures/stone-textures.js';
+import { historicalJaffaPlaques } from '../models/jaffa-signs.js';
 import { fitStudy } from './foundations.js';
 import { hurvaView } from '../models/hurva.js';
 import { gates, approach } from '../models/old-city-sites.js';
@@ -266,9 +267,12 @@ export async function createMapLandmarks(scene, assets, options={}) {
               const group = batch(model);
               group.name = site.id;
               group.userData = { ...info, name, landmark: site.id };
+              if (site.id === 'jaffa-gate') historicalJaffaPlaques(group,year);
               variants.set(key, group);
             }
-            return variants.get(key);
+            const group = variants.get(key);
+            if (site.id === 'jaffa-gate') historicalJaffaPlaques(group, year);
+            return group;
           };
         })
         .catch((error) => {
