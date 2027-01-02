@@ -210,6 +210,7 @@ export async function buildViewer(stage) {
 
   const initialView = views.mount;
   const camera = new THREE.PerspectiveCamera(initialView.fov, 1, 0.5, 6200);
+  const defaultNear=camera.near;
   camera.position.set(...initialView.position);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(...initialView.focus);
@@ -235,7 +236,7 @@ export async function buildViewer(stage) {
   let detailFrame = 0;
   let settingView = false;
   let movement, inspection;
-  let walkRequest;
+  let walkRequest,activeWalk;
   const recordStatsFrame = createPerformancePanel(scene, camera, renderer);
   const ui = createViewerUI({
     events,
@@ -259,7 +260,7 @@ export async function buildViewer(stage) {
       setView(name);
     },
     onFind: (site) => {walkRequest=undefined;return selectYear(site.at(activeYear) ? activeYear : site.steps[0].year, false, site);},
-    onRecenter: () => setView(activeView),
+    onRecenter: () => activeWalk?startWalk(activeWalk.walk):setView(activeView),
     onSkip: skipTransition,
     onReplay: () => {
       if (lastAnimation?.walking)startWalk(datedWalks.find(w=>w.id===lastAnimation.walkId));
@@ -269,7 +270,7 @@ export async function buildViewer(stage) {
     onLabels: draw,
   });
 
-  let lodFrame=0, lodCollision=false;
+  let lodFrame=0, lodCollision=false, lastWalkLod=0;
   function lodChanged(near){
     lodCollision ||= near;
     if(lodFrame)return;
@@ -280,9 +281,10 @@ export async function buildViewer(stage) {
     });
   }
   function draw() {
-    if(!transition&&!pendingStage){
+    if((!transition||(transition.animation.walking&&performance.now()-lastWalkLod>120))&&!pendingStage){
+      if(transition?.animation.walking)lastWalkLod=performance.now();
       const selected=inspection?.selectedId??selectedSite?.id;
-      map.updateLOD(camera,activeYear,selected,movement?.human,lodChanged,activeYear>=2011?cityOccluded:undefined,()=>!transition&&!pendingStage);
+      map.updateLOD(camera,activeYear,selected,movement?.human||Boolean(transition?.animation.walking),lodChanged,activeYear>=2011?cityOccluded:undefined,()=>(!transition||transition.animation.walking)&&!pendingStage);
       updateHurvaLOD(camera,selected,movement?.human,lodChanged);
     }
     const { changed, pending } = detail.update(camera);
@@ -291,7 +293,7 @@ export async function buildViewer(stage) {
     inspection.render();
     recordStatsFrame();
     const stageViews = events[activeStage];
-    const labelView =
+    const labelView = activeWalk ? activeWalk.walk.id :
       activeView === siteView || stageViews.views.includes(activeView) ? activeView : stageViews.defaultView;
     ui.drawLabels(camera, dateTags, labelView, transition !== null);
     if (pending && !transition && !detailFrame) {
@@ -319,15 +321,17 @@ export async function buildViewer(stage) {
     );
     renderer.setSize(width, height, false);
     effects.resize(height * renderer.getPixelRatio());
-    applyLens(views[activeView].fov);
+    applyLens(activeWalk?70:views[activeView].fov);
     draw();
   }
 
   function setView(name, defer = false) {
     if(!defer)walkRequest=undefined;
     if(transition?.animation.walking)settle();
+    const wasWalk=Boolean(activeWalk);activeWalk=undefined;
     inspection.clear();
     movement.fly();
+    if(wasWalk){camera.near=defaultNear;camera.updateProjectionMatrix();}
     activeView = name;
     if (name !== siteView) { selectedSite = null; passageMode='route'; }
     const view = views[name];
@@ -465,9 +469,8 @@ export async function buildViewer(stage) {
   function stopAnimation() {
     if (!transition) return;
     cancelAnimationFrame(frameRequest);
-    const wasWalk=transition.animation.walking;
-    transition.animation.reset?.();
-    if(wasWalk)applyLens(views[activeView].fov);
+    const wasWalk=transition.animation.walking;transition.animation.reset?.();
+    if(wasWalk&&activeWalk){camera.near=.08;camera.updateProjectionMatrix();}
     movement.follow();
     transition = null;
     temple.reset();
@@ -477,6 +480,10 @@ export async function buildViewer(stage) {
 
   function yearHeading() {
     const date = formatYear(activeYear);
+    if(activeWalk&&activeWalk.walk.year===activeYear){
+      const {walk,arrived}=activeWalk;
+      return {date,title:arrived?walk.arrivalTitle:walk.title,summary:arrived?'Walk complete · '+walk.summary:'Walking route · '+walk.summary};
+    }
     if (activeView === 'cityWalls') {
       const [, title, summary] = wallPeriodAt(activeYear);
       return { date, title, summary: summary + ' · Pale stone: attested stretch; muted stone: proposed route; broken or low masonry: illustrative ruins or surviving remains. Approximate reconstruction.' };
@@ -516,10 +523,10 @@ export async function buildViewer(stage) {
     stopAnimation();
     if (activeStage === 'destruction') destruction.romans.update(1, 0, false);
     ui.showStatus();
-    ui.setPlaying(false, Boolean(lastAnimation) && !motionPreference.matches);
+    ui.setPlaying(false, Boolean(lastAnimation) && !motionPreference.matches,activeWalk?.walk.id);
     ui.showEvent(activeStage, yearHeading());
     ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
-    ui.selectView(activeView===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:activeView);
+    ui.selectView(activeWalk?.walk.id??(activeView===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:activeView));
     syncScene(activeStage);
     movement.refresh();
     draw();
@@ -550,6 +557,7 @@ export async function buildViewer(stage) {
     }
     if(transition!==state)return;
     if (t >= state.duration) {
+      if(animation.walking&&activeWalk)activeWalk.arrived=true;
       settle();
       return;
     }
@@ -582,7 +590,7 @@ export async function buildViewer(stage) {
     ui.showStatus();
     ui.showEvent(activeStage, phase);
     ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
-    ui.selectView(activeView===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:activeView);
+    ui.selectView(activeWalk?.walk.id??(activeView===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:activeView));
     ui.setPlaying(true,false,animation.walkId);
     frameRequest = requestAnimationFrame(playFrame);
   }
@@ -599,7 +607,8 @@ export async function buildViewer(stage) {
     scene.updateMatrixWorld(true);
     const supports=findWalkSupports(scene,walk);
     if(!supports.length){ui.showStatus('Could not locate the walking surfaces.');return;}
-    const animation=createWalkAnimation(walk,{camera,controls,supports,applyLens,
+    activeWalk={walk,arrived:false};
+    const animation=createWalkAnimation(walk,{camera,controls,supports,scene,applyLens,
       onError:()=>{settle();ui.showStatus('The walking route is interrupted at this location.');}});
     animation.walkId=walk.id;
     animateYear(animation);
@@ -627,6 +636,7 @@ export async function buildViewer(stage) {
       return;
     }
     stopAnimation();
+    if(activeWalk){activeWalk=undefined;camera.near=defaultNear;camera.updateProjectionMatrix();}
     const request = { year };
     ui.showStatus();
     pendingStage = request;

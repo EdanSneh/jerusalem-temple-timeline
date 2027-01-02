@@ -37,6 +37,19 @@ function update(x,y,z) {
  for(let i=0;i<200;i++){const {pending,changed}=detail.update(camera);if(!pending&&!changed)break;}
  scene.updateMatrixWorld(true);
 }
+// A normal corner must turn while moving, even if its exact street centerline
+// cannot safely be rounded. Only an intentional reversal may become stationary.
+const ordinary=walkTrack([[0,0],[8,0],[8,8]]);
+assert.ok(ordinary.pieces.every(p=>p.kind==='walk'&&Math.hypot(p.b[0]-p.a[0],p.b[1]-p.a[1])>0));
+assert.ok(ordinary.pieces.some(p=>Math.abs(p.delta)>.02),'ordinary corner does not ease its heading');
+const accepted=walkTrack([[0,0],[8,0],[8,8]],{canRound:()=>true});
+assert.equal(accepted.rounded,1);
+for(const piece of accepted.pieces)for(const p of [piece.a,piece.b]){
+ assert.ok(Math.min(Math.abs(p[0]-8),Math.abs(p[1]))<.16,'cut outside bounded centerline corner');
+}
+const rejected=walkTrack([[0,0],[8,0],[8,8]],{canRound:()=>false});
+assert.equal(rejected.rounded,0);
+assert.ok(rejected.pieces.some(p=>Math.abs(p.delta)>.02),'unsafe corner still turns while walking');
 assert.equal(datedWalks.length,3);assert.ok(datedWalks.every(w=>w.year===2026));
 for(const v of ['misgav','eliaCircle','rock2026','cemetery','ascension','scopus2026']){
  assert.ok(!events.modern.views.includes(v)&&events.streets.views.includes(v),v+' quick-view only');
@@ -46,8 +59,18 @@ for(const walk of datedWalks){
  update(walk.points[0][0],25,walk.points[0][1]);
  const supports=findWalkSupports(scene,walk);
  assert.ok(supports.length>0,walk.id+' has no supports');
- let errors=0;const animation=createWalkAnimation(walk,{camera,controls,supports,applyLens:f=>{camera.fov=f},onError:()=>errors++});
+ let errors=0;const animation=createWalkAnimation(walk,{camera,controls,supports,scene,applyLens:f=>{camera.fov=f},onError:()=>errors++});
  assert.ok(animation.duration>5);
+ const {pieces,rounded}=animation.track;
+ assert.ok(walk.arrivalTitle.startsWith('Arrived'));
+ assert.ok(pieces.filter(p=>p.kind==='walk').every(p=>Math.hypot(p.b[0]-p.a[0],p.b[1]-p.a[1])>1e-6),'ordinary movement stopped');
+ assert.equal(pieces.filter(p=>p.kind==='retrace').length,walk.id==='via-dolorosa-walk'?2:0,'unexpected stop at normal corner');
+ assert.equal(pieces.filter(p=>p.kind==='arrival-pan').length,walk.id==='galicia-rooftop-walk'?1:0);
+ const moving=pieces.filter(p=>p.kind==='walk');
+ assert.ok(moving.some(p=>Math.abs(p.delta)>.01),'headings must turn during travel');
+ const final=moving.at(-1);
+ assert.ok(Math.hypot(final.b[0]-final.a[0],final.b[1]-final.a[1])/(final.end-final.start)<2.4,'arrival should decelerate rather than abruptly stop');
+ console.log(walk.id,'physically accepted rounded corners:',rounded);
  let last,maxRise=0;
  for(let t=0;t<animation.duration;t+=.08){
   const p=animation.sample(t);
@@ -67,7 +90,10 @@ for(const walk of datedWalks){
   assert.ok(Math.abs(camera.position.y-roof.userData.roofY-1.7)<.3);
   const dir=camera.getWorldDirection(new Vector3());assert.ok(dir.x>.8&&dir.z<0,'final rooftop view should face Temple Mount');
  }
+ const arrivedPose=camera.position.clone(),arrivalLook=camera.getWorldDirection(new Vector3());
  animation.reset();assert.equal(controls.minDistance,24);assert.equal(camera.near,.1);
+ assert.ok(camera.position.distanceTo(arrivedPose)<1e-6&&camera.getWorldDirection(new Vector3()).distanceTo(arrivalLook)<1e-6,'arrival reset snapped camera pose');
+ assert.equal(camera.fov,70,'arrival should retain the eye-level lens');
  console.log(walk.id,'max floor change per .08s',maxRise);
  assert.ok(maxRise<.9,'camera route jumps across a level change: '+maxRise);
  console.log(walk.id,'duration',Math.round(animation.duration),'s, grounded camera and reset passed');

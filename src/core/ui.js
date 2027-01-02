@@ -246,15 +246,16 @@ export function createViewerUI({
   function selectView(name) {
     document.body.dataset.view = name;
     wallPicker.hidden = name !== 'cityWalls';
+    walkTicks.forEach(tick=>tick.toggleAttribute('data-current',tick.dataset.walk===name));
     for (const button of viewControls.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', String(button.dataset.view === name));
+      button.setAttribute('aria-pressed', String((button.dataset.view??button.dataset.walk) === name));
     }
   }
 
   function setPlaying(playing, canReplay = false, walkId = null) {
     skip.hidden = !playing;
     replay.hidden = playing || !canReplay;
-    walkTicks.forEach(tick=>tick.toggleAttribute('data-current',playing&&tick.dataset.walk===walkId));
+    walkTicks.forEach(tick=>tick.toggleAttribute('data-current',Boolean(walkId)&&tick.dataset.walk===walkId));
     if(playing&&walkId)for(const button of viewControls.querySelectorAll('button[data-view],button[data-walk]')){
       button.setAttribute('aria-pressed',String(button.dataset.walk===walkId));
     }
