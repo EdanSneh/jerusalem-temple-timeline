@@ -44,7 +44,7 @@ export function eventSites(sites, year) {
 // Some variants are only available through a before/after record in models.html.
 export function galleryLink(id, model, phase) {
   const base = './models.html#' + id;
-  if (phase && Object.hasOwn(model.scenes, phase)) return base + '/' + phase;
+  if (phase && (Object.hasOwn(model.scenes, phase) || model.mapScenes?.includes(phase))) return base + '/' + phase;
   for (const loss of model.losses ?? []) {
     for (const side of ['after', 'before']) {
       if (phase && loss[side] === phase) return base + '/' + side + '/' + loss.fact;
@@ -203,7 +203,7 @@ export function bindInspection({ scene, camera, renderer, map, year, draw }) {
       const location=site.referenceLocations.findLast(entry=>entry.year<=date);
       if(location){
         const host=document.createElement('p');
-        host.textContent='Hosted in '+location.host+'. '+location.note+' The map uses a location marker rather than an imaginary standalone museum building.';
+        host.textContent='Hosted in '+location.host+'. '+location.note+' The map uses a location marker rather than an invented separate building.';
         body.prepend(host);
       }
     } else if(passages[id]){

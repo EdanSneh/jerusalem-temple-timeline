@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { Box3, Scene, Vector3, Raycaster } from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { modelPath } from '../src/models/catalog/path.js';
+import index from '../src/models/catalog/index.json' with { type: 'json' };
+import { createWalker, eyeHeight } from '../src/core/camera/walker.js';
+import { createMapLandmarks } from '../src/core/map-landmarks.js';
+import { inside } from '../src/models/site-plan.js';
+import { saintJames as site } from '../src/data/saint-james.js';
+
+const loader=new GLTFLoader().register(()=>({name:'geometry-only',loadTexture:()=>Promise.resolve(null)}));
+const load=async id=>loader.parseAsync(Uint8Array.from(await readFile(new URL('../src/models/catalog/'+modelPath(id,index.models[id]),import.meta.url))).buffer,'');
+const map=await createMapLandmarks(new Scene(),{models:index.models,load});
+async function year(y){(await map.prepare(y,()=>false,false))();map.root.updateMatrixWorld(true);}
+const get=()=>map.root.getObjectByName('saint-james');
+const w=(x,y,z)=>new Vector3(site.anchor[0]+x*Math.cos(site.heading)+z*Math.sin(site.heading),y,site.anchor[1]-x*Math.sin(site.heading)+z*Math.cos(site.heading));
+await year(1100);assert.ok(!get(),'not present before medieval cathedral');
+const materials=g=>{const names=new Set();g.traverse(m=>{if(m.isMesh)names.add(m.material.name)});return names;};
+await year(1300);assert.ok(get());assert.ok(!materials(get()).has('White painted iron window cage'));assert.ok(!materials(get()).has('Cobalt and white decorative ceramic'));
+await year(1750);assert.ok(materials(get()).has('Cobalt and white decorative ceramic'));
+await year(2026);
+const g=get(),size=new Box3().setFromObject(g).getSize(new Vector3());
+assert.ok(g.userData.metricBuilding);assert.deepEqual(g.userData.pads,[]);
+assert.ok(size.x>36&&size.x<38&&size.z>27&&size.z<29&&size.y>22&&size.y<25,JSON.stringify(size));
+assert.ok(materials(g).has('White painted iron window cage'));assert.ok(materials(g).has('Ribbed grey dome sheeting'));
+g.traverse(m=>{if(!m.isMesh)return;const p=m.geometry.attributes.position;for(let i=0;i<p.count;i++){
+ const v=new Vector3().fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);
+ assert.ok(inside(v.x,v.z,site.outline),'outside registered cathedral envelope: '+v.toArray());
+}});
+const patriarchate=map.root.getObjectByName('armenian-patriarchate');
+assert.ok(patriarchate?.userData.referenceSite,'institution must not duplicate the existing monastery building');
+const direction=new Vector3(Math.cos(site.heading),0,-Math.sin(site.heading));
+assert.ok(!new Raycaster(w(-12,27.25,-1.6),direction,.01,5).intersectObject(g).length,'central portal obstructed');
+assert.ok(new Raycaster(w(-19,24.4,-4.6),direction,.01,3).intersectObject(g).length,'porch pier not structural');
+const world=new Scene();world.add(g.clone());const walker=createWalker(world);
+walker.place(w(-17.8,23.13+eyeHeight,-1.6));let arrived;
+for(let i=0;i<125;i++)arrived=walker.step(new Set(['KeyW']),-Math.PI/2+site.heading,1/60);
+assert.ok(arrived.x>site.anchor[0]-3,'walker cannot climb porch and enter cathedral: '+JSON.stringify(arrived));
+assert.ok(Math.abs(arrived.y-25.85-eyeHeight)<.3,'walker falls through interior floor');
+walker.free();
+console.log('Cathedral registered, historical tile phases preserved, and porch steps/portal traversable');

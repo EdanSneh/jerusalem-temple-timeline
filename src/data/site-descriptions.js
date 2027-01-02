@@ -1014,7 +1014,7 @@ export const descriptions = {
   'saint-james': {
     name: 'Cathedral of Saint James',
     description:
-      'The principal Armenian cathedral in Jerusalem, at the center of the Armenian Quarter’s monastic complex.',
+      'The 12th-century Armenian cathedral within the Monastery of Saint James. It has a three-nave vaulted church, western entrance arcade and gallery reached by a vaulted dogleg from Armenian Patriarchate Road, southern Etchmiadzin chapel and flat stone terraces around the central dome. The 1719 tiles and later dome restoration are represented separately; the pre-1927 dome silhouette remains interpretive.',
   },
   'saint-mark': {
     name: 'Saint Mark’s Monastery',

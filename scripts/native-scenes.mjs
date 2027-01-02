@@ -23,6 +23,7 @@ import { romanStreetScene } from './roman-streets.mjs';
 import { towerOfDavidScene } from './tower-of-david.mjs';
 import { hezekiahPoolScene } from './hezekiah-pool.mjs';
 import { muslimMarketScene } from './muslim-market.mjs';
+import { saintJamesScene } from './saint-james.mjs';
 
 export const nativeScenes = {
   omar: phase => {
@@ -50,6 +51,7 @@ export const nativeScenes = {
   'tower-of-david': towerOfDavidScene,
   'hezekiah-pool': hezekiahPoolScene,
   'muslim-market': muslimMarketScene,
+  'saint-james': saintJamesScene,
   'western-cardo': phase => romanStreetScene('western-cardo', phase),
   'eastern-cardo': phase => romanStreetScene('eastern-cardo', phase),
   decumanus: phase => romanStreetScene('decumanus', phase),

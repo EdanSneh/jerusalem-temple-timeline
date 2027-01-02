@@ -17,7 +17,7 @@ const { models } = JSON.parse(await readFile(new URL('../src/models/catalog/inde
 const sites = calendar(models);
 assert.deepEqual(sites.map((site) => site.id).sort(), Object.keys(models).sort());
 for (const { id, x, z, span, steps, at } of sites) {
-  const names = new Set(Object.keys(models[id].scenes));
+  const names = new Set([...Object.keys(models[id].scenes), ...(models[id].mapScenes ?? [])]);
   for (const loss of models[id].losses ?? []) {
     names.add(loss.before);
     names.add(loss.after);

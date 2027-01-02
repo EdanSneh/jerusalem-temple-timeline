@@ -18,6 +18,7 @@ const loader = new GLTFLoader();
 const labels = {
   'dome-of-the-rock': 'Dome of the Rock',
   'terra-sancta': 'Terra Sancta Museum',
+  'saint-james': 'Cathedral of Saint James',
   'al-aqsa': 'Al-Aqsa Mosque',
   hurva: 'Hurva Synagogue',
   'all-nations': 'Church of All Nations',
@@ -354,6 +355,12 @@ export async function createMapLandmarks(scene, assets) {
       return {title:title(site.id),position:[x+distance*.32,y+distance*.9,z+distance*.4],focus:[x,y,z],fov:42};
     }
     if (year >= 2010 && site.id === 'hurva') return hurvaView;
+    if (site.id === 'saint-james') {
+      if(year>=2011) return {title:title(site.id),position:[-667.1,25.9,342.6],focus:[-661.5,27.3,351.5],fov:74,minDistance:2};
+      const {x,z}=site;
+      const y=grade(footprint(x,z,38,29),year).high;
+      return {title:title(site.id),position:[x-43,y+49,z+25],focus:[x-3,y+6,z],fov:41};
+    }
     const entrance = year >= 2011 && approach(site.id);
     if (entrance) return { title: title(site.id), ...entrance };
     const { x, z, span } = site;
