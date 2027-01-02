@@ -54,6 +54,18 @@ let walked;
 for(let i=0;i<150;i++)walked=bazaarWalker.step(new Set(['KeyW']),-Math.PI/2,1/60);
 assert.ok(walked.x>-538,'Walker blocked crossing Muristan lane: '+JSON.stringify(walked));
 assert.ok(Math.abs(walked.y-surface(bz,walked.x,walked.z)-eyeHeight)<.2,'Walker fell off connected Muristan paving');
+// The standard street wall now has genuine depth and a real opening into
+// a shop; a neighbouring stone jamb still stops movement.
+const shopX=-543.55,shopZ=22.4,shopY=surface(bz,shopX,shopZ);
+const ray=(x,y,z)=>new Raycaster(new Vector3(x,y,z),new Vector3(0,0,-1),.01,5).intersectObject(bz);
+const door=ray(shopX,shopY+1.32,shopZ)[0];
+const pier=ray(-542.2,shopY+1.32,shopZ)[0];
+assert.ok(door&&door.distance>3.3&&['Painted door','Shop shutters','Ashlar'].includes(door.object.material.name),'Shopfront does not have a genuine recessed opening');
+assert.ok(pier&&pier.distance<1.7&&pier.object.material.name==='Dressed limestone','Shop arch jamb has no physical geometry');
+bazaarWalker.place(new Vector3(shopX,shopY+eyeHeight+.04,shopZ));
+let insideShop;
+for(let i=0;i<35;i++)insideShop=bazaarWalker.step(new Set(['KeyW']),0,1/60);
+assert.ok(insideShop.z<20.2&&insideShop.z>18.5,'Walker could not enter a real shop recess: '+JSON.stringify(insideShop));
 bazaarWalker.free();
 const gate=get('chain-gate');
 assert.ok(clear(gate,-155,2,52.4,[1,0,0],8),'southern Chain portal must be open');

@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { texture, surface } from './model-textures.mjs';
 import { cityHeight, templeMountDeckY } from '../src/models/site-plan.js';
 import { terrainHeight } from '../src/core/background.js';
@@ -213,10 +213,13 @@ export function marketScene(id, phase) {
       [[-566,25.6],[-573.2,16.8],[-583.4,3.4]],
       [[-591.8,64.4],[-582,63.5],[-568,38.6],[-565.5,33.9]],
       [[-526.1,2.2],[-550.7,2.2],[-583.4,3.4],[-593,3.4]],
+      // The public street boundaries are also shop-facing, not blank backs.
+      [[-526.1,2.2],[-525.7,22.9],[-523.2,62.9],[-522.5,82.7],[-521.9,105]],
+      [[-597.5,108],[-584.6,108.3],[-578.6,108],[-555.5,107.7],[-546.7,107.2],[-521.9,105]],
     ].map(poly=>poly.map(local));
     const ground=(x,z)=>height(x,z)+.1;
     const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
-    const metricPatch=(polygon,level,material,subdivision=0)=>{
+    const metricPatch=(polygon,level,material,subdivision=0,upward=true)=>{
       const triangles=T.ShapeUtils.triangulateShape(polygon.map(p=>new T.Vector2(...p)),[]);
       const positions=[],uv=[];
       function triangle(a,b,c,depth){
@@ -226,7 +229,8 @@ export function marketScene(id, phase) {
           triangle(ca,bc,c,depth-1);triangle(ab,bc,ca,depth-1);
           return;
         }
-        const order=(b[1]-a[1])*(c[0]-a[0])-(b[0]-a[0])*(c[1]-a[1])<0?[a,c,b]:[a,b,c];
+        const ny=(b[1]-a[1])*(c[0]-a[0])-(b[0]-a[0])*(c[1]-a[1]);
+        const order=(upward?ny<0:ny>0)?[a,c,b]:[a,b,c];
         for(const p of order){positions.push(p[0],level(...p),p[1]);uv.push(p[0]/4,p[1]/4);}
       }
       for(const [a,b,c] of triangles)triangle(polygon[a],polygon[b],polygon[c],subdivision);
@@ -251,34 +255,113 @@ export function marketScene(id, phase) {
       }
       return best;
     }
-    function wall(a,b,bottom,top,mat=stone){
-      const l=Math.hypot(b[0]-a[0],b[1]-a[1]);
-      if(l<.01)return;
-      const A=[a[0],bottom(...a),a[1]],B=[b[0],bottom(...b),b[1]];
-      const C=[b[0],top(...b),b[1]],D=[a[0],top(...a),a[1]];
-      const verts=[A,B,C,A,C,D,C,B,A,D,C,A].flat();
-      const ua=[0,A[1]/2],ub=[l/4,B[1]/2],uc=[l/4,C[1]/2],ud=[0,D[1]/2];
-      const coords=[ua,ub,uc,ua,uc,ud,uc,ub,ua,ud,uc,ua].flat();
-      const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));
-      g.setAttribute('uv',new T.Float32BufferAttribute(coords,2));g.computeVertexNormals();add(g,mat);
+    // Thickness is real geometry: extrude horizontal edges toward the
+    // building interior, rather than painting portals onto a double-sided sheet.
+    function extrudeProfile(profile, origin, angle, depth, mat=stone, inset=0) {
+      const sh=new T.Shape();
+      profile.forEach(([u,y],i)=>i===0?sh.moveTo(u,y):sh.lineTo(u,y));
+      sh.closePath();
+      const g=new T.ExtrudeGeometry(sh,{depth,bevelEnabled:false});
+      const uv=g.attributes.uv;
+      for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/4,uv.getY(i)/2);
+      g.translate(0,0,inset).rotateY(angle).translate(origin[0],0,origin[1]);
+      add(g,mat);
     }
-    for(const poly of blocks){
-      // Each mapped block has one continuous roof and perimeter. No isolated
-      // repeated slabs or mismatched wall pieces at its shop-bay joins.
+    function wall(a,b,bottom,top,mat=stone,depth=.42,inset=0) {
+      const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);
+      if(l<.01)return;
+      extrudeProfile([[0,bottom(...a)],[l,bottom(...b)],[l,top(...b)],[0,top(...a)]],
+        a,Math.atan2(-dz,dx),depth,mat,inset);
+    }
+    function insideBlock(p,poly) {
+      let hit=false;
+      for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+        const a=poly[i],b=poly[j];
+        if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])hit=!hit;
+      }
+      return hit;
+    }
+    for(const [blockIndex,footprint] of blocks.entries()){
+      // Normalize edge winding so the +depth direction always points
+      // into the mapped building, never out onto the mapped alleys.
+      const area=footprint.reduce((sum,a,i)=>{const b=footprint[(i+1)%footprint.length];return sum+a[0]*b[1]-b[0]*a[1];},0);
+      const poly=area>0?footprint:[...footprint].reverse();
       const roof=Math.max(...poly.map(p=>ground(...p)))+5.5;
       const under=(x,z)=>ground(x,z)-.3, top=()=>roof;
       metricPatch(poly,top,pale,0);
+      // Give the roof a real underside and a raised masonry cornice.
+      metricPatch(poly,()=>roof-.24,stone,0,false);
       for(let i=0;i<poly.length;i++){
-        const a=poly[i],b=poly[(i+1)%poly.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);
+        const a=poly[i],b=poly[(i+1)%poly.length],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);
+        const angle=Math.atan2(-dz,dx);
         const street=distanceToLane(mid(a,b))<5&&l>3;
-        if(!street){wall(a,b,under,top);continue;}
-        const lintel=(x,z)=>ground(x,z)+2.75;
-        wall(a,b,lintel,top);
-        const n=Math.max(1,Math.round(l/3.5));
+        wall(a,b,()=>roof-.18,()=>roof+.13,pale,.55,-.07);
+        if(!street){wall(a,b,under,()=>roof-.13);continue;}
+        // Full-height back and end walls remain where the polygon has no
+        // street-facing shop frontage. Each facade is divided into broad
+        // masonry bays with real arched openings and thick stone reveals.
+        const n=Math.max(1,Math.round(l/3.45));
         const along=t=>[T.MathUtils.lerp(a[0],b[0],t),T.MathUtils.lerp(a[1],b[1],t)];
-        for(let j=0;j<=n;j++){
-          const lo=Math.max(0,j/n-.2/l),hi=Math.min(1,j/n+.2/l);
-          wall(along(lo),along(hi),under,lintel,pale);
+        for(let j=0;j<n;j++){
+          const left=along(j/n),right=along((j+1)/n),m=mid(left,right);
+          const f=frame(m[0],m[1],angle),bay=l/n;
+          const half=Math.min(1.13,bay*.32),ring=.2,outer=half+ring,base=ground(...m);
+          const spring=base+1.94,rise=.61;
+          const center=(j+.5)/n;
+          // The two side piers extend all the way through the wall. A
+          // separate voussoir ring and matching vaulted spandrel leave an
+          // actual keyhole-free opening across the full masonry thickness.
+          wall(left,along(center-half/l),under,()=>spring,stone);
+          wall(along(center+half/l),right,under,()=>spring,stone);
+          const profile=[[-bay/2,spring],[-outer,spring]];
+          for(let v=0;v<=14;v++){const t=Math.PI*(1-v/14);profile.push([Math.cos(t)*outer,spring+Math.sin(t)*(rise+ring)]);}
+          profile.push([bay/2,spring],[bay/2,roof-.13],[-bay/2,roof-.13]);
+          extrudeProfile(profile,m,angle,.42,stone);
+          f.arch(0,spring,.16,rise,half,ring,.55,(blockIndex+i+j)%3===0);
+          for(const side of [-1,1]) {
+            // Real dressed-stone jamb blocks and a proud springing course.
+            for(let course=0;course<4;course++)f.box(side*(half+.115),base+.25+course*.47,-.015,.23,.45,.56,pale);
+            f.box(side*(half+.13),spring-.035,-.045,.3,.14,.61,pale);
+          }
+          // Measure a safe depth inside the actual footprint before
+          // creating recessed shop bays. Nothing protrudes into an alley.
+          const inwards=[-dz/l,dx/l];
+          let recess=.56;
+          for(let d=.8;d<=2.5;d+=.15){
+            if(![-1,0,1].every(side=>insideBlock([m[0]+inwards[0]*d+side*dx/l*half*.85,m[1]+inwards[1]*d+side*dz/l*half*.85],poly)))break;
+            recess=d;
+          }
+          if(recess>.65){
+            // Thick threshold, side reveals and interior back wall: not a
+            // transparent plane or dark door texture laid over masonry.
+            f.box(0,base+.025,recess/2,2*half,.11,recess,pale);
+            for(const side of [-1,1])f.box(side*(half+.07),base+1.28,recess/2,.14,2.5,recess,stone);
+            f.box(0,base+1.25,recess+.12,half*2,2.5,.24,stone);
+            const shutter=(blockIndex+j)%2?timber:green;
+            // The two solid door leaves sit at the back of the reveal.
+            // Individual raised rails, battens and metal handles catch
+            // actual light at human scale. Some bays remain visually open.
+            if((blockIndex+i+j)%4!==1){
+              for(const side of [-1,1]){
+                const u=side*half*.48;
+                f.box(u,base+1.02,recess-.1,half*.94,1.98,.10,shutter);
+                for(let k=0;k<4;k++)f.box(u-half*.35+k*half*.23,base+1.02,recess-.168,.045,1.91,.035,shutter);
+                for(const h of [.32,1.6])f.box(u,base+h,recess-.18,half*.9,.10,.045,shutter);
+                f.box(side*.13,base+1.06,recess-.205,.065,.17,.095,bronze);
+              }
+            }else{
+              // Open bays still have a substantial stone recess; two
+              // shallow timber shelves model a simple market display.
+              f.box(0,base+.85,recess-.22,half*1.8,.10,.38,timber);
+              f.box(0,base+.32,recess-.22,half*1.8,.10,.38,timber);
+            }
+            // A small, projecting iron lintel detail where the shop
+            // frontage uses a documented ornamental metal beam.
+            if((blockIndex+i+j)%5===0){
+              f.box(0,base+2.73,-.055,half*2,.085,.11,bronze);
+              f.box(0,base+2.68,-.105,.17,.17,.09,bronze);
+            }
+          }
         }
       }
     }
@@ -304,7 +387,7 @@ export function marketScene(id, phase) {
       for(const s of [-1,1]) f.box(s*15,y+h+.7,-3,5,1.1,4,stone);
     }
   }
-  const meshes=[...parts].map(([m,g])=>new T.Mesh(mergeGeometries(g),m));
+  const meshes=[...parts].map(([m,g])=>new T.Mesh(id==="muristan-bazaar"?mergeVertices(mergeGeometries(g)):mergeGeometries(g),m));
   scene.add(...meshes);
   const bounds=new T.Box3().setFromObject(scene);
   scene.userData.baseY=bounds.min.y;
