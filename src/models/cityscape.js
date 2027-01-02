@@ -10,6 +10,8 @@ import { masonryTexture, pavingTexture, roofTileTexture } from '../textures/ston
 import { buildModernRoads, roadGrade } from './modern-roads.js';
 import { buildSouthPavilion, southPavilionWay } from './south-pavilion.js';
 import { planMarketBays, marketMaterials, buildMarketBay } from './jaffa-market.js';
+import { buildSaintJamesApproach, saintJamesPortal, saintJamesHostPoints } from './saint-james-approach.js';
+import { saintJamesApproach } from '../data/saint-james.js';
 import { cityHeight, inside, isOnTempleMount, pointsFrom } from './site-plan.js';
 import { prayerY, upperCourt, upperCourtY } from './western-wall.js';
 
@@ -95,6 +97,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   yield* buildModernRoads(present, floor);
   const marketGrade = roadGrade(floor);
   const marketMats = marketMaterials(builder);
+  present.add(buildSaintJamesApproach());
 
   const wallsGroup = new THREE.Group();
   wallsGroup.userData.landmark = 'city-walls';
@@ -149,7 +152,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   for (const [index, [id, height, style, flat]] of footprints.entries()) {
     if (index % 100 === 0) yield;
     if(duplicateFootprints.has(id) || id === southPavilionWay)continue;
-    const vertices = pointsFrom(flat);
+    const vertices = saintJamesHostPoints(id,pointsFrom(flat));
     const xs = vertices.map(point => point[0]);
     const zs = vertices.map(point => point[1]);
     const x = (Math.min(...xs) + Math.max(...xs)) / 2;
@@ -172,14 +175,16 @@ export function* createCityscape(builder, detail, clearings = []) {
     const top = Math.max(cityHeight(x, z) + 0.1, land.high) + height;
     const block={ id, height, top, base: land.low - 0.35, style, points: vertices, x, z };
     const bays=planMarketBays(block, marketGrade);
-    function addCell(owner, market=false) {
-      const key = `${cellX},${cellZ},${owner.id},${market}`;
+    function addCell(owner, market=false, passages=false) {
+      const key = `${cellX},${cellZ},${owner.id},${market},${passages}`;
       if (!cells.has(key)) cells.set(key, { parent:owner, market, anchor: [(cellX + .5) * buildingCellSize, cityHeight(x,z), (cellZ + .5) * buildingCellSize], buildings:[] });
-      cells.get(key).buildings.push(market?{...block,bays}:block);
+      cells.get(key).buildings.push(market||passages?{...block,bays,passages}:block);
     }
     // Earlier cityscape retains its original undated building shells. Only the
     // modern layer shows the Street View–evidenced storefront alterations.
-    if (bays.size && parent===buildings) {
+    if(id===saintJamesApproach.host && parent===buildings){
+      addCell(earlier); addCell(present,false,true);
+    } else if (bays.size && parent===buildings) {
       addCell(earlier); addCell(present,true);
     } else addCell(parent,parent===present && bays.size>0);
   }
@@ -206,7 +211,7 @@ export function* createCityscape(builder, detail, clearings = []) {
       }
       uvs.push(...uv);
     }
-    for (const { id, height, top, base, style, points, x, z, bays } of buildings) {
+    for (const { id, height, top, base, style, points, x, z, bays, passages } of buildings) {
       const poly = points.map(p => new THREE.Vector2(...p));
       const clockwise = THREE.ShapeUtils.isClockWise(poly);
       const numbered = points.map(([px, pz]) => [px, top, pz]);
@@ -223,6 +228,7 @@ export function* createCityscape(builder, detail, clearings = []) {
         const v = (top - base) / 2.6;
         const u = span / 4.35;
         const storefronts = close && market ? bays?.get(i) ?? [] : [];
+        const portal=passages && saintJamesPortal(id,points[i],points[j]);
         // Subdivide the original polygon wall, leaving the actual rectangular
         // openings rather than putting a painted rectangle on solid masonry.
         const quad=(left,right,bottom,upper)=>{
@@ -234,7 +240,14 @@ export function* createCityscape(builder, detail, clearings = []) {
           triangle(clockwise?[al,bl,br]:[al,br,bl],wallColor,clockwise?[...ua,...ub,...uc]:[...ua,...uc,...ub]);
           triangle(clockwise?[al,br,ar]:[al,ar,br],wallColor,clockwise?[...ua,...uc,...ud]:[...ua,...ud,...uc]);
         };
-        if(!storefronts.length){
+        if(portal){
+          quad(0,portal.left,base,top);
+          quad(portal.right,span,base,top);
+          quad(portal.left,portal.right,base,portal.y);
+          const width=portal.right-portal.left;
+          const arch=t=>portal.y+portal.spring+portal.rise*Math.sqrt(Math.max(0,1-(2*t-1)**2));
+          for(let n=0;n<30;n++)quad(portal.left+width*n/30,portal.left+width*(n+1)/30,Math.max(arch(n/30),arch((n+1)/30)),top);
+        } else if(!storefronts.length){
           triangle(clockwise ? [a, lowerA, lowerB] : [a, lowerB, lowerA], wallColor,
             clockwise ? [0, v, 0, 0, u, 0] : [0, v, u, 0, 0, 0]);
           triangle(clockwise ? [a, lowerB, b] : [a, b, lowerB], wallColor,
@@ -265,6 +278,7 @@ export function* createCityscape(builder, detail, clearings = []) {
             const angle = -Math.atan2(dz, dx);
             for (let row = 0; row < Math.min(4, Math.floor(height / 3.15)); row++) {
               const y = top - 1.55 - row * 2.95;
+              if(portal&&t*span>portal.left-.65&&t*span<portal.right+.65&&y-.77<portal.y+portal.spring+portal.rise+.4)continue;
               if(storefronts.some(bay=>t*span>bay.left-.6&&t*span<bay.right+.6&&y-.77<bay.y+bay.height+.7))continue;
               box(joints, wx, y, wz, 1.12, 1.54, 0.135, angle);
               box(recess, wx + dz * outward, y, wz - dx * outward, 0.83, 1.22, 0.11, angle);

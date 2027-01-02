@@ -17,6 +17,7 @@ export const modernViews = {
   jerichoCircle: { title: 'Jericho Road circle',
     position: [jerichoX - 20, jerichoY + 27, jerichoZ - 46], focus: [jerichoX, jerichoY, jerichoZ], fov: 48 },
   jaffaMarket: { title: 'Jaffa Gate market', position: [-674, cityHeight(-674,111.8)+1.8, 111.8], focus: [-642,cityHeight(-642,112.6)+1.8,112.6], fov: 65 },
+  saintJamesGate: { title: 'Saint James gate', position: [-682.2,26.3,344.0], focus: [-677.9,26.0,344.2], fov: 67, minDistance: 2 },
   misgav: { title: 'Misgav Ladakh', position: [-295.1, 11.53, 211.9], focus: [-268, 3.5, 204.6], fov: 62 },
   aerial2026: { title: 'Old City aerial', position: [-292, 757, 1320], focus: [-281, -9, -105], fov: 47 },
   wall2026: { title: 'Western Wall', position: [-221, 22, 174], focus: [-169, -10, 119], fov: 56 },

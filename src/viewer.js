@@ -304,11 +304,11 @@ export async function buildViewer(stage) {
     movement.fly();
     activeView = name;
     if (name !== siteView) { selectedSite = null; passageMode='route'; }
-    controls.minDistance=name===siteView&&passageMode==='cutaway'?2:24;
+    const view = views[name];
+    controls.minDistance=view.minDistance ?? (name===siteView&&passageMode==='cutaway'?2:24);
     ui.showViews(activeStage,Boolean(passages[selectedSite?.id]));
     ui.selectView(name===siteView&&passages[selectedSite?.id]?'passage-'+passageMode:name);
     if (!transition && !pendingStage) syncScene(activeStage);
-    const view = views[name];
     camera.position.set(...view.position);
     controls.target.set(...view.focus);
     settingView = true;

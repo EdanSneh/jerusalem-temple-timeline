@@ -11,3 +11,14 @@ export const saintJames = {
   southHall: [25,7],
   naveWidths: [3.8,6.6,2.7],
 };
+
+// OSM footways 722675052, 722675059 (building_passage), 722675049 and
+// main entrance node 6778990472. Coordinates in Jerusalem project metres.
+// The adjacent monastery is real; its passage must not be a solid wall.
+export const saintJamesApproach = {
+  host: 290678899,
+  route: [[-683.4,343.8],[-677.9,344.2],[-670.9,344.7],[-670.8,351],[-668.4,351.2],[-665.5,351],[-662.8,350.9]],
+  portals: [[-677.9,344.2],[-668.4,351.2]],
+  courtyard: [[-668.7,341.0],[-666.0,340.9],[-662.6,340.5],[-663.1,357.5],[-668.3,357.3]],
+  width: 2.1, spring: 1.9, rise: 1.05,
+};

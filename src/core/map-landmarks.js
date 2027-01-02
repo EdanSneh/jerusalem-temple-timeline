@@ -352,6 +352,7 @@ export async function createMapLandmarks(scene, assets) {
     }
     if (year >= 2010 && site.id === 'hurva') return hurvaView;
     if (site.id === 'saint-james') {
+      if(year>=2011) return {title:title(site.id),position:[-667.1,25.9,342.6],focus:[-661.5,27.3,351.5],fov:74,minDistance:2};
       const {x,z}=site;
       const y=grade(footprint(x,z,38,29),year).high;
       return {title:title(site.id),position:[x-43,y+49,z+25],focus:[x-3,y+6,z],fov:41};
