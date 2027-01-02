@@ -2720,6 +2720,7 @@
     "western-arcade": {
       "form": "arch",
       "count": 4,
+      "mapScenes": ["later"],
       "scenes": {
         "representative": ["10-ce:6"]
       }

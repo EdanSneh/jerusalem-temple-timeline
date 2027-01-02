@@ -75,3 +75,22 @@ export function chainScene() {
   flushParts();
   return scene;
 }
+
+export function arcadeScene() {
+  const { use, column, boxBetween, flushParts, limestone } = createModelBuilder();
+  const scene = new THREE.Scene();
+  use(scene);
+  function arcades(x, z, count, rotation = 0) {
+    const width = (count - 1) * 3.05;
+    const a = [x - width * Math.cos(rotation) / 2, z + width * Math.sin(rotation) / 2];
+    const b = [x + width * Math.cos(rotation) / 2, z - width * Math.sin(rotation) / 2];
+    for (let i = 0; i < count; i++) {
+      column(THREE.MathUtils.lerp(a[0], b[0], i / (count - 1)), 3.08,
+        THREE.MathUtils.lerp(a[1], b[1], i / (count - 1)), 4.0, 0.72);
+    }
+    boxBetween(limestone, a, b, 7.08, 0.65, 0.9);
+  }
+  arcades(-118, -37, 4, Math.PI / 2);
+  flushParts();
+  return scene;
+}

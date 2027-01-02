@@ -47,8 +47,8 @@ export async function createLaterTempleMount(builder) {
     boxBetween(limestone, a, b, 7.08, 0.65, 0.9);
   }
   arcades(-62, 38, 5, -0.16);
-  landmark('western-arcade');
-  arcades(-118, -37, 4, Math.PI / 2);
+  const western = landmark('western-arcade');
+  await loadScenes('western-arcade', undefined, get => western.add(get('later')))();
   flushParts();
   use(group);
   arcades(-54, -141, 4, -0.16);
