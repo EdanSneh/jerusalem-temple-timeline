@@ -8,8 +8,7 @@ import { createRockShrine } from './rock-shrine.js';
 export async function createLaterTempleMount(builder) {
   const group = new THREE.Group();
   group.name = 'Later buildings on the Temple Mount';
-  const { use, box, boxBetween, column, cylinder, slab, solid, part, material, flushParts,
-    limestone, marble, recess, brightStone, scaffoldWood, random } = builder;
+  const { use, box, boxBetween, column, slab, part, material, flushParts, limestone, scaffoldWood, random } = builder;
   use(group);
   const paving = material(0xc8baa4);
   const grass = material(0x8b8767);

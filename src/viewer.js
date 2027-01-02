@@ -129,10 +129,11 @@ export async function buildViewer(stage) {
   scene.add(sun);
 
   const builder = createModelBuilder();
-  const createPeople = await createPeopleBuilder();
   const detail = createDetailLevels();
-  const { group: platform, westernWall } = await createTempleMount(builder, detail);
-  const temple = await createTemple();
+  const [createPeople, { group: platform, westernWall }, temple, laterTempleMount, plaza, section] = await Promise.all([
+    createPeopleBuilder(), createTempleMount(builder, detail), createTemple(),
+    createLaterTempleMount(createModelBuilder(713921700)), createPrayerCourts(), createFoundationSection(),
+  ]);
   const destruction = createDestruction(temple.ruins, createPeople);
   const dome = await createDome(createPeople);
   dome.reset();
@@ -153,10 +154,7 @@ export async function buildViewer(stage) {
     ...map.sites.map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
   ]);
   const oldCity = createOldCity(createModelBuilder(2916326988), detail);
-  const laterTempleMount = await createLaterTempleMount(createModelBuilder(713921700));
-  const plaza = await createPrayerCourts();
   const { landmarks, hurva, setHurvaYear, dormition, scopus, prepareDormition, prepareWaterTower, prepareHurva } = createCityLandmarks(builder);
-  const section = await createFoundationSection();
   const { burialCaves, cemetery, prepareCemetery } = createCemetery(detail);
   const { russian, augusta, prepareRussian, prepareAugusta } = createAscension(detail);
   const { magdalene, basilica, prepareMagdalene, prepareBasilica } = createGethsemane(detail);

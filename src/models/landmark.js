@@ -1,7 +1,6 @@
 import { Group } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { assetURL } from '../core/asset-url.js';
-
 import * as textures from '../textures/stone-textures.js';
 
 const finishes = {
@@ -37,11 +36,27 @@ export function restoreSurfaces(model) {
 
 const catalog = new URL('./catalog/', import.meta.url);
 
-export function loadScenes(id, loader = new GLTFLoader(), assemble, path = id + '/model.glb') {
+// One viewer can request different scenes from the same file during startup.
+const sharedLoader = new GLTFLoader();
+const files = new Map();
+
+function loadFile(url, loader) {
+  if (loader !== sharedLoader) return loader.loadAsync(url);
+  if (!files.has(url)) {
+    const pending = loader.loadAsync(url).catch(error => {
+      files.delete(url);
+      throw error;
+    });
+    files.set(url, pending);
+  }
+  return files.get(url);
+}
+
+export function loadScenes(id, loader = sharedLoader, assemble, path = id + '/model.glb') {
   let loading;
   return function prepare() {
     if (loading) return loading;
-    loading = loader.loadAsync(assetURL(path, catalog))
+    loading = loadFile(assetURL(path, catalog), loader)
       .then(({ scenes }) => {
         function get(name) {
           const model = scenes.find(scene => scene.name === name);

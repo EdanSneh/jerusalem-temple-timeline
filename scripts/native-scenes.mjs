@@ -2,26 +2,16 @@ import { russianCandleScene } from './russian-candle.mjs';
 import { augustaScene } from './augusta-victoria.mjs';
 import { burialCaveScene, cemeteryScene } from './cemetery.mjs';
 import { churchScene } from './gethsemane.mjs';
-
 import { scopusScene } from './scopus.mjs';
-
 import { dormitionScene, waterTowerScene, originalHurvaScene } from './city-landmarks.mjs';
-
 import { rebuiltHurvaScene } from './hurva.mjs';
-
 import { herodianScene } from './herodian-temple.mjs';
-
 import { ruinsScene } from './temple-ruins.mjs';
-
 import { shrineScene, mosqueScene } from './umayyad.mjs';
-
 import { createFoundationSection } from './temple-foundations.mjs';
 import { createModelBuilder } from '../src/core/modeling.js';
-
 import { prayerCourtsScene, westernWallScene } from './western-wall.mjs';
-
 import { rockShrineScene } from './rock-shrine.mjs';
-
 import { qibliScene, chainScene, arcadeScene } from './later-mount.mjs';
 
 export const nativeScenes = {

@@ -52,6 +52,8 @@ function frame() {
   const angle = T.MathUtils.degToRad(camera.fov / 2);
   const distance =
     (1.12 * sphere.radius) / Math.sin(Math.min(angle, Math.atan(Math.tan(angle) * camera.aspect)));
+  camera.far = Math.max(1000, distance + 4 * sphere.radius);
+  camera.updateProjectionMatrix();
   controls.target.copy(sphere.center);
   camera.position.set(0.65, 0.53, 1).setLength(distance).add(sphere.center);
   controls.update();
@@ -92,8 +94,9 @@ async function show() {
   const id = Object.hasOwn(models, key) ? key : 'dome-of-the-rock';
   const model = models[id];
   site.value = id;
-  phase.replaceChildren(...Object.keys(model.scenes).map((s) => new Option(title(s), s)));
-  if (Object.hasOwn(model.scenes, stage)) phase.value = stage;
+  const views = [...Object.keys(model.scenes), ...(model.mapScenes ?? []).filter(name => name !== 'study')];
+  phase.replaceChildren(...views.map((s) => new Option(title(s), s)));
+  if (views.includes(stage)) phase.value = stage;
   el('removed').hidden = true;
   const url = assetURL(folder + modelPath(id, model), document.baseURI);
   el('download').href = url;
@@ -128,7 +131,7 @@ async function show() {
   }
   try {
     if (event) phase.value = stage + '/' + eventRef;
-    const refs = event ? [eventRef] : model.scenes[phase.value];
+    const refs = event ? [eventRef] : model.scenes[phase.value] ?? [];
     const records = await Promise.all(refs.map(fact));
     if (request !== generation) return;
     if (event && records[0].is_destruction !== true)
@@ -159,7 +162,9 @@ async function show() {
       return card;
     });
     el('facts').replaceChildren(...rows);
-    el('status').textContent = rows.length + ' linked record' + (rows.length === 1 ? '' : 's');
+    el('status').textContent = rows.length
+      ? rows.length + ' linked record' + (rows.length === 1 ? '' : 's')
+      : 'Map reconstruction';
   } catch (error) {
     if (request === generation) el('status').textContent = 'Could not load this view. ' + error.message;
   }
