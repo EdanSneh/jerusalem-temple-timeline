@@ -1147,7 +1147,7 @@
         },
         {
           "fact": "20-ce:104",
-          "before": "representative",
+          "before": "original",
           "after": "ruins",
           "destructionYear": 1948,
           "scope": "structure"
@@ -2156,6 +2156,7 @@
     "scopus-water-tower": {
       "form": "lookout",
       "count": 8,
+      "mapScenes": ["study"],
       "scenes": {
         "representative": ["20-ce:175"]
       }

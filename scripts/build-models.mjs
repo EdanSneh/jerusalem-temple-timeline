@@ -673,12 +673,12 @@ exporter.register(writer => ({
 
 for (const [id, model] of Object.entries(models)) {
   const names = new Set(Object.keys(model.scenes));
+  if (model.distant) names.add(model.distant);
+  for (const name of model.mapScenes ?? []) names.add(name);
   for (const { before, after } of model.losses ?? []) {
     names.add(before);
     if (after) names.add(after);
   }
-  if (model.distant) names.add(model.distant);
-  for (const name of model.mapScenes ?? []) names.add(name);
   const scenes = Array.from(names, (name) =>
     nativeScenes[id]?.(name) ?? study(id, model, name),
   );

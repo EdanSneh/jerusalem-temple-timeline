@@ -2,7 +2,9 @@ import { createWalker } from '../src/core/camera/walker.js';
 import assert from 'node:assert/strict';
 import { LinearMipmapLinearFilter, Raycaster, Vector3 } from 'three';
 import { createCityscape } from '../src/models/cityscape.js';
-import { rebuiltHurva } from '../src/models/hurva.js';
+import { createCityLandmarks } from '../src/models/city-landmarks.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { readFile } from 'node:fs/promises';
 import { gates } from '../src/models/old-city-sites.js';
 import { modernTerrainHeight, terrainHeight } from '../src/core/background.js';
 import { cityHeight } from '../src/models/site-plan.js';
@@ -112,7 +114,11 @@ for (const [id, [x, z, a, , depth]] of Object.entries(gates)) {
     assert.ok((eye.x - x) * Math.cos(a) - (eye.z - z) * Math.sin(a) < -6, 'Jaffa side exit');
   }
 }
-const synagogue = rebuiltHurva(createModelBuilder());
+const { hurva, prepareHurva } = createCityLandmarks(createModelBuilder(), {
+  loadAsync: async url => new GLTFLoader().register(() => ({ name: 'geometry-only', loadTexture: () => Promise.resolve(null) })).parseAsync(Uint8Array.from(await readFile(new URL(url))).buffer, ''),
+});
+await prepareHurva();
+const synagogue = hurva.children[1];
 group.add(synagogue);
 group.updateMatrixWorld(true);
 const approach = synagogue.localToWorld(new Vector3(22, -1.95, 9.08));

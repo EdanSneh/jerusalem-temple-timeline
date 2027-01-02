@@ -1,3 +1,4 @@
+import { restoreSurfaces } from './landmark.js';
 import { assetURL } from '../core/asset-url.js';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -143,6 +144,7 @@ async function show() {
       }
       file = asset;
       current = file.scenes.find((s) => s.name === name);
+      restoreSurfaces(current);
       scene.add(current);
       frame();
     }

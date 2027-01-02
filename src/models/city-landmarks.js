@@ -1,5 +1,5 @@
 import { loadScenes } from './landmark.js';
-import { rebuiltHurva } from './hurva.js';
+import { placeHurva } from './hurva.js';
 import { bench } from './ground.js';
 import * as THREE from 'three';
 import { ashlarTexture } from '../textures/stone-textures.js';
@@ -41,14 +41,17 @@ export function createCityLandmarks(builder, loader) {
   cross(-545, sepulchreY + 24.4, -72, 1.5);
   flushParts();
   const original = new THREE.Group();
-  const rebuilt = rebuiltHurva(builder);
+  const rebuilt = placeHurva(new THREE.Group());
   hurva.add(original, rebuilt);
   function setHurvaYear(year) {
     original.visible = year < 2010;
     rebuilt.visible = !original.visible;
   }
   setHurvaYear(2010);
-  const prepareHurva = loadScenes('hurva', loader, get => original.add(get('original')));
+  const prepareHurva = loadScenes('hurva', loader, get => {
+    original.add(get('original'));
+    rebuilt.add(get('representative'));
+  });
   use(landmarks);
 
   // Visible non-residential structures reinforce the perimeter silhouette.

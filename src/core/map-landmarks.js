@@ -105,7 +105,9 @@ export async function createMapLandmarks(scene, assets) {
     if (!cache.has(site.id)) {
       const asset = (assets ? assets.load(site.id) : loader.loadAsync(assetURL(site.id + '.glb', folder)))
         .then((file) => {
-          const size = new THREE.Box3().setFromObject(file.scene).getSize(new THREE.Vector3());
+          // The water tower uses a fitted study before the 2026 reconstruction.
+          const study = site.id === 'scopus-water-tower' ? file.scenes.find(s => s.name === 'study') : file.scene;
+          const size = new THREE.Box3().setFromObject(study).getSize(new THREE.Vector3());
           const scale = site.span / Math.max(size.x, size.z);
           const variants = new Map();
           return (name, year) => {
@@ -116,7 +118,7 @@ export async function createMapLandmarks(scene, assets) {
             );
             const key = name + ':' + epoch;
             if (!variants.has(key)) {
-              const source = file.scenes.find((s) => s.name === name);
+              const source = name === 'representative' ? study : file.scenes.find((s) => s.name === name);
               const scaleY = site.id === 'tower-of-david' ? Math.min(scale, 32 / size.y) : scale;
               const { model, ...info } = fitStudy(
                 source,

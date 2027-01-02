@@ -568,7 +568,7 @@ export async function buildViewer(stage) {
         year >= dates.burials ? prepareCemetery() : null,
         year >= dates.russian ? prepareRussian() : null,
         year >= 1910 ? prepareDormition() : null,
-        year >= 1864 && year < 1948 ? prepareHurva() : null,
+        (year >= 1864 && year < 1948) || year >= 2010 ? prepareHurva() : null,
         year === dates.modern ? prepareWaterTower() : null,
         year >= dates.magdalene ? prepareMagdalene() : null,
         year >= dates.nations ? prepareBasilica() : null,

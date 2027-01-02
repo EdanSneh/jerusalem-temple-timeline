@@ -7,10 +7,12 @@ import { scopusScene } from './scopus.mjs';
 
 import { dormitionScene, waterTowerScene, originalHurvaScene } from './city-landmarks.mjs';
 
+import { rebuiltHurvaScene } from './hurva.mjs';
+
 export const nativeScenes = {
-  hurva: phase => phase === 'original' ? originalHurvaScene() : null,
+  hurva: phase => phase === 'original' ? originalHurvaScene() : phase === 'representative' ? rebuiltHurvaScene() : null,
   dormition: dormitionScene,
-  'scopus-water-tower': waterTowerScene,
+  'scopus-water-tower': phase => phase === 'representative' ? waterTowerScene() : null,
   'hebrew-university': phase => phase === 'representative' ? null : scopusScene(phase),
   'olives-cemetery': phase => phase === 'burial-caves' ? burialCaveScene() : cemeteryScene(phase),
   'all-nations': phase => ['representative', 'distant'].includes(phase) ? churchScene('all-nations', phase) : null,
