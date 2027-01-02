@@ -197,6 +197,7 @@
     "arrub-aqueduct": {
       "form": "aqueduct",
       "count": 6,
+      "mapScenes": ["section"],
       "scenes": {
         "representative": ["01-ce:40"]
       },
@@ -900,6 +901,7 @@
     "gihon-channel": {
       "form": "tunnel",
       "count": 3,
+      "mapScenes": ["section", "cutaway"],
       "scenes": {
         "representative": ["18-bce:2"]
       }
@@ -2281,6 +2283,7 @@
     "siloam-tunnel": {
       "form": "tunnel",
       "count": 5,
+      "mapScenes": ["section", "cutaway"],
       "scenes": {
         "representative": ["08-bce:2", "08-bce:3"]
       }
@@ -2639,6 +2642,7 @@
     "tyropoeon-drain": {
       "form": "tunnel",
       "count": 7,
+      "mapScenes": ["section", "cutaway"],
       "scenes": {
         "representative": ["02-bce:9", "01-bce:34", "01-ce:63"]
       }
@@ -2646,6 +2650,7 @@
     "tzahal-tunnel": {
       "form": "tunnel",
       "count": 4,
+      "mapScenes": ["section", "cutaway"],
       "scenes": {
         "representative": ["21-ce:5"]
       }
@@ -2681,6 +2686,7 @@
     "wall-tunnels": {
       "form": "tunnel",
       "count": 6,
+      "mapScenes": ["section", "cutaway"],
       "scenes": {
         "representative": ["02-ce:2", "19-ce:55", "20-ce:186", "20-ce:215", "21-ce:26"]
       }

@@ -45,3 +45,6 @@ All texture patterns are original procedurally generated materials. No photo
 texture is copied. Heights other than the documented tower base, individual
 window dimensions, the exact ancient tower locations, ditch depth and the
 medieval interior geometry are indicative rather than excavated measurements.
+
+The guessed medieval southern city-wall route has been joined along the
+outer citadel perimeter rather than cutting through the fort's courtyard.

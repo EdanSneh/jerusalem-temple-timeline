@@ -87,6 +87,18 @@ for (const [id, model] of Object.entries(models)) {
         o.count,
       ]);
     });
+    if (id === 'al-aqsa') {
+      const finishes = new Set();
+      scene.traverse(o => {
+        if (!o.isMesh || !o.material.name.startsWith('qibli-')) return;
+        assert.ok(o.material.map?.image?.width === 128 && o.geometry.attributes.uv, 'Qibli finish must be embedded and UV-mapped');
+        finishes.add(o.material.name);
+      });
+      if (scene.name === 'qibli') assert.deepEqual([...finishes].sort(), [
+        'qibli-lattice', 'qibli-lead-dome', 'qibli-limestone', 'qibli-roof',
+      ]);
+      else assert.equal(finishes.size, 0, 'Qibli finishes must not alter historical variants');
+    }
     const signature = JSON.stringify(parts);
     assert.ok(parts.length && !signatures.has(signature), id + ' repeats ' + scene.name);
     signatures.add(signature);

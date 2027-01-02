@@ -4,12 +4,31 @@ import { bench, cityGrid, footprint, grade, substrateHeight } from './ground.js'
 import { buildSites, atGate } from './old-city-sites.js';
 import { addStreetSigns } from './street-signs.js';
 import { modernTerrainHeight, terrainHeight } from '../core/background.js';
-import { masonryTexture } from '../textures/stone-textures.js';
+import { masonryTexture, pavingTexture, roofTileTexture } from '../textures/stone-textures.js';
 import { buildModernRoads } from './modern-roads.js';
 import { cityHeight, inside, isOnTempleMount, pointsFrom } from './site-plan.js';
 import { prayerY, upperCourt, upperCourtY } from './western-wall.js';
 
 const oldCity = pointsFrom(oldCityOutline);
+
+// Roof UVs are measured on the actual surface rather than reset per
+// triangle. Flat roofs share one continuous x/z projection; hip-roof
+// faces align their tile courses to the eave and use true slope distance.
+export function flatRoofUV(vertices, period = 3.2) {
+  return vertices.flatMap(([x, , z]) => [x / period, z / period]);
+}
+
+export function pitchedRoofUV(vertices, a, b, apex, period = 2.4) {
+  const eave = new THREE.Vector3(...b).sub(new THREE.Vector3(...a)).normalize();
+  const origin = new THREE.Vector3(...a);
+  const rise = new THREE.Vector3(...apex).sub(origin);
+  const slope = rise.clone().addScaledVector(eave, -rise.dot(eave)).normalize();
+  return vertices.flatMap(v => {
+    const delta = new THREE.Vector3(...v).sub(origin);
+    return [delta.dot(eave) / period, delta.dot(slope) / period];
+  });
+}
+
 
 export function* createCityscape(builder, detail, clearings = []) {
   const { use, box, boxBetween, part, solid, material, flushParts, limestone, joints, ashlar, retainingStone, recess } = builder;
@@ -23,6 +42,10 @@ export function* createCityscape(builder, detail, clearings = []) {
   use(group);
   const stone = masonryTexture();
   const wallMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, map: stone, roughness: 0.96 });
+  const flatRoofMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, map: pavingTexture({ ground: true }), roughness: 0.96 });
+  flatRoofMaterial.name = 'Flat roof paving';
+  const pitchedRoofMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, map: roofTileTexture(), roughness: 0.94 });
+  pitchedRoofMaterial.name = 'Pitched roof tiles';
   const plainMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
 
   // The graded city surface meets the original hills beyond the modeled area.
@@ -149,10 +172,12 @@ export function* createCityscape(builder, detail, clearings = []) {
   function cellMesh(buildings, close) {
     const model = new THREE.Group();
     use(model);
-    const positions = [];
-    const colors = [];
-    const uvs = [];
-    function triangle(vertices, shade, uv) {
+    // Keep one batch for each surface, not one draw call per building.
+    // The far model still uses one untextured batch.
+    const batches = [wallMaterial, flatRoofMaterial, pitchedRoofMaterial].map(material =>
+      ({ material, positions: [], colors: [], uvs: [] }));
+    function triangle(vertices, shade, uv, surface = 0) {
+      const { positions, colors, uvs } = batches[close ? surface : 0];
       for (const vertex of vertices) {
         positions.push(...vertex);
         colors.push(shade.r, shade.g, shade.b);
@@ -204,12 +229,13 @@ export function* createCityscape(builder, detail, clearings = []) {
         const upper = [x, top + Math.min(2.25, Math.sqrt(poly[0].distanceTo(poly[1]) * poly[1].distanceTo(poly[2])) * 0.22), z];
         for (let i = 0; i < 4; i++) {
           const next = (i + 1) % 4;
-          triangle(clockwise ? [numbered[i], numbered[next], upper] : [numbered[i], upper, numbered[next]],
-            roofColor, [0, 0, 0.9, 0, 0.4, 0.9]);
+          const face = clockwise ? [numbered[i], numbered[next], upper] : [numbered[i], upper, numbered[next]];
+          triangle(face, roofColor, pitchedRoofUV(face, numbered[i], numbered[next], upper), 2);
         }
       } else {
         for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(poly, [])) {
-          triangle([numbered[a], numbered[c], numbered[b]], roofColor, [0, 0, 0.48, 0, 0, 0.48]);
+          const face = [numbered[a], numbered[c], numbered[b]];
+          triangle(face, roofColor, flatRoofUV(face), 1);
         }
       }
       if (close && !rectRoof && id % 11 === 3) {
@@ -218,12 +244,15 @@ export function* createCityscape(builder, detail, clearings = []) {
       }
     }
     flushParts();
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-    geometry.computeVertexNormals();
-    solid(geometry, close ? wallMaterial : plainMaterial, 0, 0, 0);
+    for (const { positions, colors, uvs, material } of batches) {
+      if (positions.length === 0) continue;
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+      geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geometry.computeVertexNormals();
+      solid(geometry, close ? material : plainMaterial, 0, 0, 0);
+    }
     return model;
   }
 
