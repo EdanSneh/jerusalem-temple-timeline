@@ -4,7 +4,7 @@ import { asphaltTexture, pavingMaterial, pavingTexture } from '../textures/stone
 import { roadSurfaces } from '../data/modern-road-surfaces.js';
 import { cityGrid } from './ground.js';
 import { pointsFrom, inside } from './site-plan.js';
-import { eightStreetPaving } from './eight-old-city-streets.js';
+import { documentedStreetPaving } from './eight-old-city-streets.js';
 import { marketPaving } from './jaffa-market.js';
 import { jaffaSquareOutline } from './jaffa-entry.js';
 import { kotelPaving, kotelShoulders, oldCitySettsTexture } from './kotel-route.js';
@@ -122,7 +122,7 @@ export function* buildModernRoads(parent, floor) {
     }
   }
 
-  for (const [index, [kind, flatRings]] of [...roadSurfaces,...marketPaving(),...kotelShoulders(),...kotelPaving(),...eightStreetPaving()].entries()) {
+  for (const [index, [kind, flatRings]] of [...roadSurfaces,...marketPaving(),...kotelShoulders(),...kotelPaving(),...documentedStreetPaving()].entries()) {
     if (index % 32 === 0) yield;
     const [, , , raise] = styles[kind];
     const target = vertices.get(kind);

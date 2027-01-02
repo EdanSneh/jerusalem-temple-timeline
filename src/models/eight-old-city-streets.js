@@ -4,19 +4,31 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { eightOldCityStreets } from '../data/eight-old-city-streets.js';
+import { eastTenOldCityStreets } from '../data/east-ten-old-city-streets.js';
+
 import { footprints } from '../data/jerusalem-2026.js';
 import { pointsFrom, inside } from './site-plan.js';
 import { marketPaving, routeSamples, planMarketBays } from './jaffa-market.js';
 import { masonryTexture, pavingTexture } from '../textures/stone-textures.js';
 import { grade, footprint } from './ground.js';
 
+// Preserve the original eight-group API for its regression suite. Additional
+// datasets reuse the same geometry, LOD and mapped-frontage implementation.
+const streetSets=[
+  ['Eight documented Old City streets',eightOldCityStreets],
+  ['Ten documented eastern and northern Old City streets',eastTenOldCityStreets],
+];
+export const documentedOldCityStreets=streetSets.flatMap(([,streets])=>streets);
+
 const mapped=footprints.map(([id,height,style,flat])=>({id,height,style,points:pointsFrom(flat)}));
-const streetByName=new Map(eightOldCityStreets.map(s=>[s.name,s]));
+
 // The last tiny eastern Takiyyeh segments go through Inspector's Gate into a
 // controlled compound. Preserve the gate/host; represent its public approach.
 const publicSegment=(s,seg)=>s.id!=='takiyyeh'||![26493214,291836766].includes(seg.osm);
 const distance=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
-export const streetRoutes=eightOldCityStreets.flatMap(street=>street.segments.filter(seg=>publicSegment(street,seg)).map(seg=>({...seg,name:street.name,streetId:street.id,halfWidth:street.halfWidth,kind:street.kind})));
+const toRoutes=streets=>streets.flatMap(street=>street.segments.filter(seg=>publicSegment(street,seg)).map(seg=>({...seg,name:street.name,streetId:street.id,halfWidth:street.halfWidth,kind:street.kind,surface:street.surface})));
+export const streetRoutes=toRoutes(eightOldCityStreets);
+export const documentedStreetRoutes=toRoutes(documentedOldCityStreets);
 function length(points){return points.slice(1).reduce((n,p,i)=>n+distance(points[i],p),0);}
 const cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
 const minus=(a,b)=>[a[0]-b[0],a[1]-b[1]];
@@ -34,9 +46,9 @@ function nearby(route,margin=8){
   const bounds=[Math.min(...xs)-margin,Math.max(...xs)+margin,Math.min(...zs)-margin,Math.max(...zs)+margin];
   return mapped.filter(b=>b.points.some(([x,z])=>x>bounds[0]&&x<bounds[1]&&z>bounds[2]&&z<bounds[3]));
 }
-const regional=Object.fromEntries(eightOldCityStreets.map(s=>[s.id,{
-  street:s, routes:streetRoutes.filter(r=>r.streetId===s.id),candidates:new Set(s.candidates),
-  mappedBlocks:[...new Map(streetRoutes.filter(r=>r.streetId===s.id).flatMap(r=>nearby(r)).map(b=>[b.id,b])).values()],
+const regional=Object.fromEntries(documentedOldCityStreets.map(s=>[s.id,{
+  street:s, routes:documentedStreetRoutes.filter(r=>r.streetId===s.id),candidates:new Set(s.candidates),
+  mappedBlocks:[...new Map(documentedStreetRoutes.filter(r=>r.streetId===s.id).flatMap(r=>nearby(r)).map(b=>[b.id,b])).values()],
 }]));
 function closest(route,p){
   let best={distance:Infinity};
@@ -80,7 +92,9 @@ function sections(route,spacing=1.0){
   return result;
 }
 // Retain the existing continuous, ground-conforming mesh generation.
-export const eightStreetPaving=()=>streetRoutes.flatMap(r=>marketPaving([r],regional[r.streetId].mappedBlocks,'eight-street-setts'));
+const pavementFor=routes=>routes.filter(r=>r.surface!=='existing').flatMap(r=>marketPaving([r],regional[r.streetId].mappedBlocks,'eight-street-setts'));
+export const eightStreetPaving=()=>pavementFor(streetRoutes);
+export const documentedStreetPaving=()=>pavementFor(documentedStreetRoutes);
 
 // Existing building part 1393445770 is OSM layer=1, i.e. overhead. Preserve
 // its actual volume and make only the passage openings at traced intersections.
@@ -106,7 +120,8 @@ export function planEightStreetBays(block,gradeAt){
       for(const original of raw){
         let bay={...original,eightStreet:street.id};
         // Noncommercial lanes receive dwelling/convent doors, not rows of fake shops.
-        const commercial=street.kind==='market'||(street.id==='latin-patriarchate'&&bay.z>85);
+        const commercial=street.kind==='market'||(street.id==='latin-patriarchate'&&bay.z>85)||
+          (street.photo?.commercialRadius>0&&distance([bay.x,bay.z],street.photo.anchor)<street.photo.commercialRadius);
         if(!commercial){
           if((bay.seed+edge)%3!==0)continue;
           const w=Math.min(1.23,bay.width);bay={...bay,width:w,left:bay.t-w/2,right:bay.t+w/2,height:Math.min(2.25,bay.height),open:false,commercial:false};
@@ -285,24 +300,34 @@ function stoneArch(group,s,y,depth=.42,spring=2.45,rise=.85,white=false){
   mesh(group,'Attached masonry arch and springing piers',verts,mat);
 }
 function steps(group,route,gradeAt){
-  if(!route.steps&&route.streetId!=='greek-patriarchate')return;
+  const photo=regional[route.streetId].street.photo;
+  if(!route.steps&&route.streetId!=='greek-patriarchate'&&!photo?.stairs)return;
   const verts=[];
   for(let i=1;i<route.points.length;i++){
     const a=route.points[i-1],b=route.points[i],len=distance(a,b),dir=normalized(minus(b,a));
     const rise=Math.abs(gradeAt(...a)-gradeAt(...b));
     if(route.streetId==='greek-patriarchate'&&rise/len<.085)continue;
+    if(!route.steps&&photo?.stairs&&(rise/Math.max(.001,len)<.006||
+      distance(times(plus(a,b),.5),photo.anchor)>(photo.backingRadius??20)+len/2))continue;
     const tagged=Number(route.tags?.step_count);
-    const baseCount=tagged?Math.max(1,Math.round(tagged*len/length(route.points))):Math.ceil(len/.86);
-    let n=Math.max(baseCount,Math.ceil(rise/.18));
+    const baseCount=tagged?Math.max(1,Math.round(tagged*len/length(route.points))):(route.steps||!photo?Math.ceil(len/.86):Math.ceil(rise/.12));
+    let n=Math.max(1,baseCount,Math.ceil(rise/.18));
     for(let j=0;j<n;j++){
       const p=plus(a,times(dir,len*j/n)),q=plus(a,times(dir,len*(j+1)/n)),m=plus(p,times(dir,len/(2*n)));
       const aS=section(route,p,dir),bS=section(route,q,dir);
       const wL=Math.min(aS.left,bS.left,route.halfWidth)-.08,wR=Math.min(aS.right,bS.right,route.halfWidth)-.08;
       const y=Math.max(gradeAt(...p),gradeAt(...q),gradeAt(...m))+.13;
       const bottom=Math.min(gradeAt(...p),gradeAt(...q))-.16;
-      const A=world(aS,-wR,y),B=world(aS,wL,y),C=world(bS,wL,y),D=world(bS,-wR,y);
-      quad(verts,A,D,C,B);quad(verts,A,world(aS,-wR,bottom),world(aS,wL,bottom),B);
-      quad(verts,C,world(bS,wL,bottom),world(bS,-wR,bottom),D);
+      // A photographed central trolley ramp follows the grade continuously
+      // between the two flights instead of extending steps across the ramp.
+      const ramp=photo?.cartRamp&&distance(m,photo.anchor)<(photo.backingRadius??20)&&Math.min(wL,wR)>.62;
+      for(const [left,right] of ramp?[[-wR,-.24],[.24,wL]]:[[-wR,wL]]){
+        const A=world(aS,left,y),B=world(aS,right,y),C=world(bS,right,y),D=world(bS,left,y);
+        quad(verts,A,D,C,B);quad(verts,A,world(aS,left,bottom),world(aS,right,bottom),B);
+        quad(verts,C,world(bS,right,bottom),world(bS,left,bottom),D);
+      }
+      if(ramp)quad(verts,world(aS,-.24,gradeAt(...p)+.14),world(bS,-.24,gradeAt(...q)+.14),
+        world(bS,.24,gradeAt(...q)+.14),world(aS,.24,gradeAt(...p)+.14));
     }
   }
   mesh(group,route.name+' • walkable dressed-stone stair treads',verts,stairMat);
@@ -368,10 +393,154 @@ function batchDecor(group){
   for(const [m,gs] of parts)result.add(new T.Mesh(mergeGeometries(gs),m));
   return result;
 }
+// Locate an artifact along the traced centerline rather than extending a
+// straight ray through a curving lane. Offsets are interpretive, not surveying
+// individual door positions.
+export function photographedStreetSection(id,offset=0){
+  const street=regional[id]?.street;
+  if(!street?.photo)return null;
+  const near=nearestStreetRoute(id,street.photo.anchor),route=near.route;
+  let along=0,found=0,best=Infinity;
+  for(let i=1;i<route.points.length;i++){
+    const a=route.points[i-1],b=route.points[i],len=distance(a,b);
+    if(len<.001)continue;
+    const dir=times(minus(b,a),1/len),t=Math.max(0,Math.min(len,minus(near.p,a)[0]*dir[0]+minus(near.p,a)[1]*dir[1]));
+    const gap=distance(plus(a,times(dir,t)),near.p);
+    if(gap<best){best=gap;found=along+t;}
+    along+=len;
+  }
+  let wanted=found+offset;
+  if(wanted<.20||wanted>along-.20)return null;
+  for(let i=1;i<route.points.length;i++){
+    const a=route.points[i-1],b=route.points[i],len=distance(a,b);
+    if(len<.001)continue;
+    const dir=times(minus(b,a),1/len);
+    if(wanted<=len)return section(route,plus(a,times(dir,wanted)),dir);
+    wanted-=len;
+  }
+  return null;
+}
+const wood=new T.MeshStandardMaterial({color:0x6b4935,roughness:.9});
+const timberTrim=new T.MeshStandardMaterial({color:0x96714e,roughness:.82});
+const agedIron=new T.MeshStandardMaterial({color:0x555b57,roughness:.69,metalness:.2});
+const darkGlass=new T.MeshStandardMaterial({color:0x363b39,roughness:.52});
+const pipePaint=new T.MeshStandardMaterial({color:0x929c95,roughness:.84});
+const textileColors=[0x7a4948,0x45776b,0x707759,0xa87c4c,0x718b99].map(color=>new T.MeshStandardMaterial({color,roughness:1}));
+function streetPlaque(text){
+  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=288;
+  const c=canvas.getContext('2d');
+  c.fillStyle='#b7a373';c.fillRect(0,0,512,288);
+  c.fillStyle='#1e4d50';c.fillRect(7,7,498,274);
+  c.fillStyle='#f3e4c5';c.fillRect(14,14,484,260);
+  c.fillStyle='#c9b890';
+  for(let i=1;i<4;i++)c.fillRect(i*128,15,1,258);
+  for(let i=1;i<3;i++)c.fillRect(16,i*96,480,1);
+  c.fillStyle='#263735';c.textAlign='center';c.textBaseline='middle';
+  text.forEach((v,i)=>{c.font=(i===2?'bold 35px':'42px')+' Arial, sans-serif';c.fillText(v,256,57+87*i,470);});
+  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.name='Original trilingual street plaque';
+  return new T.MeshStandardMaterial({map,roughness:.86,side:T.DoubleSide});
+}
+function attachedPhotoArtifact(group,s,g,a){
+  const side=a.side===-1?-1:1,u=side>0?s.left:-s.right;
+  // Section widths are limited by real mapped walls; backing masonry fills
+  // only photo-supported gaps. All detail is attached and faces the lane.
+  const root=new T.Group();root.position.set(...world(s,u-side*.045,g));root.rotation.y=Math.atan2(s.dir[0],s.dir[1])+Math.PI/2+(side===1?Math.PI:0);
+  root.name=a.type;group.add(root);
+  // In local coordinates x follows the facade, +z projects into lane.
+  const box=(mat,x,y,z,w,h,d)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);root.add(m);return m;};
+  if(a.type==='sign'&&a.text?.length){
+    const sign=box(stoneMat,0,2.23,.015,.62,.37,.05);
+    sign.name='Stone-mounted ceramic plaque backing';
+    const face=new T.Mesh(new T.PlaneGeometry(.59,.335),streetPlaque(a.text));
+    face.position.set(0,2.23,.044);root.add(face);
+  }else if(a.type==='grille'){
+    box(stoneMat,0,2.35,.023,.83,1.06,.11);
+    box(darkGlass,0,2.35,.087,.68,.9,.025);
+    for(let i=-3;i<=3;i++)box(agedIron,i*.095,2.35,.12,.022,.92,.025);
+    for(const y of [1.98,2.35,2.73])box(agedIron,0,y,.132,.71,.027,.025);
+  }else if(a.type==='oriel'){
+    // Projecting upper wooden window with deep shutters and divided lights.
+    box(wood,0,3.35,.23,1.16,1.45,.46);
+    box(timberTrim,0,4.11,.31,1.28,.12,.63);
+    box(timberTrim,0,2.58,.31,1.26,.13,.59);
+    box(darkGlass,0,3.37,.477,.94,1.2,.035);
+    for(const x of [-.42,-.14,.14,.42])box(wood,x,3.38,.51,.06,1.25,.055);
+    for(const y of [2.82,3.20,3.58,3.96])box(wood,0,y,.51,.97,.065,.055);
+    for(const side of [-1,1]){box(wood,side*.64,3.38,.18,.23,1.22,.08);box(timberTrim,side*.64,3.38,.225,.19,1.06,.04);}
+  }else if(a.type==='panelDoor'){
+    const arched=(w,h,rise)=>{
+      const t=new T.Shape();t.moveTo(-w/2,0);t.lineTo(w/2,0);
+      t.lineTo(w/2,h-rise);
+      t.quadraticCurveTo(w/2,h-rise*.23,0,h);t.quadraticCurveTo(-w/2,h-rise*.23,-w/2,h-rise);
+      t.closePath();return t;};
+    const back=new T.Mesh(new T.ExtrudeGeometry(arched(1.26,2.18,.48),{depth:.095,bevelEnabled:false,curveSegments:8}),stoneMat);
+    const door=new T.Mesh(new T.ExtrudeGeometry(arched(1.06,2.06,.41),{depth:.055,bevelEnabled:false,curveSegments:8}),wood);
+    door.position.set(0,.035,.105);root.add(back,door);
+    for(const x of [-.28,.28])for(const y of [.45,1.26])box(timberTrim,x,y,.17,.40,.54,.03);
+    box(agedIron,0,1.05,.183,.10,.06,.055);
+  }else if(a.type==='handrail'){
+    // Wall-mounted rather than a barrier across the stair width.
+    box(agedIron,0,.94,.13,3.1,.045,.052);
+    for(const x of [-1.3,0,1.3])box(agedIron,x,.94,.065,.04,.045,.13);
+  }else if(a.type==='drainpipe'){
+    const pipe=new T.Mesh(new T.CylinderGeometry(.049,.049,3.75,8),pipePaint);pipe.position.set(0,1.9,.105);root.add(pipe);
+    for(const y of [.5,1.7,3.2])box(agedIron,0,y,.09,.15,.035,.15);
+  }else if(a.type==='textileRack'){
+    box(agedIron,0,1.86,.18,1.23,.055,.075);
+    for(let i=0;i<5;i++)box(textileColors[i],-.48+.24*i,1.33+(i%2)*.12,.19,.20,1.02+(i%2)*.15,.025);
+  }
+}
+function buildPhotographedDetails(group,street,gradeAt,detail){
+  const photo=street.photo;
+  for(const offset of photo.arches??[]){
+    const sec=photographedStreetSection(street.id,offset);if(!sec)continue;
+    if((street.junctions??[]).some(p=>distance(sec.p,p)<1.1))continue;
+    stoneArch(group,sec,gradeAt(...sec.p)+.13,.56,2.62,.68);
+  }
+  // A source photograph can establish a short enclosed vaulted section even
+  // when no individual surveyed roof polygon is present. Such spans remain
+  // short, attached, and off intersections; their extents are interpretive.
+  const route=nearestStreetRoute(street.id,photo.anchor).route;
+  for(const {offset,length:span} of photo.vaults??[]){
+    if(route.covered)continue;
+    const n=Math.ceil(span),runs=[];let run=[];
+    for(let i=0;i<=n;i++){
+      const sec=photographedStreetSection(street.id,offset+span*i/n-span/2);
+      if(!sec||(street.junctions??[]).some(p=>distance(sec.p,p)<1.2)||
+        regional[street.id].mappedBlocks.some(b=>inside(...sec.p,b.points))){
+        if(run.length>2)runs.push(run);run=[];continue;
+      }
+      run.push(sec);
+    }
+    if(run.length>2)runs.push(run);
+    for(const sections of runs){
+      const tiled=new T.Group();tiled.name=street.name+' • photographed short vault';group.add(tiled);
+      const spanRoute={...route,covered:true};
+      vaultMesh(tiled,spanRoute,sections,gradeAt,false);sideShell(tiled,spanRoute,sections,gradeAt);
+    }
+  }
+  const plans=[];
+  for(const a of photo.details??[]){
+    const sec=photographedStreetSection(street.id,a.offset??0);if(!sec)continue;
+    if((street.junctions??[]).some(p=>distance(sec.p,p)<.85)&&a.type!=='sign')continue;
+    plans.push([a,sec]);
+  }
+  const sec=photographedStreetSection(street.id);
+  if(plans.length&&sec){
+    const far=new T.Group();
+    detail.add(group,[sec.p[0],gradeAt(...sec.p),sec.p[1]],[[55,()=>{
+      const close=new T.Group();close.name='Photo-informed street artifacts';
+      for(const [a,local] of plans)attachedPhotoArtifact(close,local,gradeAt(...local.p)+.13,a);
+      return batchDecor(close);
+    }],[Infinity,far]]);
+  }
+}
 export function buildEightOldCityStreets(parent,b,detail,gradeAt){
   materials();
-  const all=new T.Group();all.name='Eight documented Old City streets';parent.add(all);
-  for(const street of eightOldCityStreets){
+  let first;
+  for(const [name,streets] of streetSets){
+  const all=new T.Group();all.name=name;parent.add(all);first??=all;
+  for(const street of streets){
     const group=new T.Group();group.name=street.name;group.userData.street=street.id;all.add(group);
     const routes=regional[street.id].routes;
     for(const route of routes){
@@ -416,12 +585,14 @@ export function buildEightOldCityStreets(parent,b,detail,gradeAt){
       'st-francis':{p:photos.francis,r:29},
       'greek-patriarchate':{p:photos.postbox,r:21},
       'bab-hutta':{p:[-28,-310.4],r:17},
-    }[street.id];
+    }[street.id]??(street.photo?.backingRadius&&{p:street.photo.anchor,r:street.photo.backingRadius});
     if(knownFace)for(const r of routes){
       if(r.covered)continue;
       const ss=sections(r,1.05);let run=[];
       for(const v of ss){
-        if(distance(v.p,knownFace.p)<knownFace.r)run.push(v);
+        // Added walls stop at mapped route junctions; do not obstruct cross streets.
+        const openJunction=street.photo&&(street.junctions??[]).some(p=>distance(v.p,p)<2.4);
+        if(!openJunction&&distance(v.p,knownFace.p)<knownFace.r)run.push(v);
         else if(run.length){if(run.length>1)sideShell(group,r,run,gradeAt);run=[];}
       }
       if(run.length>1)sideShell(group,r,run,gradeAt);
@@ -450,14 +621,16 @@ export function buildEightOldCityStreets(parent,b,detail,gradeAt){
       }
       mesh(group,'Mapped overhead building underside',ceiling,stoneMat);
     }
+    if(street.photo)buildPhotographedDetails(group,street,gradeAt,detail);
     if(street.id==='ararat'||street.id==='greek-patriarchate'){
       const type=street.id==='ararat'?'hydrant':'postbox',s=nearestStreetRoute(street.id,photos[type]),sec=section(s.route,s.p,s.dir);
       const m=new T.Group();m.userData.noCollision=true;group.add(m);ornaments(m,sec,gradeAt(...s.p)+.13,type);
     }
   }
-  return all;
+  }
+  return first;
 }
-const enclosedRoutes=streetRoutes.filter(r=>r.covered||['vault','arches'].includes(regional[r.streetId].street.roof)).map(r=>{
+const enclosedRoutes=documentedStreetRoutes.filter(r=>r.covered||['vault','arches'].includes(regional[r.streetId].street.roof)).map(r=>{
   const xs=r.points.map(p=>p[0]),zs=r.points.map(p=>p[1]),m=r.halfWidth+.75;
   return {r,minX:Math.min(...xs)-m,maxX:Math.max(...xs)+m,minZ:Math.min(...zs)-m,maxZ:Math.max(...zs)+m};
 });
@@ -467,12 +640,21 @@ export function eightStreetTreeOverlap(x,z){
     if(x<minX||x>maxX||z<minZ||z>maxZ)continue;
     if(closest(r,p).distance<r.halfWidth+.75)return true;
   }
+  for(const street of documentedOldCityStreets){
+    if(!street.photo?.vaults?.length||distance(street.photo.anchor,p)>32)continue;
+    const near=nearestStreetRoute(street.id,p);
+    if(near.distance>street.halfWidth+.6)continue;
+    for(const {offset,length:span} of street.photo.vaults){
+      const sec=photographedStreetSection(street.id,offset);
+      if(sec&&distance(sec.p,p)<span/2+.8)return true;
+    }
+  }
   return false;
 }
 export function eightStreetView(id){
   const street=regional[id];if(!street)return null;
   let route=street.routes.reduce((a,b)=>length(a.points)>length(b.points)?a:b);
-  let want=route.points[Math.min(1,route.points.length-1)];
+  let want=street.street.photo?.anchor??route.points[Math.min(1,route.points.length-1)];
   if(id==='lahhamin')want=[-468.8,-3];
   if(id==='bab-hutta')want=[-28,-310.4];
   if(id==='bab-hadid')want=photos.hadid;
@@ -481,7 +663,10 @@ export function eightStreetView(id){
   if(id==='ararat')want=[-548,232];
   if(id==='takiyyeh')want=[-436,-119];
   if(id==='latin-patriarchate')want=[-760,97.5];
-  const s=nearestStreetRoute(id,want),target=plus(s.p,times(s.dir,['st-francis','bab-hutta','greek-patriarchate'].includes(id)?-6:6));
+  const s=nearestStreetRoute(id,want),look=street.street.photo?.look??(['st-francis','bab-hutta','greek-patriarchate'].includes(id)?-1:1);
+  // On a curving photographed lane, the eye looks at another point on the
+  // actual centerline, not at an extrapolated tangent through the wall.
+  const target=photographedStreetSection(id,look*6)?.p??plus(s.p,times(s.dir,6*look));
   const ground=p=>grade(footprint(...p,.1,.1),2026).high;
   return {title:street.street.name,position:[s.p[0],ground(s.p)+1.88,s.p[1]],focus:[target[0],ground(target)+1.77,target[1]],minDistance:1,fov:64};
 }

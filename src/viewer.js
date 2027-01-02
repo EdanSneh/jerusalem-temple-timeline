@@ -5,8 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createDetailLevels } from './core/detail.js';
 import { events } from './timeline.js';
 import { createMapLandmarks } from './core/map-landmarks.js';
-import { eightOldCityStreets } from './data/eight-old-city-streets.js';
-import { eightStreetView } from './models/eight-old-city-streets.js';
+import { documentedOldCityStreets, eightStreetView } from './models/eight-old-city-streets.js';
 import { passages } from './data/passage-studies.js';
 import { chapters as dates, stageAt, formatYear } from './core/calendar.js';
 import { createModelBuilder } from './core/modeling.js';
@@ -250,7 +249,7 @@ export async function buildViewer(stage) {
     labelSpecs,
     sites: map.sites,
     onYear: (...args)=>{walkRequest=streetRequest=undefined;return selectYear(...args);},
-    streetViews:eightOldCityStreets,
+    streetViews:documentedOldCityStreets,
     onStreet:focusStreet,
     walks: datedWalks,
     onWalk: startWalk,
