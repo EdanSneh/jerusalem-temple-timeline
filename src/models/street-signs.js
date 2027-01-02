@@ -11,7 +11,7 @@ export const streets = [
     'MISGAV LADAKH ST.',
     [
       [1393310551, 5, 6, 4.829],
-      [290733222, 4, 2.56, 0.059],
+      [1393310555, 1, 9.0, 1.542], // adjacent standing lane facade; archaeological ruins cannot support a 2.45m plaque
       [1393351608, 2, 24.22, 0.076],
       [1544667240, 4, 11.28, 6.05],
     ],
