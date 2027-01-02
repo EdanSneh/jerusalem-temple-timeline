@@ -560,11 +560,13 @@
         110
       ]
     },
-    "rationale": "Replace disconnected shop blocks with a terrain-conforming pedestrian precinct, joined roof/perimeter shop blocks, human-scale shopfronts and open lanes/fountain square. Approximate footprint 70×107m incl approaches; maintain medieval Muristan separately.",
+    "rationale": "Replace disconnected shop blocks with a terrain-conforming pedestrian precinct, joined roof/perimeter shop blocks, human-scale shopfronts and open lanes/fountain square. Approximate footprint 70×107m incl approaches; maintain medieval Muristan separately. Further façade refinement uses actual recessed portals, stone jambs, voussoir arch rings, masonry cornices and recessed door leaves rather than a flat decorative plane.",
     "sources": [
       "https://jerusalemfoundation.org/old-project/efthymios-market-the-muristan/",
       "https://www.itraveljerusalem.com/attraction/avtimus-market",
-      "https://www.openstreetmap.org/way/620317519"
+      "https://www.openstreetmap.org/way/620317519",
+      "https://jerudesign.org/item/structural-decorative-beam-20/",
+      "https://segulamag.com/en/tale-of-a-trail-muristan-market/"
     ]
   },
   {
