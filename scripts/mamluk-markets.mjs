@@ -150,8 +150,28 @@ export function marketScene(id, phase) {
     }
     f.box(0,y+3.4,courtyardZ-12.8,21,.55,1);
     f.box(0,y+5.0,courtyardZ-12.8,21,3.4,1);
-    // The northward link remains unobstructed, with a gradual floor transition.
-    for(let i=0;i<5;i++){ const v=2.5-i*1.3; const h=T.MathUtils.lerp(height(0,4),y,(i+1)/5);slab(0,h,v,3,1.3); }
+    // A solid, continuous threshold links the covered hall's last floor to
+    // the courtyard. Match the actual end elevations, with a small overlap
+    // into each slab so a walker never meets an unsupported seam.
+    const hallEnd=entrance-7*3.15, hallY=height(0,hallEnd);
+    const south=hallEnd-3.15/2+0.05, north=courtyardZ+13-0.05;
+    const underside=Math.min(hallY,y,height(0,(south+north)/2))-.3;
+    const profile=new T.Shape();
+    profile.moveTo(north,y); profile.lineTo(south,hallY);
+    profile.lineTo(south,underside); profile.lineTo(north,underside);
+    profile.closePath();
+    const ramp=new T.ExtrudeGeometry(profile,{depth:3.1,bevelEnabled:false});
+    const uv=ramp.attributes.uv;
+    for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/4,uv.getY(i)/2);
+    ramp.rotateY(-Math.PI/2).translate(1.55,0,0);
+    add(ramp,paving);
+    // Tall masonry portal at the courtyard mouth, not an isolated floating
+    // slabs-only bridge. Preserve the full 3.1 m pedestrian opening.
+    for(const side of [-1,1]){
+      f.box(side*1.78,y+1.25,north,.46,2.8,.65,pale);
+      f.box(side*1.8,(y+hallY)/2-.18,(north+south)/2,.45,Math.abs(y-hallY)+.3,south-north,stone);
+    }
+    f.arch(0,y+2.6,north,1.5,1.55,.34,.65);
     }
   } else if(id==='muristan-bazaar'){
     // Open pedestrian square and short intersecting streets. Based on the

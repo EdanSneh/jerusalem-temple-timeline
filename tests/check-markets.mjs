@@ -4,6 +4,7 @@ import { Box3, Scene, Vector3, Raycaster } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { modelPath } from '../src/models/catalog/path.js';
 import index from '../src/models/catalog/index.json' with { type: 'json' };
+import { createWalker, eyeHeight } from '../src/core/camera/walker.js';
 import { createMapLandmarks } from '../src/core/map-landmarks.js';
 
 const loader=new GLTFLoader().register(()=>({name:'geometry-only',loadTexture:()=>Promise.resolve(null)}));
@@ -30,4 +31,20 @@ assert.ok(!clear(gate,-155,2,46.8,[1,0,0],8),'north Tranquility portal must be s
 const k=get('khan-sultan'), qx=-400,qz=66;
 const qy=surface(k,qx,qz);
 assert.ok(clear(k,qx,qy+.1,qz,[0,1,0],15),'Khan courtyard open to sky');
+// An actual uninterrupted walking surface, not five disconnected blocks.
+let previous;
+for(let z=84.8;z>=78.6;z-=.1){
+  const level=surface(k,qx,z);
+  if(previous!==undefined)assert.ok(Math.abs(level-previous)<.12,'Khan transition discontinuity at '+z);
+  previous=level;
+}
+const walkScene=new Scene();walkScene.add(k.clone());
+const walker=createWalker(walkScene);
+const startZ=85.5, startY=surface(k,qx,startZ);
+walker.place(new Vector3(qx,startY+eyeHeight+.04,startZ));
+let arrived;
+for(let i=0;i<65;i++)arrived=walker.step(new Set(['KeyW']),0,1/60);
+assert.ok(arrived.z<78,'Walker could not reach Khan courtyard: '+JSON.stringify(arrived));
+assert.ok(arrived.y>qy+1.3,'Walker dropped through Khan ramp');
+walker.free();
 console.log('Market geometry: real scale, open southern Chain Gate, closed northern gate, open Khan courtyard, separate historical phases');
