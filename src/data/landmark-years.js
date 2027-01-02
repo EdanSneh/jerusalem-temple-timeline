@@ -203,9 +203,11 @@ export const placements = [
   },
   {
     id: 'austrian-hospice',
-    x: -361,
-    z: -166,
-    span: 40,
+    x: -355.6,
+    z: -288.8,
+    span: 46,
+    metricBuilding: true,
+    clearing: [48, 34],
     steps: [
       { year: 1854, name: 'representative' },
       { year: 1932, name: 'extended' },
@@ -349,9 +351,11 @@ export const placements = [
   },
   {
     id: 'chain-gate',
-    x: -156,
-    z: 66,
-    span: 18,
+    x: -151,
+    z: 49.6,
+    span: 12,
+    metricBuilding: true,
+    clearing: [9, 12],
     steps: [
       { year: 1200, name: 'representative' },
       { year: 1345, name: 'one-closed' },
@@ -446,9 +450,11 @@ export const placements = [
   },
   {
     id: 'cotton-market',
-    x: -271,
-    z: -57,
-    span: 72,
+    x: -209.7,
+    z: -24.7,
+    span: 95,
+    metricBuilding: true,
+    clearing: [95, 14],
     steps: [
       { year: 1336, name: 'representative' },
       { year: 1564, name: 'extended' },
@@ -1080,10 +1086,12 @@ export const placements = [
   },
   {
     id: 'khan-sultan',
-    x: -444,
-    z: 71,
-    span: 49,
-    steps: [{ year: 1099, name: 'representative' }],
+    x: -400,
+    z: 81,
+    span: 57,
+    metricBuilding: true,
+    clearing: [22, 56],
+    steps: [{ year: 1099, name: 'earlier' }, { year: 1386, name: 'representative' }],
   },
   {
     id: 'khan-tankiz',
@@ -1337,9 +1345,11 @@ export const placements = [
   },
   {
     id: 'muristan-bazaar',
-    x: -563,
-    z: 26,
-    span: 50,
+    x: -557,
+    z: 54,
+    span: 98,
+    metricBuilding: true,
+    clearing: [56, 88],
     steps: [{ year: 1903, name: 'representative' }],
   },
   {

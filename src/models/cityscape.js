@@ -135,6 +135,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   buildSites(present, builder);
   const gateBlocks = new Set([290671706, 291746174, 1393450805, 1545285986]);
   const cells = new Map();
+  const coveredSignHosts = [];
   const buildingCellSize = 128;
   for (const [index, [id, height, style, flat]] of footprints.entries()) {
     if (index % 100 === 0) yield;
@@ -145,7 +146,10 @@ export function* createCityscape(builder, detail, clearings = []) {
     const z = (Math.min(...zs) + Math.max(...zs)) / 2;
     if (z > 80 && z < 232 && x > -228 && x < -136 && !isOnTempleMount(x, z)) continue;
     // Leave space for dated landmarks in the otherwise undated city blocks.
-    if (clearings.some(site => Math.hypot(x-site.x,z-site.z) < site.span*.48)) continue;
+    if (clearings.some(site => site.clearing ? Math.abs(x-site.x)<site.clearing[0]/2 && Math.abs(z-site.z)<site.clearing[1]/2 : Math.hypot(x-site.x,z-site.z) < site.span*.48)) {
+      if (clearings.some(site => site.metricBuilding && Math.abs(x-site.x)<site.clearing[0]/2 && Math.abs(z-site.z)<site.clearing[1]/2)) coveredSignHosts.push({id, points:vertices});
+      continue;
+    }
     const cellX = Math.floor(x / buildingCellSize);
     const cellZ = Math.floor(z / buildingCellSize);
     // Undated blocks provide a common illustrative layout inside the Old City walls.
@@ -261,7 +265,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     yield;
   }
 
-  addStreetSigns(present, builder, [...cells.values()].filter(c => c.parent === buildings).flatMap(c => c.buildings));
+  addStreetSigns(present, builder, [...coveredSignHosts, ...[...cells.values()].filter(c => c.parent === buildings).flatMap(c => c.buildings)]);
   const cemetery = pointsFrom(cemeteryOutline);
   const memorials = [material(0xe0d2ba), material(0xd2bfa4), material(0xe8deca)];
   const cemeteryX = cemetery.map(p => p[0]);
@@ -319,7 +323,7 @@ export function* createCityscape(builder, detail, clearings = []) {
     if (i % 160 === 0) yield;
     if (isOnTempleMount(x, z) || (x > -230 && x < -130 && z > 60 && z < 232)) continue;
     // Leave space for dated landmarks in the otherwise undated city blocks.
-    if (clearings.some(site => Math.hypot(x-site.x,z-site.z) < site.span*.48)) continue;
+    if (clearings.some(site => site.clearing ? Math.abs(x-site.x)<site.clearing[0]/2 && Math.abs(z-site.z)<site.clearing[1]/2 : Math.hypot(x-site.x,z-site.z) < site.span*.48)) continue;
     const cellX = Math.floor(x / groveSize);
     const cellZ = Math.floor(z / groveSize);
     const key = `${cellX},${cellZ}`;

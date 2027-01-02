@@ -83,6 +83,11 @@ for (const year of [...years].sort((a, b) => a - b)) {
     }
     assert.ok(Number.isFinite(height) && height > 0, group.name);
     assert.ok(Math.abs(bounds.max.y - group.position.y - height) < 0.002, group.name + ' top');
+    if (group.userData.metricBuilding) {
+      assert.equal(pads.length, 0, group.name);
+      results.set(group.name, { id: group.name, year, height });
+      continue;
+    }
     if (group.userData.metricRoute) {
       assert.equal(pads.length, 0, 'Real streets must not acquire bounding-box foundations');
       assert.equal(group.userData.routeLength, routeLength(group.name==='jaffa-road'?jaffaRoad:romanStreets[group.name].scenes[group.userData.name]));

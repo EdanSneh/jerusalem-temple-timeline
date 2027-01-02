@@ -158,7 +158,7 @@ export async function buildViewer(stage) {
     ...ascensionClearings,
     scopusSite,
     cityClearing,
-    ...map.sites.filter(site => !site.metricRoute).map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
+    ...map.sites.filter(site => !site.metricRoute && !site.metricBuilding).map(({ x, z, span }) => [x, z, span * 0.6 + 2]),
   ]);
   const historicalWalls = createHistoricalWalls(undefined, detail);
   scene.add(historicalWalls.group);
