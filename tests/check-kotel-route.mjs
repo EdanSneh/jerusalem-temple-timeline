@@ -33,6 +33,16 @@ function update(x,y,z) {
   for(let i=0;i<200;i++){const {pending,changed}=detail.update(camera);if(!pending&&!changed)break;}
   scene.updateMatrixWorld(true);
 }
+update(-739,cityHeight(-739,113)+eyeHeight,113);
+const plaza=[];let facadeInstances=0,ironInstances=0;
+group.traverseVisible(o=>{
+  if(o.userData.jaffaSquare)plaza.push(o);
+  if(o.isInstancedMesh&&o.material?.name==='Jaffa entry facade stone trim')facadeInstances+=o.count;
+  if(o.isInstancedMesh&&o.material?.name==='Jaffa entry balcony ironwork')ironInstances+=o.count;
+});
+assert.equal(plaza.length,1,'The actual mapped Jaffa Gate square has its own paving material');
+assert.ok(facadeInstances>12&&ironInstances>20,'Plaza hotel frontages and iron balconies visible at pedestrian height');
+console.log('Jaffa entry near-detail:',facadeInstances,'stone trim instances;',ironInstances,'ironwork instances');
 update(-600,30,110);
 const roof=group.getObjectByName('Galicia public rooftops');
 const stairs=group.getObjectByName('Kotel public stairs');

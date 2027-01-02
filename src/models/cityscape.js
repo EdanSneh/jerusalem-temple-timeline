@@ -12,6 +12,7 @@ import { buildSouthPavilion, southPavilionWay } from './south-pavilion.js';
 import { createBuildingOcclusion } from '../core/distance-lod.js';
 import { planViaBays } from './via-dolorosa-street.js';
 import { planMarketBays, marketMaterials, buildMarketBay } from './jaffa-market.js';
+import { jaffaEntryFrontages, entryMaterials, buildEntryFrontage } from './jaffa-entry.js';
 import { buildKotelRoute, planKotelBays, kotelStairHost, wornLimestoneTexture } from './kotel-route.js';
 import { buildSaintJamesApproach, saintJamesPortal, saintJamesHostPoints } from './saint-james-approach.js';
 import { saintJamesApproach } from '../data/saint-james.js';
@@ -101,6 +102,7 @@ export function* createCityscape(builder, detail, clearings = []) {
   yield* buildModernRoads(present, floor);
   const marketGrade = roadGrade(floor);
   const marketMats = marketMaterials(builder);
+  const entryMats = entryMaterials(builder);
   buildKotelRoute(present,builder,marketGrade);
   present.add(buildSaintJamesApproach());
 
@@ -194,9 +196,9 @@ export function* createCityscape(builder, detail, clearings = []) {
       addCell(earlier);
     } else if(id===saintJamesApproach.host && parent===buildings){
       addCell(earlier); addCell(present,false,true);
-    } else if (bays.size && parent===buildings) {
+    } else if ((bays.size || jaffaEntryFrontages.has(id)) && parent===buildings) {
       addCell(earlier); addCell(present,true);
-    } else addCell(parent,parent===present && bays.size>0);
+    } else addCell(parent,parent===present && (bays.size>0 || jaffaEntryFrontages.has(id)));
   }
 
   const walls = [0xc6b492, 0xd3c2a2, 0xcfbd9b, 0xbda886, 0xe2d4ba, 0xbfaa8b, 0xd5c6ac].map(value => new THREE.Color(value));
@@ -276,7 +278,8 @@ export function* createCityscape(builder, detail, clearings = []) {
         if (close && !(style & 2) && span > 2) {
           boxBetween(parapet, points[i], points[j], top + 0.22, 0.44, 0.26, 0.91 + id % 5 * 0.025);
         }
-        if (close && span > 3.2 && height > 3.7) {
+        const isEntry=close && market && !storefronts.length && buildEntryFrontage(builder,entryMats,{id,height,top,base,points},i,clockwise,marketGrade);
+        if (!isEntry && close && span > 3.2 && height > 3.7) {
           const dx = (b[0] - a[0]) / span;
           const dz = (b[2] - a[2]) / span;
           const outward = clockwise ? -0.032 : 0.032;
