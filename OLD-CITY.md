@@ -2,12 +2,6 @@
 
 Choose **Misgav Ladakh**, **Damascus Gate**, **Hurva Synagogue** or **Holy Sepulchre** in the view bar. Use **Find a landmark** for the other gates and **Al-Kas Fountain**. Double Space switches to walking. Press E while facing a landmark to inspect it.
 
-| Misgav Ladakh Street | Damascus Gate |
-| --- | --- |
-| ![Trilingual glazed tiles in a stone frame](previews/old-city-walk.jpg) | ![Northern approach, steps, rails and towers](previews/old-city-damascus.jpg) |
-| **Church of the Holy Sepulchre** | **Al-Kas Fountain** |
-| ![South portals and ladder](previews/old-city-church.jpg) | ![Basin with decorative ironwork and taps](previews/old-city-fountain.jpg) |
-
 ## Seven entrances
 
 | Site | What to look for |
@@ -28,10 +22,6 @@ Choose **Misgav Ladakh**, **Damascus Gate**, **Hurva Synagogue** or **Holy Sepul
 - The detailed Western Wall and prayer courts are visible throughout this range. The bridge keeps the timeline’s scaffold variant in 2011 and switches to the covered walkway in 2012.
 
 ### Hurva Synagogue
-
-| From the plaza | From above |
-| --- | --- |
-| ![East terrace, stairs and stained glass](previews/hurva-plaza.jpg) | ![Dome, iron balcony and low western wing](previews/hurva-above.jpg) |
 
 The rebuilt exterior appears from 2010 onward. The [mapped footprint](https://www.openstreetmap.org/way/45081545) includes the low western wing. The white dome sits over the square eastern hall. Follow the steps up from the plaza to see the large arch and the three-lobed stained glass. Twelve windows open onto a circular balcony above.
 

@@ -3,7 +3,9 @@
   "type": "module",
   "scripts": {
     "models": "node scripts/build-models.mjs",
-    "test": "node scripts/check-models.mjs && node scripts/check-calendar.mjs && node scripts/check-movement.mjs && node scripts/check-ground.mjs && node scripts/check-walker.mjs && node scripts/check-inspection.mjs && python3 -B scripts/check-preview.py && node scripts/check-streets.mjs"
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/check-*.mjs",
+    "test:research": "node tests/check-research.mjs"
   },
   "devDependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

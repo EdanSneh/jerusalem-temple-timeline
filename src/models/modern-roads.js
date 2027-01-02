@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { terrain, modernTerrainHeight } from '../core/background.js';
-import { asphaltTexture, pavingMaterial, pavingTexture } from '../core/stone-textures.js';
+import { asphaltTexture, pavingMaterial, pavingTexture } from '../textures/stone-textures.js';
 import { roadSurfaces } from '../data/modern-road-surfaces.js';
 import { cityGrid } from './ground.js';
 import { pointsFrom } from './site-plan.js';

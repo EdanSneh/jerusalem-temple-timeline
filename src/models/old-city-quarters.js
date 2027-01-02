@@ -1,7 +1,7 @@
 import { bench } from './ground.js';
 import * as THREE from 'three';
 import { terrainHeight } from '../core/background.js';
-import { masonryTexture, pavedSlab, pavingTexture } from '../core/stone-textures.js';
+import { masonryTexture, pavedSlab, pavingTexture } from '../textures/stone-textures.js';
 import { prayerY, westernFace } from './western-wall.js';
 
 const [northFace, southFace] = westernFace;

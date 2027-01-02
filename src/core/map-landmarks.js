@@ -1,9 +1,10 @@
+import { modelPath } from '../models/catalog/path.js';
 import { assetURL } from './asset-url.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { grade, footprint } from '../models/ground.js';
-import { masonryTexture } from './stone-textures.js';
+import { masonryTexture } from '../textures/stone-textures.js';
 import { fitStudy } from './foundations.js';
 import { hurvaView } from '../models/hurva.js';
 import { gates, approach } from '../models/old-city-sites.js';
@@ -103,9 +104,11 @@ export async function createMapLandmarks(scene, assets) {
   const mounted = new Map();
   function load(site) {
     if (!cache.has(site.id)) {
-      const asset = (assets ? assets.load(site.id) : loader.loadAsync(assetURL(site.id + '.glb', folder)))
+      const asset = (assets ? assets.load(site.id) : loader.loadAsync(assetURL(modelPath(site.id, models[site.id]), folder)))
         .then((file) => {
-          const size = new THREE.Box3().setFromObject(file.scene).getSize(new THREE.Vector3());
+          // The water tower uses a fitted study before the 2026 reconstruction.
+          const study = site.id === 'scopus-water-tower' ? file.scenes.find(s => s.name === 'study') : file.scene;
+          const size = new THREE.Box3().setFromObject(study).getSize(new THREE.Vector3());
           const scale = site.span / Math.max(size.x, size.z);
           const variants = new Map();
           return (name, year) => {
@@ -116,7 +119,7 @@ export async function createMapLandmarks(scene, assets) {
             );
             const key = name + ':' + epoch;
             if (!variants.has(key)) {
-              const source = file.scenes.find((s) => s.name === name);
+              const source = name === 'representative' ? study : file.scenes.find((s) => s.name === name);
               const scaleY = site.id === 'tower-of-david' ? Math.min(scale, 32 / size.y) : scale;
               const { model, ...info } = fitStudy(
                 source,

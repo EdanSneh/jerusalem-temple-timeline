@@ -34,11 +34,7 @@ Use the named views to look at a landmark or **Recenter** to restore the selecte
 Use **Under the platform** to see a schematic cutaway of the limestone ridge, retained fill, and southern vaulting. At the early twentieth-century stops, **Western Wall** shows the narrow prayer lane beside the Mughrabi Quarter. **Old City streets** shows its relation to the Jewish and Muslim quarter edges. The 1967 stop shows the later plaza in its place. Choose **2026** and **Western Wall** for the present plaza levels, stonework, prayer areas, and covered Mughrabi Bridge. **Dome of the Rock** gives a close view of its geometric tilework, marble facing, and ribbed dome.
 
 <details>
-<summary>Western Wall Plaza in 2026, from above and on foot</summary>
-
-![The two courts, north arcade, prayer sections, and covered Mughrabi Bridge](previews/western-plaza.jpg)
-
-![Limestone courses, prayer stands, and divider looking toward the Western Wall](previews/western-wall.jpg)
+<summary>Western Wall Plaza in 2026</summary>
 
 The plaza uses the mapped site outline. The stone relief, furnishings, and architectural details are illustrative. The adjoining arcade and the prayer areas draw on a Google Maps panorama and a [wide view across the plaza](https://commons.wikimedia.org/wiki/File:Dome_of_the_rock-Wailing_wall.jpg).
 
@@ -54,7 +50,9 @@ Press **Tab** or click **Stats** to see frame rate, meshes in view, peak count, 
 
 ## Run and deploy
 
-Run `python3 scripts/serve.py 8000` in the repository and open [127.0.0.1:8000](http://127.0.0.1:8000/) in a WebGL 2 browser. Reload after edits. The preview server versions modules, styles, models and historical records together based on their contents. The map and gallery share a local Three.js bundle. Run `npm ci` and `sh scripts/vendor-three.sh` to regenerate it when the pinned dependency changes.
+Use Node 22 or later. Run `npm ci` to install dependencies, then `npm start` and open [127.0.0.1:8000](http://127.0.0.1:8000/) in a WebGL 2 browser. Use `npm start -- 8080` to choose another port. Reload after edits. The preview server versions modules, styles, models and historical records together based on their contents. The map and gallery share a local Three.js bundle. Run `sh scripts/vendor-three.sh` to regenerate it when the pinned dependency changes.
+
+Run `npm test` in a Git checkout to run all checks in parallel. Node discovers every `tests/check-*.mjs` file. To run a single check, use `node --test tests/check-preview.mjs` or substitute another filename. The research check compares reference numbers with `HEAD` by default.
 
 The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one URL. Opening, reopening, or updating a pull request targeting `main` from a branch in this repository requests a deployment of that commit. Pushing to `main` publishes the main-branch version to the same URL.
 
@@ -64,9 +62,11 @@ The [live viewer](https://edansneh.github.io/jerusalem-temple-timeline/) has one
 
 - `src/timeline.js` defines the ordered events, their camera presets, and the landmarks visible in each period.
 - `src/scenes/` connects each site’s 3D models to the viewer, with camera presets and labels.
-- `src/models/` defines the geometry and materials for the shared Temple Mount, individual landmarks, and the mapped city blocks.
+- `src/models/` defines the geometry and materials for the shared Temple Mount, individual landmarks, and the mapped city blocks. `src/models/actors/` builds the animated figures.
+- `src/textures/` generates stone, paving, asphalt, and shrine finishes.
 - `src/transitions/` implements the animated Temple Mount transitions and the shorter landmark entrances.
-- `src/core/` provides the landscape, distance-based detail, model batching, figures, effects, and interface.
+- `src/core/` provides the landscape, distance-based detail, model batching, effects, and interface.
+- `src/core/camera/` handles flight, looking around, and walking with collision detection.
 - `src/viewer.js` applies the timeline state and connects the scenes to the camera and renderer.
 
 ## Historical scope
@@ -84,7 +84,7 @@ The map fits each catalogue scene to the terrain triangles beneath its footprint
 
 The [Haram al-Sharif site description](https://www.archnet.org/sites/4348) informs the distinction between the enclosure, elevated shrine terrace and surrounding slopes. The [Israel Nature and Parks Authority](https://en.parks.org.il/reserve-park/jerusalem-walls-city-of-david-national-park) describes the City of David slopes and the relationship between Gihon and Siloam. A [Library of Congress photograph](https://www.loc.gov/item/2014706109/) shows the Jaffa Gate clock tower in its setting. The map uses its own elevation grid and the mapped outlines below. The level areas at Siloam, Sultan’s Pool and Acra, the positions of the two northern pools, and the foundation depths are illustrative. Underground features appear as visible studies.
 
-Run `npm test` for the dated animation sweep, or `node scripts/check-ground.mjs --report` for a diagnostic table. The tests check foundation contact, selected native mesh positions, final animation positions, interruption and the gate and tower moving together. They do not establish historical elevations or rule out overlaps between neighboring buildings.
+Run `npm test` for the dated animation sweep, or `node tests/check-ground.mjs --report` for a diagnostic table. The tests check foundation contact, selected native mesh positions, final animation positions, interruption and the gate and tower moving together. They do not establish historical elevations or rule out overlaps between neighboring buildings.
 
 ## 2011–2026 map data
 

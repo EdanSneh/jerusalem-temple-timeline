@@ -1,8 +1,11 @@
+import { modelPath } from '../src/models/catalog/path.js';
 // Freestanding architectural studies. Dimensions are compositional units, not surveys.
 import * as T from 'three';
 import { texture, surface } from './model-textures.mjs';
+import { actorScenes } from './actors.mjs';
+import { nativeScenes } from './native-scenes.mjs';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const dir = new URL('../src/models/catalog/', import.meta.url);
 const { models } = JSON.parse(await readFile(new URL('index.json', dir)));
@@ -314,14 +317,7 @@ function study(id, { form, count: n }, phase) {
           drum(x, y + height + 1.7 * r, z, 0.05, 0.7, gold);
         });
       } else if (form === 'church') {
-        const height =
-          id === 'russian-ascension'
-            ? 21
-            : id === 'augusta-victoria'
-              ? phase === 'tall-spire'
-                ? 23
-                : 19
-              : n + 7;
+        const height = id === 'augusta-victoria' ? (phase === 'tall-spire' ? 23 : 19) : n + 7;
         tower(-width / 2 - 1.4, depth / 3, height);
         drum(-width / 2 - 1.4, height + 0.55, depth / 3, 2, 4, red, 4, 0.01).rotation.y = pi / 4;
         box(0, y, 0, width * 0.5, 1, depth, red);
@@ -664,13 +660,61 @@ function study(id, { form, count: n }, phase) {
   return scene;
 }
 
+// Keep exact float32 transforms for rotated batches alongside standard glTF TRS.
+// This avoids rounding at shared edges when Three.js recomposes a rotation.
+const exporter = new GLTFExporter();
+exporter.register(writer => ({
+  writeNode(mesh, node) {
+    if (!mesh.isInstancedMesh) return;
+    const matrix = mesh.instanceMatrix.array;
+    if (!matrix.some((value, i) => i % 16 === 2 && value !== 0)) return;
+    const attributes = node.extensions.EXT_mesh_gpu_instancing.attributes;
+    attributes._MATRIX = writer.processAccessor(mesh.instanceMatrix);
+  },
+}));
+
 for (const [id, model] of Object.entries(models)) {
   const names = new Set(Object.keys(model.scenes));
+  if (model.distant) names.add(model.distant);
+  for (const name of model.mapScenes ?? []) names.add(name);
   for (const { before, after } of model.losses ?? []) {
     names.add(before);
     if (after) names.add(after);
   }
-  const scenes = Array.from(names, (name) => study(id, model, name));
-  const bytes = await new GLTFExporter().parseAsync(scenes, { binary: true, trs: true });
-  await writeFile(new URL(id + '.glb', dir), new Uint8Array(bytes));
+  const scenes = Array.from(names, (name) =>
+    nativeScenes[id]?.(name) ?? study(id, model, name),
+  );
+  for (const [i, scene] of scenes.entries()) {
+    if (scene.userData.landmark) continue;
+    scene.name = [...names][i];
+    scene.userData = { landmark: id, reconstruction: true };
+  }
+  // Material IDs determine which of two coincident surfaces Three.js draws first.
+  // Retain that order when the loader recreates the materials asynchronously.
+  for (const scene of scenes) {
+    if (!scene.userData.reconstruction) continue;
+    const meshes = [];
+    scene.traverse(mesh => { if (mesh.isMesh) meshes.push(mesh); });
+    const first = Math.min(...meshes.map(mesh => [mesh.material].flat()[0].id));
+    for (const mesh of meshes) {
+      mesh.userData.renderOrder = [mesh.material].flat()[0].id - first;
+      mesh.userData.castShadow = mesh.castShadow;
+      mesh.userData.receiveShadow = mesh.receiveShadow;
+      for (const material of [mesh.material].flat()) {
+        if (!material.map) continue;
+        material.userData.finish = { name: material.map.name, repeat: material.map.repeat.toArray(), rotation: material.map.rotation };
+        material.map = null;
+      }
+    }
+  }
+  const bytes = await exporter.parseAsync(scenes, { binary: true, trs: true });
+  const target = new URL(modelPath(id, model), dir);
+  await mkdir(new URL('.', target), { recursive: true });
+  await writeFile(target, new Uint8Array(bytes));
+}
+
+for (const role of ['workers', 'romans']) {
+  const folder = new URL('../src/models/actors/', import.meta.url);
+  const bytes = await exporter.parseAsync(actorScenes(role), { binary: true, trs: true });
+  await writeFile(new URL(role + '.glb', folder), new Uint8Array(bytes));
 }
