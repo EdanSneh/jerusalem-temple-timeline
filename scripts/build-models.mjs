@@ -1,10 +1,11 @@
+import { modelPath } from '../src/models/catalog/path.js';
 // Freestanding architectural studies. Dimensions are compositional units, not surveys.
 import * as T from 'three';
 import { texture, surface } from './model-textures.mjs';
 import { actorScenes } from './actors.mjs';
 import { nativeScenes } from './native-scenes.mjs';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const dir = new URL('../src/models/catalog/', import.meta.url);
 const { models } = JSON.parse(await readFile(new URL('index.json', dir)));
@@ -693,7 +694,9 @@ for (const [id, model] of Object.entries(models)) {
     for (const mesh of meshes) mesh.userData.renderOrder = mesh.material.id - first;
   }
   const bytes = await exporter.parseAsync(scenes, { binary: true, trs: true });
-  await writeFile(new URL(id + '.glb', dir), new Uint8Array(bytes));
+  const target = new URL(modelPath(id, model), dir);
+  await mkdir(new URL('.', target), { recursive: true });
+  await writeFile(target, new Uint8Array(bytes));
 }
 
 for (const role of ['workers', 'romans']) {

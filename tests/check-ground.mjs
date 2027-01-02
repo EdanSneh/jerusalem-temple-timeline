@@ -1,3 +1,4 @@
+import { modelPath } from '../src/models/catalog/path.js';
 import { createModelBuilder } from '../src/core/modeling.js';
 import { createDetailLevels } from '../src/core/detail.js';
 import { createAscension } from '../src/models/ascension-towers.js';
@@ -28,7 +29,7 @@ const loader = new GLTFLoader().register(() => ({
   loadTexture: () => Promise.resolve(null),
 }));
 async function load(id) {
-  const bytes = await readFile(new URL('../src/models/catalog/' + id + '.glb', import.meta.url));
+  const bytes = await readFile(new URL('../src/models/catalog/' + modelPath(id, index.models[id]), import.meta.url));
   return loader.parseAsync(Uint8Array.from(bytes).buffer, '');
 }
 const map = await createMapLandmarks(new Scene(), { models: index.models, load });

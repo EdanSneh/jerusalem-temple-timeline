@@ -1,3 +1,4 @@
+import { modelPath } from '../models/catalog/path.js';
 import { assetURL } from './asset-url.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -103,7 +104,7 @@ export async function createMapLandmarks(scene, assets) {
   const mounted = new Map();
   function load(site) {
     if (!cache.has(site.id)) {
-      const asset = (assets ? assets.load(site.id) : loader.loadAsync(assetURL(site.id + '.glb', folder)))
+      const asset = (assets ? assets.load(site.id) : loader.loadAsync(assetURL(modelPath(site.id, models[site.id]), folder)))
         .then((file) => {
           // The water tower uses a fitted study before the 2026 reconstruction.
           const study = site.id === 'scopus-water-tower' ? file.scenes.find(s => s.name === 'study') : file.scene;

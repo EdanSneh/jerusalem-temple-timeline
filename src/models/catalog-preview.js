@@ -1,3 +1,4 @@
+import { modelPath } from './catalog/path.js';
 import { restoreSurfaces } from './landmark.js';
 import { assetURL } from '../core/asset-url.js';
 import * as T from 'three';
@@ -94,7 +95,7 @@ async function show() {
   phase.replaceChildren(...Object.keys(model.scenes).map((s) => new Option(title(s), s)));
   if (Object.hasOwn(model.scenes, stage)) phase.value = stage;
   el('removed').hidden = true;
-  const url = assetURL(folder + id + '.glb', document.baseURI);
+  const url = assetURL(folder + modelPath(id, model), document.baseURI);
   el('download').href = url;
   el('status').textContent = 'Loading…';
   el('facts').replaceChildren();

@@ -23,11 +23,11 @@ export function restoreSurfaces(model) {
 
 const catalog = new URL('./catalog/', import.meta.url);
 
-export function loadScenes(id, loader = new GLTFLoader(), assemble) {
+export function loadScenes(id, loader = new GLTFLoader(), assemble, path = id + '/model.glb') {
   let loading;
   return function prepare() {
     if (loading) return loading;
-    loading = loader.loadAsync(assetURL(id + '.glb', catalog))
+    loading = loader.loadAsync(assetURL(path, catalog))
       .then(({ scenes }) => {
         function get(name) {
           const model = scenes.find(scene => scene.name === name);

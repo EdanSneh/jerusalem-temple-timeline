@@ -72,7 +72,7 @@ export function createCityLandmarks(builder, loader) {
   box(ancientStone, -816, citadelY + 6.0, 213.4, 15, 12, 13.8);
   minaret(-807.8, 212.6, citadelY + 8.4, 20.8);
   flushParts();
-  const prepareDormition = loadScenes('dormition', loader, get => dormition.add(get('representative')));
+  const prepareDormition = loadScenes('dormition', loader, get => dormition.add(get('representative')), 'dormition.glb');
   use(landmarks);
 
   function gate(x, z, angle, width, height) {

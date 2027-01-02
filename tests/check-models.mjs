@@ -1,3 +1,4 @@
+import { modelPath } from '../src/models/catalog/path.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
@@ -32,9 +33,9 @@ assert.equal(
   'Research changed. Review century/row references before updating the digest.',
 );
 assert.deepEqual(
-  (await readdir(catalog)).filter((f) => f.endsWith('.glb')).sort(),
+  (await readdir(catalog, { recursive: true })).filter((f) => f.endsWith('.glb')).sort(),
   Object.keys(models)
-    .map((id) => id + '.glb')
+    .map((id) => modelPath(id, models[id]))
     .sort(),
 );
 const seen = new Set(),
@@ -42,7 +43,7 @@ const seen = new Set(),
 let scenes = 0,
   losses = 0;
 for (const [id, model] of Object.entries(models)) {
-  const bytes = await readFile(new URL(id + '.glb', catalog));
+  const bytes = await readFile(new URL(modelPath(id, model), catalog));
   const { issues } = await validateBytes(bytes);
   assert.equal(issues.numErrors + issues.numWarnings, 0, id + JSON.stringify(issues.messages.slice(0, 3)));
   const gltf = await loader.parseAsync(
