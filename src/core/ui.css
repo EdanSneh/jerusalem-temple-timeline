@@ -55,7 +55,8 @@ footer { grid-template-columns: minmax(0,1fr); }
 #year-label { min-width: 106px; font: 22px Georgia, serif; color: #ffe3ac; text-align: center; }
 #map-count, .range-row { color: #c4d1cd; font-size: 11px; white-space: nowrap; }
 #find-site { margin-left:auto; }
-#period-picker, #find-site { min-width:0; max-width: 45%; padding:5px; border: 1px solid #f6e9c345; border-radius: 5px; background: #192f39; color: inherit; }
+#period-picker, #find-site, #views select { min-width:0; max-width: 45%; padding:5px; border: 1px solid #f6e9c345; border-radius: 5px; background: #192f39; color: inherit; }
+#views select { max-width: min(100%, 260px); flex-shrink: 0; font-size:12px; }
 #period-picker { width:270px; font-size:12px; text-overflow:ellipsis; border-left:4px solid var(--period); }
 @media(max-width:930px) { #map-count { display:none; } }
 @media(max-width:700px) {
