@@ -10,6 +10,8 @@ The [reconstruction generators](../../../scripts/native-scenes.mjs) export the d
 
 The [landmark loader](../landmark.js) restores the procedural stone, tile and paving finishes and instance transforms. The [actor assets](../actors/) contain individual workers and a Roman spearman. Their JavaScript assembles instanced crews, updates their poses and keeps the walking routes in the historical scenes.
 
+The detailed Qibli scene embeds original limestone, lead roof and ribbed-dome, and window grille maps. The lead sheeting is informed by the [Aga Khan Trust for Culture restoration record](https://www.archnet.org/sites/354?media_content_id=9809); the surface patterns are illustrative, not photograph-derived. The seven northern entrances are open through the later hall shell, with a continuous walking floor and connected pitched roofs. The interior is a simplified walkable space, not a detailed historic prayer-hall reconstruction. Other Al-Aqsa variants retain their original finishes and geometry.
+
 The schematic studies embed procedural PNG textures for masonry, wood, glazed tiles, metal, terracotta, water and greenery. These patterns illustrate materials and do not reproduce measured historical finishes.
 
 ## Research references
